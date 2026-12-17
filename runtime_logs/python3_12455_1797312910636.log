@@ -1,0 +1,12 @@
+[INFO] [1797312911.016383433] [arm_telemetry_node]: Recording /motor_node/arm/state, /motor_node/arm/command, and /arm_controller_node/joint_reference to /home/yuehe/RC/arm_main/telemetry_logs/2026-12-15_13-35-10_bq4i7qg5
+[INFO] [1797313047.078379260] [arm_telemetry_node]: Saved motion plot to /home/yuehe/RC/arm_main/telemetry_logs/2026-12-15_13-35-10_bq4i7qg5/motion_001_13-37-24-843_moving_joint.png
+[INFO] [1797313189.012561601] [arm_telemetry_node]: Saved motion plot to /home/yuehe/RC/arm_main/telemetry_logs/2026-12-15_13-35-10_bq4i7qg5/motion_002_13-39-46-825_moving_joint.png
+[INFO] [1797313324.564300209] [arm_telemetry_node]: Saved motion plot to /home/yuehe/RC/arm_main/telemetry_logs/2026-12-15_13-35-10_bq4i7qg5/motion_003_13-42-02-421_moving_joint.png
+[INFO] [1797313376.075144469] [arm_telemetry_node]: Saved motion plot to /home/yuehe/RC/arm_main/telemetry_logs/2026-12-15_13-35-10_bq4i7qg5/motion_004_13-42-53-929_moving_joint.png
+[INFO] [1797313543.319396828] [arm_telemetry_node]: Saved motion plot to /home/yuehe/RC/arm_main/telemetry_logs/2026-12-15_13-35-10_bq4i7qg5/motion_005_13-45-41-175_moving_joint.png
+[INFO] [1797313749.409977880] [arm_telemetry_node]: Saved motion plot to /home/yuehe/RC/arm_main/telemetry_logs/2026-12-15_13-35-10_bq4i7qg5/motion_006_13-49-07-264_moving_joint.png
+[INFO] [1797313795.966051532] [arm_telemetry_node]: Saved motion plot to /home/yuehe/RC/arm_main/telemetry_logs/2026-12-15_13-35-10_bq4i7qg5/motion_007_13-49-53-820_moving_joint.png
+[INFO] [1797314048.374818305] [arm_telemetry_node]: Saved motion plot to /home/yuehe/RC/arm_main/telemetry_logs/2026-12-15_13-35-10_bq4i7qg5/motion_008_13-54-06-262_moving_joint.png
+[INFO] [1797314061.073414018] [arm_telemetry_node]: Saved motion plot to /home/yuehe/RC/arm_main/telemetry_logs/2026-12-15_13-35-10_bq4i7qg5/motion_009_13-54-18-974_moving_joint.png
+[INFO] [1797314138.307241237] [arm_telemetry_node]: Saved motion plot to /home/yuehe/RC/arm_main/telemetry_logs/2026-12-15_13-35-10_bq4i7qg5/motion_010_13-55-36-177_moving_joint.png
+[INFO] [1797314175.904459883] [arm_telemetry_node]: Saved CSV files and overview.png in /home/yuehe/RC/arm_main/telemetry_logs/2026-12-15_13-35-10_bq4i7qg5

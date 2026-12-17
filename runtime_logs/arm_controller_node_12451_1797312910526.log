@@ -1,0 +1,24 @@
+[INFO] [1797312910.530259421] [arm_controller_node]: FSM started in WAIT_FEEDBACK
+[INFO] [1797312914.296107597] [arm_controller_node]: WAIT_FEEDBACK -> HOLD
+[INFO] [1797313044.843065336] [arm_controller_node]: HOLD -> MOVING_JOINT
+[INFO] [1797313045.645382366] [arm_controller_node]: MOVING_JOINT -> HOLD
+[INFO] [1797313186.825114062] [arm_controller_node]: HOLD -> MOVING_JOINT
+[INFO] [1797313187.627989910] [arm_controller_node]: MOVING_JOINT -> HOLD
+[INFO] [1797313322.421257966] [arm_controller_node]: HOLD -> MOVING_JOINT
+[INFO] [1797313323.230803763] [arm_controller_node]: MOVING_JOINT -> HOLD
+[INFO] [1797313373.929166092] [arm_controller_node]: HOLD -> MOVING_JOINT
+[INFO] [1797313374.731605628] [arm_controller_node]: MOVING_JOINT -> HOLD
+[INFO] [1797313541.175555358] [arm_controller_node]: HOLD -> MOVING_JOINT
+[INFO] [1797313541.984394751] [arm_controller_node]: MOVING_JOINT -> HOLD
+[INFO] [1797313747.264498589] [arm_controller_node]: HOLD -> MOVING_JOINT
+[INFO] [1797313748.067675280] [arm_controller_node]: MOVING_JOINT -> HOLD
+[INFO] [1797313793.820530368] [arm_controller_node]: HOLD -> MOVING_JOINT
+[INFO] [1797313794.628392156] [arm_controller_node]: MOVING_JOINT -> HOLD
+[INFO] [1797314046.262641235] [arm_controller_node]: HOLD -> MOVING_JOINT
+[INFO] [1797314047.072035820] [arm_controller_node]: MOVING_JOINT -> HOLD
+[INFO] [1797314058.974943300] [arm_controller_node]: HOLD -> MOVING_JOINT
+[INFO] [1797314059.782008574] [arm_controller_node]: MOVING_JOINT -> HOLD
+[INFO] [1797314136.177775085] [arm_controller_node]: HOLD -> MOVING_JOINT
+[INFO] [1797314136.983202993] [arm_controller_node]: MOVING_JOINT -> HOLD
+[ERROR] [1797314155.703348447] [arm_controller_node]: HOLD -> FAULT: joint feedback: Wrist position 126.921730 deg outside [-125.000000, 125.000000] deg
+[INFO] [1797314175.268948576] [rclcpp]: signal_handler(SIGINT/SIGTERM)

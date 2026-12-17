@@ -1,0 +1,3 @@
+[INFO] [1797340657.344177633] [arm_controller_node]: FSM started in WAIT_FEEDBACK
+[ERROR] [1797340674.809160100] [arm_controller_node]: WAIT_FEEDBACK -> FAULT: joint feedback: Small position -147.282471 deg outside [-145.000000, 145.000000] deg
+[INFO] [1797340695.616267468] [rclcpp]: signal_handler(SIGINT/SIGTERM)

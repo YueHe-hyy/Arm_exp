@@ -1,0 +1,5 @@
+[INFO] [1797332892.866282093] [arm_controller_node]: FSM started in WAIT_FEEDBACK
+[INFO] [1797332904.350045241] [arm_controller_node]: WAIT_FEEDBACK -> HOLD
+[INFO] [1797332918.687804504] [arm_controller_node]: HOLD -> MOVING_CARTESIAN
+[INFO] [1797332919.988519921] [arm_controller_node]: MOVING_CARTESIAN -> HOLD
+[INFO] [1797332956.282227278] [rclcpp]: signal_handler(SIGINT/SIGTERM)

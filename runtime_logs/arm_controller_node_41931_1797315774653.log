@@ -1,0 +1,11 @@
+[INFO] [1797315774.660248159] [arm_controller_node]: FSM started in WAIT_FEEDBACK
+[INFO] [1797315781.293273345] [arm_controller_node]: WAIT_FEEDBACK -> HOLD
+[INFO] [1797315893.396422785] [arm_controller_node]: HOLD -> MOVING_JOINT
+[INFO] [1797315894.202732777] [arm_controller_node]: MOVING_JOINT -> HOLD
+[INFO] [1797315969.589820455] [arm_controller_node]: HOLD -> MOVING_JOINT
+[INFO] [1797315970.594248750] [arm_controller_node]: MOVING_JOINT -> HOLD
+[INFO] [1797315996.991429768] [arm_controller_node]: HOLD -> MOVING_CARTESIAN
+[INFO] [1797315998.294935081] [arm_controller_node]: MOVING_CARTESIAN -> HOLD
+[INFO] [1797316070.438733711] [arm_controller_node]: HOLD -> MOVING_JOINT
+[ERROR] [1797316071.496377483] [arm_controller_node]: MOVING_JOINT -> FAULT: joint feedback: Small position -146.520950 deg outside [-145.000000, 145.000000] deg
+[INFO] [1797316083.104031890] [rclcpp]: signal_handler(SIGINT/SIGTERM)

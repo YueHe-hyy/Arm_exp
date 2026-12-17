@@ -1,0 +1,2 @@
+elapsed_sec,recording_started_at_iso8601,received_at_iso8601,received_unix_ns,stamp_sec,stamp_nanosec,big_angle_deg,small_angle_deg,wrist_angle_deg,big_velocity_deg_s,small_velocity_deg_s,wrist_velocity_deg_s
+4.662305699,2026-12-15T14:14:50.319+08:00,2026-12-15T14:14:54.982+08:00,1797315294982104326,1797315294,981063182,134.77606,-145.53163,124.98433,-0.13755469,0.11004375,3.033926

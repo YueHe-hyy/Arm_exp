@@ -1,0 +1,6 @@
+[INFO] [1797301662.683686897] [arm_controller_node]: FSM started in WAIT_FEEDBACK
+[INFO] [1797301666.757272073] [arm_controller_node]: WAIT_FEEDBACK -> HOLD
+[INFO] [1797301770.127526189] [arm_controller_node]: HOLD -> MOVING_JOINT
+[INFO] [1797301771.130459019] [arm_controller_node]: MOVING_JOINT -> HOLD
+[ERROR] [1797301771.330370551] [arm_controller_node]: HOLD -> FAULT: joint feedback: Big position 135.506546 deg outside [0.000000, 135.000000] deg
+[INFO] [1797301777.000432076] [rclcpp]: signal_handler(SIGINT/SIGTERM)

@@ -1,0 +1,658 @@
+[INFO] [1797057341.474655611] [motor_node]: raw 大臂   pos=  +0.000 rad vel=  +0.000 rad/s tor=  +0.000 N·m temp=0℃
+[INFO] [1797057341.474790117] [motor_node]: DM4310 waiting for encoder feedback
+[INFO] [1797057341.474801260] [motor_node]: raw 小臂   pos=  +0.000 turn vel=  +0.000 turn/s tor=  +0.000 N·m temp=0℃
+[INFO] [1797057341.474811370] [motor_node]: raw 腕部   pos=  +0.000 rad vel=  +0.000 rad/s tor=  +0.000 N·m temp=0℃
+[INFO] [1797057341.974645210] [motor_node]: raw 大臂   pos=  +0.000 rad vel=  +0.000 rad/s tor=  +0.000 N·m temp=0℃
+[INFO] [1797057341.974721610] [motor_node]: DM4310 waiting for encoder feedback
+[INFO] [1797057341.974731172] [motor_node]: raw 小臂   pos=  +0.000 turn vel=  +0.000 turn/s tor=  +0.000 N·m temp=0℃
+[INFO] [1797057341.974741176] [motor_node]: raw 腕部   pos=  +0.000 rad vel=  +0.000 rad/s tor=  +0.000 N·m temp=0℃
+[INFO] [1797057342.474663763] [motor_node]: raw 大臂   pos=  +0.000 rad vel=  +0.000 rad/s tor=  +0.000 N·m temp=0℃
+[INFO] [1797057342.474718339] [motor_node]: DM4310 waiting for encoder feedback
+[INFO] [1797057342.474722484] [motor_node]: raw 小臂   pos=  +0.000 turn vel=  +0.000 turn/s tor=  +0.000 N·m temp=0℃
+[INFO] [1797057342.474726371] [motor_node]: raw 腕部   pos=  +0.000 rad vel=  +0.000 rad/s tor=  +0.000 N·m temp=0℃
+[INFO] [1797057342.974683483] [motor_node]: raw 大臂   pos=  +0.000 rad vel=  +0.000 rad/s tor=  +0.000 N·m temp=0℃
+[INFO] [1797057342.974724850] [motor_node]: DM4310 waiting for encoder feedback
+[INFO] [1797057342.974729449] [motor_node]: raw 小臂   pos=  +0.000 turn vel=  +0.000 turn/s tor=  +0.000 N·m temp=0℃
+[INFO] [1797057342.974733954] [motor_node]: raw 腕部   pos=  +0.000 rad vel=  +0.000 rad/s tor=  +0.000 N·m temp=0℃
+[INFO] [1797057343.474915510] [motor_node]: raw 大臂   pos=  +0.000 rad vel=  +0.000 rad/s tor=  +0.000 N·m temp=0℃
+[INFO] [1797057343.475122573] [motor_node]: DM4310 waiting for encoder feedback
+[INFO] [1797057343.475165949] [motor_node]: raw 小臂   pos=  +0.000 turn vel=  +0.000 turn/s tor=  +0.000 N·m temp=0℃
+[INFO] [1797057343.475209858] [motor_node]: raw 腕部   pos=  +0.000 rad vel=  +0.000 rad/s tor=  +0.000 N·m temp=0℃
+[INFO] [1797057343.974778975] [motor_node]: raw 大臂   pos=  +0.000 rad vel=  +0.000 rad/s tor=  +0.000 N·m temp=0℃
+[INFO] [1797057343.974940134] [motor_node]: DM4310 waiting for encoder feedback
+[INFO] [1797057343.974963300] [motor_node]: raw 小臂   pos=  +0.000 turn vel=  +0.000 turn/s tor=  +0.000 N·m temp=0℃
+[INFO] [1797057343.974987377] [motor_node]: raw 腕部   pos=  +0.000 rad vel=  +0.000 rad/s tor=  +0.000 N·m temp=0℃
+[INFO] [1797057344.474858352] [motor_node]: raw 大臂   pos=  +0.000 rad vel=  +0.000 rad/s tor=  +0.000 N·m temp=0℃
+[INFO] [1797057344.475171461] [motor_node]: DM4310 waiting for encoder feedback
+[INFO] [1797057344.475258689] [motor_node]: raw 小臂   pos=  +0.000 turn vel=  +0.000 turn/s tor=  +0.000 N·m temp=0℃
+[INFO] [1797057344.475388264] [motor_node]: raw 腕部   pos=  +0.000 rad vel=  +0.000 rad/s tor=  +0.000 N·m temp=0℃
+[INFO] [1797057344.975023207] [motor_node]: raw 大臂   pos=  +0.000 rad vel=  +0.000 rad/s tor=  +0.000 N·m temp=0℃
+[INFO] [1797057344.975373407] [motor_node]: DM4310 waiting for encoder feedback
+[INFO] [1797057344.975421550] [motor_node]: raw 小臂   pos=  +0.000 turn vel=  +0.000 turn/s tor=  +0.000 N·m temp=0℃
+[INFO] [1797057344.975469922] [motor_node]: raw 腕部   pos=  +0.000 rad vel=  +0.000 rad/s tor=  +0.000 N·m temp=0℃
+[INFO] [1797057345.474861090] [motor_node]: raw 大臂   pos=  +0.000 rad vel=  +0.000 rad/s tor=  +0.000 N·m temp=0℃
+[INFO] [1797057345.475146717] [motor_node]: DM4310 waiting for encoder feedback
+[INFO] [1797057345.475196771] [motor_node]: raw 小臂   pos=  +0.000 turn vel=  +0.000 turn/s tor=  +0.000 N·m temp=0℃
+[INFO] [1797057345.475243387] [motor_node]: raw 腕部   pos=  +0.000 rad vel=  +0.000 rad/s tor=  +0.000 N·m temp=0℃
+[INFO] [1797057345.975458839] [motor_node]: raw 大臂   pos=  +0.000 rad vel=  +0.000 rad/s tor=  +0.000 N·m temp=0℃
+[INFO] [1797057345.975788983] [motor_node]: DM4310 waiting for encoder feedback
+[INFO] [1797057345.975888553] [motor_node]: raw 小臂   pos=  +0.000 turn vel=  +0.000 turn/s tor=  +0.000 N·m temp=0℃
+[INFO] [1797057345.975984848] [motor_node]: raw 腕部   pos=  +0.000 rad vel=  +0.000 rad/s tor=  +0.000 N·m temp=0℃
+[INFO] [1797057346.475044268] [motor_node]: raw 大臂   pos=  +0.000 rad vel=  +0.000 rad/s tor=  +0.000 N·m temp=0℃
+[INFO] [1797057346.475405295] [motor_node]: DM4310 waiting for encoder feedback
+[INFO] [1797057346.475456709] [motor_node]: raw 小臂   pos=  +0.000 turn vel=  +0.000 turn/s tor=  +0.000 N·m temp=0℃
+[INFO] [1797057346.475505070] [motor_node]: raw 腕部   pos=  +0.000 rad vel=  +0.000 rad/s tor=  +0.000 N·m temp=0℃
+[INFO] [1797057346.974955007] [motor_node]: raw 大臂   pos=  +0.000 rad vel=  +0.000 rad/s tor=  +0.000 N·m temp=0℃
+[INFO] [1797057346.975268992] [motor_node]: DM4310 waiting for encoder feedback
+[INFO] [1797057346.975394689] [motor_node]: raw 小臂   pos=  +0.000 turn vel=  +0.000 turn/s tor=  +0.000 N·m temp=0℃
+[INFO] [1797057346.975493497] [motor_node]: raw 腕部   pos=  +0.000 rad vel=  +0.000 rad/s tor=  +0.000 N·m temp=0℃
+[INFO] [1797057347.475018934] [motor_node]: raw 大臂   pos=  +0.000 rad vel=  +0.000 rad/s tor=  +0.000 N·m temp=0℃
+[INFO] [1797057347.475408532] [motor_node]: DM4310 waiting for encoder feedback
+[INFO] [1797057347.475503496] [motor_node]: raw 小臂   pos=  +0.000 turn vel=  +0.000 turn/s tor=  +0.000 N·m temp=0℃
+[INFO] [1797057347.475654464] [motor_node]: raw 腕部   pos=  +0.000 rad vel=  +0.000 rad/s tor=  +0.000 N·m temp=0℃
+[INFO] [1797057347.975062934] [motor_node]: raw 大臂   pos=  +0.000 rad vel=  +0.000 rad/s tor=  +0.000 N·m temp=0℃
+[INFO] [1797057347.975456999] [motor_node]: DM4310 waiting for encoder feedback
+[INFO] [1797057347.975548193] [motor_node]: raw 小臂   pos=  +0.000 turn vel=  +0.000 turn/s tor=  +0.000 N·m temp=0℃
+[INFO] [1797057347.975635624] [motor_node]: raw 腕部   pos=  +0.000 rad vel=  +0.000 rad/s tor=  +0.000 N·m temp=0℃
+[INFO] [1797057348.475103509] [motor_node]: raw 大臂   pos=  +0.000 rad vel=  +0.000 rad/s tor=  +0.000 N·m temp=0℃
+[INFO] [1797057348.475519602] [motor_node]: DM4310 waiting for encoder feedback
+[INFO] [1797057348.475617665] [motor_node]: raw 小臂   pos=  +0.000 turn vel=  +0.000 turn/s tor=  +0.000 N·m temp=0℃
+[INFO] [1797057348.475716959] [motor_node]: raw 腕部   pos=  +0.000 rad vel=  +0.000 rad/s tor=  +0.000 N·m temp=0℃
+[INFO] [1797057348.536264596] [motor_node]: Enabling the joint motors
+[INFO] [1797057348.575984741] [motor_node]: Damiao motor online
+[INFO] [1797057348.576269429] [motor_node]: HTDW motor online
+[INFO] [1797057348.576642223] [motor_node]: CubeMars motor online
+[INFO] [1797057348.576737717] [motor_node]: DM4310 motor online
+[INFO] [1797057348.975115763] [motor_node]: raw 大臂   pos=  +2.408 rad vel=  -0.002 rad/s tor=  -0.868 N·m temp=26℃
+[INFO] [1797057348.975447322] [motor_node]: raw DM4310 pos=  -1.766 rad relative=   -0.06 deg vel=  -0.011 rad/s tor=  -0.013 N·m temp=26℃
+[INFO] [1797057348.975563660] [motor_node]: raw 小臂   pos=  +0.033 turn vel=  +0.000 turn/s tor=  -0.515 N·m temp=0℃
+[INFO] [1797057348.975619658] [motor_node]: raw 腕部   pos=  +0.042 rad vel=  +0.011 rad/s tor=  +0.074 N·m temp=27℃
+[INFO] [1797057349.475404264] [motor_node]: raw 大臂   pos=  +2.408 rad vel=  +0.002 rad/s tor=  -0.882 N·m temp=26℃
+[INFO] [1797057349.475721208] [motor_node]: raw DM4310 pos=  -1.766 rad relative=   -0.06 deg vel=  -0.011 rad/s tor=  -0.013 N·m temp=26℃
+[INFO] [1797057349.475791652] [motor_node]: raw 小臂   pos=  +0.033 turn vel=  +0.000 turn/s tor=  -0.521 N·m temp=0℃
+[INFO] [1797057349.475843557] [motor_node]: raw 腕部   pos=  +0.042 rad vel=  -0.056 rad/s tor=  +0.074 N·m temp=27℃
+[INFO] [1797057349.975226828] [motor_node]: raw 大臂   pos=  +2.408 rad vel=  -0.002 rad/s tor=  -0.868 N·m temp=26℃
+[INFO] [1797057349.975823956] [motor_node]: raw DM4310 pos=  -1.766 rad relative=   -0.06 deg vel=  -0.011 rad/s tor=  -0.013 N·m temp=26℃
+[INFO] [1797057349.975959923] [motor_node]: raw 小臂   pos=  +0.033 turn vel=  +0.000 turn/s tor=  -0.515 N·m temp=0℃
+[INFO] [1797057349.976063164] [motor_node]: raw 腕部   pos=  +0.043 rad vel=  +0.011 rad/s tor=  +0.074 N·m temp=27℃
+[INFO] [1797057350.475154036] [motor_node]: raw 大臂   pos=  +2.408 rad vel=  -0.002 rad/s tor=  -0.882 N·m temp=26℃
+[INFO] [1797057350.475519479] [motor_node]: raw DM4310 pos=  -1.766 rad relative=   -0.06 deg vel=  -0.011 rad/s tor=  -0.013 N·m temp=26℃
+[INFO] [1797057350.475586402] [motor_node]: raw 小臂   pos=  +0.033 turn vel=  +0.000 turn/s tor=  -0.515 N·m temp=0℃
+[INFO] [1797057350.475636976] [motor_node]: raw 腕部   pos=  +0.043 rad vel=  +0.011 rad/s tor=  +0.074 N·m temp=27℃
+[INFO] [1797057350.975301493] [motor_node]: raw 大臂   pos=  +2.408 rad vel=  -0.002 rad/s tor=  -0.882 N·m temp=26℃
+[INFO] [1797057350.975767299] [motor_node]: raw DM4310 pos=  -1.766 rad relative=   -0.06 deg vel=  -0.011 rad/s tor=  -0.013 N·m temp=26℃
+[INFO] [1797057350.975887344] [motor_node]: raw 小臂   pos=  +0.033 turn vel=  +0.000 turn/s tor=  -0.527 N·m temp=0℃
+[INFO] [1797057350.975985186] [motor_node]: raw 腕部   pos=  +0.043 rad vel=  -0.011 rad/s tor=  +0.077 N·m temp=27℃
+[INFO] [1797057351.475231390] [motor_node]: raw 大臂   pos=  +2.408 rad vel=  +0.002 rad/s tor=  -0.882 N·m temp=26℃
+[INFO] [1797057351.475604621] [motor_node]: raw DM4310 pos=  -1.766 rad relative=   -0.06 deg vel=  -0.011 rad/s tor=  -0.004 N·m temp=26℃
+[INFO] [1797057351.475729361] [motor_node]: raw 小臂   pos=  +0.033 turn vel=  +0.000 turn/s tor=  -0.521 N·m temp=0℃
+[INFO] [1797057351.475823888] [motor_node]: raw 腕部   pos=  +0.042 rad vel=  -0.078 rad/s tor=  +0.074 N·m temp=27℃
+[INFO] [1797057351.975379613] [motor_node]: raw 大臂   pos=  +2.408 rad vel=  -0.002 rad/s tor=  -0.896 N·m temp=26℃
+[INFO] [1797057351.975712757] [motor_node]: raw DM4310 pos=  -1.766 rad relative=   -0.06 deg vel=  -0.011 rad/s tor=  -0.004 N·m temp=26℃
+[INFO] [1797057351.975836267] [motor_node]: raw 小臂   pos=  +0.033 turn vel=  +0.000 turn/s tor=  -0.515 N·m temp=0℃
+[INFO] [1797057351.975928822] [motor_node]: raw 腕部   pos=  +0.042 rad vel=  -0.056 rad/s tor=  +0.077 N·m temp=27℃
+[INFO] [1797057352.475252725] [motor_node]: raw 大臂   pos=  +2.408 rad vel=  -0.002 rad/s tor=  -0.882 N·m temp=26℃
+[INFO] [1797057352.475605441] [motor_node]: raw DM4310 pos=  -1.766 rad relative=   -0.06 deg vel=  -0.011 rad/s tor=  -0.004 N·m temp=26℃
+[INFO] [1797057352.475677666] [motor_node]: raw 小臂   pos=  +0.033 turn vel=  +0.000 turn/s tor=  -0.508 N·m temp=0℃
+[INFO] [1797057352.475732183] [motor_node]: raw 腕部   pos=  +0.043 rad vel=  +0.122 rad/s tor=  +0.077 N·m temp=27℃
+[INFO] [1797057352.975231936] [motor_node]: raw 大臂   pos=  +2.408 rad vel=  -0.002 rad/s tor=  -0.882 N·m temp=26℃
+[INFO] [1797057352.975528753] [motor_node]: raw DM4310 pos=  -1.766 rad relative=   -0.06 deg vel=  -0.011 rad/s tor=  -0.013 N·m temp=26℃
+[INFO] [1797057352.975599215] [motor_node]: raw 小臂   pos=  +0.033 turn vel=  +0.000 turn/s tor=  -0.508 N·m temp=0℃
+[INFO] [1797057352.975655710] [motor_node]: raw 腕部   pos=  +0.042 rad vel=  -0.011 rad/s tor=  +0.074 N·m temp=27℃
+[INFO] [1797057353.475466399] [motor_node]: raw 大臂   pos=  +2.408 rad vel=  -0.002 rad/s tor=  -0.882 N·m temp=26℃
+[INFO] [1797057353.475758354] [motor_node]: raw DM4310 pos=  -1.766 rad relative=   -0.06 deg vel=  -0.011 rad/s tor=  -0.004 N·m temp=26℃
+[INFO] [1797057353.475829326] [motor_node]: raw 小臂   pos=  +0.033 turn vel=  +0.000 turn/s tor=  -0.508 N·m temp=0℃
+[INFO] [1797057353.475880456] [motor_node]: raw 腕部   pos=  +0.042 rad vel=  -0.011 rad/s tor=  +0.074 N·m temp=27℃
+[INFO] [1797057353.975672395] [motor_node]: raw 大臂   pos=  +2.408 rad vel=  -0.002 rad/s tor=  -0.882 N·m temp=26℃
+[INFO] [1797057353.976131422] [motor_node]: raw DM4310 pos=  -1.766 rad relative=   -0.06 deg vel=  -0.011 rad/s tor=  -0.004 N·m temp=26℃
+[INFO] [1797057353.976228725] [motor_node]: raw 小臂   pos=  +0.033 turn vel=  +0.000 turn/s tor=  -0.521 N·m temp=0℃
+[INFO] [1797057353.976746041] [motor_node]: raw 腕部   pos=  +0.043 rad vel=  +0.011 rad/s tor=  +0.077 N·m temp=27℃
+[INFO] [1797057354.475513214] [motor_node]: raw 大臂   pos=  +2.408 rad vel=  -0.002 rad/s tor=  -0.868 N·m temp=26℃
+[INFO] [1797057354.475860813] [motor_node]: raw DM4310 pos=  -1.766 rad relative=   -0.06 deg vel=  -0.011 rad/s tor=  -0.013 N·m temp=26℃
+[INFO] [1797057354.475978967] [motor_node]: raw 小臂   pos=  +0.033 turn vel=  +0.000 turn/s tor=  -0.521 N·m temp=0℃
+[INFO] [1797057354.476072736] [motor_node]: raw 腕部   pos=  +0.043 rad vel=  +0.100 rad/s tor=  +0.074 N·m temp=27℃
+[INFO] [1797057354.975322600] [motor_node]: raw 大臂   pos=  +2.408 rad vel=  -0.002 rad/s tor=  -0.882 N·m temp=26℃
+[INFO] [1797057354.975839897] [motor_node]: raw DM4310 pos=  -1.766 rad relative=   -0.06 deg vel=  -0.011 rad/s tor=  -0.004 N·m temp=27℃
+[INFO] [1797057354.975921361] [motor_node]: raw 小臂   pos=  +0.033 turn vel=  +0.000 turn/s tor=  -0.527 N·m temp=0℃
+[INFO] [1797057354.975979175] [motor_node]: raw 腕部   pos=  +0.042 rad vel=  -0.056 rad/s tor=  +0.074 N·m temp=27℃
+[INFO] [1797057355.475541616] [motor_node]: raw 大臂   pos=  +2.408 rad vel=  -0.002 rad/s tor=  -0.868 N·m temp=26℃
+[INFO] [1797057355.475882029] [motor_node]: raw DM4310 pos=  -1.766 rad relative=   -0.06 deg vel=  -0.011 rad/s tor=  -0.004 N·m temp=27℃
+[INFO] [1797057355.476005601] [motor_node]: raw 小臂   pos=  +0.033 turn vel=  -0.001 turn/s tor=  -0.508 N·m temp=0℃
+[INFO] [1797057355.476101789] [motor_node]: raw 腕部   pos=  +0.042 rad vel=  -0.033 rad/s tor=  +0.074 N·m temp=27℃
+[INFO] [1797057355.975512916] [motor_node]: raw 大臂   pos=  +2.408 rad vel=  -0.007 rad/s tor=  -0.882 N·m temp=26℃
+[INFO] [1797057355.975790249] [motor_node]: raw DM4310 pos=  -1.766 rad relative=   -0.06 deg vel=  -0.011 rad/s tor=  -0.013 N·m temp=27℃
+[INFO] [1797057355.975855632] [motor_node]: raw 小臂   pos=  +0.033 turn vel=  -0.001 turn/s tor=  -0.515 N·m temp=0℃
+[INFO] [1797057355.975909722] [motor_node]: raw 腕部   pos=  +0.043 rad vel=  -0.011 rad/s tor=  +0.077 N·m temp=27℃
+[INFO] [1797057356.475421686] [motor_node]: raw 大臂   pos=  +2.408 rad vel=  -0.007 rad/s tor=  -0.882 N·m temp=26℃
+[INFO] [1797057356.475791983] [motor_node]: raw DM4310 pos=  -1.766 rad relative=   -0.06 deg vel=  -0.011 rad/s tor=  -0.013 N·m temp=27℃
+[INFO] [1797057356.475911700] [motor_node]: raw 小臂   pos=  +0.033 turn vel=  -0.001 turn/s tor=  -0.508 N·m temp=0℃
+[INFO] [1797057356.476009379] [motor_node]: raw 腕部   pos=  +0.043 rad vel=  +0.011 rad/s tor=  +0.077 N·m temp=27℃
+[INFO] [1797057356.975583478] [motor_node]: raw 大臂   pos=  +2.408 rad vel=  -0.002 rad/s tor=  -0.882 N·m temp=26℃
+[INFO] [1797057356.975917246] [motor_node]: raw DM4310 pos=  -1.766 rad relative=   -0.06 deg vel=  -0.011 rad/s tor=  -0.013 N·m temp=27℃
+[INFO] [1797057356.976034951] [motor_node]: raw 小臂   pos=  +0.033 turn vel=  +0.000 turn/s tor=  -0.521 N·m temp=0℃
+[INFO] [1797057356.976131292] [motor_node]: raw 腕部   pos=  +0.042 rad vel=  -0.011 rad/s tor=  +0.077 N·m temp=27℃
+[INFO] [1797057357.475483079] [motor_node]: raw 大臂   pos=  +2.408 rad vel=  +0.002 rad/s tor=  -0.882 N·m temp=26℃
+[INFO] [1797057357.475859641] [motor_node]: raw DM4310 pos=  -1.766 rad relative=   -0.06 deg vel=  -0.011 rad/s tor=  -0.013 N·m temp=27℃
+[INFO] [1797057357.475983216] [motor_node]: raw 小臂   pos=  +0.033 turn vel=  +0.000 turn/s tor=  -0.521 N·m temp=0℃
+[INFO] [1797057357.476081246] [motor_node]: raw 腕部   pos=  +0.043 rad vel=  +0.056 rad/s tor=  +0.074 N·m temp=27℃
+[INFO] [1797057357.975558588] [motor_node]: raw 大臂   pos=  +2.408 rad vel=  -0.002 rad/s tor=  -0.882 N·m temp=26℃
+[INFO] [1797057357.975861644] [motor_node]: raw DM4310 pos=  -1.766 rad relative=   -0.06 deg vel=  -0.011 rad/s tor=  -0.013 N·m temp=27℃
+[INFO] [1797057357.975936620] [motor_node]: raw 小臂   pos=  +0.033 turn vel=  +0.000 turn/s tor=  -0.508 N·m temp=0℃
+[INFO] [1797057357.975994272] [motor_node]: raw 腕部   pos=  +0.043 rad vel=  -0.033 rad/s tor=  +0.072 N·m temp=27℃
+[INFO] [1797057358.475491060] [motor_node]: raw 大臂   pos=  +2.408 rad vel=  -0.002 rad/s tor=  -0.882 N·m temp=26℃
+[INFO] [1797057358.475828681] [motor_node]: raw DM4310 pos=  -1.766 rad relative=   -0.06 deg vel=  -0.011 rad/s tor=  -0.013 N·m temp=27℃
+[INFO] [1797057358.476322880] [motor_node]: raw 小臂   pos=  +0.033 turn vel=  -0.001 turn/s tor=  -0.521 N·m temp=0℃
+[INFO] [1797057358.476558801] [motor_node]: raw 腕部   pos=  +0.043 rad vel=  +0.033 rad/s tor=  +0.077 N·m temp=27℃
+[INFO] [1797057358.975557952] [motor_node]: raw 大臂   pos=  +2.408 rad vel=  -0.002 rad/s tor=  -0.882 N·m temp=26℃
+[INFO] [1797057358.975901077] [motor_node]: raw DM4310 pos=  -1.766 rad relative=   -0.06 deg vel=  -0.011 rad/s tor=  -0.004 N·m temp=27℃
+[INFO] [1797057358.976022134] [motor_node]: raw 小臂   pos=  +0.033 turn vel=  +0.000 turn/s tor=  -0.508 N·m temp=0℃
+[INFO] [1797057358.976122933] [motor_node]: raw 腕部   pos=  +0.042 rad vel=  -0.033 rad/s tor=  +0.072 N·m temp=27℃
+[INFO] [1797057359.475527667] [motor_node]: raw 大臂   pos=  +2.408 rad vel=  -0.002 rad/s tor=  -0.868 N·m temp=26℃
+[INFO] [1797057359.475955245] [motor_node]: raw DM4310 pos=  -1.766 rad relative=   -0.06 deg vel=  -0.011 rad/s tor=  -0.004 N·m temp=27℃
+[INFO] [1797057359.476085783] [motor_node]: raw 小臂   pos=  +0.033 turn vel=  +0.000 turn/s tor=  -0.527 N·m temp=0℃
+[INFO] [1797057359.476184930] [motor_node]: raw 腕部   pos=  +0.043 rad vel=  +0.056 rad/s tor=  +0.072 N·m temp=27℃
+[INFO] [1797057359.975619819] [motor_node]: raw 大臂   pos=  +2.408 rad vel=  -0.002 rad/s tor=  -0.882 N·m temp=26℃
+[INFO] [1797057359.976124782] [motor_node]: raw DM4310 pos=  -1.766 rad relative=   -0.06 deg vel=  -0.011 rad/s tor=  -0.004 N·m temp=27℃
+[INFO] [1797057359.976275102] [motor_node]: raw 小臂   pos=  +0.033 turn vel=  +0.000 turn/s tor=  -0.521 N·m temp=0℃
+[INFO] [1797057359.976421018] [motor_node]: raw 腕部   pos=  +0.043 rad vel=  +0.056 rad/s tor=  +0.077 N·m temp=27℃
+[INFO] [1797057360.475669068] [motor_node]: raw 大臂   pos=  +2.408 rad vel=  -0.002 rad/s tor=  -0.882 N·m temp=26℃
+[INFO] [1797057360.476048331] [motor_node]: raw DM4310 pos=  -1.766 rad relative=   -0.06 deg vel=  -0.011 rad/s tor=  -0.013 N·m temp=27℃
+[INFO] [1797057360.476173686] [motor_node]: raw 小臂   pos=  +0.033 turn vel=  +0.000 turn/s tor=  -0.527 N·m temp=0℃
+[INFO] [1797057360.476275466] [motor_node]: raw 腕部   pos=  +0.042 rad vel=  -0.100 rad/s tor=  +0.074 N·m temp=27℃
+[INFO] [1797057360.975724801] [motor_node]: raw 大臂   pos=  +2.408 rad vel=  -0.002 rad/s tor=  -0.882 N·m temp=26℃
+[INFO] [1797057360.976003784] [motor_node]: raw DM4310 pos=  -1.766 rad relative=   -0.06 deg vel=  -0.011 rad/s tor=  -0.004 N·m temp=27℃
+[INFO] [1797057360.976072578] [motor_node]: raw 小臂   pos=  +0.033 turn vel=  +0.000 turn/s tor=  -0.515 N·m temp=0℃
+[INFO] [1797057360.976128068] [motor_node]: raw 腕部   pos=  +0.043 rad vel=  +0.078 rad/s tor=  +0.077 N·m temp=27℃
+[INFO] [1797057361.124488922] [motor_node]: DM4310 target accepted: relative=+0.00 deg, encoder=-1.765 rad, Kp=40.00, Kd=4.00
+[INFO] [1797057361.475618377] [motor_node]: raw 大臂   pos=  +2.408 rad vel=  -0.002 rad/s tor=  -0.896 N·m temp=26℃
+[INFO] [1797057361.475907884] [motor_node]: raw DM4310 pos=  -1.766 rad relative=   -0.06 deg vel=  -0.011 rad/s tor=  -0.031 N·m temp=27℃
+[INFO] [1797057361.475981503] [motor_node]: raw 小臂   pos=  +0.033 turn vel=  +0.000 turn/s tor=  -0.521 N·m temp=0℃
+[INFO] [1797057361.476036273] [motor_node]: raw 腕部   pos=  +0.043 rad vel=  +0.033 rad/s tor=  +0.077 N·m temp=27℃
+[INFO] [1797057361.975676795] [motor_node]: raw 大臂   pos=  +2.408 rad vel=  +0.002 rad/s tor=  -0.882 N·m temp=26℃
+[INFO] [1797057361.975994063] [motor_node]: raw DM4310 pos=  -1.766 rad relative=   -0.06 deg vel=  -0.011 rad/s tor=  -0.031 N·m temp=27℃
+[INFO] [1797057361.976066045] [motor_node]: raw 小臂   pos=  +0.033 turn vel=  +0.000 turn/s tor=  -0.508 N·m temp=0℃
+[INFO] [1797057361.976139595] [motor_node]: raw 腕部   pos=  +0.043 rad vel=  -0.011 rad/s tor=  +0.074 N·m temp=27℃
+[INFO] [1797057362.475725984] [motor_node]: raw 大臂   pos=  +2.408 rad vel=  -0.002 rad/s tor=  -0.896 N·m temp=26℃
+[INFO] [1797057362.476073804] [motor_node]: raw DM4310 pos=  -1.766 rad relative=   -0.06 deg vel=  -0.011 rad/s tor=  -0.031 N·m temp=27℃
+[INFO] [1797057362.476192161] [motor_node]: raw 小臂   pos=  +0.033 turn vel=  +0.001 turn/s tor=  -0.521 N·m temp=0℃
+[INFO] [1797057362.476285858] [motor_node]: raw 腕部   pos=  +0.043 rad vel=  -0.011 rad/s tor=  +0.077 N·m temp=27℃
+[INFO] [1797057362.975570381] [motor_node]: raw 大臂   pos=  +2.408 rad vel=  -0.002 rad/s tor=  -0.868 N·m temp=26℃
+[INFO] [1797057362.975917814] [motor_node]: raw DM4310 pos=  -1.766 rad relative=   -0.06 deg vel=  -0.011 rad/s tor=  -0.031 N·m temp=27℃
+[INFO] [1797057362.976039562] [motor_node]: raw 小臂   pos=  +0.033 turn vel=  +0.001 turn/s tor=  -0.515 N·m temp=0℃
+[INFO] [1797057362.976140580] [motor_node]: raw 腕部   pos=  +0.042 rad vel=  -0.033 rad/s tor=  +0.072 N·m temp=27℃
+[INFO] [1797057363.475739847] [motor_node]: raw 大臂   pos=  +2.408 rad vel=  -0.002 rad/s tor=  -0.882 N·m temp=26℃
+[INFO] [1797057363.476126307] [motor_node]: raw DM4310 pos=  -1.766 rad relative=   -0.06 deg vel=  -0.011 rad/s tor=  -0.031 N·m temp=27℃
+[INFO] [1797057363.476257783] [motor_node]: raw 小臂   pos=  +0.033 turn vel=  +0.000 turn/s tor=  -0.515 N·m temp=0℃
+[INFO] [1797057363.476406052] [motor_node]: raw 腕部   pos=  +0.042 rad vel=  -0.011 rad/s tor=  +0.074 N·m temp=27℃
+[INFO] [1797057363.975791083] [motor_node]: raw 大臂   pos=  +2.408 rad vel=  -0.002 rad/s tor=  -0.868 N·m temp=26℃
+[INFO] [1797057363.976067749] [motor_node]: raw DM4310 pos=  -1.766 rad relative=   -0.06 deg vel=  -0.011 rad/s tor=  -0.031 N·m temp=27℃
+[INFO] [1797057363.976205213] [motor_node]: raw 小臂   pos=  +0.033 turn vel=  +0.001 turn/s tor=  -0.515 N·m temp=0℃
+[INFO] [1797057363.976414783] [motor_node]: raw 腕部   pos=  +0.042 rad vel=  -0.056 rad/s tor=  +0.074 N·m temp=27℃
+[INFO] [1797057364.475727204] [motor_node]: raw 大臂   pos=  +2.408 rad vel=  -0.002 rad/s tor=  -0.882 N·m temp=26℃
+[INFO] [1797057364.476102502] [motor_node]: raw DM4310 pos=  -1.766 rad relative=   -0.06 deg vel=  -0.011 rad/s tor=  -0.031 N·m temp=27℃
+[INFO] [1797057364.476247272] [motor_node]: raw 小臂   pos=  +0.033 turn vel=  -0.001 turn/s tor=  -0.527 N·m temp=0℃
+[INFO] [1797057364.476395394] [motor_node]: raw 腕部   pos=  +0.043 rad vel=  +0.033 rad/s tor=  +0.072 N·m temp=27℃
+[INFO] [1797057364.975502054] [motor_node]: raw 大臂   pos=  +2.408 rad vel=  -0.002 rad/s tor=  -0.882 N·m temp=26℃
+[INFO] [1797057364.975902326] [motor_node]: raw DM4310 pos=  -1.766 rad relative=   -0.06 deg vel=  -0.011 rad/s tor=  -0.031 N·m temp=27℃
+[INFO] [1797057364.976097260] [motor_node]: raw 小臂   pos=  +0.033 turn vel=  +0.000 turn/s tor=  -0.527 N·m temp=0℃
+[INFO] [1797057364.976211118] [motor_node]: raw 腕部   pos=  +0.042 rad vel=  -0.056 rad/s tor=  +0.074 N·m temp=27℃
+[INFO] [1797057365.475670340] [motor_node]: raw 大臂   pos=  +2.408 rad vel=  -0.007 rad/s tor=  -0.882 N·m temp=26℃
+[INFO] [1797057365.475982569] [motor_node]: raw DM4310 pos=  -1.766 rad relative=   -0.06 deg vel=  -0.011 rad/s tor=  -0.031 N·m temp=27℃
+[INFO] [1797057365.476117400] [motor_node]: raw 小臂   pos=  +0.033 turn vel=  -0.000 turn/s tor=  -0.515 N·m temp=0℃
+[INFO] [1797057365.476225024] [motor_node]: raw 腕部   pos=  +0.042 rad vel=  -0.033 rad/s tor=  +0.074 N·m temp=27℃
+[INFO] [1797057365.975465729] [motor_node]: raw 大臂   pos=  +2.408 rad vel=  -0.002 rad/s tor=  -0.882 N·m temp=26℃
+[INFO] [1797057365.975752978] [motor_node]: raw DM4310 pos=  -1.766 rad relative=   -0.06 deg vel=  -0.011 rad/s tor=  -0.031 N·m temp=27℃
+[INFO] [1797057365.975823177] [motor_node]: raw 小臂   pos=  +0.033 turn vel=  +0.000 turn/s tor=  -0.527 N·m temp=0℃
+[INFO] [1797057365.975901482] [motor_node]: raw 腕部   pos=  +0.043 rad vel=  -0.011 rad/s tor=  +0.077 N·m temp=27℃
+[INFO] [1797057366.475695253] [motor_node]: raw 大臂   pos=  +2.408 rad vel=  -0.002 rad/s tor=  -0.882 N·m temp=26℃
+[INFO] [1797057366.476041643] [motor_node]: raw DM4310 pos=  -1.766 rad relative=   -0.06 deg vel=  -0.011 rad/s tor=  -0.031 N·m temp=27℃
+[INFO] [1797057366.476166316] [motor_node]: raw 小臂   pos=  +0.033 turn vel=  +0.001 turn/s tor=  -0.515 N·m temp=0℃
+[INFO] [1797057366.476262110] [motor_node]: raw 腕部   pos=  +0.042 rad vel=  -0.100 rad/s tor=  +0.077 N·m temp=27℃
+[INFO] [1797057366.975848985] [motor_node]: raw 大臂   pos=  +2.408 rad vel=  -0.002 rad/s tor=  -0.882 N·m temp=26℃
+[INFO] [1797057366.976200834] [motor_node]: raw DM4310 pos=  -1.766 rad relative=   -0.06 deg vel=  -0.011 rad/s tor=  -0.031 N·m temp=27℃
+[INFO] [1797057366.976321124] [motor_node]: raw 小臂   pos=  +0.033 turn vel=  +0.000 turn/s tor=  -0.521 N·m temp=0℃
+[INFO] [1797057366.976465756] [motor_node]: raw 腕部   pos=  +0.042 rad vel=  -0.078 rad/s tor=  +0.077 N·m temp=27℃
+[INFO] [1797057367.475644058] [motor_node]: raw 大臂   pos=  +2.408 rad vel=  -0.002 rad/s tor=  -0.882 N·m temp=26℃
+[INFO] [1797057367.475923978] [motor_node]: raw DM4310 pos=  -1.766 rad relative=   -0.06 deg vel=  -0.011 rad/s tor=  -0.031 N·m temp=27℃
+[INFO] [1797057367.475992398] [motor_node]: raw 小臂   pos=  +0.033 turn vel=  -0.001 turn/s tor=  -0.515 N·m temp=0℃
+[INFO] [1797057367.476046732] [motor_node]: raw 腕部   pos=  +0.043 rad vel=  +0.056 rad/s tor=  +0.074 N·m temp=27℃
+[INFO] [1797057367.975861058] [motor_node]: raw 大臂   pos=  +2.408 rad vel=  -0.002 rad/s tor=  -0.882 N·m temp=26℃
+[INFO] [1797057367.976178694] [motor_node]: raw DM4310 pos=  -1.766 rad relative=   -0.06 deg vel=  -0.011 rad/s tor=  -0.031 N·m temp=27℃
+[INFO] [1797057367.976294212] [motor_node]: raw 小臂   pos=  +0.033 turn vel=  +0.000 turn/s tor=  -0.515 N·m temp=0℃
+[INFO] [1797057367.976440017] [motor_node]: raw 腕部   pos=  +0.042 rad vel=  -0.100 rad/s tor=  +0.074 N·m temp=27℃
+[INFO] [1797057368.475859109] [motor_node]: raw 大臂   pos=  +2.408 rad vel=  +0.002 rad/s tor=  -0.882 N·m temp=26℃
+[INFO] [1797057368.476252747] [motor_node]: raw DM4310 pos=  -1.766 rad relative=   -0.06 deg vel=  -0.011 rad/s tor=  -0.031 N·m temp=27℃
+[INFO] [1797057368.476428465] [motor_node]: raw 小臂   pos=  +0.033 turn vel=  +0.000 turn/s tor=  -0.508 N·m temp=0℃
+[INFO] [1797057368.476531124] [motor_node]: raw 腕部   pos=  +0.043 rad vel=  +0.011 rad/s tor=  +0.074 N·m temp=27℃
+[INFO] [1797057368.975883446] [motor_node]: raw 大臂   pos=  +2.408 rad vel=  -0.002 rad/s tor=  -0.882 N·m temp=26℃
+[INFO] [1797057368.976314689] [motor_node]: raw DM4310 pos=  -1.766 rad relative=   -0.06 deg vel=  -0.011 rad/s tor=  -0.031 N·m temp=27℃
+[INFO] [1797057368.976431691] [motor_node]: raw 小臂   pos=  +0.033 turn vel=  +0.000 turn/s tor=  -0.508 N·m temp=0℃
+[INFO] [1797057368.976484359] [motor_node]: raw 腕部   pos=  +0.043 rad vel=  -0.033 rad/s tor=  +0.077 N·m temp=27℃
+[INFO] [1797057369.475708128] [motor_node]: raw 大臂   pos=  +2.408 rad vel=  -0.002 rad/s tor=  -0.882 N·m temp=26℃
+[INFO] [1797057369.476000686] [motor_node]: raw DM4310 pos=  -1.766 rad relative=   -0.06 deg vel=  -0.011 rad/s tor=  -0.031 N·m temp=27℃
+[INFO] [1797057369.476075128] [motor_node]: raw 小臂   pos=  +0.033 turn vel=  +0.000 turn/s tor=  -0.515 N·m temp=0℃
+[INFO] [1797057369.476126855] [motor_node]: raw 腕部   pos=  +0.042 rad vel=  -0.078 rad/s tor=  +0.077 N·m temp=27℃
+[INFO] [1797057369.975786116] [motor_node]: raw 大臂   pos=  +2.408 rad vel=  -0.002 rad/s tor=  -0.868 N·m temp=26℃
+[INFO] [1797057369.976210461] [motor_node]: raw DM4310 pos=  -1.766 rad relative=   -0.06 deg vel=  -0.011 rad/s tor=  -0.031 N·m temp=27℃
+[INFO] [1797057369.976293335] [motor_node]: raw 小臂   pos=  +0.033 turn vel=  +0.000 turn/s tor=  -0.521 N·m temp=0℃
+[INFO] [1797057369.976407394] [motor_node]: raw 腕部   pos=  +0.042 rad vel=  -0.056 rad/s tor=  +0.072 N·m temp=27℃
+[INFO] [1797057370.475796920] [motor_node]: raw 大臂   pos=  +2.408 rad vel=  -0.007 rad/s tor=  -0.868 N·m temp=26℃
+[INFO] [1797057370.476168518] [motor_node]: raw DM4310 pos=  -1.766 rad relative=   -0.06 deg vel=  -0.011 rad/s tor=  -0.031 N·m temp=27℃
+[INFO] [1797057370.476277013] [motor_node]: raw 小臂   pos=  +0.033 turn vel=  +0.000 turn/s tor=  -0.515 N·m temp=0℃
+[INFO] [1797057370.476381957] [motor_node]: raw 腕部   pos=  +0.042 rad vel=  -0.078 rad/s tor=  +0.072 N·m temp=27℃
+[INFO] [1797057370.975852429] [motor_node]: raw 大臂   pos=  +2.408 rad vel=  -0.002 rad/s tor=  -0.868 N·m temp=26℃
+[INFO] [1797057370.976106753] [motor_node]: raw DM4310 pos=  -1.766 rad relative=   -0.06 deg vel=  -0.011 rad/s tor=  -0.031 N·m temp=27℃
+[INFO] [1797057370.976177989] [motor_node]: raw 小臂   pos=  +0.033 turn vel=  +0.000 turn/s tor=  -0.508 N·m temp=0℃
+[INFO] [1797057370.976234185] [motor_node]: raw 腕部   pos=  +0.043 rad vel=  +0.144 rad/s tor=  +0.074 N·m temp=27℃
+[INFO] [1797057371.475911669] [motor_node]: raw 大臂   pos=  +2.408 rad vel=  -0.002 rad/s tor=  -0.882 N·m temp=26℃
+[INFO] [1797057371.476255161] [motor_node]: raw DM4310 pos=  -1.766 rad relative=   -0.06 deg vel=  -0.011 rad/s tor=  -0.031 N·m temp=27℃
+[INFO] [1797057371.476418923] [motor_node]: raw 小臂   pos=  +0.033 turn vel=  +0.000 turn/s tor=  -0.521 N·m temp=0℃
+[INFO] [1797057371.476525065] [motor_node]: raw 腕部   pos=  +0.042 rad vel=  -0.100 rad/s tor=  +0.074 N·m temp=27℃
+[INFO] [1797057371.975844413] [motor_node]: raw 大臂   pos=  +2.408 rad vel=  -0.002 rad/s tor=  -0.882 N·m temp=26℃
+[INFO] [1797057371.976129568] [motor_node]: raw DM4310 pos=  -1.766 rad relative=   -0.06 deg vel=  -0.011 rad/s tor=  -0.031 N·m temp=27℃
+[INFO] [1797057371.976206643] [motor_node]: raw 小臂   pos=  +0.033 turn vel=  +0.000 turn/s tor=  -0.515 N·m temp=0℃
+[INFO] [1797057371.976261128] [motor_node]: raw 腕部   pos=  +0.042 rad vel=  -0.056 rad/s tor=  +0.077 N·m temp=27℃
+[INFO] [1797057372.475675383] [motor_node]: raw 大臂   pos=  +2.408 rad vel=  -0.002 rad/s tor=  -0.882 N·m temp=26℃
+[INFO] [1797057372.475844410] [motor_node]: raw DM4310 pos=  -1.766 rad relative=   -0.06 deg vel=  -0.011 rad/s tor=  -0.031 N·m temp=27℃
+[INFO] [1797057372.475877485] [motor_node]: raw 小臂   pos=  +0.033 turn vel=  +0.000 turn/s tor=  -0.515 N·m temp=0℃
+[INFO] [1797057372.475903781] [motor_node]: raw 腕部   pos=  +0.042 rad vel=  -0.033 rad/s tor=  +0.077 N·m temp=27℃
+[INFO] [1797057372.975587898] [motor_node]: raw 大臂   pos=  +2.408 rad vel=  -0.007 rad/s tor=  -0.882 N·m temp=26℃
+[INFO] [1797057372.975715550] [motor_node]: raw DM4310 pos=  -1.766 rad relative=   -0.06 deg vel=  -0.011 rad/s tor=  -0.031 N·m temp=27℃
+[INFO] [1797057372.975750299] [motor_node]: raw 小臂   pos=  +0.033 turn vel=  +0.000 turn/s tor=  -0.515 N·m temp=0℃
+[INFO] [1797057372.975776992] [motor_node]: raw 腕部   pos=  +0.043 rad vel=  +0.056 rad/s tor=  +0.077 N·m temp=27℃
+[INFO] [1797057373.475710525] [motor_node]: raw 大臂   pos=  +2.408 rad vel=  -0.007 rad/s tor=  -0.882 N·m temp=26℃
+[INFO] [1797057373.475837043] [motor_node]: raw DM4310 pos=  -1.766 rad relative=   -0.06 deg vel=  -0.011 rad/s tor=  -0.031 N·m temp=27℃
+[INFO] [1797057373.475869835] [motor_node]: raw 小臂   pos=  +0.033 turn vel=  +0.001 turn/s tor=  -0.508 N·m temp=0℃
+[INFO] [1797057373.475895392] [motor_node]: raw 腕部   pos=  +0.042 rad vel=  -0.078 rad/s tor=  +0.074 N·m temp=27℃
+[INFO] [1797057373.975711415] [motor_node]: raw 大臂   pos=  +2.408 rad vel=  -0.002 rad/s tor=  -0.882 N·m temp=26℃
+[INFO] [1797057373.975829533] [motor_node]: raw DM4310 pos=  -1.766 rad relative=   -0.06 deg vel=  -0.011 rad/s tor=  -0.031 N·m temp=27℃
+[INFO] [1797057373.975870616] [motor_node]: raw 小臂   pos=  +0.033 turn vel=  +0.000 turn/s tor=  -0.527 N·m temp=0℃
+[INFO] [1797057373.975905226] [motor_node]: raw 腕部   pos=  +0.043 rad vel=  -0.011 rad/s tor=  +0.077 N·m temp=27℃
+[INFO] [1797057374.475688915] [motor_node]: raw 大臂   pos=  +2.408 rad vel=  -0.002 rad/s tor=  -0.882 N·m temp=26℃
+[INFO] [1797057374.475807130] [motor_node]: raw DM4310 pos=  -1.766 rad relative=   -0.06 deg vel=  -0.011 rad/s tor=  -0.031 N·m temp=27℃
+[INFO] [1797057374.475836011] [motor_node]: raw 小臂   pos=  +0.033 turn vel=  +0.000 turn/s tor=  -0.515 N·m temp=0℃
+[INFO] [1797057374.475857924] [motor_node]: raw 腕部   pos=  +0.043 rad vel=  -0.011 rad/s tor=  +0.074 N·m temp=27℃
+[INFO] [1797057374.975699780] [motor_node]: raw 大臂   pos=  +2.408 rad vel=  -0.002 rad/s tor=  -0.896 N·m temp=26℃
+[INFO] [1797057374.975849609] [motor_node]: raw DM4310 pos=  -1.766 rad relative=   -0.06 deg vel=  -0.011 rad/s tor=  -0.031 N·m temp=27℃
+[INFO] [1797057374.975877791] [motor_node]: raw 小臂   pos=  +0.033 turn vel=  +0.000 turn/s tor=  -0.515 N·m temp=0℃
+[INFO] [1797057374.975896902] [motor_node]: raw 腕部   pos=  +0.043 rad vel=  +0.033 rad/s tor=  +0.077 N·m temp=27℃
+[INFO] [1797057375.475784658] [motor_node]: raw 大臂   pos=  +2.408 rad vel=  -0.002 rad/s tor=  -0.882 N·m temp=26℃
+[INFO] [1797057375.475916574] [motor_node]: raw DM4310 pos=  -1.766 rad relative=   -0.06 deg vel=  -0.011 rad/s tor=  -0.031 N·m temp=27℃
+[INFO] [1797057375.475962606] [motor_node]: raw 小臂   pos=  +0.033 turn vel=  +0.000 turn/s tor=  -0.521 N·m temp=0℃
+[INFO] [1797057375.476001502] [motor_node]: raw 腕部   pos=  +0.042 rad vel=  -0.056 rad/s tor=  +0.072 N·m temp=27℃
+[INFO] [1797057375.975687658] [motor_node]: raw 大臂   pos=  +2.408 rad vel=  -0.002 rad/s tor=  -0.868 N·m temp=26℃
+[INFO] [1797057375.975781803] [motor_node]: raw DM4310 pos=  -1.766 rad relative=   -0.06 deg vel=  -0.011 rad/s tor=  -0.031 N·m temp=27℃
+[INFO] [1797057375.975807809] [motor_node]: raw 小臂   pos=  +0.033 turn vel=  +0.000 turn/s tor=  -0.521 N·m temp=0℃
+[INFO] [1797057375.975827589] [motor_node]: raw 腕部   pos=  +0.042 rad vel=  -0.033 rad/s tor=  +0.074 N·m temp=27℃
+[INFO] [1797057376.475713312] [motor_node]: raw 大臂   pos=  +2.408 rad vel=  -0.002 rad/s tor=  -0.882 N·m temp=26℃
+[INFO] [1797057376.475767929] [motor_node]: raw DM4310 pos=  -1.766 rad relative=   -0.06 deg vel=  -0.011 rad/s tor=  -0.031 N·m temp=27℃
+[INFO] [1797057376.475781652] [motor_node]: raw 小臂   pos=  +0.033 turn vel=  +0.000 turn/s tor=  -0.508 N·m temp=0℃
+[INFO] [1797057376.475792322] [motor_node]: raw 腕部   pos=  +0.043 rad vel=  -0.011 rad/s tor=  +0.077 N·m temp=27℃
+[INFO] [1797057376.975700083] [motor_node]: raw 大臂   pos=  +2.408 rad vel=  -0.002 rad/s tor=  -0.868 N·m temp=26℃
+[INFO] [1797057376.975761418] [motor_node]: raw DM4310 pos=  -1.766 rad relative=   -0.06 deg vel=  -0.011 rad/s tor=  -0.031 N·m temp=27℃
+[INFO] [1797057376.975770601] [motor_node]: raw 小臂   pos=  +0.033 turn vel=  -0.000 turn/s tor=  -0.521 N·m temp=0℃
+[INFO] [1797057376.975777665] [motor_node]: raw 腕部   pos=  +0.043 rad vel=  -0.011 rad/s tor=  +0.072 N·m temp=27℃
+[INFO] [1797057377.475745191] [motor_node]: raw 大臂   pos=  +2.408 rad vel=  -0.002 rad/s tor=  -0.882 N·m temp=26℃
+[INFO] [1797057377.475799680] [motor_node]: raw DM4310 pos=  -1.766 rad relative=   -0.06 deg vel=  -0.011 rad/s tor=  -0.031 N·m temp=27℃
+[INFO] [1797057377.475814733] [motor_node]: raw 小臂   pos=  +0.033 turn vel=  +0.000 turn/s tor=  -0.508 N·m temp=0℃
+[INFO] [1797057377.475826147] [motor_node]: raw 腕部   pos=  +0.043 rad vel=  +0.011 rad/s tor=  +0.074 N·m temp=27℃
+[INFO] [1797057377.975718526] [motor_node]: raw 大臂   pos=  +2.407 rad vel=  +0.002 rad/s tor=  -2.044 N·m temp=26℃
+[INFO] [1797057377.975776006] [motor_node]: raw DM4310 pos=  -1.766 rad relative=   -0.06 deg vel=  -0.011 rad/s tor=  -0.031 N·m temp=27℃
+[INFO] [1797057377.975782557] [motor_node]: raw 小臂   pos=  +0.033 turn vel=  +0.000 turn/s tor=  -0.465 N·m temp=0℃
+[INFO] [1797057377.975787890] [motor_node]: raw 腕部   pos=  +0.051 rad vel=  +0.011 rad/s tor=  +0.131 N·m temp=27℃
+[INFO] [1797057378.475726587] [motor_node]: raw 大臂   pos=  +2.401 rad vel=  +0.002 rad/s tor=  -1.908 N·m temp=26℃
+[INFO] [1797057378.475787417] [motor_node]: raw DM4310 pos=  -1.766 rad relative=   -0.06 deg vel=  -0.011 rad/s tor=  -0.031 N·m temp=27℃
+[INFO] [1797057378.475800903] [motor_node]: raw 小臂   pos=  +0.033 turn vel=  +0.000 turn/s tor=  -0.508 N·m temp=0℃
+[INFO] [1797057378.475811608] [motor_node]: raw 腕部   pos=  +0.062 rad vel=  +0.278 rad/s tor=  +0.136 N·m temp=27℃
+[INFO] [1797057378.975732672] [motor_node]: raw 大臂   pos=  +2.401 rad vel=  -0.002 rad/s tor=  -1.648 N·m temp=26℃
+[INFO] [1797057378.975776165] [motor_node]: raw DM4310 pos=  -1.766 rad relative=   -0.06 deg vel=  -0.011 rad/s tor=  -0.031 N·m temp=27℃
+[INFO] [1797057378.975782242] [motor_node]: raw 小臂   pos=  +0.033 turn vel=  +0.000 turn/s tor=  -0.645 N·m temp=0℃
+[INFO] [1797057378.975786605] [motor_node]: raw 腕部   pos=  +0.854 rad vel=  +2.011 rad/s tor=  -0.048 N·m temp=27℃
+[INFO] [1797057379.475803964] [motor_node]: raw 大臂   pos=  +2.400 rad vel=  -0.002 rad/s tor=  -1.730 N·m temp=27℃
+[INFO] [1797057379.475854680] [motor_node]: raw DM4310 pos=  -1.766 rad relative=   -0.06 deg vel=  -0.011 rad/s tor=  -0.022 N·m temp=27℃
+[INFO] [1797057379.475861299] [motor_node]: raw 小臂   pos=  +0.033 turn vel=  +0.000 turn/s tor=  -0.794 N·m temp=0℃
+[INFO] [1797057379.475865992] [motor_node]: raw 腕部   pos=  +1.533 rad vel=  +0.544 rad/s tor=  -0.167 N·m temp=27℃
+[INFO] [1797057379.975791344] [motor_node]: raw 大臂   pos=  +2.400 rad vel=  -0.002 rad/s tor=  -1.744 N·m temp=27℃
+[INFO] [1797057379.975876940] [motor_node]: raw DM4310 pos=  -1.766 rad relative=   -0.06 deg vel=  -0.011 rad/s tor=  -0.022 N·m temp=27℃
+[INFO] [1797057379.975891120] [motor_node]: raw 小臂   pos=  +0.033 turn vel=  +0.000 turn/s tor=  -0.775 N·m temp=0℃
+[INFO] [1797057379.975901306] [motor_node]: raw 腕部   pos=  +1.596 rad vel=  +0.033 rad/s tor=  -0.150 N·m temp=27℃
+[INFO] [1797057380.475821265] [motor_node]: raw 大臂   pos=  +2.400 rad vel=  -0.002 rad/s tor=  -1.744 N·m temp=27℃
+[INFO] [1797057380.475881677] [motor_node]: raw DM4310 pos=  -1.766 rad relative=   -0.06 deg vel=  -0.011 rad/s tor=  -0.022 N·m temp=27℃
+[INFO] [1797057380.475890284] [motor_node]: raw 小臂   pos=  +0.033 turn vel=  +0.000 turn/s tor=  -0.769 N·m temp=0℃
+[INFO] [1797057380.475896761] [motor_node]: raw 腕部   pos=  +1.596 rad vel=  +0.056 rad/s tor=  -0.162 N·m temp=27℃
+[INFO] [1797057380.975825297] [motor_node]: raw 大臂   pos=  +2.400 rad vel=  -0.002 rad/s tor=  -1.744 N·m temp=27℃
+[INFO] [1797057380.975874753] [motor_node]: raw DM4310 pos=  -1.766 rad relative=   -0.06 deg vel=  -0.011 rad/s tor=  -0.022 N·m temp=27℃
+[INFO] [1797057380.975886320] [motor_node]: raw 小臂   pos=  +0.033 turn vel=  -0.000 turn/s tor=  -0.769 N·m temp=0℃
+[INFO] [1797057380.975896018] [motor_node]: raw 腕部   pos=  +1.596 rad vel=  +0.011 rad/s tor=  -0.158 N·m temp=27℃
+[INFO] [1797057381.475858648] [motor_node]: raw 大臂   pos=  +2.400 rad vel=  +0.002 rad/s tor=  -1.730 N·m temp=27℃
+[INFO] [1797057381.475921522] [motor_node]: raw DM4310 pos=  -1.766 rad relative=   -0.06 deg vel=  -0.011 rad/s tor=  -0.022 N·m temp=27℃
+[INFO] [1797057381.475935949] [motor_node]: raw 小臂   pos=  +0.033 turn vel=  -0.001 turn/s tor=  -0.781 N·m temp=0℃
+[INFO] [1797057381.475947472] [motor_node]: raw 腕部   pos=  +1.596 rad vel=  -0.122 rad/s tor=  -0.150 N·m temp=27℃
+[INFO] [1797057381.975869734] [motor_node]: raw 大臂   pos=  +2.400 rad vel=  -0.002 rad/s tor=  -1.730 N·m temp=27℃
+[INFO] [1797057381.975928797] [motor_node]: raw DM4310 pos=  -1.766 rad relative=   -0.06 deg vel=  -0.011 rad/s tor=  -0.022 N·m temp=27℃
+[INFO] [1797057381.975941483] [motor_node]: raw 小臂   pos=  +0.033 turn vel=  +0.000 turn/s tor=  -0.787 N·m temp=0℃
+[INFO] [1797057381.975951756] [motor_node]: raw 腕部   pos=  +1.587 rad vel=  -0.056 rad/s tor=  -0.150 N·m temp=27℃
+[INFO] [1797057382.475913779] [motor_node]: raw 大臂   pos=  +2.400 rad vel=  +0.002 rad/s tor=  -1.744 N·m temp=27℃
+[INFO] [1797057382.475997250] [motor_node]: raw DM4310 pos=  -1.766 rad relative=   -0.08 deg vel=  -0.011 rad/s tor=  -0.004 N·m temp=27℃
+[INFO] [1797057382.476027402] [motor_node]: raw 小臂   pos=  +0.033 turn vel=  +0.000 turn/s tor=  -0.769 N·m temp=0℃
+[INFO] [1797057382.476051031] [motor_node]: raw 腕部   pos=  +1.587 rad vel=  +0.056 rad/s tor=  -0.148 N·m temp=27℃
+[INFO] [1797057382.975911121] [motor_node]: raw 大臂   pos=  +2.401 rad vel=  -0.002 rad/s tor=  -1.730 N·m temp=27℃
+[INFO] [1797057382.975963316] [motor_node]: raw DM4310 pos=  -1.767 rad relative=   -0.10 deg vel=  -0.011 rad/s tor=  -0.004 N·m temp=27℃
+[INFO] [1797057382.975974931] [motor_node]: raw 小臂   pos=  +0.033 turn vel=  +0.000 turn/s tor=  -0.589 N·m temp=0℃
+[INFO] [1797057382.975984393] [motor_node]: raw 腕部   pos=  +1.587 rad vel=  +0.078 rad/s tor=  -0.148 N·m temp=27℃
+[ERROR] [1797057383.146439535] [motor_node]: CAN write failed (0x69)
+[INFO] [1797057383.475890649] [motor_node]: raw 大臂   pos=  +2.401 rad vel=  -0.002 rad/s tor=  -1.730 N·m temp=27℃
+[INFO] [1797057383.475924260] [motor_node]: raw DM4310 pos=  -1.767 rad relative=   -0.10 deg vel=  -0.011 rad/s tor=  -0.004 N·m temp=27℃
+[INFO] [1797057383.475929729] [motor_node]: raw 小臂   pos=  +0.033 turn vel=  +0.000 turn/s tor=  -0.589 N·m temp=0℃
+[INFO] [1797057383.475933644] [motor_node]: raw 腕部   pos=  +1.587 rad vel=  +0.078 rad/s tor=  -0.148 N·m temp=27℃
+[INFO] [1797057383.975896380] [motor_node]: raw 大臂   pos=  +2.401 rad vel=  -0.002 rad/s tor=  -1.730 N·m temp=27℃
+[INFO] [1797057383.975940983] [motor_node]: raw DM4310 pos=  -1.767 rad relative=   -0.10 deg vel=  -0.011 rad/s tor=  -0.004 N·m temp=27℃
+[INFO] [1797057383.975947671] [motor_node]: raw 小臂   pos=  +0.033 turn vel=  +0.000 turn/s tor=  -0.589 N·m temp=0℃
+[INFO] [1797057383.975952789] [motor_node]: raw 腕部   pos=  +1.587 rad vel=  +0.078 rad/s tor=  -0.148 N·m temp=27℃
+[ERROR] [1797057384.155866753] [motor_node]: CAN write failed (0x69)
+[INFO] [1797057384.475926816] [motor_node]: raw 大臂   pos=  +2.401 rad vel=  -0.002 rad/s tor=  -1.730 N·m temp=27℃
+[INFO] [1797057384.475979971] [motor_node]: raw DM4310 pos=  -1.767 rad relative=   -0.10 deg vel=  -0.011 rad/s tor=  -0.004 N·m temp=27℃
+[INFO] [1797057384.475987895] [motor_node]: raw 小臂   pos=  +0.033 turn vel=  +0.000 turn/s tor=  -0.589 N·m temp=0℃
+[INFO] [1797057384.475992206] [motor_node]: raw 腕部   pos=  +1.587 rad vel=  +0.078 rad/s tor=  -0.148 N·m temp=27℃
+[INFO] [1797057384.975947231] [motor_node]: raw 大臂   pos=  +2.401 rad vel=  -0.002 rad/s tor=  -1.730 N·m temp=27℃
+[INFO] [1797057384.975985755] [motor_node]: raw DM4310 pos=  -1.767 rad relative=   -0.10 deg vel=  -0.011 rad/s tor=  -0.004 N·m temp=27℃
+[INFO] [1797057384.975991399] [motor_node]: raw 小臂   pos=  +0.033 turn vel=  +0.000 turn/s tor=  -0.589 N·m temp=0℃
+[INFO] [1797057384.975995828] [motor_node]: raw 腕部   pos=  +1.587 rad vel=  +0.078 rad/s tor=  -0.148 N·m temp=27℃
+[ERROR] [1797057385.155909494] [motor_node]: CAN write failed (0x69)
+[INFO] [1797057385.475934260] [motor_node]: raw 大臂   pos=  +2.401 rad vel=  -0.002 rad/s tor=  -1.730 N·m temp=27℃
+[INFO] [1797057385.475978000] [motor_node]: raw DM4310 pos=  -1.767 rad relative=   -0.10 deg vel=  -0.011 rad/s tor=  -0.004 N·m temp=27℃
+[INFO] [1797057385.475983626] [motor_node]: raw 小臂   pos=  +0.033 turn vel=  +0.000 turn/s tor=  -0.589 N·m temp=0℃
+[INFO] [1797057385.475988012] [motor_node]: raw 腕部   pos=  +1.587 rad vel=  +0.078 rad/s tor=  -0.148 N·m temp=27℃
+[INFO] [1797057385.976012956] [motor_node]: raw 大臂   pos=  +2.401 rad vel=  -0.002 rad/s tor=  -1.730 N·m temp=27℃
+[INFO] [1797057385.976055003] [motor_node]: raw DM4310 pos=  -1.767 rad relative=   -0.10 deg vel=  -0.011 rad/s tor=  -0.004 N·m temp=27℃
+[INFO] [1797057385.976060477] [motor_node]: raw 小臂   pos=  +0.033 turn vel=  +0.000 turn/s tor=  -0.589 N·m temp=0℃
+[INFO] [1797057385.976064420] [motor_node]: raw 腕部   pos=  +1.587 rad vel=  +0.078 rad/s tor=  -0.148 N·m temp=27℃
+[ERROR] [1797057386.155996529] [motor_node]: CAN write failed (0x69)
+[INFO] [1797057386.475967865] [motor_node]: raw 大臂   pos=  +2.401 rad vel=  -0.002 rad/s tor=  -1.730 N·m temp=27℃
+[INFO] [1797057386.476036295] [motor_node]: raw DM4310 pos=  -1.767 rad relative=   -0.10 deg vel=  -0.011 rad/s tor=  -0.004 N·m temp=27℃
+[INFO] [1797057386.476057005] [motor_node]: raw 小臂   pos=  +0.033 turn vel=  +0.000 turn/s tor=  -0.589 N·m temp=0℃
+[INFO] [1797057386.476072647] [motor_node]: raw 腕部   pos=  +1.587 rad vel=  +0.078 rad/s tor=  -0.148 N·m temp=27℃
+[INFO] [1797057386.975979759] [motor_node]: raw 大臂   pos=  +2.401 rad vel=  -0.002 rad/s tor=  -1.730 N·m temp=27℃
+[INFO] [1797057386.976039348] [motor_node]: raw DM4310 pos=  -1.767 rad relative=   -0.10 deg vel=  -0.011 rad/s tor=  -0.004 N·m temp=27℃
+[INFO] [1797057386.976052540] [motor_node]: raw 小臂   pos=  +0.033 turn vel=  +0.000 turn/s tor=  -0.589 N·m temp=0℃
+[INFO] [1797057386.976062748] [motor_node]: raw 腕部   pos=  +1.587 rad vel=  +0.078 rad/s tor=  -0.148 N·m temp=27℃
+[ERROR] [1797057387.156372268] [motor_node]: CAN write failed (0x69)
+[INFO] [1797057387.475999200] [motor_node]: raw 大臂   pos=  +2.401 rad vel=  -0.002 rad/s tor=  -1.730 N·m temp=27℃
+[INFO] [1797057387.476071726] [motor_node]: raw DM4310 pos=  -1.767 rad relative=   -0.10 deg vel=  -0.011 rad/s tor=  -0.004 N·m temp=27℃
+[INFO] [1797057387.476085838] [motor_node]: raw 小臂   pos=  +0.033 turn vel=  +0.000 turn/s tor=  -0.589 N·m temp=0℃
+[INFO] [1797057387.476097616] [motor_node]: raw 腕部   pos=  +1.587 rad vel=  +0.078 rad/s tor=  -0.148 N·m temp=27℃
+[WARN] [1797057387.876186522] [motor_node]: Damiao motor offline: drive state enabled (0x1), CAN status 0x0
+[WARN] [1797057387.876259182] [motor_node]: Damiao: disable after fault failed
+[WARN] [1797057387.876271000] [motor_node]: HTDW motor offline: fault 0x0, CAN status 0x0
+[WARN] [1797057387.876283840] [motor_node]: HTDW: stop after fault failed
+[WARN] [1797057387.876293037] [motor_node]: CubeMars motor offline: fault 0x0, CAN status 0x0
+[WARN] [1797057387.876304633] [motor_node]: CubeMars: exit control mode after fault failed
+[WARN] [1797057387.876313351] [motor_node]: DM4310 motor offline: drive state enabled (0x1), CAN status 0x0
+[WARN] [1797057387.876324395] [motor_node]: DM4310: disable after fault failed
+[INFO] [1797057387.976054078] [motor_node]: raw 大臂   pos=  +2.401 rad vel=  -0.002 rad/s tor=  -1.730 N·m temp=27℃
+[INFO] [1797057387.976105601] [motor_node]: raw DM4310 pos=  -1.767 rad relative=   -0.10 deg vel=  -0.011 rad/s tor=  -0.004 N·m temp=27℃
+[INFO] [1797057387.976112869] [motor_node]: raw 小臂   pos=  +0.033 turn vel=  +0.000 turn/s tor=  -0.589 N·m temp=0℃
+[INFO] [1797057387.976118047] [motor_node]: raw 腕部   pos=  +1.587 rad vel=  +0.078 rad/s tor=  -0.148 N·m temp=27℃
+[ERROR] [1797057388.156492906] [motor_node]: CAN write failed (0x69)
+[INFO] [1797057388.476148437] [motor_node]: raw 大臂   pos=  +2.401 rad vel=  -0.002 rad/s tor=  -1.730 N·m temp=27℃
+[INFO] [1797057388.476211640] [motor_node]: raw DM4310 pos=  -1.767 rad relative=   -0.10 deg vel=  -0.011 rad/s tor=  -0.004 N·m temp=27℃
+[INFO] [1797057388.476223795] [motor_node]: raw 小臂   pos=  +0.033 turn vel=  +0.000 turn/s tor=  -0.589 N·m temp=0℃
+[INFO] [1797057388.476233477] [motor_node]: raw 腕部   pos=  +1.587 rad vel=  +0.078 rad/s tor=  -0.148 N·m temp=27℃
+[INFO] [1797057388.976097981] [motor_node]: raw 大臂   pos=  +2.401 rad vel=  -0.002 rad/s tor=  -1.730 N·m temp=27℃
+[INFO] [1797057388.976193731] [motor_node]: raw DM4310 pos=  -1.767 rad relative=   -0.10 deg vel=  -0.011 rad/s tor=  -0.004 N·m temp=27℃
+[INFO] [1797057388.976225279] [motor_node]: raw 小臂   pos=  +0.033 turn vel=  +0.000 turn/s tor=  -0.589 N·m temp=0℃
+[INFO] [1797057388.976251082] [motor_node]: raw 腕部   pos=  +1.587 rad vel=  +0.078 rad/s tor=  -0.148 N·m temp=27℃
+[ERROR] [1797057389.166424427] [motor_node]: CAN write failed (0x69)
+[INFO] [1797057389.476057959] [motor_node]: raw 大臂   pos=  +2.401 rad vel=  -0.002 rad/s tor=  -1.730 N·m temp=27℃
+[INFO] [1797057389.476104268] [motor_node]: raw DM4310 pos=  -1.767 rad relative=   -0.10 deg vel=  -0.011 rad/s tor=  -0.004 N·m temp=27℃
+[INFO] [1797057389.476110096] [motor_node]: raw 小臂   pos=  +0.033 turn vel=  +0.000 turn/s tor=  -0.589 N·m temp=0℃
+[INFO] [1797057389.476114199] [motor_node]: raw 腕部   pos=  +1.587 rad vel=  +0.078 rad/s tor=  -0.148 N·m temp=27℃
+[INFO] [1797057389.976084043] [motor_node]: raw 大臂   pos=  +2.401 rad vel=  -0.002 rad/s tor=  -1.730 N·m temp=27℃
+[INFO] [1797057389.976126574] [motor_node]: raw DM4310 pos=  -1.767 rad relative=   -0.10 deg vel=  -0.011 rad/s tor=  -0.004 N·m temp=27℃
+[INFO] [1797057389.976132406] [motor_node]: raw 小臂   pos=  +0.033 turn vel=  +0.000 turn/s tor=  -0.589 N·m temp=0℃
+[INFO] [1797057389.976136993] [motor_node]: raw 腕部   pos=  +1.587 rad vel=  +0.078 rad/s tor=  -0.148 N·m temp=27℃
+[ERROR] [1797057390.166971175] [motor_node]: CAN write failed (0x69)
+[INFO] [1797057390.476118273] [motor_node]: raw 大臂   pos=  +2.401 rad vel=  -0.002 rad/s tor=  -1.730 N·m temp=27℃
+[INFO] [1797057390.476166866] [motor_node]: raw DM4310 pos=  -1.767 rad relative=   -0.10 deg vel=  -0.011 rad/s tor=  -0.004 N·m temp=27℃
+[INFO] [1797057390.476178154] [motor_node]: raw 小臂   pos=  +0.033 turn vel=  +0.000 turn/s tor=  -0.589 N·m temp=0℃
+[INFO] [1797057390.476187637] [motor_node]: raw 腕部   pos=  +1.587 rad vel=  +0.078 rad/s tor=  -0.148 N·m temp=27℃
+[INFO] [1797057390.976139195] [motor_node]: raw 大臂   pos=  +2.401 rad vel=  -0.002 rad/s tor=  -1.730 N·m temp=27℃
+[INFO] [1797057390.976182389] [motor_node]: raw DM4310 pos=  -1.767 rad relative=   -0.10 deg vel=  -0.011 rad/s tor=  -0.004 N·m temp=27℃
+[INFO] [1797057390.976187629] [motor_node]: raw 小臂   pos=  +0.033 turn vel=  +0.000 turn/s tor=  -0.589 N·m temp=0℃
+[INFO] [1797057390.976192003] [motor_node]: raw 腕部   pos=  +1.587 rad vel=  +0.078 rad/s tor=  -0.148 N·m temp=27℃
+[ERROR] [1797057391.176706510] [motor_node]: CAN write failed (0x69)
+[INFO] [1797057391.476148879] [motor_node]: raw 大臂   pos=  +2.401 rad vel=  -0.002 rad/s tor=  -1.730 N·m temp=27℃
+[INFO] [1797057391.476197174] [motor_node]: raw DM4310 pos=  -1.767 rad relative=   -0.10 deg vel=  -0.011 rad/s tor=  -0.004 N·m temp=27℃
+[INFO] [1797057391.476203086] [motor_node]: raw 小臂   pos=  +0.033 turn vel=  +0.000 turn/s tor=  -0.589 N·m temp=0℃
+[INFO] [1797057391.476207312] [motor_node]: raw 腕部   pos=  +1.587 rad vel=  +0.078 rad/s tor=  -0.148 N·m temp=27℃
+[INFO] [1797057391.976134374] [motor_node]: raw 大臂   pos=  +2.401 rad vel=  -0.002 rad/s tor=  -1.730 N·m temp=27℃
+[INFO] [1797057391.976186249] [motor_node]: raw DM4310 pos=  -1.767 rad relative=   -0.10 deg vel=  -0.011 rad/s tor=  -0.004 N·m temp=27℃
+[INFO] [1797057391.976198035] [motor_node]: raw 小臂   pos=  +0.033 turn vel=  +0.000 turn/s tor=  -0.589 N·m temp=0℃
+[INFO] [1797057391.976207581] [motor_node]: raw 腕部   pos=  +1.587 rad vel=  +0.078 rad/s tor=  -0.148 N·m temp=27℃
+[ERROR] [1797057392.186514063] [motor_node]: CAN write failed (0x69)
+[INFO] [1797057392.476186685] [motor_node]: raw 大臂   pos=  +2.401 rad vel=  -0.002 rad/s tor=  -1.730 N·m temp=27℃
+[INFO] [1797057392.476265116] [motor_node]: raw DM4310 pos=  -1.767 rad relative=   -0.10 deg vel=  -0.011 rad/s tor=  -0.004 N·m temp=27℃
+[INFO] [1797057392.476281411] [motor_node]: raw 小臂   pos=  +0.033 turn vel=  +0.000 turn/s tor=  -0.589 N·m temp=0℃
+[INFO] [1797057392.476295018] [motor_node]: raw 腕部   pos=  +1.587 rad vel=  +0.078 rad/s tor=  -0.148 N·m temp=27℃
+[INFO] [1797057392.976146890] [motor_node]: raw 大臂   pos=  +2.401 rad vel=  -0.002 rad/s tor=  -1.730 N·m temp=27℃
+[INFO] [1797057392.976182851] [motor_node]: raw DM4310 pos=  -1.767 rad relative=   -0.10 deg vel=  -0.011 rad/s tor=  -0.004 N·m temp=27℃
+[INFO] [1797057392.976189610] [motor_node]: raw 小臂   pos=  +0.033 turn vel=  +0.000 turn/s tor=  -0.589 N·m temp=0℃
+[INFO] [1797057392.976194102] [motor_node]: raw 腕部   pos=  +1.587 rad vel=  +0.078 rad/s tor=  -0.148 N·m temp=27℃
+[ERROR] [1797057393.186910428] [motor_node]: CAN write failed (0x69)
+[INFO] [1797057393.476256087] [motor_node]: raw 大臂   pos=  +2.401 rad vel=  -0.002 rad/s tor=  -1.730 N·m temp=27℃
+[INFO] [1797057393.476296433] [motor_node]: raw DM4310 pos=  -1.767 rad relative=   -0.10 deg vel=  -0.011 rad/s tor=  -0.004 N·m temp=27℃
+[INFO] [1797057393.476302021] [motor_node]: raw 小臂   pos=  +0.033 turn vel=  +0.000 turn/s tor=  -0.589 N·m temp=0℃
+[INFO] [1797057393.476305958] [motor_node]: raw 腕部   pos=  +1.587 rad vel=  +0.078 rad/s tor=  -0.148 N·m temp=27℃
+[INFO] [1797057393.976233498] [motor_node]: raw 大臂   pos=  +2.401 rad vel=  -0.002 rad/s tor=  -1.730 N·m temp=27℃
+[INFO] [1797057393.976289400] [motor_node]: raw DM4310 pos=  -1.767 rad relative=   -0.10 deg vel=  -0.011 rad/s tor=  -0.004 N·m temp=27℃
+[INFO] [1797057393.976302364] [motor_node]: raw 小臂   pos=  +0.033 turn vel=  +0.000 turn/s tor=  -0.589 N·m temp=0℃
+[INFO] [1797057393.976312756] [motor_node]: raw 腕部   pos=  +1.587 rad vel=  +0.078 rad/s tor=  -0.148 N·m temp=27℃
+[ERROR] [1797057394.196822840] [motor_node]: CAN write failed (0x69)
+[INFO] [1797057394.476209926] [motor_node]: raw 大臂   pos=  +2.401 rad vel=  -0.002 rad/s tor=  -1.730 N·m temp=27℃
+[INFO] [1797057394.476254866] [motor_node]: raw DM4310 pos=  -1.767 rad relative=   -0.10 deg vel=  -0.011 rad/s tor=  -0.004 N·m temp=27℃
+[INFO] [1797057394.476260419] [motor_node]: raw 小臂   pos=  +0.033 turn vel=  +0.000 turn/s tor=  -0.589 N·m temp=0℃
+[INFO] [1797057394.476264282] [motor_node]: raw 腕部   pos=  +1.587 rad vel=  +0.078 rad/s tor=  -0.148 N·m temp=27℃
+[INFO] [1797057394.976236726] [motor_node]: raw 大臂   pos=  +2.401 rad vel=  -0.002 rad/s tor=  -1.730 N·m temp=27℃
+[INFO] [1797057394.976292234] [motor_node]: raw DM4310 pos=  -1.767 rad relative=   -0.10 deg vel=  -0.011 rad/s tor=  -0.004 N·m temp=27℃
+[INFO] [1797057394.976304321] [motor_node]: raw 小臂   pos=  +0.033 turn vel=  +0.000 turn/s tor=  -0.589 N·m temp=0℃
+[INFO] [1797057394.976313444] [motor_node]: raw 腕部   pos=  +1.587 rad vel=  +0.078 rad/s tor=  -0.148 N·m temp=27℃
+[ERROR] [1797057395.196976429] [motor_node]: CAN write failed (0x69)
+[INFO] [1797057395.476229978] [motor_node]: raw 大臂   pos=  +2.401 rad vel=  -0.002 rad/s tor=  -1.730 N·m temp=27℃
+[INFO] [1797057395.476260975] [motor_node]: raw DM4310 pos=  -1.767 rad relative=   -0.10 deg vel=  -0.011 rad/s tor=  -0.004 N·m temp=27℃
+[INFO] [1797057395.476266521] [motor_node]: raw 小臂   pos=  +0.033 turn vel=  +0.000 turn/s tor=  -0.589 N·m temp=0℃
+[INFO] [1797057395.476270775] [motor_node]: raw 腕部   pos=  +1.587 rad vel=  +0.078 rad/s tor=  -0.148 N·m temp=27℃
+[INFO] [1797057395.976239131] [motor_node]: raw 大臂   pos=  +2.401 rad vel=  -0.002 rad/s tor=  -1.730 N·m temp=27℃
+[INFO] [1797057395.976270041] [motor_node]: raw DM4310 pos=  -1.767 rad relative=   -0.10 deg vel=  -0.011 rad/s tor=  -0.004 N·m temp=27℃
+[INFO] [1797057395.976275111] [motor_node]: raw 小臂   pos=  +0.033 turn vel=  +0.000 turn/s tor=  -0.589 N·m temp=0℃
+[INFO] [1797057395.976279090] [motor_node]: raw 腕部   pos=  +1.587 rad vel=  +0.078 rad/s tor=  -0.148 N·m temp=27℃
+[ERROR] [1797057396.206699735] [motor_node]: CAN write failed (0x69)
+[INFO] [1797057396.476254926] [motor_node]: raw 大臂   pos=  +2.401 rad vel=  -0.002 rad/s tor=  -1.730 N·m temp=27℃
+[INFO] [1797057396.476295156] [motor_node]: raw DM4310 pos=  -1.767 rad relative=   -0.10 deg vel=  -0.011 rad/s tor=  -0.004 N·m temp=27℃
+[INFO] [1797057396.476303066] [motor_node]: raw 小臂   pos=  +0.033 turn vel=  +0.000 turn/s tor=  -0.589 N·m temp=0℃
+[INFO] [1797057396.476309255] [motor_node]: raw 腕部   pos=  +1.587 rad vel=  +0.078 rad/s tor=  -0.148 N·m temp=27℃
+[INFO] [1797057396.976275651] [motor_node]: raw 大臂   pos=  +2.401 rad vel=  -0.002 rad/s tor=  -1.730 N·m temp=27℃
+[INFO] [1797057396.976313951] [motor_node]: raw DM4310 pos=  -1.767 rad relative=   -0.10 deg vel=  -0.011 rad/s tor=  -0.004 N·m temp=27℃
+[INFO] [1797057396.976319124] [motor_node]: raw 小臂   pos=  +0.033 turn vel=  +0.000 turn/s tor=  -0.589 N·m temp=0℃
+[INFO] [1797057396.976323365] [motor_node]: raw 腕部   pos=  +1.587 rad vel=  +0.078 rad/s tor=  -0.148 N·m temp=27℃
+[ERROR] [1797057397.206791209] [motor_node]: CAN write failed (0x69)
+[INFO] [1797057397.476310757] [motor_node]: raw 大臂   pos=  +2.401 rad vel=  -0.002 rad/s tor=  -1.730 N·m temp=27℃
+[INFO] [1797057397.476418111] [motor_node]: raw DM4310 pos=  -1.767 rad relative=   -0.10 deg vel=  -0.011 rad/s tor=  -0.004 N·m temp=27℃
+[INFO] [1797057397.476431756] [motor_node]: raw 小臂   pos=  +0.033 turn vel=  +0.000 turn/s tor=  -0.589 N·m temp=0℃
+[INFO] [1797057397.476439843] [motor_node]: raw 腕部   pos=  +1.587 rad vel=  +0.078 rad/s tor=  -0.148 N·m temp=27℃
+[INFO] [1797057397.976335575] [motor_node]: raw 大臂   pos=  +2.401 rad vel=  -0.002 rad/s tor=  -1.730 N·m temp=27℃
+[INFO] [1797057397.976385118] [motor_node]: raw DM4310 pos=  -1.767 rad relative=   -0.10 deg vel=  -0.011 rad/s tor=  -0.004 N·m temp=27℃
+[INFO] [1797057397.976391833] [motor_node]: raw 小臂   pos=  +0.033 turn vel=  +0.000 turn/s tor=  -0.589 N·m temp=0℃
+[INFO] [1797057397.976396015] [motor_node]: raw 腕部   pos=  +1.587 rad vel=  +0.078 rad/s tor=  -0.148 N·m temp=27℃
+[ERROR] [1797057398.206877669] [motor_node]: CAN write failed (0x69)
+[INFO] [1797057398.476334456] [motor_node]: raw 大臂   pos=  +2.401 rad vel=  -0.002 rad/s tor=  -1.730 N·m temp=27℃
+[INFO] [1797057398.476368909] [motor_node]: raw DM4310 pos=  -1.767 rad relative=   -0.10 deg vel=  -0.011 rad/s tor=  -0.004 N·m temp=27℃
+[INFO] [1797057398.476374828] [motor_node]: raw 小臂   pos=  +0.033 turn vel=  +0.000 turn/s tor=  -0.589 N·m temp=0℃
+[INFO] [1797057398.476379629] [motor_node]: raw 腕部   pos=  +1.587 rad vel=  +0.078 rad/s tor=  -0.148 N·m temp=27℃
+[INFO] [1797057398.976452612] [motor_node]: raw 大臂   pos=  +2.401 rad vel=  -0.002 rad/s tor=  -1.730 N·m temp=27℃
+[INFO] [1797057398.976507915] [motor_node]: raw DM4310 pos=  -1.767 rad relative=   -0.10 deg vel=  -0.011 rad/s tor=  -0.004 N·m temp=27℃
+[INFO] [1797057398.976519982] [motor_node]: raw 小臂   pos=  +0.033 turn vel=  +0.000 turn/s tor=  -0.589 N·m temp=0℃
+[INFO] [1797057398.976530059] [motor_node]: raw 腕部   pos=  +1.587 rad vel=  +0.078 rad/s tor=  -0.148 N·m temp=27℃
+[ERROR] [1797057399.206996955] [motor_node]: CAN write failed (0x69)
+[INFO] [1797057399.476348298] [motor_node]: raw 大臂   pos=  +2.401 rad vel=  -0.002 rad/s tor=  -1.730 N·m temp=27℃
+[INFO] [1797057399.476401267] [motor_node]: raw DM4310 pos=  -1.767 rad relative=   -0.10 deg vel=  -0.011 rad/s tor=  -0.004 N·m temp=27℃
+[INFO] [1797057399.476413823] [motor_node]: raw 小臂   pos=  +0.033 turn vel=  +0.000 turn/s tor=  -0.589 N·m temp=0℃
+[INFO] [1797057399.476424092] [motor_node]: raw 腕部   pos=  +1.587 rad vel=  +0.078 rad/s tor=  -0.148 N·m temp=27℃
+[INFO] [1797057399.976400713] [motor_node]: raw 大臂   pos=  +2.401 rad vel=  -0.002 rad/s tor=  -1.730 N·m temp=27℃
+[INFO] [1797057399.976446225] [motor_node]: raw DM4310 pos=  -1.767 rad relative=   -0.10 deg vel=  -0.011 rad/s tor=  -0.004 N·m temp=27℃
+[INFO] [1797057399.976458493] [motor_node]: raw 小臂   pos=  +0.033 turn vel=  +0.000 turn/s tor=  -0.589 N·m temp=0℃
+[INFO] [1797057399.976468794] [motor_node]: raw 腕部   pos=  +1.587 rad vel=  +0.078 rad/s tor=  -0.148 N·m temp=27℃
+[ERROR] [1797057400.216853818] [motor_node]: CAN write failed (0x69)
+[INFO] [1797057400.476385242] [motor_node]: raw 大臂   pos=  +2.401 rad vel=  -0.002 rad/s tor=  -1.730 N·m temp=27℃
+[INFO] [1797057400.476442639] [motor_node]: raw DM4310 pos=  -1.767 rad relative=   -0.10 deg vel=  -0.011 rad/s tor=  -0.004 N·m temp=27℃
+[INFO] [1797057400.476454227] [motor_node]: raw 小臂   pos=  +0.033 turn vel=  +0.000 turn/s tor=  -0.589 N·m temp=0℃
+[INFO] [1797057400.476463988] [motor_node]: raw 腕部   pos=  +1.587 rad vel=  +0.078 rad/s tor=  -0.148 N·m temp=27℃
+[INFO] [1797057400.976480411] [motor_node]: raw 大臂   pos=  +2.401 rad vel=  -0.002 rad/s tor=  -1.730 N·m temp=27℃
+[INFO] [1797057400.976520225] [motor_node]: raw DM4310 pos=  -1.767 rad relative=   -0.10 deg vel=  -0.011 rad/s tor=  -0.004 N·m temp=27℃
+[INFO] [1797057400.976525861] [motor_node]: raw 小臂   pos=  +0.033 turn vel=  +0.000 turn/s tor=  -0.589 N·m temp=0℃
+[INFO] [1797057400.976530070] [motor_node]: raw 腕部   pos=  +1.587 rad vel=  +0.078 rad/s tor=  -0.148 N·m temp=27℃
+[ERROR] [1797057401.226978528] [motor_node]: CAN write failed (0x69)
+[INFO] [1797057401.476406655] [motor_node]: raw 大臂   pos=  +2.401 rad vel=  -0.002 rad/s tor=  -1.730 N·m temp=27℃
+[INFO] [1797057401.476452728] [motor_node]: raw DM4310 pos=  -1.767 rad relative=   -0.10 deg vel=  -0.011 rad/s tor=  -0.004 N·m temp=27℃
+[INFO] [1797057401.476458477] [motor_node]: raw 小臂   pos=  +0.033 turn vel=  +0.000 turn/s tor=  -0.589 N·m temp=0℃
+[INFO] [1797057401.476462717] [motor_node]: raw 腕部   pos=  +1.587 rad vel=  +0.078 rad/s tor=  -0.148 N·m temp=27℃
+[INFO] [1797057401.976472027] [motor_node]: raw 大臂   pos=  +2.401 rad vel=  -0.002 rad/s tor=  -1.730 N·m temp=27℃
+[INFO] [1797057401.976520343] [motor_node]: raw DM4310 pos=  -1.767 rad relative=   -0.10 deg vel=  -0.011 rad/s tor=  -0.004 N·m temp=27℃
+[INFO] [1797057401.976532839] [motor_node]: raw 小臂   pos=  +0.033 turn vel=  +0.000 turn/s tor=  -0.589 N·m temp=0℃
+[INFO] [1797057401.976542727] [motor_node]: raw 腕部   pos=  +1.587 rad vel=  +0.078 rad/s tor=  -0.148 N·m temp=27℃
+[ERROR] [1797057402.227249029] [motor_node]: CAN write failed (0x69)
+[INFO] [1797057402.476490238] [motor_node]: raw 大臂   pos=  +2.401 rad vel=  -0.002 rad/s tor=  -1.730 N·m temp=27℃
+[INFO] [1797057402.476534852] [motor_node]: raw DM4310 pos=  -1.767 rad relative=   -0.10 deg vel=  -0.011 rad/s tor=  -0.004 N·m temp=27℃
+[INFO] [1797057402.476546445] [motor_node]: raw 小臂   pos=  +0.033 turn vel=  +0.000 turn/s tor=  -0.589 N·m temp=0℃
+[INFO] [1797057402.476555851] [motor_node]: raw 腕部   pos=  +1.587 rad vel=  +0.078 rad/s tor=  -0.148 N·m temp=27℃
+[INFO] [1797057402.976469008] [motor_node]: raw 大臂   pos=  +2.401 rad vel=  -0.002 rad/s tor=  -1.730 N·m temp=27℃
+[INFO] [1797057402.976526068] [motor_node]: raw DM4310 pos=  -1.767 rad relative=   -0.10 deg vel=  -0.011 rad/s tor=  -0.004 N·m temp=27℃
+[INFO] [1797057402.976537994] [motor_node]: raw 小臂   pos=  +0.033 turn vel=  +0.000 turn/s tor=  -0.589 N·m temp=0℃
+[INFO] [1797057402.976547426] [motor_node]: raw 腕部   pos=  +1.587 rad vel=  +0.078 rad/s tor=  -0.148 N·m temp=27℃
+[ERROR] [1797057403.236975590] [motor_node]: CAN write failed (0x69)
+[INFO] [1797057403.476510078] [motor_node]: raw 大臂   pos=  +2.401 rad vel=  -0.002 rad/s tor=  -1.730 N·m temp=27℃
+[INFO] [1797057403.476543405] [motor_node]: raw DM4310 pos=  -1.767 rad relative=   -0.10 deg vel=  -0.011 rad/s tor=  -0.004 N·m temp=27℃
+[INFO] [1797057403.476549237] [motor_node]: raw 小臂   pos=  +0.033 turn vel=  +0.000 turn/s tor=  -0.589 N·m temp=0℃
+[INFO] [1797057403.476553587] [motor_node]: raw 腕部   pos=  +1.587 rad vel=  +0.078 rad/s tor=  -0.148 N·m temp=27℃
+[INFO] [1797057403.976514411] [motor_node]: raw 大臂   pos=  +2.401 rad vel=  -0.002 rad/s tor=  -1.730 N·m temp=27℃
+[INFO] [1797057403.976560606] [motor_node]: raw DM4310 pos=  -1.767 rad relative=   -0.10 deg vel=  -0.011 rad/s tor=  -0.004 N·m temp=27℃
+[INFO] [1797057403.976573799] [motor_node]: raw 小臂   pos=  +0.033 turn vel=  +0.000 turn/s tor=  -0.589 N·m temp=0℃
+[INFO] [1797057403.976584264] [motor_node]: raw 腕部   pos=  +1.587 rad vel=  +0.078 rad/s tor=  -0.148 N·m temp=27℃
+[ERROR] [1797057404.237051311] [motor_node]: CAN write failed (0x69)
+[INFO] [1797057404.476551385] [motor_node]: raw 大臂   pos=  +2.401 rad vel=  -0.002 rad/s tor=  -1.730 N·m temp=27℃
+[INFO] [1797057404.476626946] [motor_node]: raw DM4310 pos=  -1.767 rad relative=   -0.10 deg vel=  -0.011 rad/s tor=  -0.004 N·m temp=27℃
+[INFO] [1797057404.476640356] [motor_node]: raw 小臂   pos=  +0.033 turn vel=  +0.000 turn/s tor=  -0.589 N·m temp=0℃
+[INFO] [1797057404.476650766] [motor_node]: raw 腕部   pos=  +1.587 rad vel=  +0.078 rad/s tor=  -0.148 N·m temp=27℃
+[INFO] [1797057404.976536872] [motor_node]: raw 大臂   pos=  +2.401 rad vel=  -0.002 rad/s tor=  -1.730 N·m temp=27℃
+[INFO] [1797057404.976590009] [motor_node]: raw DM4310 pos=  -1.767 rad relative=   -0.10 deg vel=  -0.011 rad/s tor=  -0.004 N·m temp=27℃
+[INFO] [1797057404.976602117] [motor_node]: raw 小臂   pos=  +0.033 turn vel=  +0.000 turn/s tor=  -0.589 N·m temp=0℃
+[INFO] [1797057404.976611994] [motor_node]: raw 腕部   pos=  +1.587 rad vel=  +0.078 rad/s tor=  -0.148 N·m temp=27℃
+[ERROR] [1797057405.237065653] [motor_node]: CAN write failed (0x69)
+[INFO] [1797057405.476573337] [motor_node]: raw 大臂   pos=  +2.401 rad vel=  -0.002 rad/s tor=  -1.730 N·m temp=27℃
+[INFO] [1797057405.476633786] [motor_node]: raw DM4310 pos=  -1.767 rad relative=   -0.10 deg vel=  -0.011 rad/s tor=  -0.004 N·m temp=27℃
+[INFO] [1797057405.476646622] [motor_node]: raw 小臂   pos=  +0.033 turn vel=  +0.000 turn/s tor=  -0.589 N·m temp=0℃
+[INFO] [1797057405.476656459] [motor_node]: raw 腕部   pos=  +1.587 rad vel=  +0.078 rad/s tor=  -0.148 N·m temp=27℃
+[INFO] [1797057405.976573503] [motor_node]: raw 大臂   pos=  +2.401 rad vel=  -0.002 rad/s tor=  -1.730 N·m temp=27℃
+[INFO] [1797057405.976621926] [motor_node]: raw DM4310 pos=  -1.767 rad relative=   -0.10 deg vel=  -0.011 rad/s tor=  -0.004 N·m temp=27℃
+[INFO] [1797057405.976628546] [motor_node]: raw 小臂   pos=  +0.033 turn vel=  +0.000 turn/s tor=  -0.589 N·m temp=0℃
+[INFO] [1797057405.976633732] [motor_node]: raw 腕部   pos=  +1.587 rad vel=  +0.078 rad/s tor=  -0.148 N·m temp=27℃
+[ERROR] [1797057406.237547819] [motor_node]: CAN write failed (0x69)
+[INFO] [1797057406.476559869] [motor_node]: raw 大臂   pos=  +2.401 rad vel=  -0.002 rad/s tor=  -1.730 N·m temp=27℃
+[INFO] [1797057406.476615792] [motor_node]: raw DM4310 pos=  -1.767 rad relative=   -0.10 deg vel=  -0.011 rad/s tor=  -0.004 N·m temp=27℃
+[INFO] [1797057406.476627513] [motor_node]: raw 小臂   pos=  +0.033 turn vel=  +0.000 turn/s tor=  -0.589 N·m temp=0℃
+[INFO] [1797057406.476636891] [motor_node]: raw 腕部   pos=  +1.587 rad vel=  +0.078 rad/s tor=  -0.148 N·m temp=27℃
+[INFO] [1797057406.976564432] [motor_node]: raw 大臂   pos=  +2.401 rad vel=  -0.002 rad/s tor=  -1.730 N·m temp=27℃
+[INFO] [1797057406.976628785] [motor_node]: raw DM4310 pos=  -1.767 rad relative=   -0.10 deg vel=  -0.011 rad/s tor=  -0.004 N·m temp=27℃
+[INFO] [1797057406.976640884] [motor_node]: raw 小臂   pos=  +0.033 turn vel=  +0.000 turn/s tor=  -0.589 N·m temp=0℃
+[INFO] [1797057406.976650813] [motor_node]: raw 腕部   pos=  +1.587 rad vel=  +0.078 rad/s tor=  -0.148 N·m temp=27℃
+[ERROR] [1797057407.247262069] [motor_node]: CAN write failed (0x69)
+[INFO] [1797057407.476619838] [motor_node]: raw 大臂   pos=  +2.401 rad vel=  -0.002 rad/s tor=  -1.730 N·m temp=27℃
+[INFO] [1797057407.476668458] [motor_node]: raw DM4310 pos=  -1.767 rad relative=   -0.10 deg vel=  -0.011 rad/s tor=  -0.004 N·m temp=27℃
+[INFO] [1797057407.476680651] [motor_node]: raw 小臂   pos=  +0.033 turn vel=  +0.000 turn/s tor=  -0.589 N·m temp=0℃
+[INFO] [1797057407.476690595] [motor_node]: raw 腕部   pos=  +1.587 rad vel=  +0.078 rad/s tor=  -0.148 N·m temp=27℃
+[INFO] [1797057407.976632393] [motor_node]: raw 大臂   pos=  +2.401 rad vel=  -0.002 rad/s tor=  -1.730 N·m temp=27℃
+[INFO] [1797057407.976688984] [motor_node]: raw DM4310 pos=  -1.767 rad relative=   -0.10 deg vel=  -0.011 rad/s tor=  -0.004 N·m temp=27℃
+[INFO] [1797057407.976700899] [motor_node]: raw 小臂   pos=  +0.033 turn vel=  +0.000 turn/s tor=  -0.589 N·m temp=0℃
+[INFO] [1797057407.976710732] [motor_node]: raw 腕部   pos=  +1.587 rad vel=  +0.078 rad/s tor=  -0.148 N·m temp=27℃
+[ERROR] [1797057408.247319385] [motor_node]: CAN write failed (0x69)
+[INFO] [1797057408.476616834] [motor_node]: raw 大臂   pos=  +2.401 rad vel=  -0.002 rad/s tor=  -1.730 N·m temp=27℃
+[INFO] [1797057408.476667899] [motor_node]: raw DM4310 pos=  -1.767 rad relative=   -0.10 deg vel=  -0.011 rad/s tor=  -0.004 N·m temp=27℃
+[INFO] [1797057408.476680077] [motor_node]: raw 小臂   pos=  +0.033 turn vel=  +0.000 turn/s tor=  -0.589 N·m temp=0℃
+[INFO] [1797057408.476689485] [motor_node]: raw 腕部   pos=  +1.587 rad vel=  +0.078 rad/s tor=  -0.148 N·m temp=27℃
+[INFO] [1797057408.976663611] [motor_node]: raw 大臂   pos=  +2.401 rad vel=  -0.002 rad/s tor=  -1.730 N·m temp=27℃
+[INFO] [1797057408.976708759] [motor_node]: raw DM4310 pos=  -1.767 rad relative=   -0.10 deg vel=  -0.011 rad/s tor=  -0.004 N·m temp=27℃
+[INFO] [1797057408.976720882] [motor_node]: raw 小臂   pos=  +0.033 turn vel=  +0.000 turn/s tor=  -0.589 N·m temp=0℃
+[INFO] [1797057408.976730506] [motor_node]: raw 腕部   pos=  +1.587 rad vel=  +0.078 rad/s tor=  -0.148 N·m temp=27℃
+[ERROR] [1797057409.257242194] [motor_node]: CAN write failed (0x69)
+[INFO] [1797057409.476677459] [motor_node]: raw 大臂   pos=  +2.401 rad vel=  -0.002 rad/s tor=  -1.730 N·m temp=27℃
+[INFO] [1797057409.476733461] [motor_node]: raw DM4310 pos=  -1.767 rad relative=   -0.10 deg vel=  -0.011 rad/s tor=  -0.004 N·m temp=27℃
+[INFO] [1797057409.476746268] [motor_node]: raw 小臂   pos=  +0.033 turn vel=  +0.000 turn/s tor=  -0.589 N·m temp=0℃
+[INFO] [1797057409.476755916] [motor_node]: raw 腕部   pos=  +1.587 rad vel=  +0.078 rad/s tor=  -0.148 N·m temp=27℃
+[INFO] [1797057409.976676165] [motor_node]: raw 大臂   pos=  +2.401 rad vel=  -0.002 rad/s tor=  -1.730 N·m temp=27℃
+[INFO] [1797057409.976727397] [motor_node]: raw DM4310 pos=  -1.767 rad relative=   -0.10 deg vel=  -0.011 rad/s tor=  -0.004 N·m temp=27℃
+[INFO] [1797057409.976734341] [motor_node]: raw 小臂   pos=  +0.033 turn vel=  +0.000 turn/s tor=  -0.589 N·m temp=0℃
+[INFO] [1797057409.976739585] [motor_node]: raw 腕部   pos=  +1.587 rad vel=  +0.078 rad/s tor=  -0.148 N·m temp=27℃
+[ERROR] [1797057410.267174450] [motor_node]: CAN write failed (0x69)
+[INFO] [1797057410.476721248] [motor_node]: raw 大臂   pos=  +2.401 rad vel=  -0.002 rad/s tor=  -1.730 N·m temp=27℃
+[INFO] [1797057410.476767693] [motor_node]: raw DM4310 pos=  -1.767 rad relative=   -0.10 deg vel=  -0.011 rad/s tor=  -0.004 N·m temp=27℃
+[INFO] [1797057410.476780497] [motor_node]: raw 小臂   pos=  +0.033 turn vel=  +0.000 turn/s tor=  -0.589 N·m temp=0℃
+[INFO] [1797057410.476790644] [motor_node]: raw 腕部   pos=  +1.587 rad vel=  +0.078 rad/s tor=  -0.148 N·m temp=27℃
+[INFO] [1797057410.976717664] [motor_node]: raw 大臂   pos=  +2.401 rad vel=  -0.002 rad/s tor=  -1.730 N·m temp=27℃
+[INFO] [1797057410.976760464] [motor_node]: raw DM4310 pos=  -1.767 rad relative=   -0.10 deg vel=  -0.011 rad/s tor=  -0.004 N·m temp=27℃
+[INFO] [1797057410.976766056] [motor_node]: raw 小臂   pos=  +0.033 turn vel=  +0.000 turn/s tor=  -0.589 N·m temp=0℃
+[INFO] [1797057410.976770196] [motor_node]: raw 腕部   pos=  +1.587 rad vel=  +0.078 rad/s tor=  -0.148 N·m temp=27℃
+[ERROR] [1797057411.267234656] [motor_node]: CAN write failed (0x69)
+[INFO] [1797057411.476716555] [motor_node]: raw 大臂   pos=  +2.401 rad vel=  -0.002 rad/s tor=  -1.730 N·m temp=27℃
+[INFO] [1797057411.476760186] [motor_node]: raw DM4310 pos=  -1.767 rad relative=   -0.10 deg vel=  -0.011 rad/s tor=  -0.004 N·m temp=27℃
+[INFO] [1797057411.476766023] [motor_node]: raw 小臂   pos=  +0.033 turn vel=  +0.000 turn/s tor=  -0.589 N·m temp=0℃
+[INFO] [1797057411.476770068] [motor_node]: raw 腕部   pos=  +1.587 rad vel=  +0.078 rad/s tor=  -0.148 N·m temp=27℃
+[INFO] [1797057411.976746602] [motor_node]: raw 大臂   pos=  +2.401 rad vel=  -0.002 rad/s tor=  -1.730 N·m temp=27℃
+[INFO] [1797057411.976781662] [motor_node]: raw DM4310 pos=  -1.767 rad relative=   -0.10 deg vel=  -0.011 rad/s tor=  -0.004 N·m temp=27℃
+[INFO] [1797057411.976786628] [motor_node]: raw 小臂   pos=  +0.033 turn vel=  +0.000 turn/s tor=  -0.589 N·m temp=0℃
+[INFO] [1797057411.976790625] [motor_node]: raw 腕部   pos=  +1.587 rad vel=  +0.078 rad/s tor=  -0.148 N·m temp=27℃
+[ERROR] [1797057412.267479921] [motor_node]: CAN write failed (0x69)
+[INFO] [1797057412.476774367] [motor_node]: raw 大臂   pos=  +2.401 rad vel=  -0.002 rad/s tor=  -1.730 N·m temp=27℃
+[INFO] [1797057412.476809280] [motor_node]: raw DM4310 pos=  -1.767 rad relative=   -0.10 deg vel=  -0.011 rad/s tor=  -0.004 N·m temp=27℃
+[INFO] [1797057412.476814732] [motor_node]: raw 小臂   pos=  +0.033 turn vel=  +0.000 turn/s tor=  -0.589 N·m temp=0℃
+[INFO] [1797057412.476818754] [motor_node]: raw 腕部   pos=  +1.587 rad vel=  +0.078 rad/s tor=  -0.148 N·m temp=27℃
+[INFO] [1797057412.976762186] [motor_node]: raw 大臂   pos=  +2.401 rad vel=  -0.002 rad/s tor=  -1.730 N·m temp=27℃
+[INFO] [1797057412.976797401] [motor_node]: raw DM4310 pos=  -1.767 rad relative=   -0.10 deg vel=  -0.011 rad/s tor=  -0.004 N·m temp=27℃
+[INFO] [1797057412.976802821] [motor_node]: raw 小臂   pos=  +0.033 turn vel=  +0.000 turn/s tor=  -0.589 N·m temp=0℃
+[INFO] [1797057412.976806962] [motor_node]: raw 腕部   pos=  +1.587 rad vel=  +0.078 rad/s tor=  -0.148 N·m temp=27℃
+[ERROR] [1797057413.277589945] [motor_node]: CAN write failed (0x69)
+[INFO] [1797057413.476779064] [motor_node]: raw 大臂   pos=  +2.401 rad vel=  -0.002 rad/s tor=  -1.730 N·m temp=27℃
+[INFO] [1797057413.476813477] [motor_node]: raw DM4310 pos=  -1.767 rad relative=   -0.10 deg vel=  -0.011 rad/s tor=  -0.004 N·m temp=27℃
+[INFO] [1797057413.476820044] [motor_node]: raw 小臂   pos=  +0.033 turn vel=  +0.000 turn/s tor=  -0.589 N·m temp=0℃
+[INFO] [1797057413.476823813] [motor_node]: raw 腕部   pos=  +1.587 rad vel=  +0.078 rad/s tor=  -0.148 N·m temp=27℃
+[INFO] [1797057413.976798154] [motor_node]: raw 大臂   pos=  +2.401 rad vel=  -0.002 rad/s tor=  -1.730 N·m temp=27℃
+[INFO] [1797057413.976842524] [motor_node]: raw DM4310 pos=  -1.767 rad relative=   -0.10 deg vel=  -0.011 rad/s tor=  -0.004 N·m temp=27℃
+[INFO] [1797057413.976853867] [motor_node]: raw 小臂   pos=  +0.033 turn vel=  +0.000 turn/s tor=  -0.589 N·m temp=0℃
+[INFO] [1797057413.976863368] [motor_node]: raw 腕部   pos=  +1.587 rad vel=  +0.078 rad/s tor=  -0.148 N·m temp=27℃
+[ERROR] [1797057414.287175933] [motor_node]: CAN write failed (0x69)
+[INFO] [1797057414.476836108] [motor_node]: raw 大臂   pos=  +2.401 rad vel=  -0.002 rad/s tor=  -1.730 N·m temp=27℃
+[INFO] [1797057414.476880336] [motor_node]: raw DM4310 pos=  -1.767 rad relative=   -0.10 deg vel=  -0.011 rad/s tor=  -0.004 N·m temp=27℃
+[INFO] [1797057414.476885669] [motor_node]: raw 小臂   pos=  +0.033 turn vel=  +0.000 turn/s tor=  -0.589 N·m temp=0℃
+[INFO] [1797057414.476889834] [motor_node]: raw 腕部   pos=  +1.587 rad vel=  +0.078 rad/s tor=  -0.148 N·m temp=27℃
+[INFO] [1797057414.976841663] [motor_node]: raw 大臂   pos=  +2.401 rad vel=  -0.002 rad/s tor=  -1.730 N·m temp=27℃
+[INFO] [1797057414.976904927] [motor_node]: raw DM4310 pos=  -1.767 rad relative=   -0.10 deg vel=  -0.011 rad/s tor=  -0.004 N·m temp=27℃
+[INFO] [1797057414.976922690] [motor_node]: raw 小臂   pos=  +0.033 turn vel=  +0.000 turn/s tor=  -0.589 N·m temp=0℃
+[INFO] [1797057414.976937147] [motor_node]: raw 腕部   pos=  +1.587 rad vel=  +0.078 rad/s tor=  -0.148 N·m temp=27℃
+[ERROR] [1797057415.287416777] [motor_node]: CAN write failed (0x69)
+[INFO] [1797057415.476827081] [motor_node]: raw 大臂   pos=  +2.401 rad vel=  -0.002 rad/s tor=  -1.730 N·m temp=27℃
+[INFO] [1797057415.476873347] [motor_node]: raw DM4310 pos=  -1.767 rad relative=   -0.10 deg vel=  -0.011 rad/s tor=  -0.004 N·m temp=27℃
+[INFO] [1797057415.476878822] [motor_node]: raw 小臂   pos=  +0.033 turn vel=  +0.000 turn/s tor=  -0.589 N·m temp=0℃
+[INFO] [1797057415.476882912] [motor_node]: raw 腕部   pos=  +1.587 rad vel=  +0.078 rad/s tor=  -0.148 N·m temp=27℃
+[INFO] [1797057415.976839664] [motor_node]: raw 大臂   pos=  +2.401 rad vel=  -0.002 rad/s tor=  -1.730 N·m temp=27℃
+[INFO] [1797057415.976895104] [motor_node]: raw DM4310 pos=  -1.767 rad relative=   -0.10 deg vel=  -0.011 rad/s tor=  -0.004 N·m temp=27℃
+[INFO] [1797057415.976901092] [motor_node]: raw 小臂   pos=  +0.033 turn vel=  +0.000 turn/s tor=  -0.589 N·m temp=0℃
+[INFO] [1797057415.976905809] [motor_node]: raw 腕部   pos=  +1.587 rad vel=  +0.078 rad/s tor=  -0.148 N·m temp=27℃
+[ERROR] [1797057416.287498197] [motor_node]: CAN write failed (0x69)
+[INFO] [1797057416.476869447] [motor_node]: raw 大臂   pos=  +2.401 rad vel=  -0.002 rad/s tor=  -1.730 N·m temp=27℃
+[INFO] [1797057416.476920735] [motor_node]: raw DM4310 pos=  -1.767 rad relative=   -0.10 deg vel=  -0.011 rad/s tor=  -0.004 N·m temp=27℃
+[INFO] [1797057416.476933523] [motor_node]: raw 小臂   pos=  +0.033 turn vel=  +0.000 turn/s tor=  -0.589 N·m temp=0℃
+[INFO] [1797057416.476943488] [motor_node]: raw 腕部   pos=  +1.587 rad vel=  +0.078 rad/s tor=  -0.148 N·m temp=27℃
+[INFO] [1797057416.976911126] [motor_node]: raw 大臂   pos=  +2.401 rad vel=  -0.002 rad/s tor=  -1.730 N·m temp=27℃
+[INFO] [1797057416.976968855] [motor_node]: raw DM4310 pos=  -1.767 rad relative=   -0.10 deg vel=  -0.011 rad/s tor=  -0.004 N·m temp=27℃
+[INFO] [1797057416.976981104] [motor_node]: raw 小臂   pos=  +0.033 turn vel=  +0.000 turn/s tor=  -0.589 N·m temp=0℃
+[INFO] [1797057416.976991781] [motor_node]: raw 腕部   pos=  +1.587 rad vel=  +0.078 rad/s tor=  -0.148 N·m temp=27℃
+[ERROR] [1797057417.297352806] [motor_node]: CAN write failed (0x69)
+[INFO] [1797057417.357246444] [rclcpp]: signal_handler(SIGINT/SIGTERM)

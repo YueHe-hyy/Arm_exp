@@ -1,0 +1,813 @@
+1797330114.3078365 [INFO] [launch]: All log files can be found below /home/yuehe/RC/arm_main/runtime_logs/2026-12-15-18-21-54-307322-ubuntu-144098
+1797330114.3079088 [INFO] [launch]: Default logging verbosity is set to INFO
+1797330114.3292022 [INFO] [motor_node-1]: process started with pid [144101]
+1797330114.8422613 [motor_node-1] [INFO] [1797330114.841980511] [motor_node]: 大臂 waiting for encoder feedback
+1797330114.8425519 [motor_node-1] [INFO] [1797330114.842077511] [motor_node]: DM4310 waiting for encoder feedback
+1797330114.8426135 [motor_node-1] [INFO] [1797330114.842083383] [motor_node]: 小臂 waiting for encoder feedback
+1797330114.8426607 [motor_node-1] [INFO] [1797330114.842086799] [motor_node]: 腕部 waiting for encoder feedback
+1797330115.3423488 [motor_node-1] [INFO] [1797330115.342037315] [motor_node]: 大臂 waiting for encoder feedback
+1797330115.3425472 [motor_node-1] [INFO] [1797330115.342096417] [motor_node]: DM4310 waiting for encoder feedback
+1797330115.3425822 [motor_node-1] [INFO] [1797330115.342100288] [motor_node]: 小臂 waiting for encoder feedback
+1797330115.3426082 [motor_node-1] [INFO] [1797330115.342103022] [motor_node]: 腕部 waiting for encoder feedback
+1797330115.8422747 [motor_node-1] [INFO] [1797330115.842011813] [motor_node]: 大臂 waiting for encoder feedback
+1797330115.8423929 [motor_node-1] [INFO] [1797330115.842051811] [motor_node]: DM4310 waiting for encoder feedback
+1797330115.8424215 [motor_node-1] [INFO] [1797330115.842057600] [motor_node]: 小臂 waiting for encoder feedback
+1797330115.8424406 [motor_node-1] [INFO] [1797330115.842062144] [motor_node]: 腕部 waiting for encoder feedback
+1797330116.3422132 [motor_node-1] [INFO] [1797330116.341987076] [motor_node]: 大臂 waiting for encoder feedback
+1797330116.3423147 [motor_node-1] [INFO] [1797330116.342034853] [motor_node]: DM4310 waiting for encoder feedback
+1797330116.3423412 [motor_node-1] [INFO] [1797330116.342038986] [motor_node]: 小臂 waiting for encoder feedback
+1797330116.3423605 [motor_node-1] [INFO] [1797330116.342042287] [motor_node]: 腕部 waiting for encoder feedback
+1797330116.8422930 [motor_node-1] [INFO] [1797330116.842041734] [motor_node]: 大臂 waiting for encoder feedback
+1797330116.8423939 [motor_node-1] [INFO] [1797330116.842072840] [motor_node]: DM4310 waiting for encoder feedback
+1797330116.8424182 [motor_node-1] [INFO] [1797330116.842076131] [motor_node]: 小臂 waiting for encoder feedback
+1797330116.8424404 [motor_node-1] [INFO] [1797330116.842078577] [motor_node]: 腕部 waiting for encoder feedback
+1797330117.3422275 [motor_node-1] [INFO] [1797330117.342004688] [motor_node]: 大臂 waiting for encoder feedback
+1797330117.3423276 [motor_node-1] [INFO] [1797330117.342033745] [motor_node]: DM4310 waiting for encoder feedback
+1797330117.3423526 [motor_node-1] [INFO] [1797330117.342037008] [motor_node]: 小臂 waiting for encoder feedback
+1797330117.3423712 [motor_node-1] [INFO] [1797330117.342039665] [motor_node]: 腕部 waiting for encoder feedback
+1797330117.8422737 [motor_node-1] [INFO] [1797330117.842016508] [motor_node]: 大臂 waiting for encoder feedback
+1797330117.8423862 [motor_node-1] [INFO] [1797330117.842045186] [motor_node]: DM4310 waiting for encoder feedback
+1797330117.8424118 [motor_node-1] [INFO] [1797330117.842048436] [motor_node]: 小臂 waiting for encoder feedback
+1797330117.8424315 [motor_node-1] [INFO] [1797330117.842050926] [motor_node]: 腕部 waiting for encoder feedback
+1797330118.3422856 [motor_node-1] [INFO] [1797330118.342029776] [motor_node]: 大臂 waiting for encoder feedback
+1797330118.3423989 [motor_node-1] [INFO] [1797330118.342065787] [motor_node]: DM4310 waiting for encoder feedback
+1797330118.3424242 [motor_node-1] [INFO] [1797330118.342068919] [motor_node]: 小臂 waiting for encoder feedback
+1797330118.3424447 [motor_node-1] [INFO] [1797330118.342071403] [motor_node]: 腕部 waiting for encoder feedback
+1797330118.8422322 [motor_node-1] [INFO] [1797330118.842061978] [motor_node]: 大臂 waiting for encoder feedback
+1797330118.8423324 [motor_node-1] [INFO] [1797330118.842096167] [motor_node]: DM4310 waiting for encoder feedback
+1797330118.8423629 [motor_node-1] [INFO] [1797330118.842099719] [motor_node]: 小臂 waiting for encoder feedback
+1797330118.8423822 [motor_node-1] [INFO] [1797330118.842102086] [motor_node]: 腕部 waiting for encoder feedback
+1797330119.3423536 [motor_node-1] [INFO] [1797330119.342068706] [motor_node]: 大臂 waiting for encoder feedback
+1797330119.3424721 [motor_node-1] [INFO] [1797330119.342110528] [motor_node]: DM4310 waiting for encoder feedback
+1797330119.3425004 [motor_node-1] [INFO] [1797330119.342114324] [motor_node]: 小臂 waiting for encoder feedback
+1797330119.3425224 [motor_node-1] [INFO] [1797330119.342117092] [motor_node]: 腕部 waiting for encoder feedback
+1797330119.8423667 [motor_node-1] [INFO] [1797330119.842085069] [motor_node]: 大臂 waiting for encoder feedback
+1797330119.8424864 [motor_node-1] [INFO] [1797330119.842118572] [motor_node]: DM4310 waiting for encoder feedback
+1797330119.8425114 [motor_node-1] [INFO] [1797330119.842121794] [motor_node]: 小臂 waiting for encoder feedback
+1797330119.8425310 [motor_node-1] [INFO] [1797330119.842124176] [motor_node]: 腕部 waiting for encoder feedback
+1797330120.3423610 [motor_node-1] [INFO] [1797330120.342130551] [motor_node]: 大臂 waiting for encoder feedback
+1797330120.3424892 [motor_node-1] [INFO] [1797330120.342175790] [motor_node]: DM4310 waiting for encoder feedback
+1797330120.3425364 [motor_node-1] [INFO] [1797330120.342184537] [motor_node]: 小臂 waiting for encoder feedback
+1797330120.3425794 [motor_node-1] [INFO] [1797330120.342191128] [motor_node]: 腕部 waiting for encoder feedback
+1797330120.8423777 [motor_node-1] [INFO] [1797330120.842107799] [motor_node]: 大臂 waiting for encoder feedback
+1797330120.8424718 [motor_node-1] [INFO] [1797330120.842143261] [motor_node]: DM4310 waiting for encoder feedback
+1797330120.8424962 [motor_node-1] [INFO] [1797330120.842146548] [motor_node]: 小臂 waiting for encoder feedback
+1797330120.8425152 [motor_node-1] [INFO] [1797330120.842149128] [motor_node]: 腕部 waiting for encoder feedback
+1797330121.3424122 [motor_node-1] [INFO] [1797330121.342155833] [motor_node]: 大臂 waiting for encoder feedback
+1797330121.3425148 [motor_node-1] [INFO] [1797330121.342201849] [motor_node]: DM4310 waiting for encoder feedback
+1797330121.3425438 [motor_node-1] [INFO] [1797330121.342205201] [motor_node]: 小臂 waiting for encoder feedback
+1797330121.3425655 [motor_node-1] [INFO] [1797330121.342208189] [motor_node]: 腕部 waiting for encoder feedback
+1797330121.8423908 [motor_node-1] [INFO] [1797330121.842130714] [motor_node]: 大臂 waiting for encoder feedback
+1797330121.8424935 [motor_node-1] [INFO] [1797330121.842164491] [motor_node]: DM4310 waiting for encoder feedback
+1797330121.8425212 [motor_node-1] [INFO] [1797330121.842167790] [motor_node]: 小臂 waiting for encoder feedback
+1797330121.8425422 [motor_node-1] [INFO] [1797330121.842170367] [motor_node]: 腕部 waiting for encoder feedback
+1797330122.3423197 [motor_node-1] [INFO] [1797330122.342146126] [motor_node]: 大臂 waiting for encoder feedback
+1797330122.3424189 [motor_node-1] [INFO] [1797330122.342180644] [motor_node]: DM4310 waiting for encoder feedback
+1797330122.3424449 [motor_node-1] [INFO] [1797330122.342184288] [motor_node]: 小臂 waiting for encoder feedback
+1797330122.3424644 [motor_node-1] [INFO] [1797330122.342186917] [motor_node]: 腕部 waiting for encoder feedback
+1797330122.8424449 [motor_node-1] [INFO] [1797330122.842184714] [motor_node]: 大臂 waiting for encoder feedback
+1797330122.8425491 [motor_node-1] [INFO] [1797330122.842217156] [motor_node]: DM4310 waiting for encoder feedback
+1797330122.8425748 [motor_node-1] [INFO] [1797330122.842220418] [motor_node]: 小臂 waiting for encoder feedback
+1797330122.8425934 [motor_node-1] [INFO] [1797330122.842222952] [motor_node]: 腕部 waiting for encoder feedback
+1797330123.3424456 [motor_node-1] [INFO] [1797330123.342193507] [motor_node]: 大臂 waiting for encoder feedback
+1797330123.3425407 [motor_node-1] [INFO] [1797330123.342226413] [motor_node]: DM4310 waiting for encoder feedback
+1797330123.3425727 [motor_node-1] [INFO] [1797330123.342229673] [motor_node]: 小臂 waiting for encoder feedback
+1797330123.3425927 [motor_node-1] [INFO] [1797330123.342232248] [motor_node]: 腕部 waiting for encoder feedback
+1797330123.8423765 [motor_node-1] [INFO] [1797330123.842205099] [motor_node]: 大臂 waiting for encoder feedback
+1797330123.8424690 [motor_node-1] [INFO] [1797330123.842234993] [motor_node]: DM4310 waiting for encoder feedback
+1797330123.8424923 [motor_node-1] [INFO] [1797330123.842238549] [motor_node]: 小臂 waiting for encoder feedback
+1797330123.8425128 [motor_node-1] [INFO] [1797330123.842241160] [motor_node]: 腕部 waiting for encoder feedback
+1797330124.3423564 [motor_node-1] [INFO] [1797330124.342169417] [motor_node]: 大臂 waiting for encoder feedback
+1797330124.3424511 [motor_node-1] [INFO] [1797330124.342207749] [motor_node]: DM4310 waiting for encoder feedback
+1797330124.3424747 [motor_node-1] [INFO] [1797330124.342213623] [motor_node]: 小臂 waiting for encoder feedback
+1797330124.3424954 [motor_node-1] [INFO] [1797330124.342218462] [motor_node]: 腕部 waiting for encoder feedback
+1797330124.8424942 [motor_node-1] [INFO] [1797330124.842209339] [motor_node]: 大臂 waiting for encoder feedback
+1797330124.8426328 [motor_node-1] [INFO] [1797330124.842250292] [motor_node]: DM4310 waiting for encoder feedback
+1797330124.8426728 [motor_node-1] [INFO] [1797330124.842255508] [motor_node]: 小臂 waiting for encoder feedback
+1797330124.8427022 [motor_node-1] [INFO] [1797330124.842259523] [motor_node]: 腕部 waiting for encoder feedback
+1797330125.3425264 [motor_node-1] [INFO] [1797330125.342245308] [motor_node]: 大臂 waiting for encoder feedback
+1797330125.3426709 [motor_node-1] [INFO] [1797330125.342291184] [motor_node]: DM4310 waiting for encoder feedback
+1797330125.3427088 [motor_node-1] [INFO] [1797330125.342296431] [motor_node]: 小臂 waiting for encoder feedback
+1797330125.3427460 [motor_node-1] [INFO] [1797330125.342300863] [motor_node]: 腕部 waiting for encoder feedback
+1797330125.8424218 [motor_node-1] [INFO] [1797330125.842222655] [motor_node]: 大臂 waiting for encoder feedback
+1797330125.8425333 [motor_node-1] [INFO] [1797330125.842255102] [motor_node]: DM4310 waiting for encoder feedback
+1797330125.8425679 [motor_node-1] [INFO] [1797330125.842259967] [motor_node]: 小臂 waiting for encoder feedback
+1797330125.8425953 [motor_node-1] [INFO] [1797330125.842263639] [motor_node]: 腕部 waiting for encoder feedback
+1797330126.3425541 [motor_node-1] [INFO] [1797330126.342225188] [motor_node]: 大臂 waiting for encoder feedback
+1797330126.3427343 [motor_node-1] [INFO] [1797330126.342284101] [motor_node]: DM4310 waiting for encoder feedback
+1797330126.3427906 [motor_node-1] [INFO] [1797330126.342293252] [motor_node]: 小臂 waiting for encoder feedback
+1797330126.3428342 [motor_node-1] [INFO] [1797330126.342299333] [motor_node]: 腕部 waiting for encoder feedback
+1797330126.8425031 [motor_node-1] [INFO] [1797330126.842247249] [motor_node]: 大臂 waiting for encoder feedback
+1797330126.8426018 [motor_node-1] [INFO] [1797330126.842276187] [motor_node]: DM4310 waiting for encoder feedback
+1797330126.8426323 [motor_node-1] [INFO] [1797330126.842279355] [motor_node]: 小臂 waiting for encoder feedback
+1797330126.8426535 [motor_node-1] [INFO] [1797330126.842281873] [motor_node]: 腕部 waiting for encoder feedback
+1797330127.3425727 [motor_node-1] [INFO] [1797330127.342289018] [motor_node]: 大臂 waiting for encoder feedback
+1797330127.3426895 [motor_node-1] [INFO] [1797330127.342331955] [motor_node]: DM4310 waiting for encoder feedback
+1797330127.3427129 [motor_node-1] [INFO] [1797330127.342335358] [motor_node]: 小臂 waiting for encoder feedback
+1797330127.3427317 [motor_node-1] [INFO] [1797330127.342338077] [motor_node]: 腕部 waiting for encoder feedback
+1797330127.8425429 [motor_node-1] [INFO] [1797330127.842246628] [motor_node]: 大臂 waiting for encoder feedback
+1797330127.8426826 [motor_node-1] [INFO] [1797330127.842280187] [motor_node]: DM4310 waiting for encoder feedback
+1797330127.8427162 [motor_node-1] [INFO] [1797330127.842284306] [motor_node]: 小臂 waiting for encoder feedback
+1797330127.8427365 [motor_node-1] [INFO] [1797330127.842287704] [motor_node]: 腕部 waiting for encoder feedback
+1797330128.3425658 [motor_node-1] [INFO] [1797330128.342278305] [motor_node]: 大臂 waiting for encoder feedback
+1797330128.3426857 [motor_node-1] [INFO] [1797330128.342317993] [motor_node]: DM4310 waiting for encoder feedback
+1797330128.3427114 [motor_node-1] [INFO] [1797330128.342321976] [motor_node]: 小臂 waiting for encoder feedback
+1797330128.3427320 [motor_node-1] [INFO] [1797330128.342324688] [motor_node]: 腕部 waiting for encoder feedback
+1797330128.8425860 [motor_node-1] [INFO] [1797330128.842322186] [motor_node]: 大臂 waiting for encoder feedback
+1797330128.8427041 [motor_node-1] [INFO] [1797330128.842355591] [motor_node]: DM4310 waiting for encoder feedback
+1797330128.8427274 [motor_node-1] [INFO] [1797330128.842370545] [motor_node]: 小臂 waiting for encoder feedback
+1797330128.8427453 [motor_node-1] [INFO] [1797330128.842373199] [motor_node]: 腕部 waiting for encoder feedback
+1797330129.3425126 [motor_node-1] [INFO] [1797330129.342318199] [motor_node]: 大臂 waiting for encoder feedback
+1797330129.3426311 [motor_node-1] [INFO] [1797330129.342357725] [motor_node]: DM4310 waiting for encoder feedback
+1797330129.3426640 [motor_node-1] [INFO] [1797330129.342361289] [motor_node]: 小臂 waiting for encoder feedback
+1797330129.3426950 [motor_node-1] [INFO] [1797330129.342363891] [motor_node]: 腕部 waiting for encoder feedback
+1797330129.8424745 [motor_node-1] [INFO] [1797330129.842311116] [motor_node]: 大臂 waiting for encoder feedback
+1797330129.8425932 [motor_node-1] [INFO] [1797330129.842342683] [motor_node]: DM4310 waiting for encoder feedback
+1797330129.8426514 [motor_node-1] [INFO] [1797330129.842346206] [motor_node]: 小臂 waiting for encoder feedback
+1797330129.8426890 [motor_node-1] [INFO] [1797330129.842348866] [motor_node]: 腕部 waiting for encoder feedback
+1797330130.3426600 [motor_node-1] [INFO] [1797330130.342389831] [motor_node]: 大臂 waiting for encoder feedback
+1797330130.3427520 [motor_node-1] [INFO] [1797330130.342421080] [motor_node]: DM4310 waiting for encoder feedback
+1797330130.3427768 [motor_node-1] [INFO] [1797330130.342424790] [motor_node]: 小臂 waiting for encoder feedback
+1797330130.3427968 [motor_node-1] [INFO] [1797330130.342427528] [motor_node]: 腕部 waiting for encoder feedback
+1797330130.8426468 [motor_node-1] [INFO] [1797330130.842382907] [motor_node]: 大臂 waiting for encoder feedback
+1797330130.8428240 [motor_node-1] [INFO] [1797330130.842437946] [motor_node]: DM4310 waiting for encoder feedback
+1797330130.8428757 [motor_node-1] [INFO] [1797330130.842446541] [motor_node]: 小臂 waiting for encoder feedback
+1797330130.8428979 [motor_node-1] [INFO] [1797330130.842454086] [motor_node]: 腕部 waiting for encoder feedback
+1797330131.3425865 [motor_node-1] [INFO] [1797330131.342335095] [motor_node]: 大臂 waiting for encoder feedback
+1797330131.3426883 [motor_node-1] [INFO] [1797330131.342371351] [motor_node]: DM4310 waiting for encoder feedback
+1797330131.3427136 [motor_node-1] [INFO] [1797330131.342374843] [motor_node]: 小臂 waiting for encoder feedback
+1797330131.3427315 [motor_node-1] [INFO] [1797330131.342377391] [motor_node]: 腕部 waiting for encoder feedback
+1797330131.8426156 [motor_node-1] [INFO] [1797330131.842360219] [motor_node]: 大臂 waiting for encoder feedback
+1797330131.8427134 [motor_node-1] [INFO] [1797330131.842389240] [motor_node]: DM4310 waiting for encoder feedback
+1797330131.8427463 [motor_node-1] [INFO] [1797330131.842392786] [motor_node]: 小臂 waiting for encoder feedback
+1797330131.8427646 [motor_node-1] [INFO] [1797330131.842395502] [motor_node]: 腕部 waiting for encoder feedback
+1797330132.3426733 [motor_node-1] [INFO] [1797330132.342354859] [motor_node]: 大臂 waiting for encoder feedback
+1797330132.3428211 [motor_node-1] [INFO] [1797330132.342391163] [motor_node]: DM4310 waiting for encoder feedback
+1797330132.3428643 [motor_node-1] [INFO] [1797330132.342395976] [motor_node]: 小臂 waiting for encoder feedback
+1797330132.3428867 [motor_node-1] [INFO] [1797330132.342398935] [motor_node]: 腕部 waiting for encoder feedback
+1797330132.8426476 [motor_node-1] [INFO] [1797330132.842379051] [motor_node]: 大臂 waiting for encoder feedback
+1797330132.8427675 [motor_node-1] [INFO] [1797330132.842410093] [motor_node]: DM4310 waiting for encoder feedback
+1797330132.8427911 [motor_node-1] [INFO] [1797330132.842413386] [motor_node]: 小臂 waiting for encoder feedback
+1797330132.8428097 [motor_node-1] [INFO] [1797330132.842415980] [motor_node]: 腕部 waiting for encoder feedback
+1797330133.3426812 [motor_node-1] [INFO] [1797330133.342373161] [motor_node]: 大臂 waiting for encoder feedback
+1797330133.3428082 [motor_node-1] [INFO] [1797330133.342408831] [motor_node]: DM4310 waiting for encoder feedback
+1797330133.3428378 [motor_node-1] [INFO] [1797330133.342412159] [motor_node]: 小臂 waiting for encoder feedback
+1797330133.3428566 [motor_node-1] [INFO] [1797330133.342414788] [motor_node]: 腕部 waiting for encoder feedback
+1797330133.8426907 [motor_node-1] [INFO] [1797330133.842405390] [motor_node]: 大臂 waiting for encoder feedback
+1797330133.8427961 [motor_node-1] [INFO] [1797330133.842439383] [motor_node]: DM4310 waiting for encoder feedback
+1797330133.8428214 [motor_node-1] [INFO] [1797330133.842443692] [motor_node]: 小臂 waiting for encoder feedback
+1797330133.8428400 [motor_node-1] [INFO] [1797330133.842447084] [motor_node]: 腕部 waiting for encoder feedback
+1797330134.3426886 [motor_node-1] [INFO] [1797330134.342441006] [motor_node]: 大臂 waiting for encoder feedback
+1797330134.3427794 [motor_node-1] [INFO] [1797330134.342474721] [motor_node]: DM4310 waiting for encoder feedback
+1797330134.3428037 [motor_node-1] [INFO] [1797330134.342477948] [motor_node]: 小臂 waiting for encoder feedback
+1797330134.3428266 [motor_node-1] [INFO] [1797330134.342480707] [motor_node]: 腕部 waiting for encoder feedback
+1797330134.8428495 [motor_node-1] [INFO] [1797330134.842413759] [motor_node]: 大臂 waiting for encoder feedback
+1797330134.8429580 [motor_node-1] [INFO] [1797330134.842444869] [motor_node]: DM4310 waiting for encoder feedback
+1797330134.8429875 [motor_node-1] [INFO] [1797330134.842448291] [motor_node]: 小臂 waiting for encoder feedback
+1797330134.8430080 [motor_node-1] [INFO] [1797330134.842450949] [motor_node]: 腕部 waiting for encoder feedback
+1797330135.3427486 [motor_node-1] [INFO] [1797330135.342434070] [motor_node]: 大臂 waiting for encoder feedback
+1797330135.3428938 [motor_node-1] [INFO] [1797330135.342482674] [motor_node]: DM4310 waiting for encoder feedback
+1797330135.3429341 [motor_node-1] [INFO] [1797330135.342487981] [motor_node]: 小臂 waiting for encoder feedback
+1797330135.3429639 [motor_node-1] [INFO] [1797330135.342492279] [motor_node]: 腕部 waiting for encoder feedback
+1797330135.8428230 [motor_node-1] [INFO] [1797330135.842449080] [motor_node]: 大臂 waiting for encoder feedback
+1797330135.8430073 [motor_node-1] [INFO] [1797330135.842507496] [motor_node]: DM4310 waiting for encoder feedback
+1797330135.8430734 [motor_node-1] [INFO] [1797330135.842516215] [motor_node]: 小臂 waiting for encoder feedback
+1797330135.8431232 [motor_node-1] [INFO] [1797330135.842522962] [motor_node]: 腕部 waiting for encoder feedback
+1797330136.3428061 [motor_node-1] [INFO] [1797330136.342464680] [motor_node]: 大臂 waiting for encoder feedback
+1797330136.3429692 [motor_node-1] [INFO] [1797330136.342520587] [motor_node]: DM4310 waiting for encoder feedback
+1797330136.3430226 [motor_node-1] [INFO] [1797330136.342527598] [motor_node]: 小臂 waiting for encoder feedback
+1797330136.3430629 [motor_node-1] [INFO] [1797330136.342533005] [motor_node]: 腕部 waiting for encoder feedback
+1797330136.8426850 [motor_node-1] [INFO] [1797330136.842472537] [motor_node]: 大臂 waiting for encoder feedback
+1797330136.8427994 [motor_node-1] [INFO] [1797330136.842509228] [motor_node]: DM4310 waiting for encoder feedback
+1797330136.8428445 [motor_node-1] [INFO] [1797330136.842514425] [motor_node]: 小臂 waiting for encoder feedback
+1797330136.8428755 [motor_node-1] [INFO] [1797330136.842518347] [motor_node]: 腕部 waiting for encoder feedback
+1797330137.3426743 [motor_node-1] [INFO] [1797330137.342482926] [motor_node]: 大臂 waiting for encoder feedback
+1797330137.3427782 [motor_node-1] [INFO] [1797330137.342517347] [motor_node]: DM4310 waiting for encoder feedback
+1797330137.3428044 [motor_node-1] [INFO] [1797330137.342520629] [motor_node]: 小臂 waiting for encoder feedback
+1797330137.3428235 [motor_node-1] [INFO] [1797330137.342523119] [motor_node]: 腕部 waiting for encoder feedback
+1797330137.8428004 [motor_node-1] [INFO] [1797330137.842519425] [motor_node]: 大臂 waiting for encoder feedback
+1797330137.8429022 [motor_node-1] [INFO] [1797330137.842550085] [motor_node]: DM4310 waiting for encoder feedback
+1797330137.8429282 [motor_node-1] [INFO] [1797330137.842553390] [motor_node]: 小臂 waiting for encoder feedback
+1797330137.8429470 [motor_node-1] [INFO] [1797330137.842555947] [motor_node]: 腕部 waiting for encoder feedback
+1797330138.3426871 [motor_node-1] [INFO] [1797330138.342503523] [motor_node]: 大臂 waiting for encoder feedback
+1797330138.3427868 [motor_node-1] [INFO] [1797330138.342537938] [motor_node]: DM4310 waiting for encoder feedback
+1797330138.3428152 [motor_node-1] [INFO] [1797330138.342541700] [motor_node]: 小臂 waiting for encoder feedback
+1797330138.3428380 [motor_node-1] [INFO] [1797330138.342544384] [motor_node]: 腕部 waiting for encoder feedback
+1797330138.8427601 [motor_node-1] [INFO] [1797330138.842498534] [motor_node]: 大臂 waiting for encoder feedback
+1797330138.8428631 [motor_node-1] [INFO] [1797330138.842529765] [motor_node]: DM4310 waiting for encoder feedback
+1797330138.8428898 [motor_node-1] [INFO] [1797330138.842533258] [motor_node]: 小臂 waiting for encoder feedback
+1797330138.8429103 [motor_node-1] [INFO] [1797330138.842535951] [motor_node]: 腕部 waiting for encoder feedback
+1797330139.3428302 [motor_node-1] [INFO] [1797330139.342559135] [motor_node]: 大臂 waiting for encoder feedback
+1797330139.3429396 [motor_node-1] [INFO] [1797330139.342594907] [motor_node]: DM4310 waiting for encoder feedback
+1797330139.3429644 [motor_node-1] [INFO] [1797330139.342598345] [motor_node]: 小臂 waiting for encoder feedback
+1797330139.3429885 [motor_node-1] [INFO] [1797330139.342600958] [motor_node]: 腕部 waiting for encoder feedback
+1797330139.8427143 [motor_node-1] [INFO] [1797330139.842542642] [motor_node]: 大臂 waiting for encoder feedback
+1797330139.8428206 [motor_node-1] [INFO] [1797330139.842576172] [motor_node]: DM4310 waiting for encoder feedback
+1797330139.8428473 [motor_node-1] [INFO] [1797330139.842579556] [motor_node]: 小臂 waiting for encoder feedback
+1797330139.8428664 [motor_node-1] [INFO] [1797330139.842582057] [motor_node]: 腕部 waiting for encoder feedback
+1797330140.3428206 [motor_node-1] [INFO] [1797330140.342575597] [motor_node]: 大臂 waiting for encoder feedback
+1797330140.3429139 [motor_node-1] [INFO] [1797330140.342608333] [motor_node]: DM4310 waiting for encoder feedback
+1797330140.3429391 [motor_node-1] [INFO] [1797330140.342611612] [motor_node]: 小臂 waiting for encoder feedback
+1797330140.3429580 [motor_node-1] [INFO] [1797330140.342614111] [motor_node]: 腕部 waiting for encoder feedback
+1797330140.8428538 [motor_node-1] [INFO] [1797330140.842558277] [motor_node]: 大臂 waiting for encoder feedback
+1797330140.8429649 [motor_node-1] [INFO] [1797330140.842588033] [motor_node]: DM4310 waiting for encoder feedback
+1797330140.8429925 [motor_node-1] [INFO] [1797330140.842591451] [motor_node]: 小臂 waiting for encoder feedback
+1797330140.8430116 [motor_node-1] [INFO] [1797330140.842594015] [motor_node]: 腕部 waiting for encoder feedback
+1797330141.3428771 [motor_node-1] [INFO] [1797330141.342552151] [motor_node]: 大臂 waiting for encoder feedback
+1797330141.3429840 [motor_node-1] [INFO] [1797330141.342589998] [motor_node]: DM4310 waiting for encoder feedback
+1797330141.3430080 [motor_node-1] [INFO] [1797330141.342594291] [motor_node]: 小臂 waiting for encoder feedback
+1797330141.3430266 [motor_node-1] [INFO] [1797330141.342596894] [motor_node]: 腕部 waiting for encoder feedback
+1797330141.8428445 [motor_node-1] [INFO] [1797330141.842579081] [motor_node]: 大臂 waiting for encoder feedback
+1797330141.8429360 [motor_node-1] [INFO] [1797330141.842609346] [motor_node]: DM4310 waiting for encoder feedback
+1797330141.8429601 [motor_node-1] [INFO] [1797330141.842612804] [motor_node]: 小臂 waiting for encoder feedback
+1797330141.8429787 [motor_node-1] [INFO] [1797330141.842615811] [motor_node]: 腕部 waiting for encoder feedback
+1797330142.3428257 [motor_node-1] [INFO] [1797330142.342592015] [motor_node]: 大臂 waiting for encoder feedback
+1797330142.3429215 [motor_node-1] [INFO] [1797330142.342627874] [motor_node]: DM4310 waiting for encoder feedback
+1797330142.3429573 [motor_node-1] [INFO] [1797330142.342632544] [motor_node]: 小臂 waiting for encoder feedback
+1797330142.3429766 [motor_node-1] [INFO] [1797330142.342635478] [motor_node]: 腕部 waiting for encoder feedback
+1797330142.8428829 [motor_node-1] [INFO] [1797330142.842609108] [motor_node]: 大臂 waiting for encoder feedback
+1797330142.8429859 [motor_node-1] [INFO] [1797330142.842642117] [motor_node]: DM4310 waiting for encoder feedback
+1797330142.8430111 [motor_node-1] [INFO] [1797330142.842645708] [motor_node]: 小臂 waiting for encoder feedback
+1797330142.8430295 [motor_node-1] [INFO] [1797330142.842648343] [motor_node]: 腕部 waiting for encoder feedback
+1797330143.3428640 [motor_node-1] [INFO] [1797330143.342591013] [motor_node]: 大臂 waiting for encoder feedback
+1797330143.3429623 [motor_node-1] [INFO] [1797330143.342622457] [motor_node]: DM4310 waiting for encoder feedback
+1797330143.3429873 [motor_node-1] [INFO] [1797330143.342629202] [motor_node]: 小臂 waiting for encoder feedback
+1797330143.3430066 [motor_node-1] [INFO] [1797330143.342631926] [motor_node]: 腕部 waiting for encoder feedback
+1797330143.8428860 [motor_node-1] [INFO] [1797330143.842640161] [motor_node]: 大臂 waiting for encoder feedback
+1797330143.8429856 [motor_node-1] [INFO] [1797330143.842682223] [motor_node]: DM4310 waiting for encoder feedback
+1797330143.8430095 [motor_node-1] [INFO] [1797330143.842685575] [motor_node]: 小臂 waiting for encoder feedback
+1797330143.8430412 [motor_node-1] [INFO] [1797330143.842688316] [motor_node]: 腕部 waiting for encoder feedback
+1797330144.3429294 [motor_node-1] [INFO] [1797330144.342638251] [motor_node]: 大臂 waiting for encoder feedback
+1797330144.3430178 [motor_node-1] [INFO] [1797330144.342666395] [motor_node]: DM4310 waiting for encoder feedback
+1797330144.3430421 [motor_node-1] [INFO] [1797330144.342669732] [motor_node]: 小臂 waiting for encoder feedback
+1797330144.3430636 [motor_node-1] [INFO] [1797330144.342672483] [motor_node]: 腕部 waiting for encoder feedback
+1797330144.8429148 [motor_node-1] [INFO] [1797330144.842640282] [motor_node]: 大臂 waiting for encoder feedback
+1797330144.8430250 [motor_node-1] [INFO] [1797330144.842682249] [motor_node]: DM4310 waiting for encoder feedback
+1797330144.8430510 [motor_node-1] [INFO] [1797330144.842685343] [motor_node]: 小臂 waiting for encoder feedback
+1797330144.8430707 [motor_node-1] [INFO] [1797330144.842687783] [motor_node]: 腕部 waiting for encoder feedback
+1797330145.3428950 [motor_node-1] [INFO] [1797330145.342640134] [motor_node]: 大臂 waiting for encoder feedback
+1797330145.3429899 [motor_node-1] [INFO] [1797330145.342669988] [motor_node]: DM4310 waiting for encoder feedback
+1797330145.3430130 [motor_node-1] [INFO] [1797330145.342673284] [motor_node]: 小臂 waiting for encoder feedback
+1797330145.3430331 [motor_node-1] [INFO] [1797330145.342675795] [motor_node]: 腕部 waiting for encoder feedback
+1797330145.8429160 [motor_node-1] [INFO] [1797330145.842647347] [motor_node]: 大臂 waiting for encoder feedback
+1797330145.8430169 [motor_node-1] [INFO] [1797330145.842674646] [motor_node]: DM4310 waiting for encoder feedback
+1797330145.8430426 [motor_node-1] [INFO] [1797330145.842677864] [motor_node]: 小臂 waiting for encoder feedback
+1797330145.8430617 [motor_node-1] [INFO] [1797330145.842680570] [motor_node]: 腕部 waiting for encoder feedback
+1797330146.3430262 [motor_node-1] [INFO] [1797330146.342714712] [motor_node]: 大臂 waiting for encoder feedback
+1797330146.3431530 [motor_node-1] [INFO] [1797330146.342751265] [motor_node]: DM4310 waiting for encoder feedback
+1797330146.3432000 [motor_node-1] [INFO] [1797330146.342756060] [motor_node]: 小臂 waiting for encoder feedback
+1797330146.3432286 [motor_node-1] [INFO] [1797330146.342759660] [motor_node]: 腕部 waiting for encoder feedback
+1797330146.8429520 [motor_node-1] [INFO] [1797330146.842697242] [motor_node]: 大臂 waiting for encoder feedback
+1797330146.8430467 [motor_node-1] [INFO] [1797330146.842725151] [motor_node]: DM4310 waiting for encoder feedback
+1797330146.8430734 [motor_node-1] [INFO] [1797330146.842728845] [motor_node]: 小臂 waiting for encoder feedback
+1797330146.8430951 [motor_node-1] [INFO] [1797330146.842731685] [motor_node]: 腕部 waiting for encoder feedback
+1797330147.3429506 [motor_node-1] [INFO] [1797330147.342709437] [motor_node]: 大臂 waiting for encoder feedback
+1797330147.3430941 [motor_node-1] [INFO] [1797330147.342758032] [motor_node]: DM4310 waiting for encoder feedback
+1797330147.3431365 [motor_node-1] [INFO] [1797330147.342764083] [motor_node]: 小臂 waiting for encoder feedback
+1797330147.3431716 [motor_node-1] [INFO] [1797330147.342768634] [motor_node]: 腕部 waiting for encoder feedback
+1797330147.8430629 [motor_node-1] [INFO] [1797330147.842723653] [motor_node]: 大臂 waiting for encoder feedback
+1797330147.8432164 [motor_node-1] [INFO] [1797330147.842767706] [motor_node]: DM4310 waiting for encoder feedback
+1797330147.8432641 [motor_node-1] [INFO] [1797330147.842773673] [motor_node]: 小臂 waiting for encoder feedback
+1797330147.8433006 [motor_node-1] [INFO] [1797330147.842778065] [motor_node]: 腕部 waiting for encoder feedback
+1797330148.3429611 [motor_node-1] [INFO] [1797330148.342741410] [motor_node]: 大臂 waiting for encoder feedback
+1797330148.3430772 [motor_node-1] [INFO] [1797330148.342779758] [motor_node]: DM4310 waiting for encoder feedback
+1797330148.3431029 [motor_node-1] [INFO] [1797330148.342783445] [motor_node]: 小臂 waiting for encoder feedback
+1797330148.3431227 [motor_node-1] [INFO] [1797330148.342786092] [motor_node]: 腕部 waiting for encoder feedback
+1797330148.8430517 [motor_node-1] [INFO] [1797330148.842771969] [motor_node]: 大臂 waiting for encoder feedback
+1797330148.8431551 [motor_node-1] [INFO] [1797330148.842809880] [motor_node]: DM4310 waiting for encoder feedback
+1797330148.8527730 [motor_node-1] [INFO] [1797330148.842813258] [motor_node]: 小臂 waiting for encoder feedback
+1797330148.8528666 [motor_node-1] [INFO] [1797330148.842815925] [motor_node]: 腕部 waiting for encoder feedback
+1797330149.3430128 [motor_node-1] [INFO] [1797330149.342748664] [motor_node]: 大臂 waiting for encoder feedback
+1797330149.3431578 [motor_node-1] [INFO] [1797330149.342808831] [motor_node]: DM4310 waiting for encoder feedback
+1797330149.3432076 [motor_node-1] [INFO] [1797330149.342817767] [motor_node]: 小臂 waiting for encoder feedback
+1797330149.3432510 [motor_node-1] [INFO] [1797330149.342826865] [motor_node]: 腕部 waiting for encoder feedback
+1797330149.8430591 [motor_node-1] [INFO] [1797330149.842754283] [motor_node]: 大臂 waiting for encoder feedback
+1797330149.8431730 [motor_node-1] [INFO] [1797330149.842807900] [motor_node]: DM4310 waiting for encoder feedback
+1797330149.8432009 [motor_node-1] [INFO] [1797330149.842827336] [motor_node]: 小臂 waiting for encoder feedback
+1797330149.8432200 [motor_node-1] [INFO] [1797330149.842833021] [motor_node]: 腕部 waiting for encoder feedback
+1797330150.3430648 [motor_node-1] [INFO] [1797330150.342847859] [motor_node]: 大臂 waiting for encoder feedback
+1797330150.3431766 [motor_node-1] [INFO] [1797330150.342885544] [motor_node]: DM4310 waiting for encoder feedback
+1797330150.3432031 [motor_node-1] [INFO] [1797330150.342889231] [motor_node]: 小臂 waiting for encoder feedback
+1797330150.3432219 [motor_node-1] [INFO] [1797330150.342892157] [motor_node]: 腕部 waiting for encoder feedback
+1797330150.8430226 [motor_node-1] [INFO] [1797330150.842809598] [motor_node]: 大臂 waiting for encoder feedback
+1797330150.8431289 [motor_node-1] [INFO] [1797330150.842835764] [motor_node]: DM4310 waiting for encoder feedback
+1797330150.8431554 [motor_node-1] [INFO] [1797330150.842838990] [motor_node]: 小臂 waiting for encoder feedback
+1797330150.8431752 [motor_node-1] [INFO] [1797330150.842841621] [motor_node]: 腕部 waiting for encoder feedback
+1797330151.3429983 [motor_node-1] [INFO] [1797330151.342821744] [motor_node]: 大臂 waiting for encoder feedback
+1797330151.3430974 [motor_node-1] [INFO] [1797330151.342852917] [motor_node]: DM4310 waiting for encoder feedback
+1797330151.3431203 [motor_node-1] [INFO] [1797330151.342856548] [motor_node]: 小臂 waiting for encoder feedback
+1797330151.3431463 [motor_node-1] [INFO] [1797330151.342859554] [motor_node]: 腕部 waiting for encoder feedback
+1797330151.8429456 [motor_node-1] [INFO] [1797330151.842805412] [motor_node]: 大臂 waiting for encoder feedback
+1797330151.8430350 [motor_node-1] [INFO] [1797330151.842833389] [motor_node]: DM4310 waiting for encoder feedback
+1797330151.8430600 [motor_node-1] [INFO] [1797330151.842836772] [motor_node]: 小臂 waiting for encoder feedback
+1797330151.8430791 [motor_node-1] [INFO] [1797330151.842839458] [motor_node]: 腕部 waiting for encoder feedback
+1797330152.3430874 [motor_node-1] [INFO] [1797330152.342814823] [motor_node]: 大臂 waiting for encoder feedback
+1797330152.3432088 [motor_node-1] [INFO] [1797330152.342854244] [motor_node]: DM4310 waiting for encoder feedback
+1797330152.3432386 [motor_node-1] [INFO] [1797330152.342860005] [motor_node]: 小臂 waiting for encoder feedback
+1797330152.3432586 [motor_node-1] [INFO] [1797330152.342864554] [motor_node]: 腕部 waiting for encoder feedback
+1797330152.8430512 [motor_node-1] [INFO] [1797330152.842857664] [motor_node]: 大臂 waiting for encoder feedback
+1797330152.8431780 [motor_node-1] [INFO] [1797330152.842885118] [motor_node]: DM4310 waiting for encoder feedback
+1797330152.8432033 [motor_node-1] [INFO] [1797330152.842888431] [motor_node]: 小臂 waiting for encoder feedback
+1797330152.8432233 [motor_node-1] [INFO] [1797330152.842891142] [motor_node]: 腕部 waiting for encoder feedback
+1797330153.3430820 [motor_node-1] [INFO] [1797330153.342838913] [motor_node]: 大臂 waiting for encoder feedback
+1797330153.3431802 [motor_node-1] [INFO] [1797330153.342872395] [motor_node]: DM4310 waiting for encoder feedback
+1797330153.3432064 [motor_node-1] [INFO] [1797330153.342876182] [motor_node]: 小臂 waiting for encoder feedback
+1797330153.3432260 [motor_node-1] [INFO] [1797330153.342879210] [motor_node]: 腕部 waiting for encoder feedback
+1797330153.8429856 [motor_node-1] [INFO] [1797330153.842848003] [motor_node]: 大臂 waiting for encoder feedback
+1797330153.8430800 [motor_node-1] [INFO] [1797330153.842880320] [motor_node]: DM4310 waiting for encoder feedback
+1797330153.8431046 [motor_node-1] [INFO] [1797330153.842883945] [motor_node]: 小臂 waiting for encoder feedback
+1797330153.8431253 [motor_node-1] [INFO] [1797330153.842886719] [motor_node]: 腕部 waiting for encoder feedback
+1797330154.3430650 [motor_node-1] [INFO] [1797330154.342838367] [motor_node]: 大臂 waiting for encoder feedback
+1797330154.3431602 [motor_node-1] [INFO] [1797330154.342865316] [motor_node]: DM4310 waiting for encoder feedback
+1797330154.3431845 [motor_node-1] [INFO] [1797330154.342868661] [motor_node]: 小臂 waiting for encoder feedback
+1797330154.3432050 [motor_node-1] [INFO] [1797330154.342871411] [motor_node]: 腕部 waiting for encoder feedback
+1797330154.8431439 [motor_node-1] [INFO] [1797330154.842914743] [motor_node]: 大臂 waiting for encoder feedback
+1797330154.8432820 [motor_node-1] [INFO] [1797330154.842954560] [motor_node]: DM4310 waiting for encoder feedback
+1797330154.8433313 [motor_node-1] [INFO] [1797330154.842962650] [motor_node]: 小臂 waiting for encoder feedback
+1797330154.8433733 [motor_node-1] [INFO] [1797330154.842969093] [motor_node]: 腕部 waiting for encoder feedback
+1797330155.3431282 [motor_node-1] [INFO] [1797330155.342894878] [motor_node]: 大臂 waiting for encoder feedback
+1797330155.3432605 [motor_node-1] [INFO] [1797330155.342939458] [motor_node]: DM4310 waiting for encoder feedback
+1797330155.3433087 [motor_node-1] [INFO] [1797330155.342948229] [motor_node]: 小臂 waiting for encoder feedback
+1797330155.3433518 [motor_node-1] [INFO] [1797330155.342955196] [motor_node]: 腕部 waiting for encoder feedback
+1797330155.8431489 [motor_node-1] [INFO] [1797330155.842915247] [motor_node]: 大臂 waiting for encoder feedback
+1797330155.8432746 [motor_node-1] [INFO] [1797330155.842957100] [motor_node]: DM4310 waiting for encoder feedback
+1797330155.8433306 [motor_node-1] [INFO] [1797330155.842965389] [motor_node]: 小臂 waiting for encoder feedback
+1797330155.8433726 [motor_node-1] [INFO] [1797330155.842972066] [motor_node]: 腕部 waiting for encoder feedback
+1797330156.3432767 [motor_node-1] [INFO] [1797330156.342930192] [motor_node]: 大臂 waiting for encoder feedback
+1797330156.3434491 [motor_node-1] [INFO] [1797330156.342991637] [motor_node]: DM4310 waiting for encoder feedback
+1797330156.3435230 [motor_node-1] [INFO] [1797330156.343005569] [motor_node]: 小臂 waiting for encoder feedback
+1797330156.3435905 [motor_node-1] [INFO] [1797330156.343016824] [motor_node]: 腕部 waiting for encoder feedback
+1797330156.8432198 [motor_node-1] [INFO] [1797330156.842932947] [motor_node]: 大臂 waiting for encoder feedback
+1797330156.8433700 [motor_node-1] [INFO] [1797330156.842986741] [motor_node]: DM4310 waiting for encoder feedback
+1797330156.8434300 [motor_node-1] [INFO] [1797330156.842998929] [motor_node]: 小臂 waiting for encoder feedback
+1797330156.8434837 [motor_node-1] [INFO] [1797330156.843009123] [motor_node]: 腕部 waiting for encoder feedback
+1797330157.3432384 [motor_node-1] [INFO] [1797330157.342926091] [motor_node]: 大臂 waiting for encoder feedback
+1797330157.3433638 [motor_node-1] [INFO] [1797330157.342977584] [motor_node]: DM4310 waiting for encoder feedback
+1797330157.3433897 [motor_node-1] [INFO] [1797330157.342982078] [motor_node]: 小臂 waiting for encoder feedback
+1797330157.3434157 [motor_node-1] [INFO] [1797330157.342984717] [motor_node]: 腕部 waiting for encoder feedback
+1797330157.8431759 [motor_node-1] [INFO] [1797330157.842925494] [motor_node]: 大臂 waiting for encoder feedback
+1797330157.8432722 [motor_node-1] [INFO] [1797330157.842953392] [motor_node]: DM4310 waiting for encoder feedback
+1797330157.8432965 [motor_node-1] [INFO] [1797330157.842956581] [motor_node]: 小臂 waiting for encoder feedback
+1797330157.8433213 [motor_node-1] [INFO] [1797330157.842959019] [motor_node]: 腕部 waiting for encoder feedback
+1797330158.3431625 [motor_node-1] [INFO] [1797330158.342953290] [motor_node]: 大臂 waiting for encoder feedback
+1797330158.3432684 [motor_node-1] [INFO] [1797330158.342990784] [motor_node]: DM4310 waiting for encoder feedback
+1797330158.3432932 [motor_node-1] [INFO] [1797330158.342994825] [motor_node]: 小臂 waiting for encoder feedback
+1797330158.3433127 [motor_node-1] [INFO] [1797330158.342997711] [motor_node]: 腕部 waiting for encoder feedback
+1797330158.8432441 [motor_node-1] [INFO] [1797330158.842980703] [motor_node]: 大臂 waiting for encoder feedback
+1797330158.8433867 [motor_node-1] [INFO] [1797330158.843023605] [motor_node]: DM4310 waiting for encoder feedback
+1797330158.8434348 [motor_node-1] [INFO] [1797330158.843035543] [motor_node]: 小臂 waiting for encoder feedback
+1797330158.8434768 [motor_node-1] [INFO] [1797330158.843042549] [motor_node]: 腕部 waiting for encoder feedback
+1797330159.3432469 [motor_node-1] [INFO] [1797330159.342957317] [motor_node]: 大臂 waiting for encoder feedback
+1797330159.3433716 [motor_node-1] [INFO] [1797330159.342994860] [motor_node]: DM4310 waiting for encoder feedback
+1797330159.3433971 [motor_node-1] [INFO] [1797330159.342998518] [motor_node]: 小臂 waiting for encoder feedback
+1797330159.3434169 [motor_node-1] [INFO] [1797330159.343001217] [motor_node]: 腕部 waiting for encoder feedback
+1797330159.8432562 [motor_node-1] [INFO] [1797330159.842984714] [motor_node]: 大臂 waiting for encoder feedback
+1797330159.8433557 [motor_node-1] [INFO] [1797330159.843012928] [motor_node]: DM4310 waiting for encoder feedback
+1797330159.8433802 [motor_node-1] [INFO] [1797330159.843016164] [motor_node]: 小臂 waiting for encoder feedback
+1797330159.8434000 [motor_node-1] [INFO] [1797330159.843018750] [motor_node]: 腕部 waiting for encoder feedback
+1797330160.3432593 [motor_node-1] [INFO] [1797330160.342971236] [motor_node]: 大臂 waiting for encoder feedback
+1797330160.3433726 [motor_node-1] [INFO] [1797330160.343012839] [motor_node]: DM4310 waiting for encoder feedback
+1797330160.3433998 [motor_node-1] [INFO] [1797330160.343016404] [motor_node]: 小臂 waiting for encoder feedback
+1797330160.3434212 [motor_node-1] [INFO] [1797330160.343019145] [motor_node]: 腕部 waiting for encoder feedback
+1797330160.8432562 [motor_node-1] [INFO] [1797330160.843035986] [motor_node]: 大臂 waiting for encoder feedback
+1797330160.8433900 [motor_node-1] [INFO] [1797330160.843072860] [motor_node]: DM4310 waiting for encoder feedback
+1797330160.8434393 [motor_node-1] [INFO] [1797330160.843080949] [motor_node]: 小臂 waiting for encoder feedback
+1797330160.8434870 [motor_node-1] [INFO] [1797330160.843087672] [motor_node]: 腕部 waiting for encoder feedback
+1797330161.3432608 [motor_node-1] [INFO] [1797330161.343020379] [motor_node]: 大臂 waiting for encoder feedback
+1797330161.3433614 [motor_node-1] [INFO] [1797330161.343052314] [motor_node]: DM4310 waiting for encoder feedback
+1797330161.3433864 [motor_node-1] [INFO] [1797330161.343055675] [motor_node]: 小臂 waiting for encoder feedback
+1797330161.3434074 [motor_node-1] [INFO] [1797330161.343058502] [motor_node]: 腕部 waiting for encoder feedback
+1797330161.8432190 [motor_node-1] [INFO] [1797330161.843033426] [motor_node]: 大臂 waiting for encoder feedback
+1797330161.8433077 [motor_node-1] [INFO] [1797330161.843061558] [motor_node]: DM4310 waiting for encoder feedback
+1797330161.8433321 [motor_node-1] [INFO] [1797330161.843065085] [motor_node]: 小臂 waiting for encoder feedback
+1797330161.8433514 [motor_node-1] [INFO] [1797330161.843067595] [motor_node]: 腕部 waiting for encoder feedback
+1797330162.3433673 [motor_node-1] [INFO] [1797330162.343040236] [motor_node]: 大臂 waiting for encoder feedback
+1797330162.3435097 [motor_node-1] [INFO] [1797330162.343079482] [motor_node]: DM4310 waiting for encoder feedback
+1797330162.3435469 [motor_node-1] [INFO] [1797330162.343083168] [motor_node]: 小臂 waiting for encoder feedback
+1797330162.3435674 [motor_node-1] [INFO] [1797330162.343085978] [motor_node]: 腕部 waiting for encoder feedback
+1797330162.8433077 [motor_node-1] [INFO] [1797330162.843078811] [motor_node]: 大臂 waiting for encoder feedback
+1797330162.8434396 [motor_node-1] [INFO] [1797330162.843113297] [motor_node]: DM4310 waiting for encoder feedback
+1797330162.8434885 [motor_node-1] [INFO] [1797330162.843121575] [motor_node]: 小臂 waiting for encoder feedback
+1797330162.8435309 [motor_node-1] [INFO] [1797330162.843128555] [motor_node]: 腕部 waiting for encoder feedback
+1797330163.3432941 [motor_node-1] [INFO] [1797330163.343067938] [motor_node]: 大臂 waiting for encoder feedback
+1797330163.3434279 [motor_node-1] [INFO] [1797330163.343109098] [motor_node]: DM4310 waiting for encoder feedback
+1797330163.3434753 [motor_node-1] [INFO] [1797330163.343117546] [motor_node]: 小臂 waiting for encoder feedback
+1797330163.3435180 [motor_node-1] [INFO] [1797330163.343124412] [motor_node]: 腕部 waiting for encoder feedback
+1797330163.8433387 [motor_node-1] [INFO] [1797330163.843097663] [motor_node]: 大臂 waiting for encoder feedback
+1797330163.8434429 [motor_node-1] [INFO] [1797330163.843130534] [motor_node]: DM4310 waiting for encoder feedback
+1797330163.8434694 [motor_node-1] [INFO] [1797330163.843133918] [motor_node]: 小臂 waiting for encoder feedback
+1797330163.8434978 [motor_node-1] [INFO] [1797330163.843136604] [motor_node]: 腕部 waiting for encoder feedback
+1797330164.3432641 [motor_node-1] [INFO] [1797330164.343111738] [motor_node]: 大臂 waiting for encoder feedback
+1797330164.3433571 [motor_node-1] [INFO] [1797330164.343149100] [motor_node]: DM4310 waiting for encoder feedback
+1797330164.3433805 [motor_node-1] [INFO] [1797330164.343153783] [motor_node]: 小臂 waiting for encoder feedback
+1797330164.3433979 [motor_node-1] [INFO] [1797330164.343157658] [motor_node]: 腕部 waiting for encoder feedback
+1797330164.8432348 [motor_node-1] [INFO] [1797330164.843076006] [motor_node]: 大臂 waiting for encoder feedback
+1797330164.8433406 [motor_node-1] [INFO] [1797330164.843110639] [motor_node]: DM4310 waiting for encoder feedback
+1797330164.8433709 [motor_node-1] [INFO] [1797330164.843115682] [motor_node]: 小臂 waiting for encoder feedback
+1797330164.8433907 [motor_node-1] [INFO] [1797330164.843119482] [motor_node]: 腕部 waiting for encoder feedback
+1797330165.3432844 [motor_node-1] [INFO] [1797330165.343133229] [motor_node]: 大臂 waiting for encoder feedback
+1797330165.3433790 [motor_node-1] [INFO] [1797330165.343168724] [motor_node]: DM4310 waiting for encoder feedback
+1797330165.3434024 [motor_node-1] [INFO] [1797330165.343173119] [motor_node]: 小臂 waiting for encoder feedback
+1797330165.3434210 [motor_node-1] [INFO] [1797330165.343177083] [motor_node]: 腕部 waiting for encoder feedback
+1797330165.8432999 [motor_node-1] [INFO] [1797330165.843116280] [motor_node]: 大臂 waiting for encoder feedback
+1797330165.8434157 [motor_node-1] [INFO] [1797330165.843158519] [motor_node]: DM4310 waiting for encoder feedback
+1797330165.8434401 [motor_node-1] [INFO] [1797330165.843163314] [motor_node]: 小臂 waiting for encoder feedback
+1797330165.8529549 [motor_node-1] [INFO] [1797330165.843167502] [motor_node]: 腕部 waiting for encoder feedback
+1797330166.3432815 [motor_node-1] [INFO] [1797330166.343109609] [motor_node]: 大臂 waiting for encoder feedback
+1797330166.3433979 [motor_node-1] [INFO] [1797330166.343151632] [motor_node]: DM4310 waiting for encoder feedback
+1797330166.3434241 [motor_node-1] [INFO] [1797330166.343158584] [motor_node]: 小臂 waiting for encoder feedback
+1797330166.3434434 [motor_node-1] [INFO] [1797330166.343164045] [motor_node]: 腕部 waiting for encoder feedback
+1797330166.8433704 [motor_node-1] [INFO] [1797330166.843207962] [motor_node]: 大臂 waiting for encoder feedback
+1797330166.8434625 [motor_node-1] [INFO] [1797330166.843236212] [motor_node]: DM4310 waiting for encoder feedback
+1797330166.8434863 [motor_node-1] [INFO] [1797330166.843239509] [motor_node]: 小臂 waiting for encoder feedback
+1797330166.8435049 [motor_node-1] [INFO] [1797330166.843242048] [motor_node]: 腕部 waiting for encoder feedback
+1797330167.3434670 [motor_node-1] [INFO] [1797330167.343156161] [motor_node]: 大臂 waiting for encoder feedback
+1797330167.3435817 [motor_node-1] [INFO] [1797330167.343214046] [motor_node]: DM4310 waiting for encoder feedback
+1797330167.3436100 [motor_node-1] [INFO] [1797330167.343221078] [motor_node]: 小臂 waiting for encoder feedback
+1797330167.3436410 [motor_node-1] [INFO] [1797330167.343241596] [motor_node]: 腕部 waiting for encoder feedback
+1797330167.8434727 [motor_node-1] [INFO] [1797330167.843156748] [motor_node]: 大臂 waiting for encoder feedback
+1797330167.8436730 [motor_node-1] [INFO] [1797330167.843208764] [motor_node]: DM4310 waiting for encoder feedback
+1797330167.8437252 [motor_node-1] [INFO] [1797330167.843215471] [motor_node]: 小臂 waiting for encoder feedback
+1797330167.8437619 [motor_node-1] [INFO] [1797330167.843220791] [motor_node]: 腕部 waiting for encoder feedback
+1797330168.3434584 [motor_node-1] [INFO] [1797330168.343152204] [motor_node]: 大臂 waiting for encoder feedback
+1797330168.3435879 [motor_node-1] [INFO] [1797330168.343197194] [motor_node]: DM4310 waiting for encoder feedback
+1797330168.3436196 [motor_node-1] [INFO] [1797330168.343201280] [motor_node]: 小臂 waiting for encoder feedback
+1797330168.3436487 [motor_node-1] [INFO] [1797330168.343204510] [motor_node]: 腕部 waiting for encoder feedback
+1797330168.8434875 [motor_node-1] [INFO] [1797330168.843186023] [motor_node]: 大臂 waiting for encoder feedback
+1797330168.8436158 [motor_node-1] [INFO] [1797330168.843221816] [motor_node]: DM4310 waiting for encoder feedback
+1797330168.8436608 [motor_node-1] [INFO] [1797330168.843226725] [motor_node]: 小臂 waiting for encoder feedback
+1797330168.8436940 [motor_node-1] [INFO] [1797330168.843230372] [motor_node]: 腕部 waiting for encoder feedback
+1797330169.3433785 [motor_node-1] [INFO] [1797330169.343190623] [motor_node]: 大臂 waiting for encoder feedback
+1797330169.3434758 [motor_node-1] [INFO] [1797330169.343223503] [motor_node]: DM4310 waiting for encoder feedback
+1797330169.3435013 [motor_node-1] [INFO] [1797330169.343227536] [motor_node]: 小臂 waiting for encoder feedback
+1797330169.3435230 [motor_node-1] [INFO] [1797330169.343230335] [motor_node]: 腕部 waiting for encoder feedback
+1797330169.8434865 [motor_node-1] [INFO] [1797330169.843226093] [motor_node]: 大臂 waiting for encoder feedback
+1797330169.8435898 [motor_node-1] [INFO] [1797330169.843255704] [motor_node]: DM4310 waiting for encoder feedback
+1797330169.8436136 [motor_node-1] [INFO] [1797330169.843258973] [motor_node]: 小臂 waiting for encoder feedback
+1797330169.8436389 [motor_node-1] [INFO] [1797330169.843261520] [motor_node]: 腕部 waiting for encoder feedback
+1797330170.3435187 [motor_node-1] [INFO] [1797330170.343250752] [motor_node]: 大臂 waiting for encoder feedback
+1797330170.3436372 [motor_node-1] [INFO] [1797330170.343288158] [motor_node]: DM4310 waiting for encoder feedback
+1797330170.3436661 [motor_node-1] [INFO] [1797330170.343291556] [motor_node]: 小臂 waiting for encoder feedback
+1797330170.3436854 [motor_node-1] [INFO] [1797330170.343294442] [motor_node]: 腕部 waiting for encoder feedback
+1797330170.8434806 [motor_node-1] [INFO] [1797330170.843207335] [motor_node]: 大臂 waiting for encoder feedback
+1797330170.8435948 [motor_node-1] [INFO] [1797330170.843237047] [motor_node]: DM4310 waiting for encoder feedback
+1797330170.8436208 [motor_node-1] [INFO] [1797330170.843240378] [motor_node]: 小臂 waiting for encoder feedback
+1797330170.8436451 [motor_node-1] [INFO] [1797330170.843242968] [motor_node]: 腕部 waiting for encoder feedback
+1797330171.3435318 [motor_node-1] [INFO] [1797330171.343246925] [motor_node]: 大臂 waiting for encoder feedback
+1797330171.3436575 [motor_node-1] [INFO] [1797330171.343287251] [motor_node]: DM4310 waiting for encoder feedback
+1797330171.3436806 [motor_node-1] [INFO] [1797330171.343290752] [motor_node]: 小臂 waiting for encoder feedback
+1797330171.3437030 [motor_node-1] [INFO] [1797330171.343293373] [motor_node]: 腕部 waiting for encoder feedback
+1797330171.8434956 [motor_node-1] [INFO] [1797330171.843232575] [motor_node]: 大臂 waiting for encoder feedback
+1797330171.8436368 [motor_node-1] [INFO] [1797330171.843273042] [motor_node]: DM4310 waiting for encoder feedback
+1797330171.8436882 [motor_node-1] [INFO] [1797330171.843281145] [motor_node]: 小臂 waiting for encoder feedback
+1797330171.8437328 [motor_node-1] [INFO] [1797330171.843288160] [motor_node]: 腕部 waiting for encoder feedback
+1797330172.3434932 [motor_node-1] [INFO] [1797330172.343243385] [motor_node]: 大臂 waiting for encoder feedback
+1797330172.3436420 [motor_node-1] [INFO] [1797330172.343288345] [motor_node]: DM4310 waiting for encoder feedback
+1797330172.3436947 [motor_node-1] [INFO] [1797330172.343297761] [motor_node]: 小臂 waiting for encoder feedback
+1797330172.3437381 [motor_node-1] [INFO] [1797330172.343304936] [motor_node]: 腕部 waiting for encoder feedback
+1797330172.8435240 [motor_node-1] [INFO] [1797330172.843301768] [motor_node]: 大臂 waiting for encoder feedback
+1797330172.8436725 [motor_node-1] [INFO] [1797330172.843339912] [motor_node]: DM4310 waiting for encoder feedback
+1797330172.8437238 [motor_node-1] [INFO] [1797330172.843348040] [motor_node]: 小臂 waiting for encoder feedback
+1797330172.8437686 [motor_node-1] [INFO] [1797330172.843354829] [motor_node]: 腕部 waiting for encoder feedback
+1797330173.3435171 [motor_node-1] [INFO] [1797330173.343279519] [motor_node]: 大臂 waiting for encoder feedback
+1797330173.3436139 [motor_node-1] [INFO] [1797330173.343313328] [motor_node]: DM4310 waiting for encoder feedback
+1797330173.3436441 [motor_node-1] [INFO] [1797330173.343317214] [motor_node]: 小臂 waiting for encoder feedback
+1797330173.3436632 [motor_node-1] [INFO] [1797330173.343319861] [motor_node]: 腕部 waiting for encoder feedback
+1797330173.8435013 [motor_node-1] [INFO] [1797330173.843271054] [motor_node]: 大臂 waiting for encoder feedback
+1797330173.8436375 [motor_node-1] [INFO] [1797330173.843307465] [motor_node]: DM4310 waiting for encoder feedback
+1797330173.8436878 [motor_node-1] [INFO] [1797330173.843315740] [motor_node]: 小臂 waiting for encoder feedback
+1797330173.8437307 [motor_node-1] [INFO] [1797330173.843322729] [motor_node]: 腕部 waiting for encoder feedback
+1797330174.3436017 [motor_node-1] [INFO] [1797330174.343335128] [motor_node]: 大臂 waiting for encoder feedback
+1797330174.3437376 [motor_node-1] [INFO] [1797330174.343375445] [motor_node]: DM4310 waiting for encoder feedback
+1797330174.3439057 [motor_node-1] [INFO] [1797330174.343384025] [motor_node]: 小臂 waiting for encoder feedback
+1797330174.3439918 [motor_node-1] [INFO] [1797330174.343390691] [motor_node]: 腕部 waiting for encoder feedback
+1797330174.8435349 [motor_node-1] [INFO] [1797330174.843301932] [motor_node]: 大臂 waiting for encoder feedback
+1797330174.8436344 [motor_node-1] [INFO] [1797330174.843328672] [motor_node]: DM4310 waiting for encoder feedback
+1797330174.8436599 [motor_node-1] [INFO] [1797330174.843331822] [motor_node]: 小臂 waiting for encoder feedback
+1797330174.8436792 [motor_node-1] [INFO] [1797330174.843334368] [motor_node]: 腕部 waiting for encoder feedback
+1797330175.3435814 [motor_node-1] [INFO] [1797330175.343346275] [motor_node]: 大臂 waiting for encoder feedback
+1797330175.3436887 [motor_node-1] [INFO] [1797330175.343379651] [motor_node]: DM4310 waiting for encoder feedback
+1797330175.3437140 [motor_node-1] [INFO] [1797330175.343382822] [motor_node]: 小臂 waiting for encoder feedback
+1797330175.3437350 [motor_node-1] [INFO] [1797330175.343385454] [motor_node]: 腕部 waiting for encoder feedback
+1797330175.8435566 [motor_node-1] [INFO] [1797330175.843316533] [motor_node]: 大臂 waiting for encoder feedback
+1797330175.8436711 [motor_node-1] [INFO] [1797330175.843345825] [motor_node]: DM4310 waiting for encoder feedback
+1797330175.8436964 [motor_node-1] [INFO] [1797330175.843348774] [motor_node]: 小臂 waiting for encoder feedback
+1797330175.8437204 [motor_node-1] [INFO] [1797330175.843351272] [motor_node]: 腕部 waiting for encoder feedback
+1797330176.3436158 [motor_node-1] [INFO] [1797330176.343374560] [motor_node]: 大臂 waiting for encoder feedback
+1797330176.3437197 [motor_node-1] [INFO] [1797330176.343404289] [motor_node]: DM4310 waiting for encoder feedback
+1797330176.3437448 [motor_node-1] [INFO] [1797330176.343407724] [motor_node]: 小臂 waiting for encoder feedback
+1797330176.3437657 [motor_node-1] [INFO] [1797330176.343410572] [motor_node]: 腕部 waiting for encoder feedback
+1797330176.8436170 [motor_node-1] [INFO] [1797330176.843354804] [motor_node]: 大臂 waiting for encoder feedback
+1797330176.8437188 [motor_node-1] [INFO] [1797330176.843396037] [motor_node]: DM4310 waiting for encoder feedback
+1797330176.8437438 [motor_node-1] [INFO] [1797330176.843408355] [motor_node]: 小臂 waiting for encoder feedback
+1797330176.8437631 [motor_node-1] [INFO] [1797330176.843411468] [motor_node]: 腕部 waiting for encoder feedback
+1797330177.3436430 [motor_node-1] [INFO] [1797330177.343345712] [motor_node]: 大臂 waiting for encoder feedback
+1797330177.3437734 [motor_node-1] [INFO] [1797330177.343379984] [motor_node]: DM4310 waiting for encoder feedback
+1797330177.3438084 [motor_node-1] [INFO] [1797330177.343384225] [motor_node]: 小臂 waiting for encoder feedback
+1797330177.3438327 [motor_node-1] [INFO] [1797330177.343387614] [motor_node]: 腕部 waiting for encoder feedback
+1797330177.8436046 [motor_node-1] [INFO] [1797330177.843364966] [motor_node]: 大臂 waiting for encoder feedback
+1797330177.8437088 [motor_node-1] [INFO] [1797330177.843393785] [motor_node]: DM4310 waiting for encoder feedback
+1797330177.8437364 [motor_node-1] [INFO] [1797330177.843396938] [motor_node]: 小臂 waiting for encoder feedback
+1797330177.8437557 [motor_node-1] [INFO] [1797330177.843399446] [motor_node]: 腕部 waiting for encoder feedback
+1797330178.3439405 [motor_node-1] [INFO] [1797330178.343443027] [motor_node]: 大臂 waiting for encoder feedback
+1797330178.3441055 [motor_node-1] [INFO] [1797330178.343518343] [motor_node]: DM4310 waiting for encoder feedback
+1797330178.3441613 [motor_node-1] [INFO] [1797330178.343536992] [motor_node]: 小臂 waiting for encoder feedback
+1797330178.3441999 [motor_node-1] [INFO] [1797330178.343551988] [motor_node]: 腕部 waiting for encoder feedback
+1797330178.8436568 [motor_node-1] [INFO] [1797330178.843389051] [motor_node]: 大臂 waiting for encoder feedback
+1797330178.8437920 [motor_node-1] [INFO] [1797330178.843443074] [motor_node]: DM4310 waiting for encoder feedback
+1797330178.8438280 [motor_node-1] [INFO] [1797330178.843451950] [motor_node]: 小臂 waiting for encoder feedback
+1797330178.8438528 [motor_node-1] [INFO] [1797330178.843458889] [motor_node]: 腕部 waiting for encoder feedback
+1797330179.3437140 [motor_node-1] [INFO] [1797330179.343455544] [motor_node]: 大臂 waiting for encoder feedback
+1797330179.3438785 [motor_node-1] [INFO] [1797330179.343510662] [motor_node]: DM4310 waiting for encoder feedback
+1797330179.3439445 [motor_node-1] [INFO] [1797330179.343522247] [motor_node]: 小臂 waiting for encoder feedback
+1797330179.3441520 [motor_node-1] [INFO] [1797330179.343531122] [motor_node]: 腕部 waiting for encoder feedback
+1797330179.8437026 [motor_node-1] [INFO] [1797330179.843423508] [motor_node]: 大臂 waiting for encoder feedback
+1797330179.8438070 [motor_node-1] [INFO] [1797330179.843462290] [motor_node]: DM4310 waiting for encoder feedback
+1797330179.8438342 [motor_node-1] [INFO] [1797330179.843466410] [motor_node]: 小臂 waiting for encoder feedback
+1797330179.8438561 [motor_node-1] [INFO] [1797330179.843469319] [motor_node]: 腕部 waiting for encoder feedback
+1797330180.3436506 [motor_node-1] [INFO] [1797330180.343439567] [motor_node]: 大臂 waiting for encoder feedback
+1797330180.3437934 [motor_node-1] [INFO] [1797330180.343484208] [motor_node]: DM4310 waiting for encoder feedback
+1797330180.3533404 [motor_node-1] [INFO] [1797330180.343490844] [motor_node]: 小臂 waiting for encoder feedback
+1797330180.3535783 [motor_node-1] [INFO] [1797330180.343495677] [motor_node]: 腕部 waiting for encoder feedback
+1797330180.8437076 [motor_node-1] [INFO] [1797330180.843437727] [motor_node]: 大臂 waiting for encoder feedback
+1797330180.8438118 [motor_node-1] [INFO] [1797330180.843473330] [motor_node]: DM4310 waiting for encoder feedback
+1797330180.8438373 [motor_node-1] [INFO] [1797330180.843476856] [motor_node]: 小臂 waiting for encoder feedback
+1797330180.8438570 [motor_node-1] [INFO] [1797330180.843479743] [motor_node]: 腕部 waiting for encoder feedback
+1797330181.3437512 [motor_node-1] [INFO] [1797330181.343486229] [motor_node]: 大臂 waiting for encoder feedback
+1797330181.3438811 [motor_node-1] [INFO] [1797330181.343536886] [motor_node]: DM4310 waiting for encoder feedback
+1797330181.3439190 [motor_node-1] [INFO] [1797330181.343543914] [motor_node]: 小臂 waiting for encoder feedback
+1797330181.3439491 [motor_node-1] [INFO] [1797330181.343549949] [motor_node]: 腕部 waiting for encoder feedback
+1797330181.4283786 [motor_node-1] [INFO] [1797330181.428211106] [motor_node]: Enabling the joint motors
+1797330181.4424710 [motor_node-1] [INFO] [1797330181.442238260] [motor_node]: Disabling the joint motors
+1797330181.4436944 [motor_node-1] [INFO] [1797330181.443539818] [motor_node]: Damiao motor online
+1797330181.4438865 [motor_node-1] [INFO] [1797330181.443587369] [motor_node]: HTDW motor online
+1797330181.4439259 [motor_node-1] [INFO] [1797330181.443597573] [motor_node]: CubeMars motor online
+1797330181.4439530 [motor_node-1] [INFO] [1797330181.443601723] [motor_node]: DM4310 motor online
+1797330181.8437328 [motor_node-1] [INFO] [1797330181.843490011] [motor_node]: joint 大臂   raw_pos=+2.4207 rad raw_vel=+0.0024 rad/s | angle= +135.21 deg vel=   +0.14 deg/s tor=  -0.007 N·m temp=26℃
+1797330181.8438706 [motor_node-1] [INFO] [1797330181.843536450] [motor_node]: joint DM4310 raw_pos=-1.7649 rad raw_vel=-0.0110 rad/s | angle=   +0.01 deg vel=   -0.63 deg/s tor=  -0.004 N·m temp=26℃
+1797330181.8439281 [motor_node-1] [INFO] [1797330181.843547975] [motor_node]: joint 小臂   raw_pos=+0.0082 turn raw_vel=+0.0000 turn/s | angle= -146.61 deg vel=   -0.11 deg/s tor=  +0.000 N·m temp=0℃
+1797330181.8439729 [motor_node-1] [INFO] [1797330181.843558234] [motor_node]: joint 腕部   raw_pos=+0.0357 rad raw_vel=+0.0111 rad/s | angle= +124.96 deg vel=   -0.61 deg/s tor=  -0.004 N·m temp=24℃
+1797330182.3438807 [motor_node-1] [INFO] [1797330182.343463556] [motor_node]: joint 大臂   raw_pos=+2.4207 rad raw_vel=+0.0024 rad/s | angle= +135.21 deg vel=   +0.14 deg/s tor=  -0.007 N·m temp=26℃
+1797330182.3440230 [motor_node-1] [INFO] [1797330182.343526097] [motor_node]: joint DM4310 raw_pos=-1.7649 rad raw_vel=-0.0110 rad/s | angle=   +0.01 deg vel=   -0.63 deg/s tor=  -0.004 N·m temp=26℃
+1797330182.3440559 [motor_node-1] [INFO] [1797330182.343540161] [motor_node]: joint 小臂   raw_pos=+0.0082 turn raw_vel=+0.0003 turn/s | angle= -146.61 deg vel=   -0.18 deg/s tor=  +0.000 N·m temp=0℃
+1797330182.3440788 [motor_node-1] [INFO] [1797330182.343552870] [motor_node]: joint 腕部   raw_pos=+0.0357 rad raw_vel=+0.0111 rad/s | angle= +124.96 deg vel=   -0.61 deg/s tor=  -0.004 N·m temp=24℃
+1797330182.8437669 [motor_node-1] [INFO] [1797330182.843516927] [motor_node]: joint 大臂   raw_pos=+2.4207 rad raw_vel=+0.0024 rad/s | angle= +135.21 deg vel=   +0.14 deg/s tor=  -0.007 N·m temp=26℃
+1797330182.8438685 [motor_node-1] [INFO] [1797330182.843554791] [motor_node]: joint DM4310 raw_pos=-1.7649 rad raw_vel=-0.0110 rad/s | angle=   +0.01 deg vel=   -0.63 deg/s tor=  -0.004 N·m temp=26℃
+1797330182.8438945 [motor_node-1] [INFO] [1797330182.843560282] [motor_node]: joint 小臂   raw_pos=+0.0082 turn raw_vel=+0.0000 turn/s | angle= -146.61 deg vel=   -0.11 deg/s tor=  +0.000 N·m temp=0℃
+1797330182.8439136 [motor_node-1] [INFO] [1797330182.843564955] [motor_node]: joint 腕部   raw_pos=+0.0357 rad raw_vel=+0.0111 rad/s | angle= +124.96 deg vel=   -0.61 deg/s tor=  -0.004 N·m temp=24℃
+1797330183.3437963 [motor_node-1] [INFO] [1797330183.343536112] [motor_node]: joint 大臂   raw_pos=+2.4207 rad raw_vel=+0.0024 rad/s | angle= +135.21 deg vel=   +0.14 deg/s tor=  -0.007 N·m temp=26℃
+1797330183.3439214 [motor_node-1] [INFO] [1797330183.343614957] [motor_node]: joint DM4310 raw_pos=-1.7649 rad raw_vel=-0.0110 rad/s | angle=   +0.01 deg vel=   -0.63 deg/s tor=  -0.004 N·m temp=26℃
+1797330183.3439734 [motor_node-1] [INFO] [1797330183.343632110] [motor_node]: joint 小臂   raw_pos=+0.0082 turn raw_vel=+0.0000 turn/s | angle= -146.61 deg vel=   -0.11 deg/s tor=  +0.000 N·m temp=0℃
+1797330183.3441319 [motor_node-1] [INFO] [1797330183.343643496] [motor_node]: joint 腕部   raw_pos=+0.0357 rad raw_vel=+0.0111 rad/s | angle= +124.96 deg vel=   -0.61 deg/s tor=  -0.004 N·m temp=24℃
+1797330183.8437219 [motor_node-1] [INFO] [1797330183.843547029] [motor_node]: joint 大臂   raw_pos=+2.4207 rad raw_vel=+0.0024 rad/s | angle= +135.21 deg vel=   +0.14 deg/s tor=  -0.007 N·m temp=26℃
+1797330183.8438282 [motor_node-1] [INFO] [1797330183.843585934] [motor_node]: joint DM4310 raw_pos=-1.7649 rad raw_vel=-0.0110 rad/s | angle=   +0.01 deg vel=   -0.63 deg/s tor=  -0.004 N·m temp=26℃
+1797330183.8438663 [motor_node-1] [INFO] [1797330183.843591588] [motor_node]: joint 小臂   raw_pos=+0.0082 turn raw_vel=+0.0000 turn/s | angle= -146.61 deg vel=   -0.11 deg/s tor=  +0.000 N·m temp=0℃
+1797330183.8438869 [motor_node-1] [INFO] [1797330183.843596160] [motor_node]: joint 腕部   raw_pos=+0.0357 rad raw_vel=+0.0111 rad/s | angle= +124.96 deg vel=   -0.61 deg/s tor=  -0.004 N·m temp=24℃
+1797330184.3438382 [motor_node-1] [INFO] [1797330184.343550570] [motor_node]: joint 大臂   raw_pos=+2.4207 rad raw_vel=+0.0024 rad/s | angle= +135.21 deg vel=   +0.14 deg/s tor=  -0.007 N·m temp=26℃
+1797330184.3439350 [motor_node-1] [INFO] [1797330184.343586211] [motor_node]: joint DM4310 raw_pos=-1.7649 rad raw_vel=-0.0110 rad/s | angle=   +0.01 deg vel=   -0.63 deg/s tor=  -0.004 N·m temp=26℃
+1797330184.3439612 [motor_node-1] [INFO] [1797330184.343591406] [motor_node]: joint 小臂   raw_pos=+0.0082 turn raw_vel=+0.0005 turn/s | angle= -146.61 deg vel=   -0.25 deg/s tor=  +0.000 N·m temp=0℃
+1797330184.3439801 [motor_node-1] [INFO] [1797330184.343596263] [motor_node]: joint 腕部   raw_pos=+0.0357 rad raw_vel=+0.0111 rad/s | angle= +124.96 deg vel=   -0.61 deg/s tor=  -0.004 N·m temp=24℃
+1797330184.8437617 [motor_node-1] [INFO] [1797330184.843531451] [motor_node]: joint 大臂   raw_pos=+2.4207 rad raw_vel=+0.0024 rad/s | angle= +135.21 deg vel=   +0.14 deg/s tor=  -0.007 N·m temp=26℃
+1797330184.8438575 [motor_node-1] [INFO] [1797330184.843569253] [motor_node]: joint DM4310 raw_pos=-1.7649 rad raw_vel=-0.0110 rad/s | angle=   +0.01 deg vel=   -0.63 deg/s tor=  -0.004 N·m temp=26℃
+1797330184.8438833 [motor_node-1] [INFO] [1797330184.843574796] [motor_node]: joint 小臂   raw_pos=+0.0082 turn raw_vel=+0.0000 turn/s | angle= -146.61 deg vel=   -0.11 deg/s tor=  +0.000 N·m temp=0℃
+1797330184.8439021 [motor_node-1] [INFO] [1797330184.843579597] [motor_node]: joint 腕部   raw_pos=+0.0357 rad raw_vel=+0.0111 rad/s | angle= +124.96 deg vel=   -0.61 deg/s tor=  -0.004 N·m temp=24℃
+1797330185.3437407 [motor_node-1] [INFO] [1797330185.343547178] [motor_node]: joint 大臂   raw_pos=+2.4207 rad raw_vel=+0.0024 rad/s | angle= +135.21 deg vel=   +0.14 deg/s tor=  -0.007 N·m temp=26℃
+1797330185.3438411 [motor_node-1] [INFO] [1797330185.343584848] [motor_node]: joint DM4310 raw_pos=-1.7649 rad raw_vel=-0.0110 rad/s | angle=   +0.01 deg vel=   -0.63 deg/s tor=  -0.004 N·m temp=26℃
+1797330185.3438699 [motor_node-1] [INFO] [1797330185.343590676] [motor_node]: joint 小臂   raw_pos=+0.0082 turn raw_vel=+0.0000 turn/s | angle= -146.61 deg vel=   -0.11 deg/s tor=  +0.000 N·m temp=0℃
+1797330185.3438902 [motor_node-1] [INFO] [1797330185.343595588] [motor_node]: joint 腕部   raw_pos=+0.0357 rad raw_vel=+0.0111 rad/s | angle= +124.96 deg vel=   -0.61 deg/s tor=  -0.004 N·m temp=24℃
+1797330185.8437965 [motor_node-1] [INFO] [1797330185.843555163] [motor_node]: joint 大臂   raw_pos=+2.4207 rad raw_vel=+0.0024 rad/s | angle= +135.21 deg vel=   +0.14 deg/s tor=  -0.007 N·m temp=26℃
+1797330185.8439014 [motor_node-1] [INFO] [1797330185.843590468] [motor_node]: joint DM4310 raw_pos=-1.7649 rad raw_vel=-0.0110 rad/s | angle=   +0.01 deg vel=   -0.63 deg/s tor=  -0.004 N·m temp=26℃
+1797330185.8439279 [motor_node-1] [INFO] [1797330185.843595952] [motor_node]: joint 小臂   raw_pos=+0.0082 turn raw_vel=+0.0000 turn/s | angle= -146.61 deg vel=   -0.11 deg/s tor=  +0.000 N·m temp=0℃
+1797330185.8439465 [motor_node-1] [INFO] [1797330185.843600838] [motor_node]: joint 腕部   raw_pos=+0.0357 rad raw_vel=+0.0111 rad/s | angle= +124.96 deg vel=   -0.61 deg/s tor=  -0.004 N·m temp=24℃
+1797330186.3437450 [motor_node-1] [INFO] [1797330186.343568806] [motor_node]: joint 大臂   raw_pos=+2.4207 rad raw_vel=+0.0024 rad/s | angle= +135.21 deg vel=   +0.14 deg/s tor=  -0.007 N·m temp=26℃
+1797330186.3438454 [motor_node-1] [INFO] [1797330186.343605974] [motor_node]: joint DM4310 raw_pos=-1.7649 rad raw_vel=-0.0110 rad/s | angle=   +0.01 deg vel=   -0.63 deg/s tor=  -0.004 N·m temp=26℃
+1797330186.3438778 [motor_node-1] [INFO] [1797330186.343611534] [motor_node]: joint 小臂   raw_pos=+0.0082 turn raw_vel=-0.0003 turn/s | angle= -146.61 deg vel=   -0.04 deg/s tor=  +0.000 N·m temp=0℃
+1797330186.3438983 [motor_node-1] [INFO] [1797330186.343616439] [motor_node]: joint 腕部   raw_pos=+0.0357 rad raw_vel=+0.0111 rad/s | angle= +124.96 deg vel=   -0.61 deg/s tor=  -0.004 N·m temp=24℃
+1797330186.4438086 [motor_node-1] [WARN] [1797330186.443620339] [motor_node]: Damiao motor offline: drive state disabled (0x0), CAN status 0x0
+1797330186.4439034 [motor_node-1] [WARN] [1797330186.443668689] [motor_node]: CubeMars motor offline: fault 0x0, CAN status 0x0
+1797330186.4439273 [motor_node-1] [WARN] [1797330186.443676270] [motor_node]: DM4310 motor offline: drive state disabled (0x0), CAN status 0x0
+1797330186.5438917 [motor_node-1] [INFO] [1797330186.543631978] [motor_node]: Damiao motor online
+1797330186.5439863 [motor_node-1] [INFO] [1797330186.543669055] [motor_node]: CubeMars motor online
+1797330186.5440106 [motor_node-1] [INFO] [1797330186.543675304] [motor_node]: DM4310 motor online
+1797330186.8438568 [motor_node-1] [INFO] [1797330186.843584013] [motor_node]: joint 大臂   raw_pos=+2.4203 rad raw_vel=-0.0024 rad/s | angle= +135.18 deg vel=   -0.14 deg/s tor=  -0.021 N·m temp=26℃
+1797330186.8439550 [motor_node-1] [INFO] [1797330186.843614680] [motor_node]: joint DM4310 raw_pos=-1.7649 rad raw_vel=-0.0110 rad/s | angle=   +0.01 deg vel=   -0.63 deg/s tor=  -0.013 N·m temp=26℃
+1797330186.8439820 [motor_node-1] [INFO] [1797330186.843637887] [motor_node]: joint 小臂   raw_pos=+0.0082 turn raw_vel=+0.0000 turn/s | angle= -146.59 deg vel=   +0.11 deg/s tor=  +0.000 N·m temp=0℃
+1797330186.8440011 [motor_node-1] [INFO] [1797330186.843642756] [motor_node]: joint 腕部   raw_pos=+0.0360 rad raw_vel=+0.0111 rad/s | angle= +124.94 deg vel=   -0.61 deg/s tor=  -0.004 N·m temp=24℃
+1797330187.3439093 [motor_node-1] [INFO] [1797330187.343596025] [motor_node]: joint 大臂   raw_pos=+2.4203 rad raw_vel=-0.0024 rad/s | angle= +135.18 deg vel=   -0.14 deg/s tor=  -0.021 N·m temp=26℃
+1797330187.3440540 [motor_node-1] [INFO] [1797330187.343647125] [motor_node]: joint DM4310 raw_pos=-1.7649 rad raw_vel=-0.0110 rad/s | angle=   +0.01 deg vel=   -0.63 deg/s tor=  -0.013 N·m temp=26℃
+1797330187.3441055 [motor_node-1] [INFO] [1797330187.343656264] [motor_node]: joint 小臂   raw_pos=+0.0082 turn raw_vel=-0.0003 turn/s | angle= -146.59 deg vel=   +0.18 deg/s tor=  +0.000 N·m temp=0℃
+1797330187.3441482 [motor_node-1] [INFO] [1797330187.343663929] [motor_node]: joint 腕部   raw_pos=+0.0360 rad raw_vel=+0.0111 rad/s | angle= +124.94 deg vel=   -0.61 deg/s tor=  -0.004 N·m temp=24℃
+1797330187.8438537 [motor_node-1] [INFO] [1797330187.843585027] [motor_node]: joint 大臂   raw_pos=+2.4203 rad raw_vel=-0.0024 rad/s | angle= +135.18 deg vel=   -0.14 deg/s tor=  -0.021 N·m temp=26℃
+1797330187.8440125 [motor_node-1] [INFO] [1797330187.843655420] [motor_node]: joint DM4310 raw_pos=-1.7649 rad raw_vel=-0.0110 rad/s | angle=   +0.01 deg vel=   -0.63 deg/s tor=  -0.013 N·m temp=26℃
+1797330187.8440659 [motor_node-1] [INFO] [1797330187.843666208] [motor_node]: joint 小臂   raw_pos=+0.0082 turn raw_vel=+0.0000 turn/s | angle= -146.59 deg vel=   +0.11 deg/s tor=  +0.000 N·m temp=0℃
+1797330187.8441076 [motor_node-1] [INFO] [1797330187.843675107] [motor_node]: joint 腕部   raw_pos=+0.0360 rad raw_vel=+0.0111 rad/s | angle= +124.94 deg vel=   -0.61 deg/s tor=  -0.004 N·m temp=24℃
+1797330188.3438313 [motor_node-1] [INFO] [1797330188.343592320] [motor_node]: joint 大臂   raw_pos=+2.4203 rad raw_vel=-0.0024 rad/s | angle= +135.18 deg vel=   -0.14 deg/s tor=  -0.021 N·m temp=26℃
+1797330188.3439753 [motor_node-1] [INFO] [1797330188.343654017] [motor_node]: joint DM4310 raw_pos=-1.7649 rad raw_vel=-0.0110 rad/s | angle=   +0.01 deg vel=   -0.63 deg/s tor=  -0.013 N·m temp=26℃
+1797330188.3440230 [motor_node-1] [INFO] [1797330188.343667127] [motor_node]: joint 小臂   raw_pos=+0.0082 turn raw_vel=+0.0000 turn/s | angle= -146.59 deg vel=   +0.11 deg/s tor=  +0.000 N·m temp=0℃
+1797330188.3440673 [motor_node-1] [INFO] [1797330188.343675580] [motor_node]: joint 腕部   raw_pos=+0.0360 rad raw_vel=+0.0111 rad/s | angle= +124.94 deg vel=   -0.61 deg/s tor=  -0.004 N·m temp=24℃
+1797330188.8438871 [motor_node-1] [INFO] [1797330188.843653856] [motor_node]: joint 大臂   raw_pos=+2.4203 rad raw_vel=-0.0024 rad/s | angle= +135.18 deg vel=   -0.14 deg/s tor=  -0.021 N·m temp=26℃
+1797330188.8440433 [motor_node-1] [INFO] [1797330188.843703649] [motor_node]: joint DM4310 raw_pos=-1.7649 rad raw_vel=-0.0110 rad/s | angle=   +0.01 deg vel=   -0.63 deg/s tor=  -0.013 N·m temp=26℃
+1797330188.8441715 [motor_node-1] [INFO] [1797330188.843709584] [motor_node]: joint 小臂   raw_pos=+0.0082 turn raw_vel=+0.0000 turn/s | angle= -146.59 deg vel=   +0.11 deg/s tor=  +0.000 N·m temp=0℃
+1797330188.8442147 [motor_node-1] [INFO] [1797330188.843714633] [motor_node]: joint 腕部   raw_pos=+0.0360 rad raw_vel=+0.0111 rad/s | angle= +124.94 deg vel=   -0.61 deg/s tor=  -0.004 N·m temp=24℃
+1797330189.3438392 [motor_node-1] [INFO] [1797330189.343632141] [motor_node]: joint 大臂   raw_pos=+2.4203 rad raw_vel=-0.0024 rad/s | angle= +135.18 deg vel=   -0.14 deg/s tor=  -0.021 N·m temp=26℃
+1797330189.3439455 [motor_node-1] [INFO] [1797330189.343673323] [motor_node]: joint DM4310 raw_pos=-1.7649 rad raw_vel=-0.0110 rad/s | angle=   +0.01 deg vel=   -0.63 deg/s tor=  -0.013 N·m temp=26℃
+1797330189.3439727 [motor_node-1] [INFO] [1797330189.343678921] [motor_node]: joint 小臂   raw_pos=+0.0082 turn raw_vel=+0.0000 turn/s | angle= -146.59 deg vel=   +0.11 deg/s tor=  +0.000 N·m temp=0℃
+1797330189.3439937 [motor_node-1] [INFO] [1797330189.343684279] [motor_node]: joint 腕部   raw_pos=+0.0360 rad raw_vel=+0.0111 rad/s | angle= +124.94 deg vel=   -0.61 deg/s tor=  -0.004 N·m temp=24℃
+1797330189.8439190 [motor_node-1] [INFO] [1797330189.843643413] [motor_node]: joint 大臂   raw_pos=+2.4203 rad raw_vel=-0.0024 rad/s | angle= +135.18 deg vel=   -0.14 deg/s tor=  -0.021 N·m temp=26℃
+1797330189.8440650 [motor_node-1] [INFO] [1797330189.843696047] [motor_node]: joint DM4310 raw_pos=-1.7649 rad raw_vel=-0.0110 rad/s | angle=   +0.01 deg vel=   -0.63 deg/s tor=  -0.013 N·m temp=26℃
+1797330189.8441160 [motor_node-1] [INFO] [1797330189.843708182] [motor_node]: joint 小臂   raw_pos=+0.0082 turn raw_vel=+0.0000 turn/s | angle= -146.59 deg vel=   +0.11 deg/s tor=  +0.000 N·m temp=0℃
+1797330189.8441579 [motor_node-1] [INFO] [1797330189.843718665] [motor_node]: joint 腕部   raw_pos=+0.0360 rad raw_vel=+0.0111 rad/s | angle= +124.94 deg vel=   -0.61 deg/s tor=  -0.004 N·m temp=24℃
+1797330190.3439593 [motor_node-1] [INFO] [1797330190.343648641] [motor_node]: joint 大臂   raw_pos=+2.4203 rad raw_vel=-0.0024 rad/s | angle= +135.18 deg vel=   -0.14 deg/s tor=  -0.021 N·m temp=26℃
+1797330190.3441193 [motor_node-1] [INFO] [1797330190.343716041] [motor_node]: joint DM4310 raw_pos=-1.7649 rad raw_vel=-0.0110 rad/s | angle=   +0.01 deg vel=   -0.63 deg/s tor=  -0.013 N·m temp=26℃
+1797330190.3441727 [motor_node-1] [INFO] [1797330190.343728692] [motor_node]: joint 小臂   raw_pos=+0.0082 turn raw_vel=-0.0008 turn/s | angle= -146.59 deg vel=   +0.32 deg/s tor=  +0.000 N·m temp=0℃
+1797330190.3442180 [motor_node-1] [INFO] [1797330190.343739369] [motor_node]: joint 腕部   raw_pos=+0.0360 rad raw_vel=+0.0111 rad/s | angle= +124.94 deg vel=   -0.61 deg/s tor=  -0.004 N·m temp=24℃
+1797330190.8439333 [motor_node-1] [INFO] [1797330190.843647934] [motor_node]: joint 大臂   raw_pos=+2.4203 rad raw_vel=-0.0024 rad/s | angle= +135.18 deg vel=   -0.14 deg/s tor=  -0.021 N·m temp=26℃
+1797330190.8440347 [motor_node-1] [INFO] [1797330190.843683555] [motor_node]: joint DM4310 raw_pos=-1.7649 rad raw_vel=-0.0110 rad/s | angle=   +0.01 deg vel=   -0.63 deg/s tor=  -0.013 N·m temp=26℃
+1797330190.8440592 [motor_node-1] [INFO] [1797330190.843688998] [motor_node]: joint 小臂   raw_pos=+0.0082 turn raw_vel=+0.0000 turn/s | angle= -146.59 deg vel=   +0.11 deg/s tor=  +0.000 N·m temp=0℃
+1797330190.8440914 [motor_node-1] [INFO] [1797330190.843693888] [motor_node]: joint 腕部   raw_pos=+0.0360 rad raw_vel=+0.0111 rad/s | angle= +124.94 deg vel=   -0.61 deg/s tor=  -0.004 N·m temp=24℃
+1797330191.3440020 [motor_node-1] [INFO] [1797330191.343702558] [motor_node]: joint 大臂   raw_pos=+2.4203 rad raw_vel=-0.0024 rad/s | angle= +135.18 deg vel=   -0.14 deg/s tor=  -0.021 N·m temp=26℃
+1797330191.3441062 [motor_node-1] [INFO] [1797330191.343740720] [motor_node]: joint DM4310 raw_pos=-1.7649 rad raw_vel=-0.0110 rad/s | angle=   +0.01 deg vel=   -0.63 deg/s tor=  -0.013 N·m temp=26℃
+1797330191.3441331 [motor_node-1] [INFO] [1797330191.343746104] [motor_node]: joint 小臂   raw_pos=+0.0082 turn raw_vel=+0.0000 turn/s | angle= -146.59 deg vel=   +0.11 deg/s tor=  +0.000 N·m temp=0℃
+1797330191.3441591 [motor_node-1] [INFO] [1797330191.343750849] [motor_node]: joint 腕部   raw_pos=+0.0360 rad raw_vel=+0.0111 rad/s | angle= +124.94 deg vel=   -0.61 deg/s tor=  -0.004 N·m temp=24℃
+1797330191.5440054 [motor_node-1] [WARN] [1797330191.543732874] [motor_node]: Damiao motor offline: drive state disabled (0x0), CAN status 0x0
+1797330191.5440998 [motor_node-1] [WARN] [1797330191.543781526] [motor_node]: CubeMars motor offline: fault 0x0, CAN status 0x0
+1797330191.5441251 [motor_node-1] [WARN] [1797330191.543789030] [motor_node]: DM4310 motor offline: drive state disabled (0x0), CAN status 0x0
+1797330191.6439984 [motor_node-1] [INFO] [1797330191.643728321] [motor_node]: Damiao motor online
+1797330191.6440895 [motor_node-1] [INFO] [1797330191.643767211] [motor_node]: CubeMars motor online
+1797330191.6441128 [motor_node-1] [INFO] [1797330191.643771314] [motor_node]: DM4310 motor online
+1797330191.8439326 [motor_node-1] [INFO] [1797330191.843667241] [motor_node]: joint 大臂   raw_pos=+2.4207 rad raw_vel=-0.0024 rad/s | angle= +135.21 deg vel=   -0.14 deg/s tor=  -0.021 N·m temp=26℃
+1797330191.8440282 [motor_node-1] [INFO] [1797330191.843701153] [motor_node]: joint DM4310 raw_pos=-1.7649 rad raw_vel=-0.0110 rad/s | angle=   +0.01 deg vel=   -0.63 deg/s tor=  -0.004 N·m temp=26℃
+1797330191.8440542 [motor_node-1] [INFO] [1797330191.843723138] [motor_node]: joint 小臂   raw_pos=+0.0082 turn raw_vel=+0.0000 turn/s | angle= -146.61 deg vel=   +0.11 deg/s tor=  +0.000 N·m temp=0℃
+1797330191.8440733 [motor_node-1] [INFO] [1797330191.843728347] [motor_node]: joint 腕部   raw_pos=+0.0357 rad raw_vel=-0.0556 rad/s | angle= +124.96 deg vel=   +3.03 deg/s tor=  -0.004 N·m temp=24℃
+1797330192.3439786 [motor_node-1] [INFO] [1797330192.343697188] [motor_node]: joint 大臂   raw_pos=+2.4207 rad raw_vel=-0.0024 rad/s | angle= +135.21 deg vel=   -0.14 deg/s tor=  -0.021 N·m temp=26℃
+1797330192.3440804 [motor_node-1] [INFO] [1797330192.343755532] [motor_node]: joint DM4310 raw_pos=-1.7649 rad raw_vel=-0.0110 rad/s | angle=   +0.01 deg vel=   -0.63 deg/s tor=  -0.004 N·m temp=26℃
+1797330192.3441195 [motor_node-1] [INFO] [1797330192.343762690] [motor_node]: joint 小臂   raw_pos=+0.0082 turn raw_vel=-0.0005 turn/s | angle= -146.61 deg vel=   +0.25 deg/s tor=  +0.000 N·m temp=0℃
+1797330192.3441396 [motor_node-1] [INFO] [1797330192.343769614] [motor_node]: joint 腕部   raw_pos=+0.0357 rad raw_vel=-0.0556 rad/s | angle= +124.96 deg vel=   +3.03 deg/s tor=  -0.004 N·m temp=24℃
+1797330192.8439758 [motor_node-1] [INFO] [1797330192.843735949] [motor_node]: joint 大臂   raw_pos=+2.4207 rad raw_vel=-0.0024 rad/s | angle= +135.21 deg vel=   -0.14 deg/s tor=  -0.021 N·m temp=26℃
+1797330192.8440666 [motor_node-1] [INFO] [1797330192.843768340] [motor_node]: joint DM4310 raw_pos=-1.7649 rad raw_vel=-0.0110 rad/s | angle=   +0.01 deg vel=   -0.63 deg/s tor=  -0.004 N·m temp=26℃
+1797330192.8440914 [motor_node-1] [INFO] [1797330192.843773214] [motor_node]: joint 小臂   raw_pos=+0.0082 turn raw_vel=+0.0000 turn/s | angle= -146.61 deg vel=   +0.11 deg/s tor=  +0.000 N·m temp=0℃
+1797330192.8441217 [motor_node-1] [INFO] [1797330192.843777866] [motor_node]: joint 腕部   raw_pos=+0.0357 rad raw_vel=-0.0556 rad/s | angle= +124.96 deg vel=   +3.03 deg/s tor=  -0.004 N·m temp=24℃
+1797330193.3440266 [motor_node-1] [INFO] [1797330193.343746039] [motor_node]: joint 大臂   raw_pos=+2.4207 rad raw_vel=-0.0024 rad/s | angle= +135.21 deg vel=   -0.14 deg/s tor=  -0.021 N·m temp=26℃
+1797330193.3441446 [motor_node-1] [INFO] [1797330193.343783059] [motor_node]: joint DM4310 raw_pos=-1.7649 rad raw_vel=-0.0110 rad/s | angle=   +0.01 deg vel=   -0.63 deg/s tor=  -0.004 N·m temp=26℃
+1797330193.3441741 [motor_node-1] [INFO] [1797330193.343788253] [motor_node]: joint 小臂   raw_pos=+0.0082 turn raw_vel=+0.0003 turn/s | angle= -146.61 deg vel=   +0.04 deg/s tor=  +0.000 N·m temp=0℃
+1797330193.3441935 [motor_node-1] [INFO] [1797330193.343793114] [motor_node]: joint 腕部   raw_pos=+0.0357 rad raw_vel=-0.0556 rad/s | angle= +124.96 deg vel=   +3.03 deg/s tor=  -0.004 N·m temp=24℃
+1797330193.8440809 [motor_node-1] [INFO] [1797330193.843743832] [motor_node]: joint 大臂   raw_pos=+2.4207 rad raw_vel=-0.0024 rad/s | angle= +135.21 deg vel=   -0.14 deg/s tor=  -0.021 N·m temp=26℃
+1797330193.8442450 [motor_node-1] [INFO] [1797330193.843810636] [motor_node]: joint DM4310 raw_pos=-1.7649 rad raw_vel=-0.0110 rad/s | angle=   +0.01 deg vel=   -0.63 deg/s tor=  -0.004 N·m temp=26℃
+1797330193.8443005 [motor_node-1] [INFO] [1797330193.843822509] [motor_node]: joint 小臂   raw_pos=+0.0082 turn raw_vel=+0.0003 turn/s | angle= -146.61 deg vel=   +0.04 deg/s tor=  +0.000 N·m temp=0℃
+1797330193.8443432 [motor_node-1] [INFO] [1797330193.843832991] [motor_node]: joint 腕部   raw_pos=+0.0357 rad raw_vel=-0.0556 rad/s | angle= +124.96 deg vel=   +3.03 deg/s tor=  -0.004 N·m temp=24℃
+1797330194.3439910 [motor_node-1] [INFO] [1797330194.343712644] [motor_node]: joint 大臂   raw_pos=+2.4207 rad raw_vel=-0.0024 rad/s | angle= +135.21 deg vel=   -0.14 deg/s tor=  -0.021 N·m temp=26℃
+1797330194.3440914 [motor_node-1] [INFO] [1797330194.343751513] [motor_node]: joint DM4310 raw_pos=-1.7649 rad raw_vel=-0.0110 rad/s | angle=   +0.01 deg vel=   -0.63 deg/s tor=  -0.004 N·m temp=26℃
+1797330194.3441184 [motor_node-1] [INFO] [1797330194.343757618] [motor_node]: joint 小臂   raw_pos=+0.0082 turn raw_vel=+0.0003 turn/s | angle= -146.61 deg vel=   +0.04 deg/s tor=  +0.000 N·m temp=0℃
+1797330194.3441389 [motor_node-1] [INFO] [1797330194.343762884] [motor_node]: joint 腕部   raw_pos=+0.0357 rad raw_vel=-0.0556 rad/s | angle= +124.96 deg vel=   +3.03 deg/s tor=  -0.004 N·m temp=24℃
+1797330194.8439748 [motor_node-1] [INFO] [1797330194.843786430] [motor_node]: joint 大臂   raw_pos=+2.4207 rad raw_vel=-0.0024 rad/s | angle= +135.21 deg vel=   -0.14 deg/s tor=  -0.021 N·m temp=26℃
+1797330194.8440998 [motor_node-1] [INFO] [1797330194.843827316] [motor_node]: joint DM4310 raw_pos=-1.7649 rad raw_vel=-0.0110 rad/s | angle=   +0.01 deg vel=   -0.63 deg/s tor=  -0.004 N·m temp=26℃
+1797330194.8441269 [motor_node-1] [INFO] [1797330194.843832638] [motor_node]: joint 小臂   raw_pos=+0.0082 turn raw_vel=+0.0003 turn/s | angle= -146.61 deg vel=   +0.04 deg/s tor=  +0.000 N·m temp=0℃
+1797330194.8441474 [motor_node-1] [INFO] [1797330194.843837529] [motor_node]: joint 腕部   raw_pos=+0.0357 rad raw_vel=-0.0556 rad/s | angle= +124.96 deg vel=   +3.03 deg/s tor=  -0.004 N·m temp=24℃
+1797330195.3440595 [motor_node-1] [INFO] [1797330195.343765868] [motor_node]: joint 大臂   raw_pos=+2.4207 rad raw_vel=-0.0024 rad/s | angle= +135.21 deg vel=   -0.14 deg/s tor=  -0.021 N·m temp=26℃
+1797330195.3441570 [motor_node-1] [INFO] [1797330195.343806054] [motor_node]: joint DM4310 raw_pos=-1.7649 rad raw_vel=-0.0110 rad/s | angle=   +0.01 deg vel=   -0.63 deg/s tor=  -0.004 N·m temp=26℃
+1797330195.3441830 [motor_node-1] [INFO] [1797330195.343812368] [motor_node]: joint 小臂   raw_pos=+0.0082 turn raw_vel=+0.0003 turn/s | angle= -146.61 deg vel=   +0.04 deg/s tor=  +0.000 N·m temp=0℃
+1797330195.3442092 [motor_node-1] [INFO] [1797330195.343817373] [motor_node]: joint 腕部   raw_pos=+0.0357 rad raw_vel=-0.0556 rad/s | angle= +124.96 deg vel=   +3.03 deg/s tor=  -0.004 N·m temp=24℃
+1797330195.8440549 [motor_node-1] [INFO] [1797330195.843771789] [motor_node]: joint 大臂   raw_pos=+2.4207 rad raw_vel=-0.0024 rad/s | angle= +135.21 deg vel=   -0.14 deg/s tor=  -0.021 N·m temp=26℃
+1797330195.8441646 [motor_node-1] [INFO] [1797330195.843811584] [motor_node]: joint DM4310 raw_pos=-1.7649 rad raw_vel=-0.0110 rad/s | angle=   +0.01 deg vel=   -0.63 deg/s tor=  -0.004 N·m temp=26℃
+1797330195.8441896 [motor_node-1] [INFO] [1797330195.843817242] [motor_node]: joint 小臂   raw_pos=+0.0082 turn raw_vel=+0.0003 turn/s | angle= -146.61 deg vel=   +0.04 deg/s tor=  +0.000 N·m temp=0℃
+1797330195.8442094 [motor_node-1] [INFO] [1797330195.843822248] [motor_node]: joint 腕部   raw_pos=+0.0357 rad raw_vel=-0.0556 rad/s | angle= +124.96 deg vel=   +3.03 deg/s tor=  -0.004 N·m temp=24℃
+1797330196.3440378 [motor_node-1] [INFO] [1797330196.343794756] [motor_node]: joint 大臂   raw_pos=+2.4207 rad raw_vel=-0.0024 rad/s | angle= +135.21 deg vel=   -0.14 deg/s tor=  -0.021 N·m temp=26℃
+1797330196.3441389 [motor_node-1] [INFO] [1797330196.343834231] [motor_node]: joint DM4310 raw_pos=-1.7649 rad raw_vel=-0.0110 rad/s | angle=   +0.01 deg vel=   -0.63 deg/s tor=  -0.004 N·m temp=26℃
+1797330196.3441646 [motor_node-1] [INFO] [1797330196.343840005] [motor_node]: joint 小臂   raw_pos=+0.0082 turn raw_vel=+0.0003 turn/s | angle= -146.61 deg vel=   +0.04 deg/s tor=  +0.000 N·m temp=0℃
+1797330196.3441834 [motor_node-1] [INFO] [1797330196.343845217] [motor_node]: joint 腕部   raw_pos=+0.0357 rad raw_vel=-0.0556 rad/s | angle= +124.96 deg vel=   +3.03 deg/s tor=  -0.004 N·m temp=24℃
+1797330196.6440489 [motor_node-1] [WARN] [1797330196.643857687] [motor_node]: Damiao motor offline: drive state disabled (0x0), CAN status 0x0
+1797330196.6441469 [motor_node-1] [WARN] [1797330196.643907862] [motor_node]: CubeMars motor offline: fault 0x0, CAN status 0x0
+1797330196.6441708 [motor_node-1] [WARN] [1797330196.643915700] [motor_node]: DM4310 motor offline: drive state disabled (0x0), CAN status 0x0
+1797330196.8439591 [motor_node-1] [INFO] [1797330196.843800934] [motor_node]: joint 大臂   raw_pos=+2.4207 rad raw_vel=-0.0024 rad/s | angle= +135.21 deg vel=   -0.14 deg/s tor=  -0.021 N·m temp=26℃
+1797330196.8440466 [motor_node-1] [INFO] [1797330196.843838303] [motor_node]: joint DM4310 raw_pos=-1.7649 rad raw_vel=-0.0110 rad/s | angle=   +0.01 deg vel=   -0.63 deg/s tor=  -0.004 N·m temp=26℃
+1797330196.8440709 [motor_node-1] [INFO] [1797330196.843844017] [motor_node]: joint 小臂   raw_pos=+0.0082 turn raw_vel=+0.0003 turn/s | angle= -146.61 deg vel=   +0.04 deg/s tor=  +0.000 N·m temp=0℃
+1797330196.8441694 [motor_node-1] [INFO] [1797330196.843866965] [motor_node]: joint 腕部   raw_pos=+0.0357 rad raw_vel=-0.0556 rad/s | angle= +124.96 deg vel=   +3.03 deg/s tor=  -0.004 N·m temp=24℃
+1797330197.3440723 [motor_node-1] [INFO] [1797330197.343805856] [motor_node]: joint 大臂   raw_pos=+2.4207 rad raw_vel=-0.0024 rad/s | angle= +135.21 deg vel=   -0.14 deg/s tor=  -0.021 N·m temp=26℃
+1797330197.3441815 [motor_node-1] [INFO] [1797330197.343852466] [motor_node]: joint DM4310 raw_pos=-1.7649 rad raw_vel=-0.0110 rad/s | angle=   +0.01 deg vel=   -0.63 deg/s tor=  -0.004 N·m temp=26℃
+1797330197.3442078 [motor_node-1] [INFO] [1797330197.343857915] [motor_node]: joint 小臂   raw_pos=+0.0082 turn raw_vel=+0.0003 turn/s | angle= -146.61 deg vel=   +0.04 deg/s tor=  +0.000 N·m temp=0℃
+1797330197.3442266 [motor_node-1] [INFO] [1797330197.343863343] [motor_node]: joint 腕部   raw_pos=+0.0357 rad raw_vel=-0.0556 rad/s | angle= +124.96 deg vel=   +3.03 deg/s tor=  -0.004 N·m temp=24℃
+1797330197.8439660 [motor_node-1] [INFO] [1797330197.843814331] [motor_node]: joint 大臂   raw_pos=+2.4207 rad raw_vel=-0.0024 rad/s | angle= +135.21 deg vel=   -0.14 deg/s tor=  -0.021 N·m temp=26℃
+1797330197.8440704 [motor_node-1] [INFO] [1797330197.843852228] [motor_node]: joint DM4310 raw_pos=-1.7649 rad raw_vel=-0.0110 rad/s | angle=   +0.01 deg vel=   -0.63 deg/s tor=  -0.004 N·m temp=26℃
+1797330197.8440976 [motor_node-1] [INFO] [1797330197.843858055] [motor_node]: joint 小臂   raw_pos=+0.0082 turn raw_vel=+0.0003 turn/s | angle= -146.61 deg vel=   +0.04 deg/s tor=  +0.000 N·m temp=0℃
+1797330197.8441994 [motor_node-1] [INFO] [1797330197.843863228] [motor_node]: joint 腕部   raw_pos=+0.0357 rad raw_vel=-0.0556 rad/s | angle= +124.96 deg vel=   +3.03 deg/s tor=  -0.004 N·m temp=24℃
+1797330198.1441920 [motor_node-1] [WARN] [1797330198.143892068] [motor_node]: HTDW motor offline: fault 0x0, CAN status 0x0
+1797330198.3440652 [motor_node-1] [INFO] [1797330198.343828488] [motor_node]: joint 大臂   raw_pos=+2.4207 rad raw_vel=-0.0024 rad/s | angle= +135.21 deg vel=   -0.14 deg/s tor=  -0.021 N·m temp=26℃
+1797330198.3442054 [motor_node-1] [INFO] [1797330198.343879758] [motor_node]: joint DM4310 raw_pos=-1.7649 rad raw_vel=-0.0110 rad/s | angle=   +0.01 deg vel=   -0.63 deg/s tor=  -0.004 N·m temp=26℃
+1797330198.3442569 [motor_node-1] [INFO] [1797330198.343891064] [motor_node]: joint 小臂   raw_pos=+0.0082 turn raw_vel=+0.0003 turn/s | angle= -146.61 deg vel=   +0.04 deg/s tor=  +0.000 N·m temp=0℃
+1797330198.3443000 [motor_node-1] [INFO] [1797330198.343902305] [motor_node]: joint 腕部   raw_pos=+0.0357 rad raw_vel=-0.0556 rad/s | angle= +124.96 deg vel=   +3.03 deg/s tor=  -0.004 N·m temp=24℃
+1797330198.8440249 [motor_node-1] [INFO] [1797330198.843831241] [motor_node]: joint 大臂   raw_pos=+2.4207 rad raw_vel=-0.0024 rad/s | angle= +135.21 deg vel=   -0.14 deg/s tor=  -0.021 N·m temp=26℃
+1797330198.8441136 [motor_node-1] [INFO] [1797330198.843872242] [motor_node]: joint DM4310 raw_pos=-1.7649 rad raw_vel=-0.0110 rad/s | angle=   +0.01 deg vel=   -0.63 deg/s tor=  -0.004 N·m temp=26℃
+1797330198.8441384 [motor_node-1] [INFO] [1797330198.843878181] [motor_node]: joint 小臂   raw_pos=+0.0082 turn raw_vel=+0.0003 turn/s | angle= -146.61 deg vel=   +0.04 deg/s tor=  +0.000 N·m temp=0℃
+1797330198.8441577 [motor_node-1] [INFO] [1797330198.843883446] [motor_node]: joint 腕部   raw_pos=+0.0357 rad raw_vel=-0.0556 rad/s | angle= +124.96 deg vel=   +3.03 deg/s tor=  -0.004 N·m temp=24℃
+1797330199.3442028 [motor_node-1] [INFO] [1797330199.343922137] [motor_node]: joint 大臂   raw_pos=+2.4207 rad raw_vel=-0.0024 rad/s | angle= +135.21 deg vel=   -0.14 deg/s tor=  -0.021 N·m temp=26℃
+1797330199.3466110 [motor_node-1] [INFO] [1797330199.343974013] [motor_node]: joint DM4310 raw_pos=-1.7649 rad raw_vel=-0.0110 rad/s | angle=   +0.01 deg vel=   -0.63 deg/s tor=  -0.004 N·m temp=26℃
+1797330199.3466671 [motor_node-1] [INFO] [1797330199.343979151] [motor_node]: joint 小臂   raw_pos=+0.0082 turn raw_vel=+0.0003 turn/s | angle= -146.61 deg vel=   +0.04 deg/s tor=  +0.000 N·m temp=0℃
+1797330199.3466899 [motor_node-1] [INFO] [1797330199.343984336] [motor_node]: joint 腕部   raw_pos=+0.0357 rad raw_vel=-0.0556 rad/s | angle= +124.96 deg vel=   +3.03 deg/s tor=  -0.004 N·m temp=24℃
+1797330199.8440127 [motor_node-1] [INFO] [1797330199.843860440] [motor_node]: joint 大臂   raw_pos=+2.4207 rad raw_vel=-0.0024 rad/s | angle= +135.21 deg vel=   -0.14 deg/s tor=  -0.021 N·m temp=26℃
+1797330199.8441067 [motor_node-1] [INFO] [1797330199.843900972] [motor_node]: joint DM4310 raw_pos=-1.7649 rad raw_vel=-0.0110 rad/s | angle=   +0.01 deg vel=   -0.63 deg/s tor=  -0.004 N·m temp=26℃
+1797330199.8442144 [motor_node-1] [INFO] [1797330199.843909088] [motor_node]: joint 小臂   raw_pos=+0.0082 turn raw_vel=+0.0003 turn/s | angle= -146.61 deg vel=   +0.04 deg/s tor=  +0.000 N·m temp=0℃
+1797330199.8442435 [motor_node-1] [INFO] [1797330199.843916048] [motor_node]: joint 腕部   raw_pos=+0.0357 rad raw_vel=-0.0556 rad/s | angle= +124.96 deg vel=   +3.03 deg/s tor=  -0.004 N·m temp=24℃
+1797330200.3441439 [motor_node-1] [INFO] [1797330200.343872400] [motor_node]: joint 大臂   raw_pos=+2.4207 rad raw_vel=-0.0024 rad/s | angle= +135.21 deg vel=   -0.14 deg/s tor=  -0.021 N·m temp=26℃
+1797330200.3442609 [motor_node-1] [INFO] [1797330200.343908561] [motor_node]: joint DM4310 raw_pos=-1.7649 rad raw_vel=-0.0110 rad/s | angle=   +0.01 deg vel=   -0.63 deg/s tor=  -0.004 N·m temp=26℃
+1797330200.3442872 [motor_node-1] [INFO] [1797330200.343913728] [motor_node]: joint 小臂   raw_pos=+0.0082 turn raw_vel=+0.0003 turn/s | angle= -146.61 deg vel=   +0.04 deg/s tor=  +0.000 N·m temp=0℃
+1797330200.3443060 [motor_node-1] [INFO] [1797330200.343918995] [motor_node]: joint 腕部   raw_pos=+0.0357 rad raw_vel=-0.0556 rad/s | angle= +124.96 deg vel=   +3.03 deg/s tor=  -0.004 N·m temp=24℃
+1797330200.8440943 [motor_node-1] [INFO] [1797330200.843917439] [motor_node]: joint 大臂   raw_pos=+2.4207 rad raw_vel=-0.0024 rad/s | angle= +135.21 deg vel=   -0.14 deg/s tor=  -0.021 N·m temp=26℃
+1797330200.8442137 [motor_node-1] [INFO] [1797330200.843962193] [motor_node]: joint DM4310 raw_pos=-1.7649 rad raw_vel=-0.0110 rad/s | angle=   +0.01 deg vel=   -0.63 deg/s tor=  -0.004 N·m temp=26℃
+1797330200.8443303 [motor_node-1] [INFO] [1797330200.843969809] [motor_node]: joint 小臂   raw_pos=+0.0082 turn raw_vel=+0.0003 turn/s | angle= -146.61 deg vel=   +0.04 deg/s tor=  +0.000 N·m temp=0℃
+1797330200.8443575 [motor_node-1] [INFO] [1797330200.843977320] [motor_node]: joint 腕部   raw_pos=+0.0357 rad raw_vel=-0.0556 rad/s | angle= +124.96 deg vel=   +3.03 deg/s tor=  -0.004 N·m temp=24℃
+1797330201.3443489 [motor_node-1] [INFO] [1797330201.343936394] [motor_node]: joint 大臂   raw_pos=+2.4207 rad raw_vel=-0.0024 rad/s | angle= +135.21 deg vel=   -0.14 deg/s tor=  -0.021 N·m temp=26℃
+1797330201.3446000 [motor_node-1] [INFO] [1797330201.344030370] [motor_node]: joint DM4310 raw_pos=-1.7649 rad raw_vel=-0.0110 rad/s | angle=   +0.01 deg vel=   -0.63 deg/s tor=  -0.004 N·m temp=26℃
+1797330201.3447292 [motor_node-1] [INFO] [1797330201.344058612] [motor_node]: joint 小臂   raw_pos=+0.0082 turn raw_vel=+0.0003 turn/s | angle= -146.61 deg vel=   +0.04 deg/s tor=  +0.000 N·m temp=0℃
+1797330201.3452458 [motor_node-1] [INFO] [1797330201.344082920] [motor_node]: joint 腕部   raw_pos=+0.0357 rad raw_vel=-0.0556 rad/s | angle= +124.96 deg vel=   +3.03 deg/s tor=  -0.004 N·m temp=24℃
+1797330201.8441744 [motor_node-1] [INFO] [1797330201.843890888] [motor_node]: joint 大臂   raw_pos=+2.4207 rad raw_vel=-0.0024 rad/s | angle= +135.21 deg vel=   -0.14 deg/s tor=  -0.021 N·m temp=26℃
+1797330201.8443458 [motor_node-1] [INFO] [1797330201.843942317] [motor_node]: joint DM4310 raw_pos=-1.7649 rad raw_vel=-0.0110 rad/s | angle=   +0.01 deg vel=   -0.63 deg/s tor=  -0.004 N·m temp=26℃
+1797330201.8443987 [motor_node-1] [INFO] [1797330201.843955298] [motor_node]: joint 小臂   raw_pos=+0.0082 turn raw_vel=+0.0003 turn/s | angle= -146.61 deg vel=   +0.04 deg/s tor=  +0.000 N·m temp=0℃
+1797330201.8444438 [motor_node-1] [INFO] [1797330201.843966989] [motor_node]: joint 腕部   raw_pos=+0.0357 rad raw_vel=-0.0556 rad/s | angle= +124.96 deg vel=   +3.03 deg/s tor=  -0.004 N·m temp=24℃
+1797330202.3443334 [motor_node-1] [INFO] [1797330202.343961780] [motor_node]: joint 大臂   raw_pos=+2.4207 rad raw_vel=-0.0024 rad/s | angle= +135.21 deg vel=   -0.14 deg/s tor=  -0.021 N·m temp=26℃
+1797330202.3445575 [motor_node-1] [INFO] [1797330202.344067697] [motor_node]: joint DM4310 raw_pos=-1.7649 rad raw_vel=-0.0110 rad/s | angle=   +0.01 deg vel=   -0.63 deg/s tor=  -0.004 N·m temp=26℃
+1797330202.3446512 [motor_node-1] [INFO] [1797330202.344083694] [motor_node]: joint 小臂   raw_pos=+0.0082 turn raw_vel=+0.0003 turn/s | angle= -146.61 deg vel=   +0.04 deg/s tor=  +0.000 N·m temp=0℃
+1797330202.3447273 [motor_node-1] [INFO] [1797330202.344097724] [motor_node]: joint 腕部   raw_pos=+0.0357 rad raw_vel=-0.0556 rad/s | angle= +124.96 deg vel=   +3.03 deg/s tor=  -0.004 N·m temp=24℃
+1797330202.8442225 [motor_node-1] [INFO] [1797330202.843937479] [motor_node]: joint 大臂   raw_pos=+2.4207 rad raw_vel=-0.0024 rad/s | angle= +135.21 deg vel=   -0.14 deg/s tor=  -0.021 N·m temp=26℃
+1797330202.8443723 [motor_node-1] [INFO] [1797330202.843983614] [motor_node]: joint DM4310 raw_pos=-1.7649 rad raw_vel=-0.0110 rad/s | angle=   +0.01 deg vel=   -0.63 deg/s tor=  -0.004 N·m temp=26℃
+1797330202.8444037 [motor_node-1] [INFO] [1797330202.843990399] [motor_node]: joint 小臂   raw_pos=+0.0082 turn raw_vel=+0.0003 turn/s | angle= -146.61 deg vel=   +0.04 deg/s tor=  +0.000 N·m temp=0℃
+1797330202.8444235 [motor_node-1] [INFO] [1797330202.843995959] [motor_node]: joint 腕部   raw_pos=+0.0357 rad raw_vel=-0.0556 rad/s | angle= +124.96 deg vel=   +3.03 deg/s tor=  -0.004 N·m temp=24℃
+1797330203.3443065 [motor_node-1] [INFO] [1797330203.343931425] [motor_node]: joint 大臂   raw_pos=+2.4207 rad raw_vel=-0.0024 rad/s | angle= +135.21 deg vel=   -0.14 deg/s tor=  -0.021 N·m temp=26℃
+1797330203.3444939 [motor_node-1] [INFO] [1797330203.343992509] [motor_node]: joint DM4310 raw_pos=-1.7649 rad raw_vel=-0.0110 rad/s | angle=   +0.01 deg vel=   -0.63 deg/s tor=  -0.004 N·m temp=26℃
+1797330203.3445582 [motor_node-1] [INFO] [1797330203.344005243] [motor_node]: joint 小臂   raw_pos=+0.0082 turn raw_vel=+0.0003 turn/s | angle= -146.61 deg vel=   +0.04 deg/s tor=  +0.000 N·m temp=0℃
+1797330203.3446081 [motor_node-1] [INFO] [1797330203.344016908] [motor_node]: joint 腕部   raw_pos=+0.0357 rad raw_vel=-0.0556 rad/s | angle= +124.96 deg vel=   +3.03 deg/s tor=  -0.004 N·m temp=24℃
+1797330203.8442609 [motor_node-1] [INFO] [1797330203.843961216] [motor_node]: joint 大臂   raw_pos=+2.4207 rad raw_vel=-0.0024 rad/s | angle= +135.21 deg vel=   -0.14 deg/s tor=  -0.021 N·m temp=26℃
+1797330203.8444362 [motor_node-1] [INFO] [1797330203.844009128] [motor_node]: joint DM4310 raw_pos=-1.7649 rad raw_vel=-0.0110 rad/s | angle=   +0.01 deg vel=   -0.63 deg/s tor=  -0.004 N·m temp=26℃
+1797330203.8444936 [motor_node-1] [INFO] [1797330203.844015500] [motor_node]: joint 小臂   raw_pos=+0.0082 turn raw_vel=+0.0003 turn/s | angle= -146.61 deg vel=   +0.04 deg/s tor=  +0.000 N·m temp=0℃
+1797330203.8445437 [motor_node-1] [INFO] [1797330203.844020829] [motor_node]: joint 腕部   raw_pos=+0.0357 rad raw_vel=-0.0556 rad/s | angle= +124.96 deg vel=   +3.03 deg/s tor=  -0.004 N·m temp=24℃
+1797330204.3442440 [motor_node-1] [INFO] [1797330204.343989318] [motor_node]: joint 大臂   raw_pos=+2.4207 rad raw_vel=-0.0024 rad/s | angle= +135.21 deg vel=   -0.14 deg/s tor=  -0.021 N·m temp=26℃
+1797330204.3443913 [motor_node-1] [INFO] [1797330204.344044831] [motor_node]: joint DM4310 raw_pos=-1.7649 rad raw_vel=-0.0110 rad/s | angle=   +0.01 deg vel=   -0.63 deg/s tor=  -0.004 N·m temp=26℃
+1797330204.3444438 [motor_node-1] [INFO] [1797330204.344057775] [motor_node]: joint 小臂   raw_pos=+0.0082 turn raw_vel=+0.0003 turn/s | angle= -146.61 deg vel=   +0.04 deg/s tor=  +0.000 N·m temp=0℃
+1797330204.3444879 [motor_node-1] [INFO] [1797330204.344068675] [motor_node]: joint 腕部   raw_pos=+0.0357 rad raw_vel=-0.0556 rad/s | angle= +124.96 deg vel=   +3.03 deg/s tor=  -0.004 N·m temp=24℃
+1797330204.8442669 [motor_node-1] [INFO] [1797330204.844000086] [motor_node]: joint 大臂   raw_pos=+2.4207 rad raw_vel=-0.0024 rad/s | angle= +135.21 deg vel=   -0.14 deg/s tor=  -0.021 N·m temp=26℃
+1797330204.8444135 [motor_node-1] [INFO] [1797330204.844046312] [motor_node]: joint DM4310 raw_pos=-1.7649 rad raw_vel=-0.0110 rad/s | angle=   +0.01 deg vel=   -0.63 deg/s tor=  -0.004 N·m temp=26℃
+1797330204.8444655 [motor_node-1] [INFO] [1797330204.844061799] [motor_node]: joint 小臂   raw_pos=+0.0082 turn raw_vel=+0.0003 turn/s | angle= -146.61 deg vel=   +0.04 deg/s tor=  +0.000 N·m temp=0℃
+1797330204.8445106 [motor_node-1] [INFO] [1797330204.844072207] [motor_node]: joint 腕部   raw_pos=+0.0357 rad raw_vel=-0.0556 rad/s | angle= +124.96 deg vel=   +3.03 deg/s tor=  -0.004 N·m temp=24℃
+1797330205.3441949 [motor_node-1] [INFO] [1797330205.343962738] [motor_node]: joint 大臂   raw_pos=+2.4207 rad raw_vel=-0.0024 rad/s | angle= +135.21 deg vel=   -0.14 deg/s tor=  -0.021 N·m temp=26℃
+1797330205.3443525 [motor_node-1] [INFO] [1797330205.344014887] [motor_node]: joint DM4310 raw_pos=-1.7649 rad raw_vel=-0.0110 rad/s | angle=   +0.01 deg vel=   -0.63 deg/s tor=  -0.004 N·m temp=26℃
+1797330205.3444047 [motor_node-1] [INFO] [1797330205.344027135] [motor_node]: joint 小臂   raw_pos=+0.0082 turn raw_vel=+0.0003 turn/s | angle= -146.61 deg vel=   +0.04 deg/s tor=  +0.000 N·m temp=0℃
+1797330205.3444474 [motor_node-1] [INFO] [1797330205.344037870] [motor_node]: joint 腕部   raw_pos=+0.0357 rad raw_vel=-0.0556 rad/s | angle= +124.96 deg vel=   +3.03 deg/s tor=  -0.004 N·m temp=24℃
+1797330205.8442159 [motor_node-1] [INFO] [1797330205.843994258] [motor_node]: joint 大臂   raw_pos=+2.4207 rad raw_vel=-0.0024 rad/s | angle= +135.21 deg vel=   -0.14 deg/s tor=  -0.021 N·m temp=26℃
+1797330205.8443515 [motor_node-1] [INFO] [1797330205.844042401] [motor_node]: joint DM4310 raw_pos=-1.7649 rad raw_vel=-0.0110 rad/s | angle=   +0.01 deg vel=   -0.63 deg/s tor=  -0.004 N·m temp=26℃
+1797330205.8444045 [motor_node-1] [INFO] [1797330205.844053786] [motor_node]: joint 小臂   raw_pos=+0.0082 turn raw_vel=+0.0003 turn/s | angle= -146.61 deg vel=   +0.04 deg/s tor=  +0.000 N·m temp=0℃
+1797330205.8444502 [motor_node-1] [INFO] [1797330205.844064266] [motor_node]: joint 腕部   raw_pos=+0.0357 rad raw_vel=-0.0556 rad/s | angle= +124.96 deg vel=   +3.03 deg/s tor=  -0.004 N·m temp=24℃
+1797330206.3442738 [motor_node-1] [INFO] [1797330206.344003050] [motor_node]: joint 大臂   raw_pos=+2.4207 rad raw_vel=-0.0024 rad/s | angle= +135.21 deg vel=   -0.14 deg/s tor=  -0.021 N·m temp=26℃
+1797330206.3443766 [motor_node-1] [INFO] [1797330206.344044957] [motor_node]: joint DM4310 raw_pos=-1.7649 rad raw_vel=-0.0110 rad/s | angle=   +0.01 deg vel=   -0.63 deg/s tor=  -0.004 N·m temp=26℃
+1797330206.3444030 [motor_node-1] [INFO] [1797330206.344050269] [motor_node]: joint 小臂   raw_pos=+0.0082 turn raw_vel=+0.0003 turn/s | angle= -146.61 deg vel=   +0.04 deg/s tor=  +0.000 N·m temp=0℃
+1797330206.3444231 [motor_node-1] [INFO] [1797330206.344055399] [motor_node]: joint 腕部   raw_pos=+0.0357 rad raw_vel=-0.0556 rad/s | angle= +124.96 deg vel=   +3.03 deg/s tor=  -0.004 N·m temp=24℃
+1797330206.8442864 [motor_node-1] [INFO] [1797330206.844046964] [motor_node]: joint 大臂   raw_pos=+2.4207 rad raw_vel=-0.0024 rad/s | angle= +135.21 deg vel=   -0.14 deg/s tor=  -0.021 N·m temp=26℃
+1797330206.8444219 [motor_node-1] [INFO] [1797330206.844098270] [motor_node]: joint DM4310 raw_pos=-1.7649 rad raw_vel=-0.0110 rad/s | angle=   +0.01 deg vel=   -0.63 deg/s tor=  -0.004 N·m temp=26℃
+1797330206.8444741 [motor_node-1] [INFO] [1797330206.844111274] [motor_node]: joint 小臂   raw_pos=+0.0082 turn raw_vel=+0.0003 turn/s | angle= -146.61 deg vel=   +0.04 deg/s tor=  +0.000 N·m temp=0℃
+1797330206.8445182 [motor_node-1] [INFO] [1797330206.844122577] [motor_node]: joint 腕部   raw_pos=+0.0357 rad raw_vel=-0.0556 rad/s | angle= +124.96 deg vel=   +3.03 deg/s tor=  -0.004 N·m temp=24℃
+1797330207.3443065 [motor_node-1] [INFO] [1797330207.344066908] [motor_node]: joint 大臂   raw_pos=+2.4207 rad raw_vel=-0.0024 rad/s | angle= +135.21 deg vel=   -0.14 deg/s tor=  -0.021 N·m temp=26℃
+1797330207.3444297 [motor_node-1] [INFO] [1797330207.344147136] [motor_node]: joint DM4310 raw_pos=-1.7649 rad raw_vel=-0.0110 rad/s | angle=   +0.01 deg vel=   -0.63 deg/s tor=  -0.004 N·m temp=26℃
+1797330207.3444817 [motor_node-1] [INFO] [1797330207.344160413] [motor_node]: joint 小臂   raw_pos=+0.0082 turn raw_vel=+0.0003 turn/s | angle= -146.61 deg vel=   +0.04 deg/s tor=  +0.000 N·m temp=0℃
+1797330207.3446410 [motor_node-1] [INFO] [1797330207.344171060] [motor_node]: joint 腕部   raw_pos=+0.0357 rad raw_vel=-0.0556 rad/s | angle= +124.96 deg vel=   +3.03 deg/s tor=  -0.004 N·m temp=24℃
+1797330207.8443060 [motor_node-1] [INFO] [1797330207.844060845] [motor_node]: joint 大臂   raw_pos=+2.4207 rad raw_vel=-0.0024 rad/s | angle= +135.21 deg vel=   -0.14 deg/s tor=  -0.021 N·m temp=26℃
+1797330207.8444078 [motor_node-1] [INFO] [1797330207.844093494] [motor_node]: joint DM4310 raw_pos=-1.7649 rad raw_vel=-0.0110 rad/s | angle=   +0.01 deg vel=   -0.63 deg/s tor=  -0.004 N·m temp=26℃
+1797330207.8444343 [motor_node-1] [INFO] [1797330207.844098568] [motor_node]: joint 小臂   raw_pos=+0.0082 turn raw_vel=+0.0003 turn/s | angle= -146.61 deg vel=   +0.04 deg/s tor=  +0.000 N·m temp=0℃
+1797330207.8444552 [motor_node-1] [INFO] [1797330207.844103207] [motor_node]: joint 腕部   raw_pos=+0.0357 rad raw_vel=-0.0556 rad/s | angle= +124.96 deg vel=   +3.03 deg/s tor=  -0.004 N·m temp=24℃
+1797330208.3442860 [motor_node-1] [INFO] [1797330208.344062821] [motor_node]: joint 大臂   raw_pos=+2.4207 rad raw_vel=-0.0024 rad/s | angle= +135.21 deg vel=   -0.14 deg/s tor=  -0.021 N·m temp=26℃
+1797330208.3444195 [motor_node-1] [INFO] [1797330208.344112300] [motor_node]: joint DM4310 raw_pos=-1.7649 rad raw_vel=-0.0110 rad/s | angle=   +0.01 deg vel=   -0.63 deg/s tor=  -0.004 N·m temp=26℃
+1797330208.3444712 [motor_node-1] [INFO] [1797330208.344124149] [motor_node]: joint 小臂   raw_pos=+0.0082 turn raw_vel=+0.0003 turn/s | angle= -146.61 deg vel=   +0.04 deg/s tor=  +0.000 N·m temp=0℃
+1797330208.3445165 [motor_node-1] [INFO] [1797330208.344134927] [motor_node]: joint 腕部   raw_pos=+0.0357 rad raw_vel=-0.0556 rad/s | angle= +124.96 deg vel=   +3.03 deg/s tor=  -0.004 N·m temp=24℃
+1797330208.8442750 [motor_node-1] [INFO] [1797330208.844061797] [motor_node]: joint 大臂   raw_pos=+2.4207 rad raw_vel=-0.0024 rad/s | angle= +135.21 deg vel=   -0.14 deg/s tor=  -0.021 N·m temp=26℃
+1797330208.8443742 [motor_node-1] [INFO] [1797330208.844118058] [motor_node]: joint DM4310 raw_pos=-1.7649 rad raw_vel=-0.0110 rad/s | angle=   +0.01 deg vel=   -0.63 deg/s tor=  -0.004 N·m temp=26℃
+1797330208.8444016 [motor_node-1] [INFO] [1797330208.844123478] [motor_node]: joint 小臂   raw_pos=+0.0082 turn raw_vel=+0.0003 turn/s | angle= -146.61 deg vel=   +0.04 deg/s tor=  +0.000 N·m temp=0℃
+1797330208.8444216 [motor_node-1] [INFO] [1797330208.844128393] [motor_node]: joint 腕部   raw_pos=+0.0357 rad raw_vel=-0.0556 rad/s | angle= +124.96 deg vel=   +3.03 deg/s tor=  -0.004 N·m temp=24℃
+1797330209.3442922 [motor_node-1] [INFO] [1797330209.344049026] [motor_node]: joint 大臂   raw_pos=+2.4207 rad raw_vel=-0.0024 rad/s | angle= +135.21 deg vel=   -0.14 deg/s tor=  -0.021 N·m temp=26℃
+1797330209.3443928 [motor_node-1] [INFO] [1797330209.344089619] [motor_node]: joint DM4310 raw_pos=-1.7649 rad raw_vel=-0.0110 rad/s | angle=   +0.01 deg vel=   -0.63 deg/s tor=  -0.004 N·m temp=26℃
+1797330209.3444180 [motor_node-1] [INFO] [1797330209.344094619] [motor_node]: joint 小臂   raw_pos=+0.0082 turn raw_vel=+0.0003 turn/s | angle= -146.61 deg vel=   +0.04 deg/s tor=  +0.000 N·m temp=0℃
+1797330209.3444438 [motor_node-1] [INFO] [1797330209.344100184] [motor_node]: joint 腕部   raw_pos=+0.0357 rad raw_vel=-0.0556 rad/s | angle= +124.96 deg vel=   +3.03 deg/s tor=  -0.004 N·m temp=24℃
+1797330209.8443420 [motor_node-1] [INFO] [1797330209.844117989] [motor_node]: joint 大臂   raw_pos=+2.4207 rad raw_vel=-0.0024 rad/s | angle= +135.21 deg vel=   -0.14 deg/s tor=  -0.021 N·m temp=26℃
+1797330209.8444803 [motor_node-1] [INFO] [1797330209.844165508] [motor_node]: joint DM4310 raw_pos=-1.7649 rad raw_vel=-0.0110 rad/s | angle=   +0.01 deg vel=   -0.63 deg/s tor=  -0.004 N·m temp=26℃
+1797330209.8445330 [motor_node-1] [INFO] [1797330209.844177522] [motor_node]: joint 小臂   raw_pos=+0.0082 turn raw_vel=+0.0003 turn/s | angle= -146.61 deg vel=   +0.04 deg/s tor=  +0.000 N·m temp=0℃
+1797330209.8445783 [motor_node-1] [INFO] [1797330209.844188199] [motor_node]: joint 腕部   raw_pos=+0.0357 rad raw_vel=-0.0556 rad/s | angle= +124.96 deg vel=   +3.03 deg/s tor=  -0.004 N·m temp=24℃
+1797330210.3443508 [motor_node-1] [INFO] [1797330210.344128097] [motor_node]: joint 大臂   raw_pos=+2.4207 rad raw_vel=-0.0024 rad/s | angle= +135.21 deg vel=   -0.14 deg/s tor=  -0.021 N·m temp=26℃
+1797330210.3444922 [motor_node-1] [INFO] [1797330210.344175630] [motor_node]: joint DM4310 raw_pos=-1.7649 rad raw_vel=-0.0110 rad/s | angle=   +0.01 deg vel=   -0.63 deg/s tor=  -0.004 N·m temp=26℃
+1797330210.3445461 [motor_node-1] [INFO] [1797330210.344187739] [motor_node]: joint 小臂   raw_pos=+0.0082 turn raw_vel=+0.0003 turn/s | angle= -146.61 deg vel=   +0.04 deg/s tor=  +0.000 N·m temp=0℃
+1797330210.3445907 [motor_node-1] [INFO] [1797330210.344199004] [motor_node]: joint 腕部   raw_pos=+0.0357 rad raw_vel=-0.0556 rad/s | angle= +124.96 deg vel=   +3.03 deg/s tor=  -0.004 N·m temp=24℃
+1797330210.8443995 [motor_node-1] [INFO] [1797330210.844084228] [motor_node]: joint 大臂   raw_pos=+2.4207 rad raw_vel=-0.0024 rad/s | angle= +135.21 deg vel=   -0.14 deg/s tor=  -0.021 N·m temp=26℃
+1797330210.8445394 [motor_node-1] [INFO] [1797330210.844134902] [motor_node]: joint DM4310 raw_pos=-1.7649 rad raw_vel=-0.0110 rad/s | angle=   +0.01 deg vel=   -0.63 deg/s tor=  -0.004 N·m temp=26℃
+1797330210.8445680 [motor_node-1] [INFO] [1797330210.844140415] [motor_node]: joint 小臂   raw_pos=+0.0082 turn raw_vel=+0.0003 turn/s | angle= -146.61 deg vel=   +0.04 deg/s tor=  +0.000 N·m temp=0℃
+1797330210.8445878 [motor_node-1] [INFO] [1797330210.844145747] [motor_node]: joint 腕部   raw_pos=+0.0357 rad raw_vel=-0.0556 rad/s | angle= +124.96 deg vel=   +3.03 deg/s tor=  -0.004 N·m temp=24℃
+1797330211.3443654 [motor_node-1] [INFO] [1797330211.344139044] [motor_node]: joint 大臂   raw_pos=+2.4207 rad raw_vel=-0.0024 rad/s | angle= +135.21 deg vel=   -0.14 deg/s tor=  -0.021 N·m temp=26℃
+1797330211.3445048 [motor_node-1] [INFO] [1797330211.344194444] [motor_node]: joint DM4310 raw_pos=-1.7649 rad raw_vel=-0.0110 rad/s | angle=   +0.01 deg vel=   -0.63 deg/s tor=  -0.004 N·m temp=26℃
+1797330211.3445570 [motor_node-1] [INFO] [1797330211.344208427] [motor_node]: joint 小臂   raw_pos=+0.0082 turn raw_vel=+0.0003 turn/s | angle= -146.61 deg vel=   +0.04 deg/s tor=  +0.000 N·m temp=0℃
+1797330211.3446019 [motor_node-1] [INFO] [1797330211.344220491] [motor_node]: joint 腕部   raw_pos=+0.0357 rad raw_vel=-0.0556 rad/s | angle= +124.96 deg vel=   +3.03 deg/s tor=  -0.004 N·m temp=24℃
+1797330211.8444278 [motor_node-1] [INFO] [1797330211.844154829] [motor_node]: joint 大臂   raw_pos=+2.4207 rad raw_vel=-0.0024 rad/s | angle= +135.21 deg vel=   -0.14 deg/s tor=  -0.021 N·m temp=26℃
+1797330211.8446085 [motor_node-1] [INFO] [1797330211.844215293] [motor_node]: joint DM4310 raw_pos=-1.7649 rad raw_vel=-0.0110 rad/s | angle=   +0.01 deg vel=   -0.63 deg/s tor=  -0.004 N·m temp=26℃
+1797330211.8446736 [motor_node-1] [INFO] [1797330211.844228265] [motor_node]: joint 小臂   raw_pos=+0.0082 turn raw_vel=+0.0003 turn/s | angle= -146.61 deg vel=   +0.04 deg/s tor=  +0.000 N·m temp=0℃
+1797330211.8448615 [motor_node-1] [INFO] [1797330211.844239680] [motor_node]: joint 腕部   raw_pos=+0.0357 rad raw_vel=-0.0556 rad/s | angle= +124.96 deg vel=   +3.03 deg/s tor=  -0.004 N·m temp=24℃
+1797330212.3444777 [motor_node-1] [INFO] [1797330212.344168902] [motor_node]: joint 大臂   raw_pos=+2.4207 rad raw_vel=-0.0024 rad/s | angle= +135.21 deg vel=   -0.14 deg/s tor=  -0.021 N·m temp=26℃
+1797330212.3446493 [motor_node-1] [INFO] [1797330212.344278967] [motor_node]: joint DM4310 raw_pos=-1.7649 rad raw_vel=-0.0110 rad/s | angle=   +0.01 deg vel=   -0.63 deg/s tor=  -0.004 N·m temp=26℃
+1797330212.3448927 [motor_node-1] [INFO] [1797330212.344302043] [motor_node]: joint 小臂   raw_pos=+0.0082 turn raw_vel=+0.0003 turn/s | angle= -146.61 deg vel=   +0.04 deg/s tor=  +0.000 N·m temp=0℃
+1797330212.3449750 [motor_node-1] [INFO] [1797330212.344321332] [motor_node]: joint 腕部   raw_pos=+0.0357 rad raw_vel=-0.0556 rad/s | angle= +124.96 deg vel=   +3.03 deg/s tor=  -0.004 N·m temp=24℃
+1797330212.8444374 [motor_node-1] [INFO] [1797330212.844174593] [motor_node]: joint 大臂   raw_pos=+2.4207 rad raw_vel=-0.0024 rad/s | angle= +135.21 deg vel=   -0.14 deg/s tor=  -0.021 N·m temp=26℃
+1797330212.8445594 [motor_node-1] [INFO] [1797330212.844212713] [motor_node]: joint DM4310 raw_pos=-1.7649 rad raw_vel=-0.0110 rad/s | angle=   +0.01 deg vel=   -0.63 deg/s tor=  -0.004 N·m temp=26℃
+1797330212.8445904 [motor_node-1] [INFO] [1797330212.844218369] [motor_node]: joint 小臂   raw_pos=+0.0082 turn raw_vel=+0.0003 turn/s | angle= -146.61 deg vel=   +0.04 deg/s tor=  +0.000 N·m temp=0℃
+1797330212.8446112 [motor_node-1] [INFO] [1797330212.844223614] [motor_node]: joint 腕部   raw_pos=+0.0357 rad raw_vel=-0.0556 rad/s | angle= +124.96 deg vel=   +3.03 deg/s tor=  -0.004 N·m temp=24℃

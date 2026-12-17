@@ -1,0 +1,29 @@
+[INFO] [1797299080.946548917] [arm_controller_node]: FSM started in WAIT_FEEDBACK
+[INFO] [1797299086.075403953] [arm_controller_node]: WAIT_FEEDBACK -> HOLD
+[INFO] [1797299265.295167378] [arm_controller_node]: HOLD -> MOVING_JOINT
+[INFO] [1797299266.302477066] [arm_controller_node]: MOVING_JOINT -> HOLD
+[INFO] [1797299317.388820435] [arm_controller_node]: HOLD -> MOVING_JOINT
+[INFO] [1797299318.391256268] [arm_controller_node]: MOVING_JOINT -> HOLD
+[INFO] [1797299396.387874455] [arm_controller_node]: HOLD -> MOVING_JOINT
+[INFO] [1797299397.389368075] [arm_controller_node]: MOVING_JOINT -> HOLD
+[INFO] [1797299523.099269766] [arm_controller_node]: HOLD -> MOVING_JOINT
+[INFO] [1797299524.105792197] [arm_controller_node]: MOVING_JOINT -> HOLD
+[INFO] [1797299541.123219595] [arm_controller_node]: HOLD -> MOVING_JOINT
+[INFO] [1797299542.125159083] [arm_controller_node]: MOVING_JOINT -> HOLD
+[INFO] [1797299623.575211184] [arm_controller_node]: HOLD -> MOVING_JOINT
+[INFO] [1797299624.582484829] [arm_controller_node]: MOVING_JOINT -> HOLD
+[INFO] [1797299664.763435778] [arm_controller_node]: HOLD -> MOVING_JOINT
+[INFO] [1797299665.771236938] [arm_controller_node]: MOVING_JOINT -> HOLD
+[INFO] [1797300094.181702911] [arm_controller_node]: HOLD -> MOVING_JOINT
+[INFO] [1797300095.183619732] [arm_controller_node]: MOVING_JOINT -> HOLD
+[INFO] [1797300143.619751771] [arm_controller_node]: HOLD -> MOVING_JOINT
+[INFO] [1797300144.622517184] [arm_controller_node]: MOVING_JOINT -> HOLD
+[INFO] [1797300241.685146989] [arm_controller_node]: HOLD -> MOVING_JOINT
+[INFO] [1797300242.690506493] [arm_controller_node]: MOVING_JOINT -> HOLD
+[INFO] [1797300294.035915857] [arm_controller_node]: HOLD -> MOVING_JOINT
+[INFO] [1797300295.039515818] [arm_controller_node]: MOVING_JOINT -> HOLD
+[INFO] [1797300414.042406536] [arm_controller_node]: HOLD -> MOVING_JOINT
+[INFO] [1797300415.046313120] [arm_controller_node]: MOVING_JOINT -> HOLD
+[INFO] [1797300769.104002582] [arm_controller_node]: HOLD -> MOVING_JOINT
+[ERROR] [1797300769.846580328] [arm_controller_node]: MOVING_JOINT -> FAULT: joint feedback: Big position 135.592484 deg outside [0.000000, 135.000000] deg
+[INFO] [1797300830.946433621] [rclcpp]: signal_handler(SIGINT/SIGTERM)
