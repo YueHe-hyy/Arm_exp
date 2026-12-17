@@ -1,0 +1,26 @@
+// generated from rosidl_adapter/resource/msg.idl.em
+// with input from arm_controller/msg/MotionEvent.msg
+// generated code does not contain a copyright notice
+
+#include "builtin_interfaces/msg/Time.idl"
+
+module arm_controller {
+  module msg {
+    typedef double double__3[3];
+    @verbatim (language="comment", text=
+      "控制器发布运动事件时的系统时间。")
+    struct MotionEvent {
+      builtin_interfaces::msg::Time stamp;
+
+      string mode;
+
+      string event;
+
+      @verbatim (language="comment", text=
+        "事件发布时的关节侧 PD 增益，顺序为大臂、小臂、腕部。")
+      double__3 kp;
+
+      double__3 kd;
+    };
+  };
+};

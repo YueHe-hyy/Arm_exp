@@ -1,0 +1,649 @@
+#include "motor_pcan/ros/motor_node.hpp"
+
+#include <algorithm>
+#include <cmath>
+#include <memory>
+#include <stdexcept>
+#include <thread>
+
+namespace 
+{
+constexpr double kDegToRad = 3.14159265358979323846 / 180.0;
+
+struct JointCalibration {
+  double motor_reference;
+  double joint_reference_deg;
+  double joint_deg_per_motor_unit;
+};
+
+struct BigSmallCalibration {
+  JointCalibration big;
+  JointCalibration small;
+  double big_to_small_ratio;
+};
+
+BigSmallCalibration readBigSmallCalibration(const rclcpp::Node &node)
+{
+  const auto parameters = node.get_parameters({
+      "joint_mapping.big.motor_endpoints_rad",
+      "joint_mapping.big.joint_endpoints_deg",
+      "joint_mapping.small.motor_endpoints_turn",
+      "joint_mapping.small.joint_endpoints_deg",
+      "joint_mapping.small.big_to_small_compensation_ratio"});
+  const auto &big_motor = parameters[0].as_double_array();
+  const auto &big_joint = parameters[1].as_double_array();
+  const auto &small_motor = parameters[2].as_double_array();
+  const auto &small_joint = parameters[3].as_double_array();
+  return {
+      {big_motor[0], big_joint[0], (big_joint[1] - big_joint[0]) / (big_motor[1] - big_motor[0])},
+      {small_motor[0], small_joint[0], (small_joint[1] - small_joint[0]) / (small_motor[1] - small_motor[0])},
+      parameters[4].as_double()};
+}
+
+// 达妙电机状态码 → 可读名称，用于故障日志。
+const char *DamiaoStateName(DamiaoMotorState state) {
+  switch (state) {
+    case DAMIAO_STATE_DISABLED:       return "disabled";
+    case DAMIAO_STATE_ENABLED:        return "enabled";
+    case DAMIAO_STATE_OVERVOLTAGE:    return "overvoltage";
+    case DAMIAO_STATE_UNDERVOLTAGE:   return "undervoltage";
+    case DAMIAO_STATE_OVERCURRENT:    return "overcurrent";
+    case DAMIAO_STATE_MOS_OVER_TEMP:  return "MOS over-temp";
+    case DAMIAO_STATE_COIL_OVER_TEMP: return "coil over-temp";
+    case DAMIAO_STATE_COMM_LOSS:      return "comm loss";
+    case DAMIAO_STATE_OVERLOAD:       return "overload";
+    default:                          return "unknown";
+  }
+}
+}
+
+/**
+ * @brief 由ROS定时器统一检查三个PCAN通道并执行故障恢复。
+ *
+ * 定时器周期由can_check_period_ms配置。每个电机先调用UpdateConnection刷新
+ * 连接flag，再维护通道并读flag判断总线是否已从Bus-Off恢复。
+ */
+void MotorNode::check_can_status() 
+{
+  bool damiao_connected;
+  DamiaoMotorState damiao_state;
+  bool htdw_connected;
+  uint8_t htdw_fault;
+  bool cubemars_connected;
+  uint8_t cubemars_fault;
+  bool dm4310_connected;
+  DamiaoMotorState dm4310_state;
+  {
+    std::lock_guard<std::mutex> lock(damiao_mutex_);
+    DamiaoMotor_UpdateConnection(&damiao_big_joint);
+    damiao_connected = damiao_big_joint.flag.connected;
+    damiao_state = damiao_big_joint.connected;
+  }
+  {
+    std::lock_guard<std::mutex> lock(htdw_mutex_);
+    HTDWMotor_UpdateConnection(&htdw_small_joint);
+    htdw_connected = htdw_small_joint.connected;
+    htdw_fault = htdw_small_joint.state.fault;
+  }
+  {
+    std::lock_guard<std::mutex> lock(cubemars_mutex_);
+    AKMotor_UpdateConnection(&cubemars_wrist_joint);
+    cubemars_connected = cubemars_wrist_joint.connected;
+    cubemars_fault = cubemars_wrist_joint.state.fault;
+  }
+  {
+    std::lock_guard<std::mutex> lock(dm4310_mutex_);
+    DamiaoMotor_UpdateConnection(&dm4310_joint);
+    dm4310_connected = dm4310_joint.flag.connected;
+    dm4310_state = dm4310_joint.connected;
+  }
+
+  const auto can_status = transport_->maintain();
+
+  // 在线→离线：把故障写入日志，并失能该电机停止力矩输出。
+  if (damiao_connected != damiao_was_connected_) {
+    damiao_was_connected_ = damiao_connected;
+    if (damiao_connected) {
+      RCLCPP_INFO(get_logger(), "Damiao motor online");
+    } else {
+      RCLCPP_WARN(get_logger(),
+                  "Damiao motor offline: drive state %s (0x%X), CAN status 0x%x",
+                  DamiaoStateName(damiao_state),
+                  static_cast<unsigned int>(damiao_state), can_status);
+      std::scoped_lock lock(damiao_mutex_, htdw_mutex_, cubemars_mutex_);
+      if (calibration_mode_) {
+        calibration_mode_ = false;
+        startup_frames_sent_ = false;
+      }
+      if (!DamiaoMotor_Disable(&damiao_big_joint))
+        RCLCPP_WARN(get_logger(), "Damiao: disable after fault failed");
+    }
+  }
+  if (htdw_connected != htdw_was_connected_) {
+    htdw_was_connected_ = htdw_connected;
+    if (htdw_connected) {
+      RCLCPP_INFO(get_logger(), "HTDW motor online");
+    } else {
+      RCLCPP_WARN(get_logger(), "HTDW motor offline: fault 0x%X, CAN status 0x%x",
+                  static_cast<unsigned int>(htdw_fault), can_status);
+      std::scoped_lock lock(damiao_mutex_, htdw_mutex_, cubemars_mutex_);
+      if (calibration_mode_) {
+        calibration_mode_ = false;
+        startup_frames_sent_ = false;
+      }
+      if (!HTDWMotor_Stop(&htdw_small_joint))
+        RCLCPP_WARN(get_logger(), "HTDW: stop after fault failed");
+    }
+  }
+  if (cubemars_connected != cubemars_was_connected_) {
+    cubemars_was_connected_ = cubemars_connected;
+    if (cubemars_connected) {
+      RCLCPP_INFO(get_logger(), "CubeMars motor online");
+    } else {
+      RCLCPP_WARN(get_logger(), "CubeMars motor offline: fault 0x%X, CAN status 0x%x",static_cast<unsigned int>(cubemars_fault), can_status);
+      std::scoped_lock lock(damiao_mutex_, htdw_mutex_, cubemars_mutex_);
+      if (calibration_mode_) {
+        calibration_mode_ = false;
+        startup_frames_sent_ = false;
+      }
+      if (!AKMotor_ExitControlMode(&cubemars_wrist_joint))
+        RCLCPP_WARN(get_logger(), "CubeMars: exit control mode after fault failed");
+    }
+  }
+  if (dm4310_connected != dm4310_was_connected_) {
+    dm4310_was_connected_ = dm4310_connected;
+    if (dm4310_connected) {
+      RCLCPP_INFO(get_logger(), "DM4310 motor online");
+    } else {
+      RCLCPP_WARN(get_logger(),
+                  "DM4310 motor offline: drive state %s (0x%X), CAN status 0x%x",
+                  DamiaoStateName(dm4310_state),
+                  static_cast<unsigned int>(dm4310_state), can_status);
+      std::lock_guard<std::mutex> lock(dm4310_mutex_);
+      if (!DamiaoMotor_Disable(&dm4310_joint))
+        RCLCPP_WARN(get_logger(), "DM4310: disable after fault failed");
+    }
+  }
+
+  if (can_status) RCLCPP_WARN(get_logger(), "CAN status 0x%x", can_status);
+}
+
+/**
+ * @brief 停止 PCAN 接收线程并等待线程退出。
+ */
+MotorNode::~MotorNode() {
+  receiving_ = false;
+  if (receive_thread_.joinable())
+    receive_thread_.join();
+}
+
+/**
+ * @brief 通过唯一的 SocketCAN 接口发送一帧 CAN 帧。
+ * @param id CAN 标识符，ID 大于 0x7FF 时发送扩展帧。
+ * @param data 指向待发送数据的指针。
+ * @param len 数据长度，最大为 8 字节。
+ *
+ * @return 发送结果。
+ *     - <em>false</em> 发送失败。
+ *     - <em>true</em> 发送成功。
+ */
+bool MotorNode::write_frame(uint32_t id, const uint8_t *data, uint8_t len) {
+  const auto status = transport_->write(id, data, len);
+  if (status != 0) {
+    RCLCPP_ERROR_THROTTLE(get_logger(), *get_clock(), 1000,
+                           "CAN write failed (0x%x)", status);
+  }
+  return status == 0;
+}
+
+/**
+ * @brief 从唯一 SocketCAN 接口读取帧，并按 CAN ID 分发给三台电机。
+ *
+ * 单总线三台电机共用一个接收线程，各 Process 函数内部按自己的 ID 过滤，
+ * 因此把每一帧同时交给三个解析器即可。
+ */
+void MotorNode::receive_frames() {
+  while (receiving_) {
+    // 事件驱动：阻塞等数据（最多 100ms），替代空轮询。
+    transport_->wait_readable(100);
+    CanFrame frame;
+    uint32_t status{};
+    const auto result = transport_->read(frame, status);
+    if (result == PcanTransport::ReadResult::empty) {
+      continue;
+    }
+    if (result == PcanTransport::ReadResult::overrun) {
+      RCLCPP_WARN(get_logger(), "CAN receive overrun (0x%x)", status);
+      continue;
+    }
+    if (result == PcanTransport::ReadResult::error) {
+      RCLCPP_WARN(get_logger(), "CAN read status 0x%x", status);
+      std::this_thread::sleep_for(std::chrono::milliseconds(10));
+      continue;
+    }
+    if (result == PcanTransport::ReadResult::frame) {
+      // 按 CAN ID 分发到对应电机；反馈都是标准帧，扩展帧不处理。
+      if (frame.extended)
+        continue;
+      const uint32_t id = frame.id;
+      if (id == damiao_big_joint.mst_id) {
+        // 达妙大臂与 DM4310 共用 master 反馈 ID，按 data[0]&0x0F 的从机号区分。
+        std::scoped_lock lock(damiao_mutex_, dm4310_mutex_);
+        Process_Damiao_Motor_Frame(id, frame.data, frame.length, &damiao_big_joint);
+        Process_Damiao_Motor_Frame(id, frame.data, frame.length, &dm4310_joint);
+      } else if (id == (static_cast<uint32_t>(htdw_small_joint.id) << 8U)) {
+        std::lock_guard<std::mutex> lock(htdw_mutex_);
+        HTDWMotor_ProcessFrame(&htdw_small_joint, id, false, frame.data, frame.length);
+      } else if (id == cubemars_wrist_joint.id) {
+        std::lock_guard<std::mutex> lock(cubemars_mutex_);
+        AKMotor_ProcessFrame(&cubemars_wrist_joint, id, false, frame.data, frame.length);
+      }
+    }
+  }
+}
+
+/**
+ * @brief 接收机械臂力矩命令，并按各电机协议发送力矩控制帧。
+ * @param command 三个关节的目标力矩，下标0为达妙大臂，下标1为高擎小臂，
+ * 下标2为CubeMars AK40-10腕部。
+ */
+void MotorNode::command_callback(const ArmCommand &command) 
+{
+  const auto calibration = readBigSmallCalibration(*this);
+  const double small_joint_torque = command.joint_torque[1];
+  // 大臂直驱，力矩按 1:1 输出，并扣除小臂传动的耦合项。
+  const float big_motor_torque = static_cast<float>(
+      command.joint_torque[0] - calibration.big_to_small_ratio * small_joint_torque);
+  // 小臂按关节 rad / 电机输出轴 rad 的斜率换算力矩。
+  const float small_motor_torque = static_cast<float>(
+      small_joint_torque * calibration.small.joint_deg_per_motor_unit / 360.0);
+
+  std::scoped_lock lock(damiao_mutex_, htdw_mutex_, cubemars_mutex_);
+  if (calibration_mode_ || !startup_feedback_ready())
+    return;
+  damiao_big_joint.Pos = 0.0f;
+  damiao_big_joint.W = 0.0f;
+  damiao_big_joint.T = std::clamp(
+      big_motor_torque, -damiao_big_joint_torque_limit_, damiao_big_joint_torque_limit_);
+  damiao_big_joint.K_P = 0.0f;
+  damiao_big_joint.K_W = 0.0f;
+  DamiaoMotor_Transmit(&damiao_big_joint);
+  // 腕部的电机正方向与当前关节正方向相反。
+  const float wrist_motor_torque = std::clamp( -command.joint_torque[2], -cubemars_wrist_joint_torque_limit_, cubemars_wrist_joint_torque_limit_);
+  HTDWMotor_TransmitTorque(&htdw_small_joint, std::clamp(
+      small_motor_torque, -htdw_small_joint_torque_limit_, htdw_small_joint_torque_limit_));
+  AKMotor_TransmitTorque(&cubemars_wrist_joint, wrist_motor_torque);
+}
+
+/**
+ * @brief 发布机械臂三个自由度的角度和角速度。
+ *
+ * ROS定时器读取各电机原生反馈，按标定参数换算为关节角度和角速度，单位为度和度/秒。
+ * 达妙大臂写入下标0，高擎小臂写入下标1，AK40-10腕部写入下标2。
+ */
+void MotorNode::publish_arm_state() {
+  ArmState state;
+  state.stamp = this->now();
+
+  const auto calibration = readBigSmallCalibration(*this);
+
+  const auto wrist_motor = get_parameter("joint_mapping.wrist.motor_endpoints_rad").as_double_array();
+  const auto wrist_joint = get_parameter("joint_mapping.wrist.joint_endpoints_deg").as_double_array();
+  const auto wrist_slope = (wrist_joint[1] - wrist_joint[0]) / (wrist_motor[1] - wrist_motor[0]);
+
+  {
+    std::scoped_lock lock(damiao_mutex_, htdw_mutex_, cubemars_mutex_);
+    if (!startup_feedback_ready())
+      return;
+    const auto &big = calibration.big;
+    const auto &small = calibration.small;
+    const double big_angle_delta = big.joint_deg_per_motor_unit *
+        (damiao_big_joint.rx_Pos - big.motor_reference);
+    const double big_velocity = damiao_big_joint.rx_W * big.joint_deg_per_motor_unit;
+    const double small_motor_angle = small.joint_reference_deg + small.joint_deg_per_motor_unit *
+        (htdw_small_joint.state.position - small.motor_reference);
+    const double small_motor_velocity = htdw_small_joint.state.velocity * small.joint_deg_per_motor_unit;
+
+    state.joint_angle[0] = big.joint_reference_deg + big_angle_delta;
+    state.joint_velocity[0] = big_velocity;
+    // 位置扣除相对标定点的联动量，速度扣除同一联动项的时间导数。
+    state.joint_angle[1] = small_motor_angle - calibration.big_to_small_ratio * big_angle_delta;
+    state.joint_velocity[1] = small_motor_velocity - calibration.big_to_small_ratio * big_velocity;
+    state.joint_angle[2] = wrist_joint[0] + wrist_slope *(cubemars_wrist_joint.state.position - wrist_motor[0]);
+    state.joint_velocity[2] = cubemars_wrist_joint.state.velocity * wrist_slope;
+  }
+  arm_state_publisher_->publish(state);
+}
+
+std::array<uint32_t, 3> MotorNode::feedback_counts() const
+{
+  return {damiao_big_joint.rx_count, htdw_small_joint.state_rx_count,
+          cubemars_wrist_joint.state_rx_count};
+}
+
+bool MotorNode::startup_feedback_ready() const
+{
+  const auto counts = feedback_counts();
+  return startup_frames_sent_ &&
+         counts[0] != feedback_before_enable_[0] &&
+         counts[1] != feedback_before_enable_[1] &&
+         counts[2] != feedback_before_enable_[2];
+}
+
+bool MotorNode::enable_motors()
+{
+  RCLCPP_INFO(get_logger(), "Enabling the joint motors");
+
+  bool dm4310_ok = false;
+  {
+    std::scoped_lock lock(damiao_mutex_, htdw_mutex_, cubemars_mutex_, dm4310_mutex_);
+
+    // DM4310 使能后自由（零力矩），move 服务才进位置环锁住。
+    dm4310_joint.ctrl_mode = DAMIAO_CTRL_MIT;
+    dm4310_joint.Pos = 0.0f;
+    dm4310_joint.W = 0.0f;
+    dm4310_joint.T = 0.0f;
+    dm4310_joint.K_P = 0.0f;
+    dm4310_joint.K_W = 0.0f;
+    dm4310_ok = DamiaoMotor_Enable(&dm4310_joint) &&
+                DamiaoMotor_Transmit(&dm4310_joint);
+    if (!dm4310_ok)
+      RCLCPP_WARN(get_logger(), "DM4310: failed to enable or send free command");
+
+    if (startup_feedback_ready())
+      return dm4310_ok;
+
+    feedback_before_enable_ = feedback_counts();
+
+    damiao_big_joint.ctrl_mode = DAMIAO_CTRL_MIT;
+    damiao_big_joint.Pos = 0.0f;
+    damiao_big_joint.W = 0.0f;
+    damiao_big_joint.T = 0.0f;
+    damiao_big_joint.K_P = 0.0f;
+    damiao_big_joint.K_W = 0.0f;
+    const bool damiao_ok = DamiaoMotor_Enable(&damiao_big_joint) &&
+                           DamiaoMotor_Transmit(&damiao_big_joint);
+    if (!damiao_ok)
+      RCLCPP_WARN(get_logger(), "Damiao: failed to send enable or startup zero-torque command");
+
+    const bool htdw_ok = HTDWMotor_SetFeedbackPeriod(&htdw_small_joint, htdw_feedback_period_ms_) &&
+                         HTDWMotor_TransmitTorque(&htdw_small_joint, 0.0f);
+    if (!htdw_ok)
+      RCLCPP_WARN(get_logger(), "HTDW: failed to configure feedback or send startup zero-torque command");
+
+    const bool cubemars_ok = AKMotor_EnterControlMode(&cubemars_wrist_joint) &&
+                             AKMotor_TransmitTorque(&cubemars_wrist_joint, 0.0f);
+    if (!cubemars_ok)
+      RCLCPP_WARN(get_logger(), "CubeMars: failed to enter control mode or send startup zero-torque command");
+
+    startup_frames_sent_ = damiao_ok && htdw_ok && cubemars_ok;
+    if (!startup_frames_sent_)
+      return false;
+  }
+
+  // 检查一次：等三轴都收到新反馈（最多 1s），超时则返回 false 给 enable 服务。
+  constexpr int kReadyTimeoutMs = 100;
+  constexpr int kPollMs = 10;
+  for (int waited = 0; waited < kReadyTimeoutMs; waited += kPollMs) 
+  {
+    {
+      std::scoped_lock lock(damiao_mutex_, htdw_mutex_, cubemars_mutex_);
+      if (startup_feedback_ready())
+        return dm4310_ok;
+    }
+    std::this_thread::sleep_for(std::chrono::milliseconds(kPollMs));
+  }
+
+  RCLCPP_WARN(get_logger(),
+              "Enable failed: three joints did not report feedback within %d ms",
+              kReadyTimeoutMs);
+  return false;
+}
+
+/**
+ * @brief 失能三个关节电机。
+ *
+ * - 达妙大臂：发送失能命令（0xFD），并清除运动指令。
+ * - 高擎小臂：进入停止模式，三相悬空，保留周期状态回传。
+ * - CubeMars 腕部：退出电机控制模式（0xFD）。
+ */
+bool MotorNode::disable_motors() 
+{
+  RCLCPP_INFO(get_logger(), "Disabling the joint motors");
+
+  std::scoped_lock lock(damiao_mutex_, htdw_mutex_, cubemars_mutex_, dm4310_mutex_);
+  calibration_mode_ = false;
+  startup_frames_sent_ = false;
+  const bool damiao_ok = DamiaoMotor_Disable(&damiao_big_joint);
+  if (!damiao_ok)
+    RCLCPP_WARN(get_logger(), "Damiao: failed to send disable command");
+  const bool htdw_ok = HTDWMotor_Stop(&htdw_small_joint);
+  if (!htdw_ok)
+    RCLCPP_WARN(get_logger(), "HTDW: failed to send stop-mode command");
+  const bool cubemars_ok = AKMotor_ExitControlMode(&cubemars_wrist_joint);
+  if (!cubemars_ok)
+    RCLCPP_WARN(get_logger(), "CubeMars: failed to exit control mode");
+  const bool dm4310_ok = DamiaoMotor_Disable(&dm4310_joint);
+  if (!dm4310_ok)
+    RCLCPP_WARN(get_logger(), "DM4310: failed to send disable command");
+  return damiao_ok && htdw_ok && cubemars_ok && dm4310_ok;
+}
+
+/**
+ * @brief 周期发送 DM4310 的 MIT 帧，用于保活和维持当前位置环。
+ *
+ * 使能前（ctrl_mode != MIT）不发送；使能后按当前字段发送：
+ * 自由时 K_P=0 为零力矩帧，move 后 K_P>0 为位置环锁住帧。
+ */
+void MotorNode::dm4310_transmit()
+{
+  std::lock_guard<std::mutex> lock(dm4310_mutex_);
+  if (dm4310_joint.ctrl_mode != DAMIAO_CTRL_MIT)
+    return;
+  DamiaoMotor_Transmit(&dm4310_joint);
+}
+
+// 标定模式与正常力矩指令互斥，启用时周期发送三轴的零力矩帧。
+void MotorNode::set_calibration_mode(
+    bool enabled, std_srvs::srv::SetBool::Response &response)
+{
+  std::scoped_lock lock(damiao_mutex_, htdw_mutex_, cubemars_mutex_);
+  if (enabled == calibration_mode_) {
+    response.success = true;
+    response.message = enabled ? "calibration mode already on" : "calibration mode already off";
+    return;
+  }
+
+  if (!enabled) {
+    calibration_mode_ = false;
+    response.success = true;
+    response.message = "calibration mode off: zero-torque keepalive stopped";
+    return;
+  }
+
+  damiao_big_joint.ctrl_mode = DAMIAO_CTRL_MIT;
+  damiao_big_joint.Pos = 0.0f;
+  damiao_big_joint.W = 0.0f;
+  damiao_big_joint.T = 0.0f;
+  damiao_big_joint.K_P = 0.0f;
+  damiao_big_joint.K_W = 0.0f;
+
+  const bool big_ok = DamiaoMotor_Enable(&damiao_big_joint) &&
+                      DamiaoMotor_Transmit(&damiao_big_joint);
+  const bool wrist_ok = AKMotor_EnterControlMode(&cubemars_wrist_joint) &&
+                        AKMotor_TransmitTorque(&cubemars_wrist_joint, 0.0f);
+  const bool small_ok =
+      (htdw_small_joint.feedback_config_sent ||
+       HTDWMotor_SetFeedbackPeriod(&htdw_small_joint, htdw_feedback_period_ms_)) &&
+      HTDWMotor_TransmitTorque(&htdw_small_joint, 0.0f);
+  if (!big_ok || !small_ok || !wrist_ok) {
+    const bool big_disabled = DamiaoMotor_Disable(&damiao_big_joint);
+    const bool small_stopped = HTDWMotor_Stop(&htdw_small_joint);
+    const bool wrist_disabled = AKMotor_ExitControlMode(&cubemars_wrist_joint);
+    startup_frames_sent_ = false;
+    response.success = false;
+    response.message = big_disabled && small_stopped && wrist_disabled
+        ? "calibration startup failed; disable frames sent"
+        : "calibration startup failed; could not send all disable frames";
+    return;
+  }
+
+  calibration_mode_ = true;
+  response.success = true;
+  response.message = "calibration mode on: big joint, small joint and wrist zero-torque keepalive enabled";
+}
+
+/**
+ * @brief 标定模式下周期发送大臂的零力矩 MIT 帧，用于保活并保持自由。
+ *
+ * 仅在 calibration_mode_ 为真且大臂处于 MIT 模式时发送；字段在进入标定
+ * 模式时已清零，因此发送的是零力矩帧。正常控制模式下不发送，避免与
+ * arm_controller 的命令帧冲突。
+ */
+void MotorNode::damiao_big_transmit()
+{
+  std::lock_guard<std::mutex> lock(damiao_mutex_);
+  if (!calibration_mode_)
+    return;
+  if (damiao_big_joint.ctrl_mode != DAMIAO_CTRL_MIT)
+    return;
+  DamiaoMotor_Transmit(&damiao_big_joint);
+}
+
+// 标定期间周期向高擎小臂发送零力矩指令。
+void MotorNode::htdw_small_transmit()
+{
+  std::lock_guard<std::mutex> lock(htdw_mutex_);
+  if (!calibration_mode_)
+    return;
+  HTDWMotor_TransmitTorque(&htdw_small_joint, 0.0f);
+}
+
+/**
+ * @brief 标定模式下周期发送 CubeMars 的零力矩 MIT 帧，用于保活并保持自由。
+ *
+ * 仅在 calibration_mode_ 为真时发送零位置/零速度/零力矩的 MIT 命令，
+ * 避免 CubeMars 因通信超时退出控制模式。正常控制模式下不发送。
+ */
+void MotorNode::cubemars_transmit()
+{
+  std::lock_guard<std::mutex> lock(cubemars_mutex_);
+  if (!calibration_mode_)
+    return;
+  AKMotor_TransmitTorque(&cubemars_wrist_joint, 0.0f);
+}
+
+/**
+ * @brief 更新 DM4310 的位置环目标和增益，由周期定时器发送。
+ */
+void MotorNode::dm4310_move(const motor_pcan::srv::Dm4310Move::Request& request,
+                           motor_pcan::srv::Dm4310Move::Response& response)
+{
+  std::lock_guard<std::mutex> lock(dm4310_mutex_);
+  if (dm4310_joint.ctrl_mode != DAMIAO_CTRL_MIT)
+  {
+    response.success = false;
+    response.message = "DM4310 is not enabled";
+    return;
+  }
+  const double encoder_target = dm4310_zero_offset_rad_ + request.target_deg * kDegToRad;
+  const float kp = request.override_gains ? request.kp : dm4310_kp_;
+  const float kd = request.override_gains ? request.kd : dm4310_kd_;
+  const auto& limit = dm4310_joint.limit;
+  if (!std::isfinite(encoder_target) || encoder_target < limit.p_min || encoder_target > limit.p_max) {
+    response.success = false;
+    response.message = "DM4310 encoder target is outside the MIT position range";
+    return;
+  }
+  if (!std::isfinite(kp) || !std::isfinite(kd) ||
+      kp < limit.kp_min || kp > limit.kp_max || kd < limit.kd_min || kd > limit.kd_max) {
+    response.success = false;
+    response.message = "DM4310 gains must be within the MIT Kp/Kd ranges";
+    return;
+  }
+
+  dm4310_joint.Pos = static_cast<float>(encoder_target);
+  dm4310_joint.W = 0.0f;
+  dm4310_joint.T = 0.0f;
+  dm4310_joint.K_P = kp;
+  dm4310_joint.K_W = kd;
+  response.success = true;
+  response.message = "DM4310 target and gains accepted for periodic transmission";
+  RCLCPP_INFO(get_logger(), "DM4310 target accepted: relative=%+.2f deg, encoder=%+.3f rad, Kp=%.2f, Kd=%.2f",
+              request.target_deg, encoder_target, kp, kd);
+}
+
+/**
+ * @brief 同行打印四台电机的反馈位置、速度及其关节侧解算结果。
+ *
+ * 单位用各电机的原生单位：达妙为弧度/弧度每秒/N·m，高擎为圈/圈每秒/N·m，
+ * CubeMars 为弧度/弧度每秒/N·m。周期由 raw_feedback_period_ms 控制（默认 500ms）。
+ */
+void MotorNode::log_raw_feedback()
+{
+  std::scoped_lock lock(damiao_mutex_, htdw_mutex_, cubemars_mutex_, dm4310_mutex_);
+
+  const auto calibration = readBigSmallCalibration(*this);
+  const auto wrist_motor = get_parameter("joint_mapping.wrist.motor_endpoints_rad").as_double_array();
+  const auto wrist_joint = get_parameter("joint_mapping.wrist.joint_endpoints_deg").as_double_array();
+  const auto wrist_slope = (wrist_joint[1] - wrist_joint[0]) / (wrist_motor[1] - wrist_motor[0]);
+
+  const auto &big = calibration.big;
+  const auto &small = calibration.small;
+  const double big_angle_delta = big.joint_deg_per_motor_unit *
+      (damiao_big_joint.rx_Pos - big.motor_reference);
+  const double big_angle = big.joint_reference_deg + big_angle_delta;
+  const double big_velocity = damiao_big_joint.rx_W * big.joint_deg_per_motor_unit;
+  const double small_angle = small.joint_reference_deg + small.joint_deg_per_motor_unit *
+      (htdw_small_joint.state.position - small.motor_reference)
+      - calibration.big_to_small_ratio * big_angle_delta;
+  const double small_velocity = htdw_small_joint.state.velocity * small.joint_deg_per_motor_unit
+      - calibration.big_to_small_ratio * big_velocity;
+  const double wrist_angle = wrist_joint[0] + wrist_slope *
+      (cubemars_wrist_joint.state.position - wrist_motor[0]);
+  const double wrist_velocity = cubemars_wrist_joint.state.velocity * wrist_slope;
+
+  if (damiao_big_joint.rx_count != 0U) {
+    RCLCPP_INFO(get_logger(),
+        "joint 大臂   raw_pos=%+.4f rad raw_vel=%+.4f rad/s | "
+        "angle=%+8.2f deg vel=%+8.2f deg/s tor=%+8.3f N·m temp=%.0f℃",
+        damiao_big_joint.Data.PosRaw, damiao_big_joint.rx_W,
+        big_angle, big_velocity, damiao_big_joint.rx_T, damiao_big_joint.rx_Tmos);
+  } else {
+    RCLCPP_INFO(get_logger(), "大臂 waiting for encoder feedback");
+  }
+  if (dm4310_joint.rx_count != 0U) {
+    const double relative_deg = (dm4310_joint.rx_Pos - dm4310_zero_offset_rad_) / kDegToRad;
+    RCLCPP_INFO(get_logger(),
+        "joint DM4310 raw_pos=%+.4f rad raw_vel=%+.4f rad/s | "
+        "angle=%+8.2f deg vel=%+8.2f deg/s tor=%+8.3f N·m temp=%.0f℃",
+        dm4310_joint.Data.PosRaw, dm4310_joint.rx_W,
+        relative_deg, dm4310_joint.rx_W / kDegToRad, dm4310_joint.rx_T, dm4310_joint.rx_Tmos);
+  } else {
+    RCLCPP_INFO(get_logger(), "DM4310 waiting for encoder feedback");
+  }
+  if (htdw_small_joint.state_rx_count != 0U && damiao_big_joint.rx_count != 0U) {
+    RCLCPP_INFO(get_logger(),
+        "joint 小臂   raw_pos=%+.4f turn raw_vel=%+.4f turn/s | "
+        "angle=%+8.2f deg vel=%+8.2f deg/s tor=%+8.3f N·m temp=%d℃",
+        htdw_small_joint.state.position, htdw_small_joint.state.velocity,
+        small_angle, small_velocity, htdw_small_joint.state.torque,
+        static_cast<int>(htdw_small_joint.state.temperature));
+  } else if (htdw_small_joint.state_rx_count != 0U) {
+    RCLCPP_INFO(get_logger(),
+        "joint 小臂   raw_pos=%+.4f turn raw_vel=%+.4f turn/s | waiting for 大臂 feedback",
+        htdw_small_joint.state.position, htdw_small_joint.state.velocity);
+  } else {
+    RCLCPP_INFO(get_logger(), "小臂 waiting for encoder feedback");
+  }
+  if (cubemars_wrist_joint.state_rx_count != 0U) {
+    RCLCPP_INFO(get_logger(),
+        "joint 腕部   raw_pos=%+.4f rad raw_vel=%+.4f rad/s | "
+        "angle=%+8.2f deg vel=%+8.2f deg/s tor=%+8.3f N·m temp=%d℃",
+        cubemars_wrist_joint.state.position, cubemars_wrist_joint.state.velocity,
+        wrist_angle, wrist_velocity, cubemars_wrist_joint.state.torque,
+        static_cast<int>(cubemars_wrist_joint.state.temperature));
+  } else {
+    RCLCPP_INFO(get_logger(), "腕部 waiting for encoder feedback");
+  }
+}

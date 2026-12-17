@@ -1,0 +1,977 @@
+[0.000000] (-) TimerEvent: {}
+[0.000233] (-) JobUnselected: {'identifier': 'arm_telemetry'}
+[0.000249] (motor_pcan) JobQueued: {'identifier': 'motor_pcan', 'dependencies': OrderedDict()}
+[0.000259] (arm_controller) JobQueued: {'identifier': 'arm_controller', 'dependencies': OrderedDict([('motor_pcan', '/home/yuehe/RC/arm_main/install/motor_pcan')])}
+[0.000718] (motor_pcan) JobStarted: {'identifier': 'motor_pcan'}
+[0.006097] (motor_pcan) JobProgress: {'identifier': 'motor_pcan', 'progress': 'cmake'}
+[0.006398] (motor_pcan) Command: {'cmd': ['/usr/bin/cmake', '/home/yuehe/RC/arm_main/src/motor_pcan', '-DCMAKE_INSTALL_PREFIX=/home/yuehe/RC/arm_main/install/motor_pcan'], 'cwd': '/home/yuehe/RC/arm_main/build/motor_pcan', 'env': OrderedDict([('CODEX_TECTONIC_PATH', '/home/yuehe/.cache/codex-runtimes/codex-primary-runtime/dependencies/native/tectonic/tectonic'), ('GJS_DEBUG_TOPICS', 'JS ERROR;JS LOG'), ('LESSOPEN', '| /usr/bin/lesspipe %s'), ('CMAKE_BUILD_PARALLEL_LEVEL', '4'), ('CODEX_SAGE_BACKFILL_TRACKER_TAB_REUSE', '1'), ('HTTPS_PROXY', 'http://127.0.0.1:7892/'), ('CODEX_CI', '1'), ('no_proxy', 'localhost,127.0.0.1,::1'), ('LANGUAGE', 'zh_CN:en'), ('USER', 'yuehe'), ('LC_TIME', 'zh_CN.UTF-8'), ('CODEX_INTERNAL_ORIGINATOR_OVERRIDE', 'Codex Desktop'), ('CODEX_SHELL', '1'), ('all_proxy', 'socks://127.0.0.1:7892/'), ('XDG_SESSION_TYPE', 'x11'), ('LOG_FORMAT', 'json'), ('SHLVL', '1'), ('CODEX_APP_RUNTIME_GIT_PATH', '/home/yuehe/.cache/codex-runtimes/codex-primary-runtime/dependencies/bin/fallback/git'), ('LD_LIBRARY_PATH', '/home/yuehe/mujoco/rl_das_ws/install/unitree_hg/lib:/home/yuehe/mujoco/rl_das_ws/install/unitree_go/lib:/home/yuehe/mujoco/rl_das_ws/install/unitree_api/lib:/home/yuehe/mujoco/rl_das_ws/install/qi/lib:/home/yuehe/mujoco/rl_das_ws/install/mit_msgs/lib:/opt/ros/humble/opt/rviz_ogre_vendor/lib:/opt/ros/humble/lib/x86_64-linux-gnu:/opt/ros/humble/lib'), ('HOME', '/home/yuehe'), ('CHROME_DESKTOP', 'chatgpt.desktop'), ('GIT_CONFIG_COUNT', '10'), ('DISABLE_AUTO_UPDATE', 'true'), ('DESKTOP_SESSION', 'ubuntu'), ('NO_PROXY', 'localhost,127.0.0.1,::1'), ('GIO_LAUNCHED_DESKTOP_FILE', '/home/yuehe/.local/share/applications/chatgpt.desktop'), ('ROS_PYTHON_VERSION', '3'), ('GNOME_SHELL_SESSION_MODE', 'ubuntu'), ('GTK_MODULES', 'gail:atk-bridge'), ('PAGER', 'cat'), ('LC_MONETARY', 'zh_CN.UTF-8'), ('MANAGERPID', '1987'), ('CODEX_APP_TOOLS_PIPE_PATH', '/tmp/codex-app-tools-1000/31870d57-9c3e-44c6-98fe-de48c93585d1.sock'), ('LC_CTYPE', 'C.UTF-8'), ('SYSTEMD_EXEC_PID', '2354'), ('NO_COLOR', '1'), ('DBUS_SESSION_BUS_ADDRESS', 'unix:path=/run/user/1000/bus'), ('COLORTERM', ''), ('CODEX_MCP_NODE_PATH', '/usr/lib/chatgpt/resources/cua_node/bin/node'), ('GIO_LAUNCHED_DESKTOP_FILE_PID', '3677'), ('https_proxy', 'http://127.0.0.1:7892/'), ('COLCON_PREFIX_PATH', '/home/yuehe/mujoco/rl_das_ws/install'), ('CODEX_PERMISSION_PROFILE', ':danger-full-access'), ('CODEX_TOOL_CALL_ID', 'exec-0011aa21-b4d7-4d19-8a88-d3c863440e0e'), ('ROS_DISTRO', 'humble'), ('GTK_IM_MODULE', 'ibus'), ('ZSH_TMUX_AUTOSTARTED', 'true'), ('LOGNAME', 'yuehe'), ('ALL_PROXY', 'socks://127.0.0.1:7892/'), ('http_proxy', 'http://127.0.0.1:7892/'), ('JOURNAL_STREAM', '10:14663'), ('_', '/usr/bin/colcon'), ('ROS_VERSION', '2'), ('XDG_SESSION_CLASS', 'user'), ('CODEX_APPLY_PATCH_PRESERVE_LINE_ENDINGS', '1'), ('RUST_LOG', 'warn'), ('USERNAME', 'yuehe'), ('TERM', 'dumb'), ('GNOME_DESKTOP_SESSION_ID', 'this-is-deprecated'), ('FC_FONTATIONS', '1'), ('ROS_LOCALHOST_ONLY', '0'), ('WINDOWPATH', '2'), ('GIT_CONFIG_VALUE_0', ''), ('PATH', '/home/yuehe/.local/bin:/home/yuehe/.codex/tmp/arg0-linux/codex-arg0Iwxoge:/home/yuehe/.cache/codex-runtimes/codex-primary-runtime/dependencies/bin/override:/home/yuehe/.local/bin:/opt/ros/humble/bin:/home/yuehe/.local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin:/snap/bin:/home/yuehe/.cache/codex-runtimes/codex-primary-runtime/dependencies/bin/fallback:/usr/lib/chatgpt/resources'), ('SESSION_MANAGER', 'local/ubuntu:@/tmp/.ICE-unix/2327,unix/ubuntu:/tmp/.ICE-unix/2327'), ('CODEX_VERSION', '0.171.0-alpha.13.2'), ('CODEX_SESSION_ID', '01a244e4-93bc-7a41-8f06-d4dd3fcb664b'), ('INVOCATION_ID', 'd73be4d77fe04fb1928243f0947f3418'), ('BROWSER_USE_ACCESS_PIPE_PATH', '/tmp/codex-app-tools-1000/31870d57-9c3e-44c6-98fe-de48c93585d1.sock'), ('GIT_CONFIG_VALUE_1', '!exec /usr/lib/chatgpt/resources/codex git-credential'), ('PAPERSIZE', 'a4'), ('XDG_MENU_PREFIX', 'gnome-'), ('LC_ADDRESS', 'zh_CN.UTF-8'), ('GIT_CONFIG_VALUE_2', 'true'), ('XDG_RUNTIME_DIR', '/run/user/1000'), ('GIT_CONFIG_VALUE_3', 'auto'), ('DISPLAY', ':1'), ('LANG', 'zh_CN.UTF-8'), ('XDG_CURRENT_DESKTOP', 'ubuntu:GNOME'), ('GIT_CONFIG_VALUE_4', 'false'), ('LC_TELEPHONE', 'zh_CN.UTF-8'), ('XMODIFIERS', '@im=ibus'), ('GH_PAGER', 'cat'), ('XDG_SESSION_DESKTOP', 'ubuntu'), ('XAUTHORITY', '/run/user/1000/gdm/Xauthority'), ('LS_COLORS', ''), ('GIT_CONFIG_VALUE_5', ''), ('BROWSER_USE_ACCESS_VERIFYING_IDENTITY', 'MCowBQYDK2VwAyEAbZsTNCeP54AVuR0c4wWuePp5KvPd28ZMCYN6+CzyBVg='), ('SSH_AGENT_LAUNCHER', 'gnome-keyring'), ('SSH_AUTH_SOCK', '/run/user/1000/keyring/ssh'), ('AMENT_PREFIX_PATH', '/home/yuehe/mujoco/rl_das_ws/install/topic_converter:/home/yuehe/mujoco/rl_das_ws/install/unitree_hg:/home/yuehe/mujoco/rl_das_ws/install/unitree_go:/home/yuehe/mujoco/rl_das_ws/install/unitree_api:/home/yuehe/mujoco/rl_das_ws/install/mujoco_simulator_python:/home/yuehe/mujoco/rl_das_ws/install/robot_description:/home/yuehe/mujoco/rl_das_ws/install/rl_deploy_python:/home/yuehe/mujoco/rl_das_ws/install/qi:/home/yuehe/mujoco/rl_das_ws/install/mit_msgs:/opt/ros/humble'), ('GIT_CONFIG_VALUE_6', '!exec /usr/lib/chatgpt/resources/codex git-credential'), ('BROWSER_USE_ACCESS_EXECUTOR_ID', '["a6a7a63a-4332-45b6-9b2b-d9bd2e8ce93e","native-browser-plugin"]'), ('SHELL', '/bin/bash'), ('LC_NAME', 'zh_CN.UTF-8'), ('GIT_CONFIG_VALUE_7', 'true'), ('QT_ACCESSIBILITY', '1'), ('GIT_CONFIG_VALUE_8', 'auto'), ('GDMSESSION', 'ubuntu'), ('GIT_CONFIG_KEY_0', 'credential.https://chatgpt.com/backend-api/codex/sites/git/.helper'), ('LESSCLOSE', '/usr/bin/lesspipe %s %s'), ('GIT_CONFIG_VALUE_9', 'false'), ('GIT_CONFIG_KEY_1', 'credential.https://chatgpt.com/backend-api/codex/sites/git/.helper'), ('CODEX_THREAD_ID', '01a244e4-93bc-7a41-8f06-d4dd3fcb664b'), ('LC_MEASUREMENT', 'zh_CN.UTF-8'), ('GIT_CONFIG_KEY_2', 'credential.https://chatgpt.com/backend-api/codex/sites/git/.useHttpPath'), ('GPG_AGENT_INFO', '/run/user/1000/gnupg/S.gpg-agent:0:1'), ('GJS_DEBUG_OUTPUT', 'stderr'), ('LC_IDENTIFICATION', 'zh_CN.UTF-8'), ('CODEX_TASK_WORKSPACE_VERIFYING_IDENTITY', 'MCowBQYDK2VwAyEAbZsTNCeP54AVuR0c4wWuePp5KvPd28ZMCYN6+CzyBVg='), ('GIT_CONFIG_KEY_3', 'http.https://chatgpt.com/backend-api/codex/sites/git/.proactiveAuth'), ('CODEX_APP_RUNTIME_CLI_PATH', '/usr/lib/chatgpt/resources/codex'), ('GIT_PAGER', 'cat'), ('QT_IM_MODULE', 'ibus'), ('GIT_CONFIG_KEY_4', 'http.https://chatgpt.com/backend-api/codex/sites/git/.followRedirects'), ('PWD', '/home/yuehe/RC/arm_main/build/motor_pcan'), ('LC_ALL', 'C.UTF-8'), ('GIT_CONFIG_KEY_5', 'credential.https://chatgpt-staging.com/backend-api/codex/sites/git/.helper'), ('XDG_CONFIG_DIRS', '/etc/xdg/xdg-ubuntu:/etc/xdg'), ('ZSH_TMUX_AUTOSTART', 'false'), ('XDG_DATA_DIRS', '/usr/share/ubuntu:/usr/share/gnome:/usr/local/share/:/usr/share/:/var/lib/snapd/desktop'), ('GIT_CONFIG_KEY_6', 'credential.https://chatgpt-staging.com/backend-api/codex/sites/git/.helper'), ('PYTHONPATH', '/home/yuehe/mujoco/rl_das_ws/install/unitree_hg/local/lib/python3.10/dist-packages:/home/yuehe/mujoco/rl_das_ws/install/unitree_go/local/lib/python3.10/dist-packages:/home/yuehe/mujoco/rl_das_ws/install/unitree_api/local/lib/python3.10/dist-packages:/home/yuehe/mujoco/rl_das_ws/install/mujoco_simulator_python/lib/python3.10/site-packages:/home/yuehe/mujoco/rl_das_ws/install/rl_deploy_python/lib/python3.10/site-packages:/home/yuehe/mujoco/rl_das_ws/install/qi/local/lib/python3.10/dist-packages:/home/yuehe/mujoco/rl_das_ws/install/mit_msgs/local/lib/python3.10/dist-packages:/opt/ros/humble/lib/python3.10/site-packages:/opt/ros/humble/local/lib/python3.10/dist-packages'), ('HTTP_PROXY', 'http://127.0.0.1:7892/'), ('GIT_CONFIG_KEY_7', 'credential.https://chatgpt-staging.com/backend-api/codex/sites/git/.useHttpPath'), ('LC_NUMERIC', 'zh_CN.UTF-8'), ('LC_PAPER', 'zh_CN.UTF-8'), ('GIT_CONFIG_KEY_8', 'http.https://chatgpt-staging.com/backend-api/codex/sites/git/.proactiveAuth'), ('COLCON', '1'), ('GIT_CONFIG_KEY_9', 'http.https://chatgpt-staging.com/backend-api/codex/sites/git/.followRedirects'), ('CMAKE_PREFIX_PATH', '/home/yuehe/mujoco/rl_das_ws/install/topic_converter:/home/yuehe/mujoco/rl_das_ws/install/unitree_hg:/home/yuehe/mujoco/rl_das_ws/install/unitree_go:/home/yuehe/mujoco/rl_das_ws/install/unitree_api:/home/yuehe/mujoco/rl_das_ws/install/robot_description:/home/yuehe/mujoco/rl_das_ws/install/qi:/home/yuehe/mujoco/rl_das_ws/install/mit_msgs:/home/yuehe/mujoco/rl_das_ws/install/mujoco_simulator_python:/home/yuehe/mujoco/rl_das_ws/install/rl_deploy_python:/opt/ros/humble')]), 'shell': False}
+[0.100178] (-) TimerEvent: {}
+[0.161942] (motor_pcan) StdoutLine: {'line': b'-- The C compiler identification is GNU 12.3.0\n'}
+[0.200452] (-) TimerEvent: {}
+[0.298876] (motor_pcan) StdoutLine: {'line': b'-- The CXX compiler identification is GNU 12.3.0\n'}
+[0.300602] (-) TimerEvent: {}
+[0.312009] (motor_pcan) StdoutLine: {'line': b'-- Detecting C compiler ABI info\n'}
+[0.400690] (-) TimerEvent: {}
+[0.411224] (motor_pcan) StdoutLine: {'line': b'-- Detecting C compiler ABI info - done\n'}
+[0.419032] (motor_pcan) StdoutLine: {'line': b'-- Check for working C compiler: /usr/bin/cc - skipped\n'}
+[0.419323] (motor_pcan) StdoutLine: {'line': b'-- Detecting C compile features\n'}
+[0.419877] (motor_pcan) StdoutLine: {'line': b'-- Detecting C compile features - done\n'}
+[0.421959] (motor_pcan) StdoutLine: {'line': b'-- Detecting CXX compiler ABI info\n'}
+[0.477514] (motor_pcan) StdoutLine: {'line': b'-- Detecting CXX compiler ABI info - done\n'}
+[0.481520] (motor_pcan) StdoutLine: {'line': b'-- Check for working CXX compiler: /usr/bin/c++ - skipped\n'}
+[0.481704] (motor_pcan) StdoutLine: {'line': b'-- Detecting CXX compile features\n'}
+[0.481867] (motor_pcan) StdoutLine: {'line': b'-- Detecting CXX compile features - done\n'}
+[0.486538] (motor_pcan) StdoutLine: {'line': b'-- Found ament_cmake: 1.3.14 (/opt/ros/humble/share/ament_cmake/cmake)\n'}
+[0.500803] (-) TimerEvent: {}
+[0.596115] (motor_pcan) StdoutLine: {'line': b'-- Found Python3: /usr/bin/python3 (found version "3.10.12") found components: Interpreter \n'}
+[0.600880] (-) TimerEvent: {}
+[0.678169] (motor_pcan) StdoutLine: {'line': b'-- Found builtin_interfaces: 1.2.3 (/opt/ros/humble/share/builtin_interfaces/cmake)\n'}
+[0.701025] (-) TimerEvent: {}
+[0.708635] (motor_pcan) StdoutLine: {'line': b'-- Found rosidl_generator_c: 3.1.9 (/opt/ros/humble/share/rosidl_generator_c/cmake)\n'}
+[0.712323] (motor_pcan) StdoutLine: {'line': b'-- Found rosidl_adapter: 3.1.9 (/opt/ros/humble/share/rosidl_adapter/cmake)\n'}
+[0.718779] (motor_pcan) StdoutLine: {'line': b'-- Found rosidl_generator_cpp: 3.1.9 (/opt/ros/humble/share/rosidl_generator_cpp/cmake)\n'}
+[0.729304] (motor_pcan) StdoutLine: {'line': b'-- Using all available rosidl_typesupport_c: rosidl_typesupport_fastrtps_c;rosidl_typesupport_introspection_c\n'}
+[0.740956] (motor_pcan) StdoutLine: {'line': b'-- Using all available rosidl_typesupport_cpp: rosidl_typesupport_fastrtps_cpp;rosidl_typesupport_introspection_cpp\n'}
+[0.753441] (motor_pcan) StdoutLine: {'line': b'-- Found rclcpp: 16.0.21 (/opt/ros/humble/share/rclcpp/cmake)\n'}
+[0.792693] (motor_pcan) StdoutLine: {'line': b'-- Found rmw_implementation_cmake: 6.1.4 (/opt/ros/humble/share/rmw_implementation_cmake/cmake)\n'}
+[0.795369] (motor_pcan) StdoutLine: {'line': b'-- Found rmw_fastrtps_cpp: 6.2.10 (/opt/ros/humble/share/rmw_fastrtps_cpp/cmake)\n'}
+[0.801126] (-) TimerEvent: {}
+[0.901053] (motor_pcan) StdoutLine: {'line': b'-- Found OpenSSL: /usr/lib/x86_64-linux-gnu/libcrypto.so (found version "3.0.2")  \n'}
+[0.901433] (-) TimerEvent: {}
+[0.927465] (motor_pcan) StdoutLine: {'line': b'-- Found FastRTPS: /opt/ros/humble/include  \n'}
+[0.956655] (motor_pcan) StdoutLine: {'line': b"-- Using RMW implementation 'rmw_fastrtps_cpp' as default\n"}
+[0.968092] (motor_pcan) StdoutLine: {'line': b'-- Looking for pthread.h\n'}
+[1.001565] (-) TimerEvent: {}
+[1.062342] (motor_pcan) StdoutLine: {'line': b'-- Looking for pthread.h - found\n'}
+[1.063057] (motor_pcan) StdoutLine: {'line': b'-- Performing Test CMAKE_HAVE_LIBC_PTHREAD\n'}
+[1.101773] (-) TimerEvent: {}
+[1.190758] (motor_pcan) StdoutLine: {'line': b'-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success\n'}
+[1.192254] (motor_pcan) StdoutLine: {'line': b'-- Found Threads: TRUE  \n'}
+[1.201874] (-) TimerEvent: {}
+[1.236552] (motor_pcan) StdoutLine: {'line': b'-- Found std_srvs: 4.9.2 (/opt/ros/humble/share/std_srvs/cmake)\n'}
+[1.244032] (motor_pcan) StdoutLine: {'line': b'-- Found rosidl_default_generators: 1.2.1 (/opt/ros/humble/share/rosidl_default_generators/cmake)\n'}
+[1.301960] (-) TimerEvent: {}
+[1.402145] (-) TimerEvent: {}
+[1.412497] (motor_pcan) StdoutLine: {'line': b'-- Found ament_cmake_ros: 0.10.1 (/opt/ros/humble/share/ament_cmake_ros/cmake)\n'}
+[1.502273] (-) TimerEvent: {}
+[1.602477] (-) TimerEvent: {}
+[1.644886] (motor_pcan) StdoutLine: {'line': b'-- Using all available rosidl_typesupport_c: rosidl_typesupport_fastrtps_c;rosidl_typesupport_introspection_c\n'}
+[1.702639] (-) TimerEvent: {}
+[1.768648] (motor_pcan) StdoutLine: {'line': b'-- Using all available rosidl_typesupport_cpp: rosidl_typesupport_fastrtps_cpp;rosidl_typesupport_introspection_cpp\n'}
+[1.788444] (motor_pcan) StdoutLine: {'line': b'-- Found PythonInterp: /usr/bin/python3 (found suitable version "3.10.12", minimum required is "3.6") \n'}
+[1.789493] (motor_pcan) StdoutLine: {'line': b'-- Found python_cmake_module: 0.10.0 (/opt/ros/humble/share/python_cmake_module/cmake)\n'}
+[1.802760] (-) TimerEvent: {}
+[1.818763] (motor_pcan) StdoutLine: {'line': b'-- Found PythonLibs: /usr/lib/x86_64-linux-gnu/libpython3.10.so (found suitable version "3.10.12", minimum required is "3.5") \n'}
+[1.818986] (motor_pcan) StdoutLine: {'line': b'-- Using PYTHON_EXECUTABLE: /usr/bin/python3\n'}
+[1.819099] (motor_pcan) StdoutLine: {'line': b'-- Using PYTHON_INCLUDE_DIRS: /usr/include/python3.10\n'}
+[1.819200] (motor_pcan) StdoutLine: {'line': b'-- Using PYTHON_LIBRARIES: /usr/lib/x86_64-linux-gnu/libpython3.10.so\n'}
+[1.847142] (motor_pcan) StdoutLine: {'line': b'-- Found PythonExtra: .so  \n'}
+[1.902844] (-) TimerEvent: {}
+[1.942555] (motor_pcan) StdoutLine: {'line': b'-- Configuring done\n'}
+[1.966133] (motor_pcan) StdoutLine: {'line': b'-- Generating done\n'}
+[1.973242] (motor_pcan) StdoutLine: {'line': b'-- Build files have been written to: /home/yuehe/RC/arm_main/build/motor_pcan\n'}
+[1.979608] (motor_pcan) CommandEnded: {'returncode': 0}
+[1.980016] (motor_pcan) JobProgress: {'identifier': 'motor_pcan', 'progress': 'build'}
+[1.980383] (motor_pcan) Command: {'cmd': ['/usr/bin/cmake', '--build', '/home/yuehe/RC/arm_main/build/motor_pcan', '--', '-j32', '-l32'], 'cwd': '/home/yuehe/RC/arm_main/build/motor_pcan', 'env': OrderedDict([('CODEX_TECTONIC_PATH', '/home/yuehe/.cache/codex-runtimes/codex-primary-runtime/dependencies/native/tectonic/tectonic'), ('GJS_DEBUG_TOPICS', 'JS ERROR;JS LOG'), ('LESSOPEN', '| /usr/bin/lesspipe %s'), ('CMAKE_BUILD_PARALLEL_LEVEL', '4'), ('CODEX_SAGE_BACKFILL_TRACKER_TAB_REUSE', '1'), ('HTTPS_PROXY', 'http://127.0.0.1:7892/'), ('CODEX_CI', '1'), ('no_proxy', 'localhost,127.0.0.1,::1'), ('LANGUAGE', 'zh_CN:en'), ('USER', 'yuehe'), ('LC_TIME', 'zh_CN.UTF-8'), ('CODEX_INTERNAL_ORIGINATOR_OVERRIDE', 'Codex Desktop'), ('CODEX_SHELL', '1'), ('all_proxy', 'socks://127.0.0.1:7892/'), ('XDG_SESSION_TYPE', 'x11'), ('LOG_FORMAT', 'json'), ('SHLVL', '1'), ('CODEX_APP_RUNTIME_GIT_PATH', '/home/yuehe/.cache/codex-runtimes/codex-primary-runtime/dependencies/bin/fallback/git'), ('LD_LIBRARY_PATH', '/home/yuehe/mujoco/rl_das_ws/install/unitree_hg/lib:/home/yuehe/mujoco/rl_das_ws/install/unitree_go/lib:/home/yuehe/mujoco/rl_das_ws/install/unitree_api/lib:/home/yuehe/mujoco/rl_das_ws/install/qi/lib:/home/yuehe/mujoco/rl_das_ws/install/mit_msgs/lib:/opt/ros/humble/opt/rviz_ogre_vendor/lib:/opt/ros/humble/lib/x86_64-linux-gnu:/opt/ros/humble/lib'), ('HOME', '/home/yuehe'), ('CHROME_DESKTOP', 'chatgpt.desktop'), ('GIT_CONFIG_COUNT', '10'), ('DISABLE_AUTO_UPDATE', 'true'), ('DESKTOP_SESSION', 'ubuntu'), ('NO_PROXY', 'localhost,127.0.0.1,::1'), ('GIO_LAUNCHED_DESKTOP_FILE', '/home/yuehe/.local/share/applications/chatgpt.desktop'), ('ROS_PYTHON_VERSION', '3'), ('GNOME_SHELL_SESSION_MODE', 'ubuntu'), ('GTK_MODULES', 'gail:atk-bridge'), ('PAGER', 'cat'), ('LC_MONETARY', 'zh_CN.UTF-8'), ('MANAGERPID', '1987'), ('CODEX_APP_TOOLS_PIPE_PATH', '/tmp/codex-app-tools-1000/31870d57-9c3e-44c6-98fe-de48c93585d1.sock'), ('LC_CTYPE', 'C.UTF-8'), ('SYSTEMD_EXEC_PID', '2354'), ('NO_COLOR', '1'), ('DBUS_SESSION_BUS_ADDRESS', 'unix:path=/run/user/1000/bus'), ('COLORTERM', ''), ('CODEX_MCP_NODE_PATH', '/usr/lib/chatgpt/resources/cua_node/bin/node'), ('GIO_LAUNCHED_DESKTOP_FILE_PID', '3677'), ('https_proxy', 'http://127.0.0.1:7892/'), ('COLCON_PREFIX_PATH', '/home/yuehe/mujoco/rl_das_ws/install'), ('CODEX_PERMISSION_PROFILE', ':danger-full-access'), ('CODEX_TOOL_CALL_ID', 'exec-0011aa21-b4d7-4d19-8a88-d3c863440e0e'), ('ROS_DISTRO', 'humble'), ('GTK_IM_MODULE', 'ibus'), ('ZSH_TMUX_AUTOSTARTED', 'true'), ('LOGNAME', 'yuehe'), ('ALL_PROXY', 'socks://127.0.0.1:7892/'), ('http_proxy', 'http://127.0.0.1:7892/'), ('JOURNAL_STREAM', '10:14663'), ('_', '/usr/bin/colcon'), ('ROS_VERSION', '2'), ('XDG_SESSION_CLASS', 'user'), ('CODEX_APPLY_PATCH_PRESERVE_LINE_ENDINGS', '1'), ('RUST_LOG', 'warn'), ('USERNAME', 'yuehe'), ('TERM', 'dumb'), ('GNOME_DESKTOP_SESSION_ID', 'this-is-deprecated'), ('FC_FONTATIONS', '1'), ('ROS_LOCALHOST_ONLY', '0'), ('WINDOWPATH', '2'), ('GIT_CONFIG_VALUE_0', ''), ('PATH', '/home/yuehe/.local/bin:/home/yuehe/.codex/tmp/arg0-linux/codex-arg0Iwxoge:/home/yuehe/.cache/codex-runtimes/codex-primary-runtime/dependencies/bin/override:/home/yuehe/.local/bin:/opt/ros/humble/bin:/home/yuehe/.local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin:/snap/bin:/home/yuehe/.cache/codex-runtimes/codex-primary-runtime/dependencies/bin/fallback:/usr/lib/chatgpt/resources'), ('SESSION_MANAGER', 'local/ubuntu:@/tmp/.ICE-unix/2327,unix/ubuntu:/tmp/.ICE-unix/2327'), ('CODEX_VERSION', '0.171.0-alpha.13.2'), ('CODEX_SESSION_ID', '01a244e4-93bc-7a41-8f06-d4dd3fcb664b'), ('INVOCATION_ID', 'd73be4d77fe04fb1928243f0947f3418'), ('BROWSER_USE_ACCESS_PIPE_PATH', '/tmp/codex-app-tools-1000/31870d57-9c3e-44c6-98fe-de48c93585d1.sock'), ('GIT_CONFIG_VALUE_1', '!exec /usr/lib/chatgpt/resources/codex git-credential'), ('PAPERSIZE', 'a4'), ('XDG_MENU_PREFIX', 'gnome-'), ('LC_ADDRESS', 'zh_CN.UTF-8'), ('GIT_CONFIG_VALUE_2', 'true'), ('XDG_RUNTIME_DIR', '/run/user/1000'), ('GIT_CONFIG_VALUE_3', 'auto'), ('DISPLAY', ':1'), ('LANG', 'zh_CN.UTF-8'), ('XDG_CURRENT_DESKTOP', 'ubuntu:GNOME'), ('GIT_CONFIG_VALUE_4', 'false'), ('LC_TELEPHONE', 'zh_CN.UTF-8'), ('XMODIFIERS', '@im=ibus'), ('GH_PAGER', 'cat'), ('XDG_SESSION_DESKTOP', 'ubuntu'), ('XAUTHORITY', '/run/user/1000/gdm/Xauthority'), ('LS_COLORS', ''), ('GIT_CONFIG_VALUE_5', ''), ('BROWSER_USE_ACCESS_VERIFYING_IDENTITY', 'MCowBQYDK2VwAyEAbZsTNCeP54AVuR0c4wWuePp5KvPd28ZMCYN6+CzyBVg='), ('SSH_AGENT_LAUNCHER', 'gnome-keyring'), ('SSH_AUTH_SOCK', '/run/user/1000/keyring/ssh'), ('AMENT_PREFIX_PATH', '/home/yuehe/mujoco/rl_das_ws/install/topic_converter:/home/yuehe/mujoco/rl_das_ws/install/unitree_hg:/home/yuehe/mujoco/rl_das_ws/install/unitree_go:/home/yuehe/mujoco/rl_das_ws/install/unitree_api:/home/yuehe/mujoco/rl_das_ws/install/mujoco_simulator_python:/home/yuehe/mujoco/rl_das_ws/install/robot_description:/home/yuehe/mujoco/rl_das_ws/install/rl_deploy_python:/home/yuehe/mujoco/rl_das_ws/install/qi:/home/yuehe/mujoco/rl_das_ws/install/mit_msgs:/opt/ros/humble'), ('GIT_CONFIG_VALUE_6', '!exec /usr/lib/chatgpt/resources/codex git-credential'), ('BROWSER_USE_ACCESS_EXECUTOR_ID', '["a6a7a63a-4332-45b6-9b2b-d9bd2e8ce93e","native-browser-plugin"]'), ('SHELL', '/bin/bash'), ('LC_NAME', 'zh_CN.UTF-8'), ('GIT_CONFIG_VALUE_7', 'true'), ('QT_ACCESSIBILITY', '1'), ('GIT_CONFIG_VALUE_8', 'auto'), ('GDMSESSION', 'ubuntu'), ('GIT_CONFIG_KEY_0', 'credential.https://chatgpt.com/backend-api/codex/sites/git/.helper'), ('LESSCLOSE', '/usr/bin/lesspipe %s %s'), ('GIT_CONFIG_VALUE_9', 'false'), ('GIT_CONFIG_KEY_1', 'credential.https://chatgpt.com/backend-api/codex/sites/git/.helper'), ('CODEX_THREAD_ID', '01a244e4-93bc-7a41-8f06-d4dd3fcb664b'), ('LC_MEASUREMENT', 'zh_CN.UTF-8'), ('GIT_CONFIG_KEY_2', 'credential.https://chatgpt.com/backend-api/codex/sites/git/.useHttpPath'), ('GPG_AGENT_INFO', '/run/user/1000/gnupg/S.gpg-agent:0:1'), ('GJS_DEBUG_OUTPUT', 'stderr'), ('LC_IDENTIFICATION', 'zh_CN.UTF-8'), ('CODEX_TASK_WORKSPACE_VERIFYING_IDENTITY', 'MCowBQYDK2VwAyEAbZsTNCeP54AVuR0c4wWuePp5KvPd28ZMCYN6+CzyBVg='), ('GIT_CONFIG_KEY_3', 'http.https://chatgpt.com/backend-api/codex/sites/git/.proactiveAuth'), ('CODEX_APP_RUNTIME_CLI_PATH', '/usr/lib/chatgpt/resources/codex'), ('GIT_PAGER', 'cat'), ('QT_IM_MODULE', 'ibus'), ('GIT_CONFIG_KEY_4', 'http.https://chatgpt.com/backend-api/codex/sites/git/.followRedirects'), ('PWD', '/home/yuehe/RC/arm_main/build/motor_pcan'), ('LC_ALL', 'C.UTF-8'), ('GIT_CONFIG_KEY_5', 'credential.https://chatgpt-staging.com/backend-api/codex/sites/git/.helper'), ('XDG_CONFIG_DIRS', '/etc/xdg/xdg-ubuntu:/etc/xdg'), ('ZSH_TMUX_AUTOSTART', 'false'), ('XDG_DATA_DIRS', '/usr/share/ubuntu:/usr/share/gnome:/usr/local/share/:/usr/share/:/var/lib/snapd/desktop'), ('GIT_CONFIG_KEY_6', 'credential.https://chatgpt-staging.com/backend-api/codex/sites/git/.helper'), ('PYTHONPATH', '/home/yuehe/mujoco/rl_das_ws/install/unitree_hg/local/lib/python3.10/dist-packages:/home/yuehe/mujoco/rl_das_ws/install/unitree_go/local/lib/python3.10/dist-packages:/home/yuehe/mujoco/rl_das_ws/install/unitree_api/local/lib/python3.10/dist-packages:/home/yuehe/mujoco/rl_das_ws/install/mujoco_simulator_python/lib/python3.10/site-packages:/home/yuehe/mujoco/rl_das_ws/install/rl_deploy_python/lib/python3.10/site-packages:/home/yuehe/mujoco/rl_das_ws/install/qi/local/lib/python3.10/dist-packages:/home/yuehe/mujoco/rl_das_ws/install/mit_msgs/local/lib/python3.10/dist-packages:/opt/ros/humble/lib/python3.10/site-packages:/opt/ros/humble/local/lib/python3.10/dist-packages'), ('HTTP_PROXY', 'http://127.0.0.1:7892/'), ('GIT_CONFIG_KEY_7', 'credential.https://chatgpt-staging.com/backend-api/codex/sites/git/.useHttpPath'), ('LC_NUMERIC', 'zh_CN.UTF-8'), ('LC_PAPER', 'zh_CN.UTF-8'), ('GIT_CONFIG_KEY_8', 'http.https://chatgpt-staging.com/backend-api/codex/sites/git/.proactiveAuth'), ('COLCON', '1'), ('GIT_CONFIG_KEY_9', 'http.https://chatgpt-staging.com/backend-api/codex/sites/git/.followRedirects'), ('CMAKE_PREFIX_PATH', '/home/yuehe/mujoco/rl_das_ws/install/topic_converter:/home/yuehe/mujoco/rl_das_ws/install/unitree_hg:/home/yuehe/mujoco/rl_das_ws/install/unitree_go:/home/yuehe/mujoco/rl_das_ws/install/unitree_api:/home/yuehe/mujoco/rl_das_ws/install/robot_description:/home/yuehe/mujoco/rl_das_ws/install/qi:/home/yuehe/mujoco/rl_das_ws/install/mit_msgs:/home/yuehe/mujoco/rl_das_ws/install/mujoco_simulator_python:/home/yuehe/mujoco/rl_das_ws/install/rl_deploy_python:/opt/ros/humble')]), 'shell': False}
+[2.002963] (-) TimerEvent: {}
+[2.018138] (motor_pcan) StdoutLine: {'line': b'[  1%] Generating C code for ROS interfaces\n'}
+[2.030424] (motor_pcan) StdoutLine: {'line': b'[  2%] Generating Rust code for ROS interfaces\n'}
+[2.031786] (motor_pcan) StdoutLine: {'line': b'[  4%] Generating C++ code for ROS interfaces\n'}
+[2.039425] (motor_pcan) StdoutLine: {'line': b'[  4%] Built target ament_cmake_python_copy_motor_pcan\n'}
+[2.103168] (-) TimerEvent: {}
+[2.178030] (motor_pcan) StdoutLine: {'line': b'running egg_info\n'}
+[2.178483] (motor_pcan) StdoutLine: {'line': b'creating motor_pcan.egg-info\n'}
+[2.178710] (motor_pcan) StdoutLine: {'line': b'writing motor_pcan.egg-info/PKG-INFO\n'}
+[2.178897] (motor_pcan) StdoutLine: {'line': b'writing dependency_links to motor_pcan.egg-info/dependency_links.txt\n'}
+[2.178970] (motor_pcan) StdoutLine: {'line': b'writing top-level names to motor_pcan.egg-info/top_level.txt\n'}
+[2.179030] (motor_pcan) StdoutLine: {'line': b"writing manifest file 'motor_pcan.egg-info/SOURCES.txt'\n"}
+[2.180374] (motor_pcan) StdoutLine: {'line': b"reading manifest file 'motor_pcan.egg-info/SOURCES.txt'\n"}
+[2.180543] (motor_pcan) StdoutLine: {'line': b"writing manifest file 'motor_pcan.egg-info/SOURCES.txt'\n"}
+[2.201082] (motor_pcan) StdoutLine: {'line': b'[  4%] Built target ament_cmake_python_build_motor_pcan_egg\n'}
+[2.203358] (-) TimerEvent: {}
+[2.252427] (motor_pcan) StdoutLine: {'line': b'[  4%] Built target motor_pcan__rs\n'}
+[2.303583] (-) TimerEvent: {}
+[2.336503] (motor_pcan) StdoutLine: {'line': b'[  4%] Built target motor_pcan__cpp\n'}
+[2.341298] (motor_pcan) StdoutLine: {'line': b'[  5%] Building C object CMakeFiles/motor_pcan__rosidl_generator_c.dir/rosidl_generator_c/motor_pcan/msg/detail/mit_command__functions.c.o\n'}
+[2.341563] (motor_pcan) StdoutLine: {'line': b'[  6%] Building C object CMakeFiles/motor_pcan__rosidl_generator_c.dir/rosidl_generator_c/motor_pcan/msg/detail/motor_state__functions.c.o\n'}
+[2.341719] (motor_pcan) StdoutLine: {'line': b'[  8%] Building C object CMakeFiles/motor_pcan__rosidl_generator_c.dir/rosidl_generator_c/motor_pcan/msg/detail/arm_state__functions.c.o\n'}
+[2.343619] (motor_pcan) StdoutLine: {'line': b'[  9%] Building C object CMakeFiles/motor_pcan__rosidl_generator_c.dir/rosidl_generator_c/motor_pcan/msg/detail/arm_command__functions.c.o\n'}
+[2.343860] (motor_pcan) StdoutLine: {'line': b'[ 11%] Building C object CMakeFiles/motor_pcan__rosidl_generator_c.dir/rosidl_generator_c/motor_pcan/srv/detail/dm4310_move__functions.c.o\n'}
+[2.344311] (motor_pcan) StdoutLine: {'line': b'[ 13%] Generating C++ introspection for ROS interfaces\n'}
+[2.344442] (motor_pcan) StdoutLine: {'line': b'[ 13%] Generating C++ type support for eProsima Fast-RTPS\n'}
+[2.346213] (motor_pcan) StdoutLine: {'line': b'[ 15%] Generating C++ type support dispatch for ROS interfaces\n'}
+[2.403823] (-) TimerEvent: {}
+[2.404780] (motor_pcan) StdoutLine: {'line': b'[ 16%] Linking C shared library libmotor_pcan__rosidl_generator_c.so\n'}
+[2.439830] (motor_pcan) StdoutLine: {'line': b'[ 16%] Built target motor_pcan__rosidl_generator_c\n'}
+[2.449689] (motor_pcan) StdoutLine: {'line': b'[ 20%] Generating C introspection for ROS interfaces\n'}
+[2.449833] (motor_pcan) StdoutLine: {'line': b'[ 20%] Generating C type support dispatch for ROS interfaces\n'}
+[2.449868] (motor_pcan) StdoutLine: {'line': b'[ 20%] Generating C type support for eProsima Fast-RTPS\n'}
+[2.503980] (-) TimerEvent: {}
+[2.604136] (-) TimerEvent: {}
+[2.613034] (motor_pcan) StdoutLine: {'line': b'[ 26%] Building CXX object CMakeFiles/motor_pcan__rosidl_typesupport_cpp.dir/rosidl_typesupport_cpp/motor_pcan/msg/arm_command__type_support.cpp.o\n'}
+[2.613221] (motor_pcan) StdoutLine: {'line': b'[ 26%] Building CXX object CMakeFiles/motor_pcan__rosidl_typesupport_cpp.dir/rosidl_typesupport_cpp/motor_pcan/msg/mit_command__type_support.cpp.o\n'}
+[2.613305] (motor_pcan) StdoutLine: {'line': b'[ 26%] Building CXX object CMakeFiles/motor_pcan__rosidl_typesupport_cpp.dir/rosidl_typesupport_cpp/motor_pcan/msg/motor_state__type_support.cpp.o\n'}
+[2.613379] (motor_pcan) StdoutLine: {'line': b'[ 26%] Building CXX object CMakeFiles/motor_pcan__rosidl_typesupport_cpp.dir/rosidl_typesupport_cpp/motor_pcan/msg/arm_state__type_support.cpp.o\n'}
+[2.613451] (motor_pcan) StdoutLine: {'line': b'[ 27%] Building CXX object CMakeFiles/motor_pcan__rosidl_typesupport_cpp.dir/rosidl_typesupport_cpp/motor_pcan/srv/dm4310_move__type_support.cpp.o\n'}
+[2.664837] (motor_pcan) StdoutLine: {'line': b'[ 31%] Building CXX object CMakeFiles/motor_pcan__rosidl_typesupport_introspection_cpp.dir/rosidl_typesupport_introspection_cpp/motor_pcan/srv/detail/dm4310_move__type_support.cpp.o\n'}
+[2.665045] (motor_pcan) StdoutLine: {'line': b'[ 31%] Building CXX object CMakeFiles/motor_pcan__rosidl_typesupport_introspection_cpp.dir/rosidl_typesupport_introspection_cpp/motor_pcan/msg/detail/mit_command__type_support.cpp.o\n'}
+[2.665140] (motor_pcan) StdoutLine: {'line': b'[ 31%] Building CXX object CMakeFiles/motor_pcan__rosidl_typesupport_introspection_cpp.dir/rosidl_typesupport_introspection_cpp/motor_pcan/msg/detail/arm_state__type_support.cpp.o\n'}
+[2.666724] (motor_pcan) StdoutLine: {'line': b'[ 34%] Building CXX object CMakeFiles/motor_pcan__rosidl_typesupport_introspection_cpp.dir/rosidl_typesupport_introspection_cpp/motor_pcan/msg/detail/arm_command__type_support.cpp.o\n'}
+[2.666888] (motor_pcan) StdoutLine: {'line': b'[ 34%] Building CXX object CMakeFiles/motor_pcan__rosidl_typesupport_introspection_cpp.dir/rosidl_typesupport_introspection_cpp/motor_pcan/msg/detail/motor_state__type_support.cpp.o\n'}
+[2.704277] (-) TimerEvent: {}
+[2.711398] (motor_pcan) StdoutLine: {'line': b'[ 40%] Building CXX object CMakeFiles/motor_pcan__rosidl_typesupport_fastrtps_cpp.dir/rosidl_typesupport_fastrtps_cpp/motor_pcan/msg/detail/dds_fastrtps/arm_command__type_support.cpp.o\n'}
+[2.711575] (motor_pcan) StdoutLine: {'line': b'[ 40%] Building CXX object CMakeFiles/motor_pcan__rosidl_typesupport_fastrtps_cpp.dir/rosidl_typesupport_fastrtps_cpp/motor_pcan/msg/detail/dds_fastrtps/arm_state__type_support.cpp.o\n'}
+[2.711670] (motor_pcan) StdoutLine: {'line': b'[ 40%] Building CXX object CMakeFiles/motor_pcan__rosidl_typesupport_fastrtps_cpp.dir/rosidl_typesupport_fastrtps_cpp/motor_pcan/msg/detail/dds_fastrtps/mit_command__type_support.cpp.o\n'}
+[2.711735] (motor_pcan) StdoutLine: {'line': b'[ 40%] Building CXX object CMakeFiles/motor_pcan__rosidl_typesupport_fastrtps_cpp.dir/rosidl_typesupport_fastrtps_cpp/motor_pcan/msg/detail/dds_fastrtps/motor_state__type_support.cpp.o\n'}
+[2.711780] (motor_pcan) StdoutLine: {'line': b'[ 41%] Building CXX object CMakeFiles/motor_pcan__rosidl_typesupport_fastrtps_cpp.dir/rosidl_typesupport_fastrtps_cpp/motor_pcan/srv/detail/dds_fastrtps/dm4310_move__type_support.cpp.o\n'}
+[2.751988] (motor_pcan) StdoutLine: {'line': b'[ 43%] Building CXX object CMakeFiles/motor_pcan__rosidl_typesupport_c.dir/rosidl_typesupport_c/motor_pcan/msg/mit_command__type_support.cpp.o\n'}
+[2.752304] (motor_pcan) StdoutLine: {'line': b'[ 44%] Building CXX object CMakeFiles/motor_pcan__rosidl_typesupport_c.dir/rosidl_typesupport_c/motor_pcan/msg/arm_command__type_support.cpp.o\n'}
+[2.752756] (motor_pcan) StdoutLine: {'line': b'[ 45%] Building CXX object CMakeFiles/motor_pcan__rosidl_typesupport_c.dir/rosidl_typesupport_c/motor_pcan/msg/arm_state__type_support.cpp.o\n'}
+[2.752976] (motor_pcan) StdoutLine: {'line': b'[ 47%] Building CXX object CMakeFiles/motor_pcan__rosidl_typesupport_c.dir/rosidl_typesupport_c/motor_pcan/srv/dm4310_move__type_support.cpp.o\n'}
+[2.755874] (motor_pcan) StdoutLine: {'line': b'[ 48%] Building CXX object CMakeFiles/motor_pcan__rosidl_typesupport_c.dir/rosidl_typesupport_c/motor_pcan/msg/motor_state__type_support.cpp.o\n'}
+[2.793177] (motor_pcan) StdoutLine: {'line': b'[ 50%] Linking CXX shared library libmotor_pcan__rosidl_typesupport_c.so\n'}
+[2.804408] (-) TimerEvent: {}
+[2.834750] (motor_pcan) StdoutLine: {'line': b'[ 52%] Building C object CMakeFiles/motor_pcan__rosidl_typesupport_introspection_c.dir/rosidl_typesupport_introspection_c/motor_pcan/msg/detail/mit_command__type_support.c.o\n'}
+[2.835026] (motor_pcan) StdoutLine: {'line': b'[ 52%] Building C object CMakeFiles/motor_pcan__rosidl_typesupport_introspection_c.dir/rosidl_typesupport_introspection_c/motor_pcan/msg/detail/arm_state__type_support.c.o\n'}
+[2.835149] (motor_pcan) StdoutLine: {'line': b'[ 52%] Built target motor_pcan__rosidl_typesupport_c\n'}
+[2.837089] (motor_pcan) StdoutLine: {'line': b'[ 54%] Building C object CMakeFiles/motor_pcan__rosidl_typesupport_introspection_c.dir/rosidl_typesupport_introspection_c/motor_pcan/srv/detail/dm4310_move__type_support.c.o\n'}
+[2.837702] (motor_pcan) StdoutLine: {'line': b'[ 56%] Building C object CMakeFiles/motor_pcan__rosidl_typesupport_introspection_c.dir/rosidl_typesupport_introspection_c/motor_pcan/msg/detail/arm_command__type_support.c.o\n'}
+[2.837853] (motor_pcan) StdoutLine: {'line': b'[ 56%] Building C object CMakeFiles/motor_pcan__rosidl_typesupport_introspection_c.dir/rosidl_typesupport_introspection_c/motor_pcan/msg/detail/motor_state__type_support.c.o\n'}
+[2.877644] (motor_pcan) StdoutLine: {'line': b'[ 58%] Building CXX object CMakeFiles/motor_pcan__rosidl_typesupport_fastrtps_c.dir/rosidl_typesupport_fastrtps_c/motor_pcan/msg/detail/arm_state__type_support_c.cpp.o\n'}
+[2.879327] (motor_pcan) StdoutLine: {'line': b'[ 59%] Building CXX object CMakeFiles/motor_pcan__rosidl_typesupport_fastrtps_c.dir/rosidl_typesupport_fastrtps_c/motor_pcan/msg/detail/motor_state__type_support_c.cpp.o\n'}
+[2.879517] (motor_pcan) StdoutLine: {'line': b'[ 61%] Building CXX object CMakeFiles/motor_pcan__rosidl_typesupport_fastrtps_c.dir/rosidl_typesupport_fastrtps_c/motor_pcan/msg/detail/mit_command__type_support_c.cpp.o\n'}
+[2.879599] (motor_pcan) StdoutLine: {'line': b'[ 62%] Building CXX object CMakeFiles/motor_pcan__rosidl_typesupport_fastrtps_c.dir/rosidl_typesupport_fastrtps_c/motor_pcan/srv/detail/dm4310_move__type_support_c.cpp.o\n'}
+[2.880307] (motor_pcan) StdoutLine: {'line': b'[ 63%] Building CXX object CMakeFiles/motor_pcan__rosidl_typesupport_fastrtps_c.dir/rosidl_typesupport_fastrtps_c/motor_pcan/msg/detail/arm_command__type_support_c.cpp.o\n'}
+[2.894642] (motor_pcan) StdoutLine: {'line': b'[ 65%] Linking C shared library libmotor_pcan__rosidl_typesupport_introspection_c.so\n'}
+[2.904515] (-) TimerEvent: {}
+[2.943348] (motor_pcan) StdoutLine: {'line': b'[ 65%] Built target motor_pcan__rosidl_typesupport_introspection_c\n'}
+[3.004670] (-) TimerEvent: {}
+[3.104896] (-) TimerEvent: {}
+[3.115239] (motor_pcan) StdoutLine: {'line': b'[ 66%] Linking CXX shared library libmotor_pcan__rosidl_typesupport_cpp.so\n'}
+[3.173122] (motor_pcan) StdoutLine: {'line': b'[ 66%] Built target motor_pcan__rosidl_typesupport_cpp\n'}
+[3.197545] (motor_pcan) StdoutLine: {'line': b'[ 69%] Building CXX object CMakeFiles/motor_node.dir/src/can/pcan_transport.cpp.o\n'}
+[3.197816] (motor_pcan) StdoutLine: {'line': b'[ 69%] Building C object CMakeFiles/motor_node.dir/src/motor/DM_Motor.c.o\n'}
+[3.199800] (motor_pcan) StdoutLine: {'line': b'[ 72%] Building CXX object CMakeFiles/motor_node.dir/src/main.cpp.o\n'}
+[3.199994] (motor_pcan) StdoutLine: {'line': b'[ 72%] Building CXX object CMakeFiles/motor_node.dir/src/ros/motor_node.cpp.o\n'}
+[3.200449] (motor_pcan) StdoutLine: {'line': b'[ 75%] Building C object CMakeFiles/motor_node.dir/src/motor/HTDW_Motor.c.o\n'}
+[3.200565] (motor_pcan) StdoutLine: {'line': b'[ 75%] Building C object CMakeFiles/motor_node.dir/src/motor/AK_Motor.c.o\n'}
+[3.201303] (motor_pcan) StdoutLine: {'line': b'[ 76%] Building C object CMakeFiles/motor_node.dir/src/motor/PID.c.o\n'}
+[3.205005] (-) TimerEvent: {}
+[3.246105] (motor_pcan) StdoutLine: {'line': b'[ 77%] Linking CXX shared library libmotor_pcan__rosidl_typesupport_introspection_cpp.so\n'}
+[3.305113] (-) TimerEvent: {}
+[3.311850] (motor_pcan) StdoutLine: {'line': b'[ 77%] Built target motor_pcan__rosidl_typesupport_introspection_cpp\n'}
+[3.350991] (motor_pcan) StdoutLine: {'line': b'[ 79%] Linking CXX shared library libmotor_pcan__rosidl_typesupport_fastrtps_cpp.so\n'}
+[3.375704] (motor_pcan) StdoutLine: {'line': b'[ 80%] Linking CXX shared library libmotor_pcan__rosidl_typesupport_fastrtps_c.so\n'}
+[3.405356] (-) TimerEvent: {}
+[3.408957] (motor_pcan) StdoutLine: {'line': b'[ 80%] Built target motor_pcan__rosidl_typesupport_fastrtps_cpp\n'}
+[3.430848] (motor_pcan) StdoutLine: {'line': b'[ 80%] Built target motor_pcan__rosidl_typesupport_fastrtps_c\n'}
+[3.449442] (motor_pcan) StdoutLine: {'line': b'[ 80%] Built target motor_pcan\n'}
+[3.466936] (motor_pcan) StdoutLine: {'line': b'[ 81%] Generating Python code for ROS interfaces\n'}
+[3.505572] (-) TimerEvent: {}
+[3.605883] (-) TimerEvent: {}
+[3.706099] (-) TimerEvent: {}
+[3.806288] (-) TimerEvent: {}
+[3.906616] (-) TimerEvent: {}
+[3.955048] (motor_pcan) StdoutLine: {'line': b'[ 81%] Built target motor_pcan__py\n'}
+[3.971434] (motor_pcan) StdoutLine: {'line': b'[ 83%] Building C object CMakeFiles/motor_pcan__rosidl_generator_py.dir/rosidl_generator_py/motor_pcan/msg/_mit_command_s.c.o\n'}
+[3.971607] (motor_pcan) StdoutLine: {'line': b'[ 84%] Building C object CMakeFiles/motor_pcan__rosidl_generator_py.dir/rosidl_generator_py/motor_pcan/msg/_arm_command_s.c.o\n'}
+[3.971686] (motor_pcan) StdoutLine: {'line': b'[ 86%] Building C object CMakeFiles/motor_pcan__rosidl_generator_py.dir/rosidl_generator_py/motor_pcan/srv/_dm4310_move_s.c.o\n'}
+[3.972733] (motor_pcan) StdoutLine: {'line': b'[ 88%] Building C object CMakeFiles/motor_pcan__rosidl_generator_py.dir/rosidl_generator_py/motor_pcan/msg/_arm_state_s.c.o\n'}
+[3.972833] (motor_pcan) StdoutLine: {'line': b'[ 88%] Building C object CMakeFiles/motor_pcan__rosidl_generator_py.dir/rosidl_generator_py/motor_pcan/msg/_motor_state_s.c.o\n'}
+[4.006832] (-) TimerEvent: {}
+[4.067566] (motor_pcan) StdoutLine: {'line': b'[ 90%] Linking C shared library rosidl_generator_py/motor_pcan/libmotor_pcan__rosidl_generator_py.so\n'}
+[4.102173] (motor_pcan) StdoutLine: {'line': b'[ 90%] Built target motor_pcan__rosidl_generator_py\n'}
+[4.106911] (-) TimerEvent: {}
+[4.122126] (motor_pcan) StdoutLine: {'line': b'[ 91%] Building C object CMakeFiles/motor_pcan__rosidl_typesupport_c__pyext.dir/rosidl_generator_py/motor_pcan/_motor_pcan_s.ep.rosidl_typesupport_c.c.o\n'}
+[4.122371] (motor_pcan) StdoutLine: {'line': b'[ 94%] Building C object CMakeFiles/motor_pcan__rosidl_typesupport_fastrtps_c__pyext.dir/rosidl_generator_py/motor_pcan/_motor_pcan_s.ep.rosidl_typesupport_fastrtps_c.c.o\n'}
+[4.122446] (motor_pcan) StdoutLine: {'line': b'[ 94%] Building C object CMakeFiles/motor_pcan__rosidl_typesupport_introspection_c__pyext.dir/rosidl_generator_py/motor_pcan/_motor_pcan_s.ep.rosidl_typesupport_introspection_c.c.o\n'}
+[4.201624] (motor_pcan) StdoutLine: {'line': b'[ 95%] Linking C shared library rosidl_generator_py/motor_pcan/motor_pcan_s__rosidl_typesupport_c.cpython-310-x86_64-linux-gnu.so\n'}
+[4.207015] (-) TimerEvent: {}
+[4.208408] (motor_pcan) StdoutLine: {'line': b'[ 98%] Linking C shared library rosidl_generator_py/motor_pcan/motor_pcan_s__rosidl_typesupport_introspection_c.cpython-310-x86_64-linux-gnu.so\n'}
+[4.208550] (motor_pcan) StdoutLine: {'line': b'[ 98%] Linking C shared library rosidl_generator_py/motor_pcan/motor_pcan_s__rosidl_typesupport_fastrtps_c.cpython-310-x86_64-linux-gnu.so\n'}
+[4.231030] (motor_pcan) StdoutLine: {'line': b'[ 98%] Built target motor_pcan__rosidl_typesupport_c__pyext\n'}
+[4.236162] (motor_pcan) StdoutLine: {'line': b'[ 98%] Built target motor_pcan__rosidl_typesupport_introspection_c__pyext\n'}
+[4.236329] (motor_pcan) StdoutLine: {'line': b'[ 98%] Built target motor_pcan__rosidl_typesupport_fastrtps_c__pyext\n'}
+[4.307146] (-) TimerEvent: {}
+[4.407370] (-) TimerEvent: {}
+[4.507535] (-) TimerEvent: {}
+[4.607690] (-) TimerEvent: {}
+[4.707834] (-) TimerEvent: {}
+[4.807977] (-) TimerEvent: {}
+[4.908165] (-) TimerEvent: {}
+[5.008409] (-) TimerEvent: {}
+[5.108580] (-) TimerEvent: {}
+[5.208733] (-) TimerEvent: {}
+[5.308884] (-) TimerEvent: {}
+[5.409036] (-) TimerEvent: {}
+[5.509267] (-) TimerEvent: {}
+[5.609425] (-) TimerEvent: {}
+[5.709593] (-) TimerEvent: {}
+[5.809776] (-) TimerEvent: {}
+[5.909937] (-) TimerEvent: {}
+[6.010117] (-) TimerEvent: {}
+[6.110300] (-) TimerEvent: {}
+[6.210485] (-) TimerEvent: {}
+[6.310675] (-) TimerEvent: {}
+[6.410817] (-) TimerEvent: {}
+[6.510958] (-) TimerEvent: {}
+[6.611135] (-) TimerEvent: {}
+[6.711375] (-) TimerEvent: {}
+[6.811546] (-) TimerEvent: {}
+[6.911725] (-) TimerEvent: {}
+[7.011865] (-) TimerEvent: {}
+[7.112002] (-) TimerEvent: {}
+[7.212238] (-) TimerEvent: {}
+[7.312490] (-) TimerEvent: {}
+[7.412749] (-) TimerEvent: {}
+[7.512884] (-) TimerEvent: {}
+[7.613016] (-) TimerEvent: {}
+[7.713210] (-) TimerEvent: {}
+[7.813494] (-) TimerEvent: {}
+[7.913763] (-) TimerEvent: {}
+[8.014092] (-) TimerEvent: {}
+[8.114318] (-) TimerEvent: {}
+[8.214611] (-) TimerEvent: {}
+[8.314757] (-) TimerEvent: {}
+[8.414917] (-) TimerEvent: {}
+[8.515056] (-) TimerEvent: {}
+[8.615273] (-) TimerEvent: {}
+[8.715429] (-) TimerEvent: {}
+[8.815600] (-) TimerEvent: {}
+[8.915846] (-) TimerEvent: {}
+[9.016005] (-) TimerEvent: {}
+[9.116255] (-) TimerEvent: {}
+[9.200609] (motor_pcan) StdoutLine: {'line': b'[100%] Linking CXX executable motor_node\n'}
+[9.216433] (-) TimerEvent: {}
+[9.316702] (-) TimerEvent: {}
+[9.416853] (-) TimerEvent: {}
+[9.479467] (motor_pcan) StdoutLine: {'line': b'[100%] Built target motor_node\n'}
+[9.491454] (motor_pcan) CommandEnded: {'returncode': 0}
+[9.492455] (motor_pcan) JobProgress: {'identifier': 'motor_pcan', 'progress': 'install'}
+[9.503545] (motor_pcan) Command: {'cmd': ['/usr/bin/cmake', '--install', '/home/yuehe/RC/arm_main/build/motor_pcan'], 'cwd': '/home/yuehe/RC/arm_main/build/motor_pcan', 'env': OrderedDict([('CODEX_TECTONIC_PATH', '/home/yuehe/.cache/codex-runtimes/codex-primary-runtime/dependencies/native/tectonic/tectonic'), ('GJS_DEBUG_TOPICS', 'JS ERROR;JS LOG'), ('LESSOPEN', '| /usr/bin/lesspipe %s'), ('CMAKE_BUILD_PARALLEL_LEVEL', '4'), ('CODEX_SAGE_BACKFILL_TRACKER_TAB_REUSE', '1'), ('HTTPS_PROXY', 'http://127.0.0.1:7892/'), ('CODEX_CI', '1'), ('no_proxy', 'localhost,127.0.0.1,::1'), ('LANGUAGE', 'zh_CN:en'), ('USER', 'yuehe'), ('LC_TIME', 'zh_CN.UTF-8'), ('CODEX_INTERNAL_ORIGINATOR_OVERRIDE', 'Codex Desktop'), ('CODEX_SHELL', '1'), ('all_proxy', 'socks://127.0.0.1:7892/'), ('XDG_SESSION_TYPE', 'x11'), ('LOG_FORMAT', 'json'), ('SHLVL', '1'), ('CODEX_APP_RUNTIME_GIT_PATH', '/home/yuehe/.cache/codex-runtimes/codex-primary-runtime/dependencies/bin/fallback/git'), ('LD_LIBRARY_PATH', '/home/yuehe/mujoco/rl_das_ws/install/unitree_hg/lib:/home/yuehe/mujoco/rl_das_ws/install/unitree_go/lib:/home/yuehe/mujoco/rl_das_ws/install/unitree_api/lib:/home/yuehe/mujoco/rl_das_ws/install/qi/lib:/home/yuehe/mujoco/rl_das_ws/install/mit_msgs/lib:/opt/ros/humble/opt/rviz_ogre_vendor/lib:/opt/ros/humble/lib/x86_64-linux-gnu:/opt/ros/humble/lib'), ('HOME', '/home/yuehe'), ('CHROME_DESKTOP', 'chatgpt.desktop'), ('GIT_CONFIG_COUNT', '10'), ('DISABLE_AUTO_UPDATE', 'true'), ('DESKTOP_SESSION', 'ubuntu'), ('NO_PROXY', 'localhost,127.0.0.1,::1'), ('GIO_LAUNCHED_DESKTOP_FILE', '/home/yuehe/.local/share/applications/chatgpt.desktop'), ('ROS_PYTHON_VERSION', '3'), ('GNOME_SHELL_SESSION_MODE', 'ubuntu'), ('GTK_MODULES', 'gail:atk-bridge'), ('PAGER', 'cat'), ('LC_MONETARY', 'zh_CN.UTF-8'), ('MANAGERPID', '1987'), ('CODEX_APP_TOOLS_PIPE_PATH', '/tmp/codex-app-tools-1000/31870d57-9c3e-44c6-98fe-de48c93585d1.sock'), ('LC_CTYPE', 'C.UTF-8'), ('SYSTEMD_EXEC_PID', '2354'), ('NO_COLOR', '1'), ('DBUS_SESSION_BUS_ADDRESS', 'unix:path=/run/user/1000/bus'), ('COLORTERM', ''), ('CODEX_MCP_NODE_PATH', '/usr/lib/chatgpt/resources/cua_node/bin/node'), ('GIO_LAUNCHED_DESKTOP_FILE_PID', '3677'), ('https_proxy', 'http://127.0.0.1:7892/'), ('COLCON_PREFIX_PATH', '/home/yuehe/mujoco/rl_das_ws/install'), ('CODEX_PERMISSION_PROFILE', ':danger-full-access'), ('CODEX_TOOL_CALL_ID', 'exec-0011aa21-b4d7-4d19-8a88-d3c863440e0e'), ('ROS_DISTRO', 'humble'), ('GTK_IM_MODULE', 'ibus'), ('ZSH_TMUX_AUTOSTARTED', 'true'), ('LOGNAME', 'yuehe'), ('ALL_PROXY', 'socks://127.0.0.1:7892/'), ('http_proxy', 'http://127.0.0.1:7892/'), ('JOURNAL_STREAM', '10:14663'), ('_', '/usr/bin/colcon'), ('ROS_VERSION', '2'), ('XDG_SESSION_CLASS', 'user'), ('CODEX_APPLY_PATCH_PRESERVE_LINE_ENDINGS', '1'), ('RUST_LOG', 'warn'), ('USERNAME', 'yuehe'), ('TERM', 'dumb'), ('GNOME_DESKTOP_SESSION_ID', 'this-is-deprecated'), ('FC_FONTATIONS', '1'), ('ROS_LOCALHOST_ONLY', '0'), ('WINDOWPATH', '2'), ('GIT_CONFIG_VALUE_0', ''), ('PATH', '/home/yuehe/.local/bin:/home/yuehe/.codex/tmp/arg0-linux/codex-arg0Iwxoge:/home/yuehe/.cache/codex-runtimes/codex-primary-runtime/dependencies/bin/override:/home/yuehe/.local/bin:/opt/ros/humble/bin:/home/yuehe/.local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin:/snap/bin:/home/yuehe/.cache/codex-runtimes/codex-primary-runtime/dependencies/bin/fallback:/usr/lib/chatgpt/resources'), ('SESSION_MANAGER', 'local/ubuntu:@/tmp/.ICE-unix/2327,unix/ubuntu:/tmp/.ICE-unix/2327'), ('CODEX_VERSION', '0.171.0-alpha.13.2'), ('CODEX_SESSION_ID', '01a244e4-93bc-7a41-8f06-d4dd3fcb664b'), ('INVOCATION_ID', 'd73be4d77fe04fb1928243f0947f3418'), ('BROWSER_USE_ACCESS_PIPE_PATH', '/tmp/codex-app-tools-1000/31870d57-9c3e-44c6-98fe-de48c93585d1.sock'), ('GIT_CONFIG_VALUE_1', '!exec /usr/lib/chatgpt/resources/codex git-credential'), ('PAPERSIZE', 'a4'), ('XDG_MENU_PREFIX', 'gnome-'), ('LC_ADDRESS', 'zh_CN.UTF-8'), ('GIT_CONFIG_VALUE_2', 'true'), ('XDG_RUNTIME_DIR', '/run/user/1000'), ('GIT_CONFIG_VALUE_3', 'auto'), ('DISPLAY', ':1'), ('LANG', 'zh_CN.UTF-8'), ('XDG_CURRENT_DESKTOP', 'ubuntu:GNOME'), ('GIT_CONFIG_VALUE_4', 'false'), ('LC_TELEPHONE', 'zh_CN.UTF-8'), ('XMODIFIERS', '@im=ibus'), ('GH_PAGER', 'cat'), ('XDG_SESSION_DESKTOP', 'ubuntu'), ('XAUTHORITY', '/run/user/1000/gdm/Xauthority'), ('LS_COLORS', ''), ('GIT_CONFIG_VALUE_5', ''), ('BROWSER_USE_ACCESS_VERIFYING_IDENTITY', 'MCowBQYDK2VwAyEAbZsTNCeP54AVuR0c4wWuePp5KvPd28ZMCYN6+CzyBVg='), ('SSH_AGENT_LAUNCHER', 'gnome-keyring'), ('SSH_AUTH_SOCK', '/run/user/1000/keyring/ssh'), ('AMENT_PREFIX_PATH', '/home/yuehe/mujoco/rl_das_ws/install/topic_converter:/home/yuehe/mujoco/rl_das_ws/install/unitree_hg:/home/yuehe/mujoco/rl_das_ws/install/unitree_go:/home/yuehe/mujoco/rl_das_ws/install/unitree_api:/home/yuehe/mujoco/rl_das_ws/install/mujoco_simulator_python:/home/yuehe/mujoco/rl_das_ws/install/robot_description:/home/yuehe/mujoco/rl_das_ws/install/rl_deploy_python:/home/yuehe/mujoco/rl_das_ws/install/qi:/home/yuehe/mujoco/rl_das_ws/install/mit_msgs:/opt/ros/humble'), ('GIT_CONFIG_VALUE_6', '!exec /usr/lib/chatgpt/resources/codex git-credential'), ('BROWSER_USE_ACCESS_EXECUTOR_ID', '["a6a7a63a-4332-45b6-9b2b-d9bd2e8ce93e","native-browser-plugin"]'), ('SHELL', '/bin/bash'), ('LC_NAME', 'zh_CN.UTF-8'), ('GIT_CONFIG_VALUE_7', 'true'), ('QT_ACCESSIBILITY', '1'), ('GIT_CONFIG_VALUE_8', 'auto'), ('GDMSESSION', 'ubuntu'), ('GIT_CONFIG_KEY_0', 'credential.https://chatgpt.com/backend-api/codex/sites/git/.helper'), ('LESSCLOSE', '/usr/bin/lesspipe %s %s'), ('GIT_CONFIG_VALUE_9', 'false'), ('GIT_CONFIG_KEY_1', 'credential.https://chatgpt.com/backend-api/codex/sites/git/.helper'), ('CODEX_THREAD_ID', '01a244e4-93bc-7a41-8f06-d4dd3fcb664b'), ('LC_MEASUREMENT', 'zh_CN.UTF-8'), ('GIT_CONFIG_KEY_2', 'credential.https://chatgpt.com/backend-api/codex/sites/git/.useHttpPath'), ('GPG_AGENT_INFO', '/run/user/1000/gnupg/S.gpg-agent:0:1'), ('GJS_DEBUG_OUTPUT', 'stderr'), ('LC_IDENTIFICATION', 'zh_CN.UTF-8'), ('CODEX_TASK_WORKSPACE_VERIFYING_IDENTITY', 'MCowBQYDK2VwAyEAbZsTNCeP54AVuR0c4wWuePp5KvPd28ZMCYN6+CzyBVg='), ('GIT_CONFIG_KEY_3', 'http.https://chatgpt.com/backend-api/codex/sites/git/.proactiveAuth'), ('CODEX_APP_RUNTIME_CLI_PATH', '/usr/lib/chatgpt/resources/codex'), ('GIT_PAGER', 'cat'), ('QT_IM_MODULE', 'ibus'), ('GIT_CONFIG_KEY_4', 'http.https://chatgpt.com/backend-api/codex/sites/git/.followRedirects'), ('PWD', '/home/yuehe/RC/arm_main/build/motor_pcan'), ('LC_ALL', 'C.UTF-8'), ('GIT_CONFIG_KEY_5', 'credential.https://chatgpt-staging.com/backend-api/codex/sites/git/.helper'), ('XDG_CONFIG_DIRS', '/etc/xdg/xdg-ubuntu:/etc/xdg'), ('ZSH_TMUX_AUTOSTART', 'false'), ('XDG_DATA_DIRS', '/usr/share/ubuntu:/usr/share/gnome:/usr/local/share/:/usr/share/:/var/lib/snapd/desktop'), ('GIT_CONFIG_KEY_6', 'credential.https://chatgpt-staging.com/backend-api/codex/sites/git/.helper'), ('PYTHONPATH', '/home/yuehe/mujoco/rl_das_ws/install/unitree_hg/local/lib/python3.10/dist-packages:/home/yuehe/mujoco/rl_das_ws/install/unitree_go/local/lib/python3.10/dist-packages:/home/yuehe/mujoco/rl_das_ws/install/unitree_api/local/lib/python3.10/dist-packages:/home/yuehe/mujoco/rl_das_ws/install/mujoco_simulator_python/lib/python3.10/site-packages:/home/yuehe/mujoco/rl_das_ws/install/rl_deploy_python/lib/python3.10/site-packages:/home/yuehe/mujoco/rl_das_ws/install/qi/local/lib/python3.10/dist-packages:/home/yuehe/mujoco/rl_das_ws/install/mit_msgs/local/lib/python3.10/dist-packages:/opt/ros/humble/lib/python3.10/site-packages:/opt/ros/humble/local/lib/python3.10/dist-packages'), ('HTTP_PROXY', 'http://127.0.0.1:7892/'), ('GIT_CONFIG_KEY_7', 'credential.https://chatgpt-staging.com/backend-api/codex/sites/git/.useHttpPath'), ('LC_NUMERIC', 'zh_CN.UTF-8'), ('LC_PAPER', 'zh_CN.UTF-8'), ('GIT_CONFIG_KEY_8', 'http.https://chatgpt-staging.com/backend-api/codex/sites/git/.proactiveAuth'), ('COLCON', '1'), ('GIT_CONFIG_KEY_9', 'http.https://chatgpt-staging.com/backend-api/codex/sites/git/.followRedirects'), ('CMAKE_PREFIX_PATH', '/home/yuehe/mujoco/rl_das_ws/install/topic_converter:/home/yuehe/mujoco/rl_das_ws/install/unitree_hg:/home/yuehe/mujoco/rl_das_ws/install/unitree_go:/home/yuehe/mujoco/rl_das_ws/install/unitree_api:/home/yuehe/mujoco/rl_das_ws/install/robot_description:/home/yuehe/mujoco/rl_das_ws/install/qi:/home/yuehe/mujoco/rl_das_ws/install/mit_msgs:/home/yuehe/mujoco/rl_das_ws/install/mujoco_simulator_python:/home/yuehe/mujoco/rl_das_ws/install/rl_deploy_python:/opt/ros/humble')]), 'shell': False}
+[9.516989] (-) TimerEvent: {}
+[9.520229] (motor_pcan) StdoutLine: {'line': b'-- Install configuration: ""\n'}
+[9.520854] (motor_pcan) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/share/ament_index/resource_index/rosidl_interfaces/motor_pcan\n'}
+[9.521031] (motor_pcan) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/include/motor_pcan/motor_pcan\n'}
+[9.521105] (motor_pcan) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/include/motor_pcan/motor_pcan/msg\n'}
+[9.521163] (motor_pcan) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/include/motor_pcan/motor_pcan/msg/arm_command.h\n'}
+[9.521480] (motor_pcan) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/include/motor_pcan/motor_pcan/msg/detail\n'}
+[9.521731] (motor_pcan) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/include/motor_pcan/motor_pcan/msg/detail/motor_state__type_support.h\n'}
+[9.521816] (motor_pcan) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/include/motor_pcan/motor_pcan/msg/detail/arm_command__functions.c\n'}
+[9.521893] (motor_pcan) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/include/motor_pcan/motor_pcan/msg/detail/arm_state__functions.h\n'}
+[9.521963] (motor_pcan) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/include/motor_pcan/motor_pcan/msg/detail/arm_command__struct.h\n'}
+[9.522033] (motor_pcan) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/include/motor_pcan/motor_pcan/msg/detail/motor_state__struct.h\n'}
+[9.522100] (motor_pcan) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/include/motor_pcan/motor_pcan/msg/detail/motor_state__functions.c\n'}
+[9.522165] (motor_pcan) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/include/motor_pcan/motor_pcan/msg/detail/mit_command__type_support.h\n'}
+[9.522230] (motor_pcan) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/include/motor_pcan/motor_pcan/msg/detail/motor_state__functions.h\n'}
+[9.522295] (motor_pcan) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/include/motor_pcan/motor_pcan/msg/detail/arm_state__type_support.h\n'}
+[9.522359] (motor_pcan) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/include/motor_pcan/motor_pcan/msg/detail/mit_command__functions.h\n'}
+[9.522423] (motor_pcan) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/include/motor_pcan/motor_pcan/msg/detail/arm_state__struct.h\n'}
+[9.522488] (motor_pcan) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/include/motor_pcan/motor_pcan/msg/detail/mit_command__struct.h\n'}
+[9.522552] (motor_pcan) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/include/motor_pcan/motor_pcan/msg/detail/arm_state__functions.c\n'}
+[9.522620] (motor_pcan) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/include/motor_pcan/motor_pcan/msg/detail/mit_command__functions.c\n'}
+[9.522685] (motor_pcan) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/include/motor_pcan/motor_pcan/msg/detail/arm_command__functions.h\n'}
+[9.522892] (motor_pcan) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/include/motor_pcan/motor_pcan/msg/detail/arm_command__type_support.h\n'}
+[9.522961] (motor_pcan) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/include/motor_pcan/motor_pcan/msg/rosidl_generator_c__visibility_control.h\n'}
+[9.523031] (motor_pcan) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/include/motor_pcan/motor_pcan/msg/arm_state.h\n'}
+[9.523096] (motor_pcan) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/include/motor_pcan/motor_pcan/msg/motor_state.h\n'}
+[9.523158] (motor_pcan) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/include/motor_pcan/motor_pcan/msg/mit_command.h\n'}
+[9.523217] (motor_pcan) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/include/motor_pcan/motor_pcan/srv\n'}
+[9.523285] (motor_pcan) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/include/motor_pcan/motor_pcan/srv/detail\n'}
+[9.523644] (motor_pcan) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/include/motor_pcan/motor_pcan/srv/detail/dm4310_move__functions.h\n'}
+[9.523712] (motor_pcan) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/include/motor_pcan/motor_pcan/srv/detail/dm4310_move__struct.h\n'}
+[9.523776] (motor_pcan) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/include/motor_pcan/motor_pcan/srv/detail/dm4310_move__functions.c\n'}
+[9.523840] (motor_pcan) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/include/motor_pcan/motor_pcan/srv/detail/dm4310_move__type_support.h\n'}
+[9.523903] (motor_pcan) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/include/motor_pcan/motor_pcan/srv/dm4310_move.h\n'}
+[9.523968] (motor_pcan) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/share/motor_pcan/environment/library_path.sh\n'}
+[9.524030] (motor_pcan) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/share/motor_pcan/environment/library_path.dsv\n'}
+[9.524235] (motor_pcan) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/lib/libmotor_pcan__rosidl_generator_c.so\n'}
+[9.524304] (motor_pcan) StdoutLine: {'line': b'-- Set runtime path of "/home/yuehe/RC/arm_main/install/motor_pcan/lib/libmotor_pcan__rosidl_generator_c.so" to ""\n'}
+[9.524366] (motor_pcan) StdoutLine: {'line': b'-- Up-to-date: /home/yuehe/RC/arm_main/install/motor_pcan/include/motor_pcan/motor_pcan\n'}
+[9.524426] (motor_pcan) StdoutLine: {'line': b'-- Up-to-date: /home/yuehe/RC/arm_main/install/motor_pcan/include/motor_pcan/motor_pcan/msg\n'}
+[9.524490] (motor_pcan) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/include/motor_pcan/motor_pcan/msg/rosidl_typesupport_fastrtps_c__visibility_control.h\n'}
+[9.524556] (motor_pcan) StdoutLine: {'line': b'-- Up-to-date: /home/yuehe/RC/arm_main/install/motor_pcan/include/motor_pcan/motor_pcan/msg/detail\n'}
+[9.524624] (motor_pcan) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/include/motor_pcan/motor_pcan/msg/detail/mit_command__rosidl_typesupport_fastrtps_c.h\n'}
+[9.524690] (motor_pcan) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/include/motor_pcan/motor_pcan/msg/detail/arm_command__rosidl_typesupport_fastrtps_c.h\n'}
+[9.524755] (motor_pcan) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/include/motor_pcan/motor_pcan/msg/detail/arm_state__rosidl_typesupport_fastrtps_c.h\n'}
+[9.524818] (motor_pcan) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/include/motor_pcan/motor_pcan/msg/detail/motor_state__rosidl_typesupport_fastrtps_c.h\n'}
+[9.525056] (motor_pcan) StdoutLine: {'line': b'-- Up-to-date: /home/yuehe/RC/arm_main/install/motor_pcan/include/motor_pcan/motor_pcan/srv\n'}
+[9.525146] (motor_pcan) StdoutLine: {'line': b'-- Up-to-date: /home/yuehe/RC/arm_main/install/motor_pcan/include/motor_pcan/motor_pcan/srv/detail\n'}
+[9.525237] (motor_pcan) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/include/motor_pcan/motor_pcan/srv/detail/dm4310_move__rosidl_typesupport_fastrtps_c.h\n'}
+[9.525324] (motor_pcan) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/lib/libmotor_pcan__rosidl_typesupport_fastrtps_c.so\n'}
+[9.525413] (motor_pcan) StdoutLine: {'line': b'-- Set runtime path of "/home/yuehe/RC/arm_main/install/motor_pcan/lib/libmotor_pcan__rosidl_typesupport_fastrtps_c.so" to ""\n'}
+[9.525502] (motor_pcan) StdoutLine: {'line': b'-- Up-to-date: /home/yuehe/RC/arm_main/install/motor_pcan/include/motor_pcan/motor_pcan\n'}
+[9.525595] (motor_pcan) StdoutLine: {'line': b'-- Up-to-date: /home/yuehe/RC/arm_main/install/motor_pcan/include/motor_pcan/motor_pcan/msg\n'}
+[9.525683] (motor_pcan) StdoutLine: {'line': b'-- Up-to-date: /home/yuehe/RC/arm_main/install/motor_pcan/include/motor_pcan/motor_pcan/msg/detail\n'}
+[9.525768] (motor_pcan) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/include/motor_pcan/motor_pcan/msg/detail/mit_command__traits.hpp\n'}
+[9.525855] (motor_pcan) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/include/motor_pcan/motor_pcan/msg/detail/arm_state__struct.hpp\n'}
+[9.525938] (motor_pcan) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/include/motor_pcan/motor_pcan/msg/detail/motor_state__type_support.hpp\n'}
+[9.526022] (motor_pcan) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/include/motor_pcan/motor_pcan/msg/detail/arm_command__type_support.hpp\n'}
+[9.526111] (motor_pcan) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/include/motor_pcan/motor_pcan/msg/detail/mit_command__type_support.hpp\n'}
+[9.526197] (motor_pcan) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/include/motor_pcan/motor_pcan/msg/detail/motor_state__builder.hpp\n'}
+[9.526282] (motor_pcan) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/include/motor_pcan/motor_pcan/msg/detail/arm_state__builder.hpp\n'}
+[9.526746] (motor_pcan) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/include/motor_pcan/motor_pcan/msg/detail/arm_command__struct.hpp\n'}
+[9.526847] (motor_pcan) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/include/motor_pcan/motor_pcan/msg/detail/arm_command__builder.hpp\n'}
+[9.526934] (motor_pcan) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/include/motor_pcan/motor_pcan/msg/detail/mit_command__builder.hpp\n'}
+[9.527277] (motor_pcan) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/include/motor_pcan/motor_pcan/msg/detail/arm_state__traits.hpp\n'}
+[9.527367] (motor_pcan) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/include/motor_pcan/motor_pcan/msg/detail/motor_state__traits.hpp\n'}
+[9.527456] (motor_pcan) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/include/motor_pcan/motor_pcan/msg/detail/arm_command__traits.hpp\n'}
+[9.527544] (motor_pcan) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/include/motor_pcan/motor_pcan/msg/detail/motor_state__struct.hpp\n'}
+[9.528044] (motor_pcan) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/include/motor_pcan/motor_pcan/msg/detail/arm_state__type_support.hpp\n'}
+[9.528111] (motor_pcan) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/include/motor_pcan/motor_pcan/msg/detail/mit_command__struct.hpp\n'}
+[9.528172] (motor_pcan) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/include/motor_pcan/motor_pcan/msg/arm_command.hpp\n'}
+[9.528239] (motor_pcan) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/include/motor_pcan/motor_pcan/msg/motor_state.hpp\n'}
+[9.528304] (motor_pcan) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/include/motor_pcan/motor_pcan/msg/rosidl_generator_cpp__visibility_control.hpp\n'}
+[9.528365] (motor_pcan) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/include/motor_pcan/motor_pcan/msg/arm_state.hpp\n'}
+[9.528427] (motor_pcan) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/include/motor_pcan/motor_pcan/msg/mit_command.hpp\n'}
+[9.528491] (motor_pcan) StdoutLine: {'line': b'-- Up-to-date: /home/yuehe/RC/arm_main/install/motor_pcan/include/motor_pcan/motor_pcan/srv\n'}
+[9.528551] (motor_pcan) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/include/motor_pcan/motor_pcan/srv/dm4310_move.hpp\n'}
+[9.528619] (motor_pcan) StdoutLine: {'line': b'-- Up-to-date: /home/yuehe/RC/arm_main/install/motor_pcan/include/motor_pcan/motor_pcan/srv/detail\n'}
+[9.528685] (motor_pcan) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/include/motor_pcan/motor_pcan/srv/detail/dm4310_move__type_support.hpp\n'}
+[9.528752] (motor_pcan) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/include/motor_pcan/motor_pcan/srv/detail/dm4310_move__struct.hpp\n'}
+[9.528817] (motor_pcan) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/include/motor_pcan/motor_pcan/srv/detail/dm4310_move__builder.hpp\n'}
+[9.528882] (motor_pcan) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/include/motor_pcan/motor_pcan/srv/detail/dm4310_move__traits.hpp\n'}
+[9.528947] (motor_pcan) StdoutLine: {'line': b'-- Up-to-date: /home/yuehe/RC/arm_main/install/motor_pcan/include/motor_pcan/motor_pcan\n'}
+[9.529011] (motor_pcan) StdoutLine: {'line': b'-- Up-to-date: /home/yuehe/RC/arm_main/install/motor_pcan/include/motor_pcan/motor_pcan/msg\n'}
+[9.529077] (motor_pcan) StdoutLine: {'line': b'-- Up-to-date: /home/yuehe/RC/arm_main/install/motor_pcan/include/motor_pcan/motor_pcan/msg/detail\n'}
+[9.529141] (motor_pcan) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/include/motor_pcan/motor_pcan/msg/detail/arm_command__rosidl_typesupport_fastrtps_cpp.hpp\n'}
+[9.529205] (motor_pcan) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/include/motor_pcan/motor_pcan/msg/detail/arm_state__rosidl_typesupport_fastrtps_cpp.hpp\n'}
+[9.529268] (motor_pcan) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/include/motor_pcan/motor_pcan/msg/detail/motor_state__rosidl_typesupport_fastrtps_cpp.hpp\n'}
+[9.529332] (motor_pcan) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/include/motor_pcan/motor_pcan/msg/detail/dds_fastrtps\n'}
+[9.529395] (motor_pcan) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/include/motor_pcan/motor_pcan/msg/detail/mit_command__rosidl_typesupport_fastrtps_cpp.hpp\n'}
+[9.529459] (motor_pcan) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/include/motor_pcan/motor_pcan/msg/rosidl_typesupport_fastrtps_cpp__visibility_control.h\n'}
+[9.529525] (motor_pcan) StdoutLine: {'line': b'-- Up-to-date: /home/yuehe/RC/arm_main/install/motor_pcan/include/motor_pcan/motor_pcan/srv\n'}
+[9.529592] (motor_pcan) StdoutLine: {'line': b'-- Up-to-date: /home/yuehe/RC/arm_main/install/motor_pcan/include/motor_pcan/motor_pcan/srv/detail\n'}
+[9.529655] (motor_pcan) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/include/motor_pcan/motor_pcan/srv/detail/dm4310_move__rosidl_typesupport_fastrtps_cpp.hpp\n'}
+[9.529720] (motor_pcan) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/include/motor_pcan/motor_pcan/srv/detail/dds_fastrtps\n'}
+[9.530048] (motor_pcan) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/lib/libmotor_pcan__rosidl_typesupport_fastrtps_cpp.so\n'}
+[9.530109] (motor_pcan) StdoutLine: {'line': b'-- Set runtime path of "/home/yuehe/RC/arm_main/install/motor_pcan/lib/libmotor_pcan__rosidl_typesupport_fastrtps_cpp.so" to ""\n'}
+[9.530169] (motor_pcan) StdoutLine: {'line': b'-- Up-to-date: /home/yuehe/RC/arm_main/install/motor_pcan/include/motor_pcan/motor_pcan\n'}
+[9.530235] (motor_pcan) StdoutLine: {'line': b'-- Up-to-date: /home/yuehe/RC/arm_main/install/motor_pcan/include/motor_pcan/motor_pcan/msg\n'}
+[9.530466] (motor_pcan) StdoutLine: {'line': b'-- Up-to-date: /home/yuehe/RC/arm_main/install/motor_pcan/include/motor_pcan/motor_pcan/msg/detail\n'}
+[9.530531] (motor_pcan) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/include/motor_pcan/motor_pcan/msg/detail/mit_command__type_support.c\n'}
+[9.530728] (motor_pcan) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/include/motor_pcan/motor_pcan/msg/detail/motor_state__type_support.c\n'}
+[9.530797] (motor_pcan) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/include/motor_pcan/motor_pcan/msg/detail/arm_command__type_support.c\n'}
+[9.530864] (motor_pcan) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/include/motor_pcan/motor_pcan/msg/detail/arm_command__rosidl_typesupport_introspection_c.h\n'}
+[9.530922] (motor_pcan) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/include/motor_pcan/motor_pcan/msg/detail/mit_command__rosidl_typesupport_introspection_c.h\n'}
+[9.530967] (motor_pcan) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/include/motor_pcan/motor_pcan/msg/detail/motor_state__rosidl_typesupport_introspection_c.h\n'}
+[9.531015] (motor_pcan) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/include/motor_pcan/motor_pcan/msg/detail/arm_state__rosidl_typesupport_introspection_c.h\n'}
+[9.531065] (motor_pcan) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/include/motor_pcan/motor_pcan/msg/detail/arm_state__type_support.c\n'}
+[9.531114] (motor_pcan) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/include/motor_pcan/motor_pcan/msg/rosidl_typesupport_introspection_c__visibility_control.h\n'}
+[9.531164] (motor_pcan) StdoutLine: {'line': b'-- Up-to-date: /home/yuehe/RC/arm_main/install/motor_pcan/include/motor_pcan/motor_pcan/srv\n'}
+[9.531212] (motor_pcan) StdoutLine: {'line': b'-- Up-to-date: /home/yuehe/RC/arm_main/install/motor_pcan/include/motor_pcan/motor_pcan/srv/detail\n'}
+[9.531259] (motor_pcan) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/include/motor_pcan/motor_pcan/srv/detail/dm4310_move__rosidl_typesupport_introspection_c.h\n'}
+[9.531307] (motor_pcan) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/include/motor_pcan/motor_pcan/srv/detail/dm4310_move__type_support.c\n'}
+[9.531356] (motor_pcan) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/lib/libmotor_pcan__rosidl_typesupport_introspection_c.so\n'}
+[9.531403] (motor_pcan) StdoutLine: {'line': b'-- Set runtime path of "/home/yuehe/RC/arm_main/install/motor_pcan/lib/libmotor_pcan__rosidl_typesupport_introspection_c.so" to ""\n'}
+[9.531453] (motor_pcan) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/lib/libmotor_pcan__rosidl_typesupport_c.so\n'}
+[9.531504] (motor_pcan) StdoutLine: {'line': b'-- Set runtime path of "/home/yuehe/RC/arm_main/install/motor_pcan/lib/libmotor_pcan__rosidl_typesupport_c.so" to ""\n'}
+[9.531549] (motor_pcan) StdoutLine: {'line': b'-- Up-to-date: /home/yuehe/RC/arm_main/install/motor_pcan/include/motor_pcan/motor_pcan\n'}
+[9.531601] (motor_pcan) StdoutLine: {'line': b'-- Up-to-date: /home/yuehe/RC/arm_main/install/motor_pcan/include/motor_pcan/motor_pcan/msg\n'}
+[9.531961] (motor_pcan) StdoutLine: {'line': b'-- Up-to-date: /home/yuehe/RC/arm_main/install/motor_pcan/include/motor_pcan/motor_pcan/msg/detail\n'}
+[9.532009] (motor_pcan) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/include/motor_pcan/motor_pcan/msg/detail/arm_command__rosidl_typesupport_introspection_cpp.hpp\n'}
+[9.532060] (motor_pcan) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/include/motor_pcan/motor_pcan/msg/detail/motor_state__type_support.cpp\n'}
+[9.532112] (motor_pcan) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/include/motor_pcan/motor_pcan/msg/detail/arm_state__type_support.cpp\n'}
+[9.532164] (motor_pcan) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/include/motor_pcan/motor_pcan/msg/detail/mit_command__type_support.cpp\n'}
+[9.532215] (motor_pcan) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/include/motor_pcan/motor_pcan/msg/detail/motor_state__rosidl_typesupport_introspection_cpp.hpp\n'}
+[9.532267] (motor_pcan) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/include/motor_pcan/motor_pcan/msg/detail/mit_command__rosidl_typesupport_introspection_cpp.hpp\n'}
+[9.532315] (motor_pcan) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/include/motor_pcan/motor_pcan/msg/detail/arm_state__rosidl_typesupport_introspection_cpp.hpp\n'}
+[9.532364] (motor_pcan) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/include/motor_pcan/motor_pcan/msg/detail/arm_command__type_support.cpp\n'}
+[9.532415] (motor_pcan) StdoutLine: {'line': b'-- Up-to-date: /home/yuehe/RC/arm_main/install/motor_pcan/include/motor_pcan/motor_pcan/srv\n'}
+[9.532465] (motor_pcan) StdoutLine: {'line': b'-- Up-to-date: /home/yuehe/RC/arm_main/install/motor_pcan/include/motor_pcan/motor_pcan/srv/detail\n'}
+[9.532513] (motor_pcan) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/include/motor_pcan/motor_pcan/srv/detail/dm4310_move__type_support.cpp\n'}
+[9.532644] (motor_pcan) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/include/motor_pcan/motor_pcan/srv/detail/dm4310_move__rosidl_typesupport_introspection_cpp.hpp\n'}
+[9.532737] (motor_pcan) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/lib/libmotor_pcan__rosidl_typesupport_introspection_cpp.so\n'}
+[9.532788] (motor_pcan) StdoutLine: {'line': b'-- Set runtime path of "/home/yuehe/RC/arm_main/install/motor_pcan/lib/libmotor_pcan__rosidl_typesupport_introspection_cpp.so" to ""\n'}
+[9.532836] (motor_pcan) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/lib/libmotor_pcan__rosidl_typesupport_cpp.so\n'}
+[9.532885] (motor_pcan) StdoutLine: {'line': b'-- Set runtime path of "/home/yuehe/RC/arm_main/install/motor_pcan/lib/libmotor_pcan__rosidl_typesupport_cpp.so" to ""\n'}
+[9.532936] (motor_pcan) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/share/motor_pcan/environment/pythonpath.sh\n'}
+[9.532985] (motor_pcan) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/share/motor_pcan/environment/pythonpath.dsv\n'}
+[9.533035] (motor_pcan) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/local/lib/python3.10/dist-packages/motor_pcan-0.1.0-py3.10.egg-info\n'}
+[9.533084] (motor_pcan) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/local/lib/python3.10/dist-packages/motor_pcan-0.1.0-py3.10.egg-info/SOURCES.txt\n'}
+[9.533133] (motor_pcan) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/local/lib/python3.10/dist-packages/motor_pcan-0.1.0-py3.10.egg-info/top_level.txt\n'}
+[9.533181] (motor_pcan) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/local/lib/python3.10/dist-packages/motor_pcan-0.1.0-py3.10.egg-info/PKG-INFO\n'}
+[9.533297] (motor_pcan) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/local/lib/python3.10/dist-packages/motor_pcan-0.1.0-py3.10.egg-info/dependency_links.txt\n'}
+[9.533346] (motor_pcan) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/local/lib/python3.10/dist-packages/motor_pcan\n'}
+[9.533397] (motor_pcan) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/local/lib/python3.10/dist-packages/motor_pcan/_motor_pcan_s.ep.rosidl_typesupport_c.c\n'}
+[9.533446] (motor_pcan) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/local/lib/python3.10/dist-packages/motor_pcan/_motor_pcan_s.ep.rosidl_typesupport_introspection_c.c\n'}
+[9.533494] (motor_pcan) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/local/lib/python3.10/dist-packages/motor_pcan/__init__.py\n'}
+[9.533543] (motor_pcan) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/local/lib/python3.10/dist-packages/motor_pcan/libmotor_pcan__rosidl_generator_py.so\n'}
+[9.533596] (motor_pcan) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/local/lib/python3.10/dist-packages/motor_pcan/motor_pcan_s__rosidl_typesupport_introspection_c.cpython-310-x86_64-linux-gnu.so\n'}
+[9.533649] (motor_pcan) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/local/lib/python3.10/dist-packages/motor_pcan/motor_pcan_s__rosidl_typesupport_c.cpython-310-x86_64-linux-gnu.so\n'}
+[9.533701] (motor_pcan) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/local/lib/python3.10/dist-packages/motor_pcan/msg\n'}
+[9.533753] (motor_pcan) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/local/lib/python3.10/dist-packages/motor_pcan/msg/_arm_state_s.c\n'}
+[9.533805] (motor_pcan) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/local/lib/python3.10/dist-packages/motor_pcan/msg/_mit_command.py\n'}
+[9.533854] (motor_pcan) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/local/lib/python3.10/dist-packages/motor_pcan/msg/__init__.py\n'}
+[9.533903] (motor_pcan) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/local/lib/python3.10/dist-packages/motor_pcan/msg/_arm_command.py\n'}
+[9.533949] (motor_pcan) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/local/lib/python3.10/dist-packages/motor_pcan/msg/_arm_command_s.c\n'}
+[9.533996] (motor_pcan) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/local/lib/python3.10/dist-packages/motor_pcan/msg/_motor_state_s.c\n'}
+[9.534127] (motor_pcan) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/local/lib/python3.10/dist-packages/motor_pcan/msg/_mit_command_s.c\n'}
+[9.534180] (motor_pcan) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/local/lib/python3.10/dist-packages/motor_pcan/msg/_arm_state.py\n'}
+[9.534226] (motor_pcan) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/local/lib/python3.10/dist-packages/motor_pcan/msg/_motor_state.py\n'}
+[9.534271] (motor_pcan) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/local/lib/python3.10/dist-packages/motor_pcan/_motor_pcan_s.ep.rosidl_typesupport_fastrtps_c.c\n'}
+[9.534323] (motor_pcan) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/local/lib/python3.10/dist-packages/motor_pcan/srv\n'}
+[9.534369] (motor_pcan) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/local/lib/python3.10/dist-packages/motor_pcan/srv/__init__.py\n'}
+[9.534412] (motor_pcan) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/local/lib/python3.10/dist-packages/motor_pcan/srv/_dm4310_move.py\n'}
+[9.534462] (motor_pcan) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/local/lib/python3.10/dist-packages/motor_pcan/srv/_dm4310_move_s.c\n'}
+[9.534507] (motor_pcan) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/local/lib/python3.10/dist-packages/motor_pcan/motor_pcan_s__rosidl_typesupport_fastrtps_c.cpython-310-x86_64-linux-gnu.so\n'}
+[9.571975] (motor_pcan) StdoutLine: {'line': b"Listing '/home/yuehe/RC/arm_main/install/motor_pcan/local/lib/python3.10/dist-packages/motor_pcan'...\n"}
+[9.572059] (motor_pcan) StdoutLine: {'line': b"Compiling '/home/yuehe/RC/arm_main/install/motor_pcan/local/lib/python3.10/dist-packages/motor_pcan/__init__.py'...\n"}
+[9.572086] (motor_pcan) StdoutLine: {'line': b"Listing '/home/yuehe/RC/arm_main/install/motor_pcan/local/lib/python3.10/dist-packages/motor_pcan/msg'...\n"}
+[9.572107] (motor_pcan) StdoutLine: {'line': b"Compiling '/home/yuehe/RC/arm_main/install/motor_pcan/local/lib/python3.10/dist-packages/motor_pcan/msg/__init__.py'...\n"}
+[9.572129] (motor_pcan) StdoutLine: {'line': b"Compiling '/home/yuehe/RC/arm_main/install/motor_pcan/local/lib/python3.10/dist-packages/motor_pcan/msg/_arm_command.py'...\n"}
+[9.572150] (motor_pcan) StdoutLine: {'line': b"Compiling '/home/yuehe/RC/arm_main/install/motor_pcan/local/lib/python3.10/dist-packages/motor_pcan/msg/_arm_state.py'...\n"}
+[9.572170] (motor_pcan) StdoutLine: {'line': b"Compiling '/home/yuehe/RC/arm_main/install/motor_pcan/local/lib/python3.10/dist-packages/motor_pcan/msg/_mit_command.py'...\n"}
+[9.572189] (motor_pcan) StdoutLine: {'line': b"Compiling '/home/yuehe/RC/arm_main/install/motor_pcan/local/lib/python3.10/dist-packages/motor_pcan/msg/_motor_state.py'...\n"}
+[9.572208] (motor_pcan) StdoutLine: {'line': b"Listing '/home/yuehe/RC/arm_main/install/motor_pcan/local/lib/python3.10/dist-packages/motor_pcan/srv'...\n"}
+[9.572227] (motor_pcan) StdoutLine: {'line': b"Compiling '/home/yuehe/RC/arm_main/install/motor_pcan/local/lib/python3.10/dist-packages/motor_pcan/srv/__init__.py'...\n"}
+[9.572245] (motor_pcan) StdoutLine: {'line': b"Compiling '/home/yuehe/RC/arm_main/install/motor_pcan/local/lib/python3.10/dist-packages/motor_pcan/srv/_dm4310_move.py'...\n"}
+[9.574650] (motor_pcan) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/local/lib/python3.10/dist-packages/motor_pcan/motor_pcan_s__rosidl_typesupport_fastrtps_c.cpython-310-x86_64-linux-gnu.so\n'}
+[9.574732] (motor_pcan) StdoutLine: {'line': b'-- Set runtime path of "/home/yuehe/RC/arm_main/install/motor_pcan/local/lib/python3.10/dist-packages/motor_pcan/motor_pcan_s__rosidl_typesupport_fastrtps_c.cpython-310-x86_64-linux-gnu.so" to ""\n'}
+[9.574784] (motor_pcan) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/local/lib/python3.10/dist-packages/motor_pcan/motor_pcan_s__rosidl_typesupport_introspection_c.cpython-310-x86_64-linux-gnu.so\n'}
+[9.574845] (motor_pcan) StdoutLine: {'line': b'-- Set runtime path of "/home/yuehe/RC/arm_main/install/motor_pcan/local/lib/python3.10/dist-packages/motor_pcan/motor_pcan_s__rosidl_typesupport_introspection_c.cpython-310-x86_64-linux-gnu.so" to ""\n'}
+[9.574905] (motor_pcan) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/local/lib/python3.10/dist-packages/motor_pcan/motor_pcan_s__rosidl_typesupport_c.cpython-310-x86_64-linux-gnu.so\n'}
+[9.574994] (motor_pcan) StdoutLine: {'line': b'-- Set runtime path of "/home/yuehe/RC/arm_main/install/motor_pcan/local/lib/python3.10/dist-packages/motor_pcan/motor_pcan_s__rosidl_typesupport_c.cpython-310-x86_64-linux-gnu.so" to ""\n'}
+[9.575041] (motor_pcan) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/lib/libmotor_pcan__rosidl_generator_py.so\n'}
+[9.575120] (motor_pcan) StdoutLine: {'line': b'-- Set runtime path of "/home/yuehe/RC/arm_main/install/motor_pcan/lib/libmotor_pcan__rosidl_generator_py.so" to ""\n'}
+[9.575187] (motor_pcan) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/share/motor_pcan/rust\n'}
+[9.575249] (motor_pcan) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/share/motor_pcan/rust/build.rs\n'}
+[9.575273] (motor_pcan) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/share/motor_pcan/rust/Cargo.toml\n'}
+[9.575335] (motor_pcan) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/share/motor_pcan/rust/src\n'}
+[9.575360] (motor_pcan) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/share/motor_pcan/rust/src/srv.rs\n'}
+[9.575382] (motor_pcan) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/share/motor_pcan/rust/src/lib.rs\n'}
+[9.575437] (motor_pcan) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/share/motor_pcan/rust/src/msg.rs\n'}
+[9.575460] (motor_pcan) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/share/motor_pcan/rust/src/msg\n'}
+[9.575482] (motor_pcan) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/share/motor_pcan/rust/src/msg/rmw.rs\n'}
+[9.575505] (motor_pcan) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/share/motor_pcan/rust/src/srv\n'}
+[9.575527] (motor_pcan) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/share/motor_pcan/rust/src/srv/rmw.rs\n'}
+[9.575577] (motor_pcan) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/share/motor_pcan/msg/MitCommand.idl\n'}
+[9.575644] (motor_pcan) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/share/motor_pcan/msg/MotorState.idl\n'}
+[9.575667] (motor_pcan) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/share/motor_pcan/msg/ArmCommand.idl\n'}
+[9.575690] (motor_pcan) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/share/motor_pcan/msg/ArmState.idl\n'}
+[9.575713] (motor_pcan) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/share/motor_pcan/srv/Dm4310Move.idl\n'}
+[9.575737] (motor_pcan) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/share/motor_pcan/msg/MitCommand.msg\n'}
+[9.575800] (motor_pcan) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/share/motor_pcan/msg/MotorState.msg\n'}
+[9.575824] (motor_pcan) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/share/motor_pcan/msg/ArmCommand.msg\n'}
+[9.575853] (motor_pcan) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/share/motor_pcan/msg/ArmState.msg\n'}
+[9.575879] (motor_pcan) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/share/motor_pcan/srv/Dm4310Move.srv\n'}
+[9.575901] (motor_pcan) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/share/motor_pcan/srv/Dm4310Move_Request.msg\n'}
+[9.575946] (motor_pcan) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/share/motor_pcan/srv/Dm4310Move_Response.msg\n'}
+[9.575968] (motor_pcan) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/lib/motor_pcan/motor_node\n'}
+[9.577881] (motor_pcan) StdoutLine: {'line': b'-- Set runtime path of "/home/yuehe/RC/arm_main/install/motor_pcan/lib/motor_pcan/motor_node" to ""\n'}
+[9.577971] (motor_pcan) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/share/motor_pcan/config\n'}
+[9.577996] (motor_pcan) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/share/motor_pcan/config/motor.yaml\n'}
+[9.578113] (motor_pcan) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/share/motor_pcan/launch\n'}
+[9.578157] (motor_pcan) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/share/motor_pcan/launch/motor.launch.py\n'}
+[9.578243] (motor_pcan) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/share/motor_pcan/launch/__pycache__\n'}
+[9.578284] (motor_pcan) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/share/motor_pcan/launch/__pycache__/motor.launch.cpython-310.pyc\n'}
+[9.578388] (motor_pcan) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/share/ament_index/resource_index/package_run_dependencies/motor_pcan\n'}
+[9.578441] (motor_pcan) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/share/ament_index/resource_index/parent_prefix_path/motor_pcan\n'}
+[9.578485] (motor_pcan) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/share/motor_pcan/environment/ament_prefix_path.sh\n'}
+[9.578528] (motor_pcan) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/share/motor_pcan/environment/ament_prefix_path.dsv\n'}
+[9.578585] (motor_pcan) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/share/motor_pcan/environment/path.sh\n'}
+[9.578632] (motor_pcan) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/share/motor_pcan/environment/path.dsv\n'}
+[9.578654] (motor_pcan) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/share/motor_pcan/local_setup.bash\n'}
+[9.578699] (motor_pcan) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/share/motor_pcan/local_setup.sh\n'}
+[9.578723] (motor_pcan) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/share/motor_pcan/local_setup.zsh\n'}
+[9.578768] (motor_pcan) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/share/motor_pcan/local_setup.dsv\n'}
+[9.578790] (motor_pcan) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/share/motor_pcan/package.dsv\n'}
+[9.578834] (motor_pcan) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/share/ament_index/resource_index/packages/motor_pcan\n'}
+[9.578877] (motor_pcan) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/share/motor_pcan/cmake/export_motor_pcan__rosidl_generator_cExport.cmake\n'}
+[9.578921] (motor_pcan) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/share/motor_pcan/cmake/export_motor_pcan__rosidl_generator_cExport-noconfig.cmake\n'}
+[9.578961] (motor_pcan) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/share/motor_pcan/cmake/export_motor_pcan__rosidl_typesupport_fastrtps_cExport.cmake\n'}
+[9.579000] (motor_pcan) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/share/motor_pcan/cmake/export_motor_pcan__rosidl_typesupport_fastrtps_cExport-noconfig.cmake\n'}
+[9.579042] (motor_pcan) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/share/motor_pcan/cmake/export_motor_pcan__rosidl_generator_cppExport.cmake\n'}
+[9.579082] (motor_pcan) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/share/motor_pcan/cmake/export_motor_pcan__rosidl_typesupport_fastrtps_cppExport.cmake\n'}
+[9.579124] (motor_pcan) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/share/motor_pcan/cmake/export_motor_pcan__rosidl_typesupport_fastrtps_cppExport-noconfig.cmake\n'}
+[9.579166] (motor_pcan) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/share/motor_pcan/cmake/motor_pcan__rosidl_typesupport_introspection_cExport.cmake\n'}
+[9.579208] (motor_pcan) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/share/motor_pcan/cmake/motor_pcan__rosidl_typesupport_introspection_cExport-noconfig.cmake\n'}
+[9.579258] (motor_pcan) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/share/motor_pcan/cmake/motor_pcan__rosidl_typesupport_cExport.cmake\n'}
+[9.579281] (motor_pcan) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/share/motor_pcan/cmake/motor_pcan__rosidl_typesupport_cExport-noconfig.cmake\n'}
+[9.579336] (motor_pcan) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/share/motor_pcan/cmake/motor_pcan__rosidl_typesupport_introspection_cppExport.cmake\n'}
+[9.579356] (motor_pcan) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/share/motor_pcan/cmake/motor_pcan__rosidl_typesupport_introspection_cppExport-noconfig.cmake\n'}
+[9.579399] (motor_pcan) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/share/motor_pcan/cmake/motor_pcan__rosidl_typesupport_cppExport.cmake\n'}
+[9.579437] (motor_pcan) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/share/motor_pcan/cmake/motor_pcan__rosidl_typesupport_cppExport-noconfig.cmake\n'}
+[9.579459] (motor_pcan) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/share/motor_pcan/cmake/export_motor_pcan__rosidl_generator_pyExport.cmake\n'}
+[9.579503] (motor_pcan) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/share/motor_pcan/cmake/export_motor_pcan__rosidl_generator_pyExport-noconfig.cmake\n'}
+[9.579526] (motor_pcan) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/share/motor_pcan/cmake/rosidl_cmake-extras.cmake\n'}
+[9.579570] (motor_pcan) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/share/motor_pcan/cmake/ament_cmake_export_dependencies-extras.cmake\n'}
+[9.579612] (motor_pcan) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/share/motor_pcan/cmake/ament_cmake_export_include_directories-extras.cmake\n'}
+[9.579636] (motor_pcan) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/share/motor_pcan/cmake/ament_cmake_export_libraries-extras.cmake\n'}
+[9.579679] (motor_pcan) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/share/motor_pcan/cmake/ament_cmake_export_targets-extras.cmake\n'}
+[9.579719] (motor_pcan) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/share/motor_pcan/cmake/rosidl_cmake_export_typesupport_targets-extras.cmake\n'}
+[9.579742] (motor_pcan) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/share/motor_pcan/cmake/rosidl_cmake_export_typesupport_libraries-extras.cmake\n'}
+[9.579856] (motor_pcan) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/share/motor_pcan/cmake/rosidl_cmake_aggregate_target-extras.cmake\n'}
+[9.579960] (motor_pcan) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/share/motor_pcan/cmake/motor_pcanConfig.cmake\n'}
+[9.580016] (motor_pcan) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/share/motor_pcan/cmake/motor_pcanConfig-version.cmake\n'}
+[9.580067] (motor_pcan) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/share/motor_pcan/package.xml\n'}
+[9.581005] (motor_pcan) CommandEnded: {'returncode': 0}
+[9.591320] (motor_pcan) JobEnded: {'identifier': 'motor_pcan', 'rc': 0}
+[9.591608] (arm_controller) JobStarted: {'identifier': 'arm_controller'}
+[9.597467] (arm_controller) JobProgress: {'identifier': 'arm_controller', 'progress': 'cmake'}
+[9.597673] (arm_controller) Command: {'cmd': ['/usr/bin/cmake', '/home/yuehe/RC/arm_main/src/arm_controller', '-DCMAKE_INSTALL_PREFIX=/home/yuehe/RC/arm_main/install/arm_controller'], 'cwd': '/home/yuehe/RC/arm_main/build/arm_controller', 'env': OrderedDict([('CODEX_TECTONIC_PATH', '/home/yuehe/.cache/codex-runtimes/codex-primary-runtime/dependencies/native/tectonic/tectonic'), ('GJS_DEBUG_TOPICS', 'JS ERROR;JS LOG'), ('LESSOPEN', '| /usr/bin/lesspipe %s'), ('CMAKE_BUILD_PARALLEL_LEVEL', '4'), ('CODEX_SAGE_BACKFILL_TRACKER_TAB_REUSE', '1'), ('HTTPS_PROXY', 'http://127.0.0.1:7892/'), ('CODEX_CI', '1'), ('no_proxy', 'localhost,127.0.0.1,::1'), ('LANGUAGE', 'zh_CN:en'), ('USER', 'yuehe'), ('LC_TIME', 'zh_CN.UTF-8'), ('CODEX_INTERNAL_ORIGINATOR_OVERRIDE', 'Codex Desktop'), ('CODEX_SHELL', '1'), ('all_proxy', 'socks://127.0.0.1:7892/'), ('XDG_SESSION_TYPE', 'x11'), ('LOG_FORMAT', 'json'), ('SHLVL', '1'), ('CODEX_APP_RUNTIME_GIT_PATH', '/home/yuehe/.cache/codex-runtimes/codex-primary-runtime/dependencies/bin/fallback/git'), ('LD_LIBRARY_PATH', '/home/yuehe/RC/arm_main/install/motor_pcan/lib:/home/yuehe/mujoco/rl_das_ws/install/unitree_hg/lib:/home/yuehe/mujoco/rl_das_ws/install/unitree_go/lib:/home/yuehe/mujoco/rl_das_ws/install/unitree_api/lib:/home/yuehe/mujoco/rl_das_ws/install/qi/lib:/home/yuehe/mujoco/rl_das_ws/install/mit_msgs/lib:/opt/ros/humble/opt/rviz_ogre_vendor/lib:/opt/ros/humble/lib/x86_64-linux-gnu:/opt/ros/humble/lib'), ('HOME', '/home/yuehe'), ('CHROME_DESKTOP', 'chatgpt.desktop'), ('GIT_CONFIG_COUNT', '10'), ('DISABLE_AUTO_UPDATE', 'true'), ('DESKTOP_SESSION', 'ubuntu'), ('NO_PROXY', 'localhost,127.0.0.1,::1'), ('GIO_LAUNCHED_DESKTOP_FILE', '/home/yuehe/.local/share/applications/chatgpt.desktop'), ('ROS_PYTHON_VERSION', '3'), ('GNOME_SHELL_SESSION_MODE', 'ubuntu'), ('GTK_MODULES', 'gail:atk-bridge'), ('PAGER', 'cat'), ('LC_MONETARY', 'zh_CN.UTF-8'), ('MANAGERPID', '1987'), ('CODEX_APP_TOOLS_PIPE_PATH', '/tmp/codex-app-tools-1000/31870d57-9c3e-44c6-98fe-de48c93585d1.sock'), ('LC_CTYPE', 'C.UTF-8'), ('SYSTEMD_EXEC_PID', '2354'), ('NO_COLOR', '1'), ('DBUS_SESSION_BUS_ADDRESS', 'unix:path=/run/user/1000/bus'), ('COLORTERM', ''), ('CODEX_MCP_NODE_PATH', '/usr/lib/chatgpt/resources/cua_node/bin/node'), ('GIO_LAUNCHED_DESKTOP_FILE_PID', '3677'), ('https_proxy', 'http://127.0.0.1:7892/'), ('COLCON_PREFIX_PATH', '/home/yuehe/mujoco/rl_das_ws/install'), ('CODEX_PERMISSION_PROFILE', ':danger-full-access'), ('CODEX_TOOL_CALL_ID', 'exec-0011aa21-b4d7-4d19-8a88-d3c863440e0e'), ('ROS_DISTRO', 'humble'), ('GTK_IM_MODULE', 'ibus'), ('ZSH_TMUX_AUTOSTARTED', 'true'), ('LOGNAME', 'yuehe'), ('ALL_PROXY', 'socks://127.0.0.1:7892/'), ('http_proxy', 'http://127.0.0.1:7892/'), ('JOURNAL_STREAM', '10:14663'), ('_', '/usr/bin/colcon'), ('ROS_VERSION', '2'), ('XDG_SESSION_CLASS', 'user'), ('CODEX_APPLY_PATCH_PRESERVE_LINE_ENDINGS', '1'), ('RUST_LOG', 'warn'), ('USERNAME', 'yuehe'), ('TERM', 'dumb'), ('GNOME_DESKTOP_SESSION_ID', 'this-is-deprecated'), ('FC_FONTATIONS', '1'), ('ROS_LOCALHOST_ONLY', '0'), ('WINDOWPATH', '2'), ('GIT_CONFIG_VALUE_0', ''), ('PATH', '/home/yuehe/.local/bin:/home/yuehe/.codex/tmp/arg0-linux/codex-arg0Iwxoge:/home/yuehe/.cache/codex-runtimes/codex-primary-runtime/dependencies/bin/override:/home/yuehe/.local/bin:/opt/ros/humble/bin:/home/yuehe/.local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin:/snap/bin:/home/yuehe/.cache/codex-runtimes/codex-primary-runtime/dependencies/bin/fallback:/usr/lib/chatgpt/resources'), ('SESSION_MANAGER', 'local/ubuntu:@/tmp/.ICE-unix/2327,unix/ubuntu:/tmp/.ICE-unix/2327'), ('CODEX_VERSION', '0.171.0-alpha.13.2'), ('CODEX_SESSION_ID', '01a244e4-93bc-7a41-8f06-d4dd3fcb664b'), ('INVOCATION_ID', 'd73be4d77fe04fb1928243f0947f3418'), ('BROWSER_USE_ACCESS_PIPE_PATH', '/tmp/codex-app-tools-1000/31870d57-9c3e-44c6-98fe-de48c93585d1.sock'), ('GIT_CONFIG_VALUE_1', '!exec /usr/lib/chatgpt/resources/codex git-credential'), ('PAPERSIZE', 'a4'), ('XDG_MENU_PREFIX', 'gnome-'), ('LC_ADDRESS', 'zh_CN.UTF-8'), ('GIT_CONFIG_VALUE_2', 'true'), ('XDG_RUNTIME_DIR', '/run/user/1000'), ('GIT_CONFIG_VALUE_3', 'auto'), ('DISPLAY', ':1'), ('LANG', 'zh_CN.UTF-8'), ('XDG_CURRENT_DESKTOP', 'ubuntu:GNOME'), ('GIT_CONFIG_VALUE_4', 'false'), ('LC_TELEPHONE', 'zh_CN.UTF-8'), ('XMODIFIERS', '@im=ibus'), ('GH_PAGER', 'cat'), ('XDG_SESSION_DESKTOP', 'ubuntu'), ('XAUTHORITY', '/run/user/1000/gdm/Xauthority'), ('LS_COLORS', ''), ('GIT_CONFIG_VALUE_5', ''), ('BROWSER_USE_ACCESS_VERIFYING_IDENTITY', 'MCowBQYDK2VwAyEAbZsTNCeP54AVuR0c4wWuePp5KvPd28ZMCYN6+CzyBVg='), ('SSH_AGENT_LAUNCHER', 'gnome-keyring'), ('SSH_AUTH_SOCK', '/run/user/1000/keyring/ssh'), ('AMENT_PREFIX_PATH', '/home/yuehe/RC/arm_main/install/motor_pcan:/home/yuehe/mujoco/rl_das_ws/install/topic_converter:/home/yuehe/mujoco/rl_das_ws/install/unitree_hg:/home/yuehe/mujoco/rl_das_ws/install/unitree_go:/home/yuehe/mujoco/rl_das_ws/install/unitree_api:/home/yuehe/mujoco/rl_das_ws/install/mujoco_simulator_python:/home/yuehe/mujoco/rl_das_ws/install/robot_description:/home/yuehe/mujoco/rl_das_ws/install/rl_deploy_python:/home/yuehe/mujoco/rl_das_ws/install/qi:/home/yuehe/mujoco/rl_das_ws/install/mit_msgs:/opt/ros/humble'), ('GIT_CONFIG_VALUE_6', '!exec /usr/lib/chatgpt/resources/codex git-credential'), ('BROWSER_USE_ACCESS_EXECUTOR_ID', '["a6a7a63a-4332-45b6-9b2b-d9bd2e8ce93e","native-browser-plugin"]'), ('SHELL', '/bin/bash'), ('LC_NAME', 'zh_CN.UTF-8'), ('GIT_CONFIG_VALUE_7', 'true'), ('QT_ACCESSIBILITY', '1'), ('GIT_CONFIG_VALUE_8', 'auto'), ('GDMSESSION', 'ubuntu'), ('GIT_CONFIG_KEY_0', 'credential.https://chatgpt.com/backend-api/codex/sites/git/.helper'), ('LESSCLOSE', '/usr/bin/lesspipe %s %s'), ('GIT_CONFIG_VALUE_9', 'false'), ('GIT_CONFIG_KEY_1', 'credential.https://chatgpt.com/backend-api/codex/sites/git/.helper'), ('CODEX_THREAD_ID', '01a244e4-93bc-7a41-8f06-d4dd3fcb664b'), ('LC_MEASUREMENT', 'zh_CN.UTF-8'), ('GIT_CONFIG_KEY_2', 'credential.https://chatgpt.com/backend-api/codex/sites/git/.useHttpPath'), ('GPG_AGENT_INFO', '/run/user/1000/gnupg/S.gpg-agent:0:1'), ('GJS_DEBUG_OUTPUT', 'stderr'), ('LC_IDENTIFICATION', 'zh_CN.UTF-8'), ('CODEX_TASK_WORKSPACE_VERIFYING_IDENTITY', 'MCowBQYDK2VwAyEAbZsTNCeP54AVuR0c4wWuePp5KvPd28ZMCYN6+CzyBVg='), ('GIT_CONFIG_KEY_3', 'http.https://chatgpt.com/backend-api/codex/sites/git/.proactiveAuth'), ('CODEX_APP_RUNTIME_CLI_PATH', '/usr/lib/chatgpt/resources/codex'), ('GIT_PAGER', 'cat'), ('QT_IM_MODULE', 'ibus'), ('GIT_CONFIG_KEY_4', 'http.https://chatgpt.com/backend-api/codex/sites/git/.followRedirects'), ('PWD', '/home/yuehe/RC/arm_main/build/arm_controller'), ('LC_ALL', 'C.UTF-8'), ('GIT_CONFIG_KEY_5', 'credential.https://chatgpt-staging.com/backend-api/codex/sites/git/.helper'), ('XDG_CONFIG_DIRS', '/etc/xdg/xdg-ubuntu:/etc/xdg'), ('ZSH_TMUX_AUTOSTART', 'false'), ('XDG_DATA_DIRS', '/usr/share/ubuntu:/usr/share/gnome:/usr/local/share/:/usr/share/:/var/lib/snapd/desktop'), ('GIT_CONFIG_KEY_6', 'credential.https://chatgpt-staging.com/backend-api/codex/sites/git/.helper'), ('PYTHONPATH', '/home/yuehe/RC/arm_main/install/motor_pcan/local/lib/python3.10/dist-packages:/home/yuehe/mujoco/rl_das_ws/install/unitree_hg/local/lib/python3.10/dist-packages:/home/yuehe/mujoco/rl_das_ws/install/unitree_go/local/lib/python3.10/dist-packages:/home/yuehe/mujoco/rl_das_ws/install/unitree_api/local/lib/python3.10/dist-packages:/home/yuehe/mujoco/rl_das_ws/install/mujoco_simulator_python/lib/python3.10/site-packages:/home/yuehe/mujoco/rl_das_ws/install/rl_deploy_python/lib/python3.10/site-packages:/home/yuehe/mujoco/rl_das_ws/install/qi/local/lib/python3.10/dist-packages:/home/yuehe/mujoco/rl_das_ws/install/mit_msgs/local/lib/python3.10/dist-packages:/opt/ros/humble/lib/python3.10/site-packages:/opt/ros/humble/local/lib/python3.10/dist-packages'), ('HTTP_PROXY', 'http://127.0.0.1:7892/'), ('GIT_CONFIG_KEY_7', 'credential.https://chatgpt-staging.com/backend-api/codex/sites/git/.useHttpPath'), ('LC_NUMERIC', 'zh_CN.UTF-8'), ('LC_PAPER', 'zh_CN.UTF-8'), ('GIT_CONFIG_KEY_8', 'http.https://chatgpt-staging.com/backend-api/codex/sites/git/.proactiveAuth'), ('COLCON', '1'), ('GIT_CONFIG_KEY_9', 'http.https://chatgpt-staging.com/backend-api/codex/sites/git/.followRedirects'), ('CMAKE_PREFIX_PATH', '/home/yuehe/RC/arm_main/install/motor_pcan:/home/yuehe/mujoco/rl_das_ws/install/topic_converter:/home/yuehe/mujoco/rl_das_ws/install/unitree_hg:/home/yuehe/mujoco/rl_das_ws/install/unitree_go:/home/yuehe/mujoco/rl_das_ws/install/unitree_api:/home/yuehe/mujoco/rl_das_ws/install/robot_description:/home/yuehe/mujoco/rl_das_ws/install/qi:/home/yuehe/mujoco/rl_das_ws/install/mit_msgs:/home/yuehe/mujoco/rl_das_ws/install/mujoco_simulator_python:/home/yuehe/mujoco/rl_das_ws/install/rl_deploy_python:/opt/ros/humble')]), 'shell': False}
+[9.617079] (-) TimerEvent: {}
+[9.652352] (arm_controller) StdoutLine: {'line': b'-- The C compiler identification is GNU 12.3.0\n'}
+[9.709792] (arm_controller) StdoutLine: {'line': b'-- The CXX compiler identification is GNU 12.3.0\n'}
+[9.714348] (arm_controller) StdoutLine: {'line': b'-- Detecting C compiler ABI info\n'}
+[9.717186] (-) TimerEvent: {}
+[9.786633] (arm_controller) StdoutLine: {'line': b'-- Detecting C compiler ABI info - done\n'}
+[9.790045] (arm_controller) StdoutLine: {'line': b'-- Check for working C compiler: /usr/bin/cc - skipped\n'}
+[9.790264] (arm_controller) StdoutLine: {'line': b'-- Detecting C compile features\n'}
+[9.790358] (arm_controller) StdoutLine: {'line': b'-- Detecting C compile features - done\n'}
+[9.791863] (arm_controller) StdoutLine: {'line': b'-- Detecting CXX compiler ABI info\n'}
+[9.817442] (-) TimerEvent: {}
+[9.865386] (arm_controller) StdoutLine: {'line': b'-- Detecting CXX compiler ABI info - done\n'}
+[9.870715] (arm_controller) StdoutLine: {'line': b'-- Check for working CXX compiler: /usr/bin/c++ - skipped\n'}
+[9.871074] (arm_controller) StdoutLine: {'line': b'-- Detecting CXX compile features\n'}
+[9.871332] (arm_controller) StdoutLine: {'line': b'-- Detecting CXX compile features - done\n'}
+[9.873806] (arm_controller) StdoutLine: {'line': b'-- Found ament_cmake: 1.3.14 (/opt/ros/humble/share/ament_cmake/cmake)\n'}
+[9.917612] (-) TimerEvent: {}
+[9.968533] (arm_controller) StdoutLine: {'line': b'-- Found Python3: /usr/bin/python3 (found version "3.10.12") found components: Interpreter \n'}
+[10.017718] (-) TimerEvent: {}
+[10.028520] (arm_controller) StdoutLine: {'line': b'-- Found builtin_interfaces: 1.2.3 (/opt/ros/humble/share/builtin_interfaces/cmake)\n'}
+[10.049469] (arm_controller) StdoutLine: {'line': b'-- Found rosidl_generator_c: 3.1.9 (/opt/ros/humble/share/rosidl_generator_c/cmake)\n'}
+[10.052085] (arm_controller) StdoutLine: {'line': b'-- Found rosidl_adapter: 3.1.9 (/opt/ros/humble/share/rosidl_adapter/cmake)\n'}
+[10.056376] (arm_controller) StdoutLine: {'line': b'-- Found rosidl_generator_cpp: 3.1.9 (/opt/ros/humble/share/rosidl_generator_cpp/cmake)\n'}
+[10.062661] (arm_controller) StdoutLine: {'line': b'-- Using all available rosidl_typesupport_c: rosidl_typesupport_fastrtps_c;rosidl_typesupport_introspection_c\n'}
+[10.070696] (arm_controller) StdoutLine: {'line': b'-- Using all available rosidl_typesupport_cpp: rosidl_typesupport_fastrtps_cpp;rosidl_typesupport_introspection_cpp\n'}
+[10.078337] (arm_controller) StdoutLine: {'line': b'-- Found rosidl_default_generators: 1.2.1 (/opt/ros/humble/share/rosidl_default_generators/cmake)\n'}
+[10.085164] (arm_controller) StdoutLine: {'line': b'-- Found rclcpp: 16.0.21 (/opt/ros/humble/share/rclcpp/cmake)\n'}
+[10.104278] (arm_controller) StdoutLine: {'line': b'-- Found rmw_implementation_cmake: 6.1.4 (/opt/ros/humble/share/rmw_implementation_cmake/cmake)\n'}
+[10.105794] (arm_controller) StdoutLine: {'line': b'-- Found rmw_fastrtps_cpp: 6.2.10 (/opt/ros/humble/share/rmw_fastrtps_cpp/cmake)\n'}
+[10.117795] (-) TimerEvent: {}
+[10.185994] (arm_controller) StdoutLine: {'line': b'-- Found OpenSSL: /usr/lib/x86_64-linux-gnu/libcrypto.so (found version "3.0.2")  \n'}
+[10.208011] (arm_controller) StdoutLine: {'line': b'-- Found FastRTPS: /opt/ros/humble/include  \n'}
+[10.217886] (-) TimerEvent: {}
+[10.231506] (arm_controller) StdoutLine: {'line': b"-- Using RMW implementation 'rmw_fastrtps_cpp' as default\n"}
+[10.240788] (arm_controller) StdoutLine: {'line': b'-- Looking for pthread.h\n'}
+[10.318028] (-) TimerEvent: {}
+[10.328547] (arm_controller) StdoutLine: {'line': b'-- Looking for pthread.h - found\n'}
+[10.328959] (arm_controller) StdoutLine: {'line': b'-- Performing Test CMAKE_HAVE_LIBC_PTHREAD\n'}
+[10.418161] (-) TimerEvent: {}
+[10.455324] (arm_controller) StdoutLine: {'line': b'-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success\n'}
+[10.456718] (arm_controller) StdoutLine: {'line': b'-- Found Threads: TRUE  \n'}
+[10.518306] (-) TimerEvent: {}
+[10.518999] (arm_controller) StdoutLine: {'line': b'-- Found motor_pcan: 0.1.0 (/home/yuehe/RC/arm_main/install/motor_pcan/share/motor_pcan/cmake)\n'}
+[10.524812] (arm_controller) StdoutLine: {'line': b'-- Found std_srvs: 4.9.2 (/opt/ros/humble/share/std_srvs/cmake)\n'}
+[10.618377] (-) TimerEvent: {}
+[10.715682] (arm_controller) StdoutLine: {'line': b'-- Found ament_cmake_ros: 0.10.1 (/opt/ros/humble/share/ament_cmake_ros/cmake)\n'}
+[10.718465] (-) TimerEvent: {}
+[10.818648] (-) TimerEvent: {}
+[10.918964] (-) TimerEvent: {}
+[10.932491] (arm_controller) StdoutLine: {'line': b'-- Using all available rosidl_typesupport_c: rosidl_typesupport_fastrtps_c;rosidl_typesupport_introspection_c\n'}
+[11.019073] (-) TimerEvent: {}
+[11.058655] (arm_controller) StdoutLine: {'line': b'-- Using all available rosidl_typesupport_cpp: rosidl_typesupport_fastrtps_cpp;rosidl_typesupport_introspection_cpp\n'}
+[11.085216] (arm_controller) StdoutLine: {'line': b'-- Found PythonInterp: /usr/bin/python3 (found suitable version "3.10.12", minimum required is "3.6") \n'}
+[11.086116] (arm_controller) StdoutLine: {'line': b'-- Found python_cmake_module: 0.10.0 (/opt/ros/humble/share/python_cmake_module/cmake)\n'}
+[11.108407] (arm_controller) StdoutLine: {'line': b'-- Found PythonLibs: /usr/lib/x86_64-linux-gnu/libpython3.10.so (found suitable version "3.10.12", minimum required is "3.5") \n'}
+[11.108536] (arm_controller) StdoutLine: {'line': b'-- Using PYTHON_EXECUTABLE: /usr/bin/python3\n'}
+[11.108582] (arm_controller) StdoutLine: {'line': b'-- Using PYTHON_INCLUDE_DIRS: /usr/include/python3.10\n'}
+[11.108621] (arm_controller) StdoutLine: {'line': b'-- Using PYTHON_LIBRARIES: /usr/lib/x86_64-linux-gnu/libpython3.10.so\n'}
+[11.119169] (-) TimerEvent: {}
+[11.125130] (arm_controller) StdoutLine: {'line': b'-- Found PythonExtra: .so  \n'}
+[11.202903] (arm_controller) StdoutLine: {'line': b'-- Configuring done\n'}
+[11.219248] (-) TimerEvent: {}
+[11.220351] (arm_controller) StdoutLine: {'line': b'-- Generating done\n'}
+[11.225982] (arm_controller) StdoutLine: {'line': b'-- Build files have been written to: /home/yuehe/RC/arm_main/build/arm_controller\n'}
+[11.232892] (arm_controller) CommandEnded: {'returncode': 0}
+[11.233488] (arm_controller) JobProgress: {'identifier': 'arm_controller', 'progress': 'build'}
+[11.234279] (arm_controller) Command: {'cmd': ['/usr/bin/cmake', '--build', '/home/yuehe/RC/arm_main/build/arm_controller', '--', '-j32', '-l32'], 'cwd': '/home/yuehe/RC/arm_main/build/arm_controller', 'env': OrderedDict([('CODEX_TECTONIC_PATH', '/home/yuehe/.cache/codex-runtimes/codex-primary-runtime/dependencies/native/tectonic/tectonic'), ('GJS_DEBUG_TOPICS', 'JS ERROR;JS LOG'), ('LESSOPEN', '| /usr/bin/lesspipe %s'), ('CMAKE_BUILD_PARALLEL_LEVEL', '4'), ('CODEX_SAGE_BACKFILL_TRACKER_TAB_REUSE', '1'), ('HTTPS_PROXY', 'http://127.0.0.1:7892/'), ('CODEX_CI', '1'), ('no_proxy', 'localhost,127.0.0.1,::1'), ('LANGUAGE', 'zh_CN:en'), ('USER', 'yuehe'), ('LC_TIME', 'zh_CN.UTF-8'), ('CODEX_INTERNAL_ORIGINATOR_OVERRIDE', 'Codex Desktop'), ('CODEX_SHELL', '1'), ('all_proxy', 'socks://127.0.0.1:7892/'), ('XDG_SESSION_TYPE', 'x11'), ('LOG_FORMAT', 'json'), ('SHLVL', '1'), ('CODEX_APP_RUNTIME_GIT_PATH', '/home/yuehe/.cache/codex-runtimes/codex-primary-runtime/dependencies/bin/fallback/git'), ('LD_LIBRARY_PATH', '/home/yuehe/RC/arm_main/install/motor_pcan/lib:/home/yuehe/mujoco/rl_das_ws/install/unitree_hg/lib:/home/yuehe/mujoco/rl_das_ws/install/unitree_go/lib:/home/yuehe/mujoco/rl_das_ws/install/unitree_api/lib:/home/yuehe/mujoco/rl_das_ws/install/qi/lib:/home/yuehe/mujoco/rl_das_ws/install/mit_msgs/lib:/opt/ros/humble/opt/rviz_ogre_vendor/lib:/opt/ros/humble/lib/x86_64-linux-gnu:/opt/ros/humble/lib'), ('HOME', '/home/yuehe'), ('CHROME_DESKTOP', 'chatgpt.desktop'), ('GIT_CONFIG_COUNT', '10'), ('DISABLE_AUTO_UPDATE', 'true'), ('DESKTOP_SESSION', 'ubuntu'), ('NO_PROXY', 'localhost,127.0.0.1,::1'), ('GIO_LAUNCHED_DESKTOP_FILE', '/home/yuehe/.local/share/applications/chatgpt.desktop'), ('ROS_PYTHON_VERSION', '3'), ('GNOME_SHELL_SESSION_MODE', 'ubuntu'), ('GTK_MODULES', 'gail:atk-bridge'), ('PAGER', 'cat'), ('LC_MONETARY', 'zh_CN.UTF-8'), ('MANAGERPID', '1987'), ('CODEX_APP_TOOLS_PIPE_PATH', '/tmp/codex-app-tools-1000/31870d57-9c3e-44c6-98fe-de48c93585d1.sock'), ('LC_CTYPE', 'C.UTF-8'), ('SYSTEMD_EXEC_PID', '2354'), ('NO_COLOR', '1'), ('DBUS_SESSION_BUS_ADDRESS', 'unix:path=/run/user/1000/bus'), ('COLORTERM', ''), ('CODEX_MCP_NODE_PATH', '/usr/lib/chatgpt/resources/cua_node/bin/node'), ('GIO_LAUNCHED_DESKTOP_FILE_PID', '3677'), ('https_proxy', 'http://127.0.0.1:7892/'), ('COLCON_PREFIX_PATH', '/home/yuehe/mujoco/rl_das_ws/install'), ('CODEX_PERMISSION_PROFILE', ':danger-full-access'), ('CODEX_TOOL_CALL_ID', 'exec-0011aa21-b4d7-4d19-8a88-d3c863440e0e'), ('ROS_DISTRO', 'humble'), ('GTK_IM_MODULE', 'ibus'), ('ZSH_TMUX_AUTOSTARTED', 'true'), ('LOGNAME', 'yuehe'), ('ALL_PROXY', 'socks://127.0.0.1:7892/'), ('http_proxy', 'http://127.0.0.1:7892/'), ('JOURNAL_STREAM', '10:14663'), ('_', '/usr/bin/colcon'), ('ROS_VERSION', '2'), ('XDG_SESSION_CLASS', 'user'), ('CODEX_APPLY_PATCH_PRESERVE_LINE_ENDINGS', '1'), ('RUST_LOG', 'warn'), ('USERNAME', 'yuehe'), ('TERM', 'dumb'), ('GNOME_DESKTOP_SESSION_ID', 'this-is-deprecated'), ('FC_FONTATIONS', '1'), ('ROS_LOCALHOST_ONLY', '0'), ('WINDOWPATH', '2'), ('GIT_CONFIG_VALUE_0', ''), ('PATH', '/home/yuehe/.local/bin:/home/yuehe/.codex/tmp/arg0-linux/codex-arg0Iwxoge:/home/yuehe/.cache/codex-runtimes/codex-primary-runtime/dependencies/bin/override:/home/yuehe/.local/bin:/opt/ros/humble/bin:/home/yuehe/.local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin:/snap/bin:/home/yuehe/.cache/codex-runtimes/codex-primary-runtime/dependencies/bin/fallback:/usr/lib/chatgpt/resources'), ('SESSION_MANAGER', 'local/ubuntu:@/tmp/.ICE-unix/2327,unix/ubuntu:/tmp/.ICE-unix/2327'), ('CODEX_VERSION', '0.171.0-alpha.13.2'), ('CODEX_SESSION_ID', '01a244e4-93bc-7a41-8f06-d4dd3fcb664b'), ('INVOCATION_ID', 'd73be4d77fe04fb1928243f0947f3418'), ('BROWSER_USE_ACCESS_PIPE_PATH', '/tmp/codex-app-tools-1000/31870d57-9c3e-44c6-98fe-de48c93585d1.sock'), ('GIT_CONFIG_VALUE_1', '!exec /usr/lib/chatgpt/resources/codex git-credential'), ('PAPERSIZE', 'a4'), ('XDG_MENU_PREFIX', 'gnome-'), ('LC_ADDRESS', 'zh_CN.UTF-8'), ('GIT_CONFIG_VALUE_2', 'true'), ('XDG_RUNTIME_DIR', '/run/user/1000'), ('GIT_CONFIG_VALUE_3', 'auto'), ('DISPLAY', ':1'), ('LANG', 'zh_CN.UTF-8'), ('XDG_CURRENT_DESKTOP', 'ubuntu:GNOME'), ('GIT_CONFIG_VALUE_4', 'false'), ('LC_TELEPHONE', 'zh_CN.UTF-8'), ('XMODIFIERS', '@im=ibus'), ('GH_PAGER', 'cat'), ('XDG_SESSION_DESKTOP', 'ubuntu'), ('XAUTHORITY', '/run/user/1000/gdm/Xauthority'), ('LS_COLORS', ''), ('GIT_CONFIG_VALUE_5', ''), ('BROWSER_USE_ACCESS_VERIFYING_IDENTITY', 'MCowBQYDK2VwAyEAbZsTNCeP54AVuR0c4wWuePp5KvPd28ZMCYN6+CzyBVg='), ('SSH_AGENT_LAUNCHER', 'gnome-keyring'), ('SSH_AUTH_SOCK', '/run/user/1000/keyring/ssh'), ('AMENT_PREFIX_PATH', '/home/yuehe/RC/arm_main/install/motor_pcan:/home/yuehe/mujoco/rl_das_ws/install/topic_converter:/home/yuehe/mujoco/rl_das_ws/install/unitree_hg:/home/yuehe/mujoco/rl_das_ws/install/unitree_go:/home/yuehe/mujoco/rl_das_ws/install/unitree_api:/home/yuehe/mujoco/rl_das_ws/install/mujoco_simulator_python:/home/yuehe/mujoco/rl_das_ws/install/robot_description:/home/yuehe/mujoco/rl_das_ws/install/rl_deploy_python:/home/yuehe/mujoco/rl_das_ws/install/qi:/home/yuehe/mujoco/rl_das_ws/install/mit_msgs:/opt/ros/humble'), ('GIT_CONFIG_VALUE_6', '!exec /usr/lib/chatgpt/resources/codex git-credential'), ('BROWSER_USE_ACCESS_EXECUTOR_ID', '["a6a7a63a-4332-45b6-9b2b-d9bd2e8ce93e","native-browser-plugin"]'), ('SHELL', '/bin/bash'), ('LC_NAME', 'zh_CN.UTF-8'), ('GIT_CONFIG_VALUE_7', 'true'), ('QT_ACCESSIBILITY', '1'), ('GIT_CONFIG_VALUE_8', 'auto'), ('GDMSESSION', 'ubuntu'), ('GIT_CONFIG_KEY_0', 'credential.https://chatgpt.com/backend-api/codex/sites/git/.helper'), ('LESSCLOSE', '/usr/bin/lesspipe %s %s'), ('GIT_CONFIG_VALUE_9', 'false'), ('GIT_CONFIG_KEY_1', 'credential.https://chatgpt.com/backend-api/codex/sites/git/.helper'), ('CODEX_THREAD_ID', '01a244e4-93bc-7a41-8f06-d4dd3fcb664b'), ('LC_MEASUREMENT', 'zh_CN.UTF-8'), ('GIT_CONFIG_KEY_2', 'credential.https://chatgpt.com/backend-api/codex/sites/git/.useHttpPath'), ('GPG_AGENT_INFO', '/run/user/1000/gnupg/S.gpg-agent:0:1'), ('GJS_DEBUG_OUTPUT', 'stderr'), ('LC_IDENTIFICATION', 'zh_CN.UTF-8'), ('CODEX_TASK_WORKSPACE_VERIFYING_IDENTITY', 'MCowBQYDK2VwAyEAbZsTNCeP54AVuR0c4wWuePp5KvPd28ZMCYN6+CzyBVg='), ('GIT_CONFIG_KEY_3', 'http.https://chatgpt.com/backend-api/codex/sites/git/.proactiveAuth'), ('CODEX_APP_RUNTIME_CLI_PATH', '/usr/lib/chatgpt/resources/codex'), ('GIT_PAGER', 'cat'), ('QT_IM_MODULE', 'ibus'), ('GIT_CONFIG_KEY_4', 'http.https://chatgpt.com/backend-api/codex/sites/git/.followRedirects'), ('PWD', '/home/yuehe/RC/arm_main/build/arm_controller'), ('LC_ALL', 'C.UTF-8'), ('GIT_CONFIG_KEY_5', 'credential.https://chatgpt-staging.com/backend-api/codex/sites/git/.helper'), ('XDG_CONFIG_DIRS', '/etc/xdg/xdg-ubuntu:/etc/xdg'), ('ZSH_TMUX_AUTOSTART', 'false'), ('XDG_DATA_DIRS', '/usr/share/ubuntu:/usr/share/gnome:/usr/local/share/:/usr/share/:/var/lib/snapd/desktop'), ('GIT_CONFIG_KEY_6', 'credential.https://chatgpt-staging.com/backend-api/codex/sites/git/.helper'), ('PYTHONPATH', '/home/yuehe/RC/arm_main/install/motor_pcan/local/lib/python3.10/dist-packages:/home/yuehe/mujoco/rl_das_ws/install/unitree_hg/local/lib/python3.10/dist-packages:/home/yuehe/mujoco/rl_das_ws/install/unitree_go/local/lib/python3.10/dist-packages:/home/yuehe/mujoco/rl_das_ws/install/unitree_api/local/lib/python3.10/dist-packages:/home/yuehe/mujoco/rl_das_ws/install/mujoco_simulator_python/lib/python3.10/site-packages:/home/yuehe/mujoco/rl_das_ws/install/rl_deploy_python/lib/python3.10/site-packages:/home/yuehe/mujoco/rl_das_ws/install/qi/local/lib/python3.10/dist-packages:/home/yuehe/mujoco/rl_das_ws/install/mit_msgs/local/lib/python3.10/dist-packages:/opt/ros/humble/lib/python3.10/site-packages:/opt/ros/humble/local/lib/python3.10/dist-packages'), ('HTTP_PROXY', 'http://127.0.0.1:7892/'), ('GIT_CONFIG_KEY_7', 'credential.https://chatgpt-staging.com/backend-api/codex/sites/git/.useHttpPath'), ('LC_NUMERIC', 'zh_CN.UTF-8'), ('LC_PAPER', 'zh_CN.UTF-8'), ('GIT_CONFIG_KEY_8', 'http.https://chatgpt-staging.com/backend-api/codex/sites/git/.proactiveAuth'), ('COLCON', '1'), ('GIT_CONFIG_KEY_9', 'http.https://chatgpt-staging.com/backend-api/codex/sites/git/.followRedirects'), ('CMAKE_PREFIX_PATH', '/home/yuehe/RC/arm_main/install/motor_pcan:/home/yuehe/mujoco/rl_das_ws/install/topic_converter:/home/yuehe/mujoco/rl_das_ws/install/unitree_hg:/home/yuehe/mujoco/rl_das_ws/install/unitree_go:/home/yuehe/mujoco/rl_das_ws/install/unitree_api:/home/yuehe/mujoco/rl_das_ws/install/robot_description:/home/yuehe/mujoco/rl_das_ws/install/qi:/home/yuehe/mujoco/rl_das_ws/install/mit_msgs:/home/yuehe/mujoco/rl_das_ws/install/mujoco_simulator_python:/home/yuehe/mujoco/rl_das_ws/install/rl_deploy_python:/opt/ros/humble')]), 'shell': False}
+[11.262561] (arm_controller) StdoutLine: {'line': b'[  1%] Generating C code for ROS interfaces\n'}
+[11.273674] (arm_controller) StdoutLine: {'line': b'[  3%] Generating Rust code for ROS interfaces\n'}
+[11.274793] (arm_controller) StdoutLine: {'line': b'[  5%] Building CXX object CMakeFiles/arm_control_core.dir/src/fsm/states/moving_state.cpp.o\n'}
+[11.275249] (arm_controller) StdoutLine: {'line': b'[  8%] Building CXX object CMakeFiles/arm_control_core.dir/src/fsm/states/moving_joint/state.cpp.o\n'}
+[11.275377] (arm_controller) StdoutLine: {'line': b'[  8%] Building CXX object CMakeFiles/arm_control_core.dir/src/fsm/states/moving_cartesian/state.cpp.o\n'}
+[11.275717] (arm_controller) StdoutLine: {'line': b'[ 10%] Generating C++ code for ROS interfaces\n'}
+[11.275789] (arm_controller) StdoutLine: {'line': b'[ 11%] Building CXX object CMakeFiles/arm_control_core.dir/src/fsm/arm_fsm.cpp.o\n'}
+[11.276430] (arm_controller) StdoutLine: {'line': b'[ 13%] Building CXX object CMakeFiles/arm_control_core.dir/src/control/control_math.cpp.o\n'}
+[11.276535] (arm_controller) StdoutLine: {'line': b'[ 15%] Building CXX object CMakeFiles/arm_control_core.dir/src/fsm/states/fault/state.cpp.o\n'}
+[11.276698] (arm_controller) StdoutLine: {'line': b'[ 16%] Building CXX object CMakeFiles/arm_control_core.dir/src/fsm/states/hold/state.cpp.o\n'}
+[11.276928] (arm_controller) StdoutLine: {'line': b'[ 18%] Building CXX object CMakeFiles/arm_control_core.dir/src/fsm/states/wait_feedback/state.cpp.o\n'}
+[11.283477] (arm_controller) StdoutLine: {'line': b'[ 18%] Built target ament_cmake_python_copy_arm_controller\n'}
+[11.319395] (-) TimerEvent: {}
+[11.419737] (-) TimerEvent: {}
+[11.490438] (arm_controller) StdoutLine: {'line': b'running egg_info\n'}
+[11.491030] (arm_controller) StdoutLine: {'line': b'creating arm_controller.egg-info\n'}
+[11.491242] (arm_controller) StdoutLine: {'line': b'writing arm_controller.egg-info/PKG-INFO\n'}
+[11.491500] (arm_controller) StdoutLine: {'line': b'writing dependency_links to arm_controller.egg-info/dependency_links.txt\n'}
+[11.491694] (arm_controller) StdoutLine: {'line': b'writing top-level names to arm_controller.egg-info/top_level.txt\n'}
+[11.491792] (arm_controller) StdoutLine: {'line': b"writing manifest file 'arm_controller.egg-info/SOURCES.txt'\n"}
+[11.493282] (arm_controller) StdoutLine: {'line': b"reading manifest file 'arm_controller.egg-info/SOURCES.txt'\n"}
+[11.493770] (arm_controller) StdoutLine: {'line': b"writing manifest file 'arm_controller.egg-info/SOURCES.txt'\n"}
+[11.519842] (-) TimerEvent: {}
+[11.523228] (arm_controller) StdoutLine: {'line': b'[ 18%] Built target ament_cmake_python_build_arm_controller_egg\n'}
+[11.619977] (-) TimerEvent: {}
+[11.649000] (arm_controller) StdoutLine: {'line': b'[ 18%] Built target arm_controller__rs\n'}
+[11.659008] (arm_controller) StdoutLine: {'line': b'[ 20%] Building C object CMakeFiles/arm_controller__rosidl_generator_c.dir/rosidl_generator_c/arm_controller/msg/detail/motion_event__functions.c.o\n'}
+[11.659330] (arm_controller) StdoutLine: {'line': b'[ 23%] Building C object CMakeFiles/arm_controller__rosidl_generator_c.dir/rosidl_generator_c/arm_controller/msg/detail/wrist_torque_breakdown__functions.c.o\n'}
+[11.659425] (arm_controller) StdoutLine: {'line': b'[ 23%] Building C object CMakeFiles/arm_controller__rosidl_generator_c.dir/rosidl_generator_c/arm_controller/msg/detail/joint_reference__functions.c.o\n'}
+[11.720132] (-) TimerEvent: {}
+[11.729584] (arm_controller) StdoutLine: {'line': b'[ 25%] Linking C shared library libarm_controller__rosidl_generator_c.so\n'}
+[11.769681] (arm_controller) StdoutLine: {'line': b'[ 25%] Built target arm_controller__rosidl_generator_c\n'}
+[11.779759] (arm_controller) StdoutLine: {'line': b'[ 26%] Generating C type support dispatch for ROS interfaces\n'}
+[11.781938] (arm_controller) StdoutLine: {'line': b'[ 30%] Generating C introspection for ROS interfaces\n'}
+[11.782084] (arm_controller) StdoutLine: {'line': b'[ 30%] Generating C type support for eProsima Fast-RTPS\n'}
+[11.820255] (-) TimerEvent: {}
+[11.878721] (arm_controller) StdoutLine: {'line': b'[ 30%] Built target arm_controller__cpp\n'}
+[11.889408] (arm_controller) StdoutLine: {'line': b'[ 31%] Generating C++ type support for eProsima Fast-RTPS\n'}
+[11.893281] (arm_controller) StdoutLine: {'line': b'[ 35%] Generating C++ type support dispatch for ROS interfaces\n'}
+[11.893472] (arm_controller) StdoutLine: {'line': b'[ 35%] Generating C++ introspection for ROS interfaces\n'}
+[11.920376] (-) TimerEvent: {}
+[12.020603] (-) TimerEvent: {}
+[12.120811] (-) TimerEvent: {}
+[12.192866] (arm_controller) StdoutLine: {'line': b'[ 36%] Building CXX object CMakeFiles/arm_controller__rosidl_typesupport_fastrtps_c.dir/rosidl_typesupport_fastrtps_c/arm_controller/msg/detail/wrist_torque_breakdown__type_support_c.cpp.o\n'}
+[12.193983] (arm_controller) StdoutLine: {'line': b'[ 40%] Building CXX object CMakeFiles/arm_controller__rosidl_typesupport_fastrtps_c.dir/rosidl_typesupport_fastrtps_c/arm_controller/msg/detail/motion_event__type_support_c.cpp.o\n'}
+[12.194126] (arm_controller) StdoutLine: {'line': b'[ 40%] Building CXX object CMakeFiles/arm_controller__rosidl_typesupport_fastrtps_c.dir/rosidl_typesupport_fastrtps_c/arm_controller/msg/detail/joint_reference__type_support_c.cpp.o\n'}
+[12.220942] (-) TimerEvent: {}
+[12.262542] (arm_controller) StdoutLine: {'line': b'[ 45%] Building CXX object CMakeFiles/arm_controller__rosidl_typesupport_cpp.dir/rosidl_typesupport_cpp/arm_controller/msg/motion_event__type_support.cpp.o\n'}
+[12.262781] (arm_controller) StdoutLine: {'line': b'[ 45%] Building CXX object CMakeFiles/arm_controller__rosidl_typesupport_cpp.dir/rosidl_typesupport_cpp/arm_controller/msg/wrist_torque_breakdown__type_support.cpp.o\n'}
+[12.262867] (arm_controller) StdoutLine: {'line': b'[ 45%] Building CXX object CMakeFiles/arm_controller__rosidl_typesupport_cpp.dir/rosidl_typesupport_cpp/arm_controller/msg/joint_reference__type_support.cpp.o\n'}
+[12.273306] (arm_controller) StdoutLine: {'line': b'[ 46%] Building CXX object CMakeFiles/arm_controller__rosidl_typesupport_c.dir/rosidl_typesupport_c/arm_controller/msg/joint_reference__type_support.cpp.o\n'}
+[12.273761] (arm_controller) StdoutLine: {'line': b'[ 50%] Building CXX object CMakeFiles/arm_controller__rosidl_typesupport_c.dir/rosidl_typesupport_c/arm_controller/msg/wrist_torque_breakdown__type_support.cpp.o\n'}
+[12.273894] (arm_controller) StdoutLine: {'line': b'[ 50%] Building CXX object CMakeFiles/arm_controller__rosidl_typesupport_c.dir/rosidl_typesupport_c/arm_controller/msg/motion_event__type_support.cpp.o\n'}
+[12.286321] (arm_controller) StdoutLine: {'line': b'[ 51%] Building CXX object CMakeFiles/arm_controller__rosidl_typesupport_fastrtps_cpp.dir/rosidl_typesupport_fastrtps_cpp/arm_controller/msg/detail/dds_fastrtps/wrist_torque_breakdown__type_support.cpp.o\n'}
+[12.289617] (arm_controller) StdoutLine: {'line': b'[ 55%] Building CXX object CMakeFiles/arm_controller__rosidl_typesupport_fastrtps_cpp.dir/rosidl_typesupport_fastrtps_cpp/arm_controller/msg/detail/dds_fastrtps/motion_event__type_support.cpp.o\n'}
+[12.289877] (arm_controller) StdoutLine: {'line': b'[ 55%] Building CXX object CMakeFiles/arm_controller__rosidl_typesupport_fastrtps_cpp.dir/rosidl_typesupport_fastrtps_cpp/arm_controller/msg/detail/dds_fastrtps/joint_reference__type_support.cpp.o\n'}
+[12.311020] (arm_controller) StdoutLine: {'line': b'[ 56%] Linking CXX shared library libarm_controller__rosidl_typesupport_c.so\n'}
+[12.321067] (-) TimerEvent: {}
+[12.370737] (arm_controller) StdoutLine: {'line': b'[ 56%] Built target arm_controller__rosidl_typesupport_c\n'}
+[12.387286] (arm_controller) StdoutLine: {'line': b'[ 58%] Building C object CMakeFiles/arm_controller__rosidl_typesupport_introspection_c.dir/rosidl_typesupport_introspection_c/arm_controller/msg/detail/joint_reference__type_support.c.o\n'}
+[12.391272] (arm_controller) StdoutLine: {'line': b'[ 61%] Building C object CMakeFiles/arm_controller__rosidl_typesupport_introspection_c.dir/rosidl_typesupport_introspection_c/arm_controller/msg/detail/wrist_torque_breakdown__type_support.c.o\n'}
+[12.391541] (arm_controller) StdoutLine: {'line': b'[ 61%] Building C object CMakeFiles/arm_controller__rosidl_typesupport_introspection_c.dir/rosidl_typesupport_introspection_c/arm_controller/msg/detail/motion_event__type_support.c.o\n'}
+[12.421177] (-) TimerEvent: {}
+[12.444115] (arm_controller) StdoutLine: {'line': b'[ 63%] Linking C shared library libarm_controller__rosidl_typesupport_introspection_c.so\n'}
+[12.484310] (arm_controller) StdoutLine: {'line': b'[ 63%] Built target arm_controller__rosidl_typesupport_introspection_c\n'}
+[12.492734] (arm_controller) StdoutLine: {'line': b'[ 65%] Building CXX object CMakeFiles/arm_controller__rosidl_typesupport_introspection_cpp.dir/rosidl_typesupport_introspection_cpp/arm_controller/msg/detail/joint_reference__type_support.cpp.o\n'}
+[12.492992] (arm_controller) StdoutLine: {'line': b'[ 66%] Building CXX object CMakeFiles/arm_controller__rosidl_typesupport_introspection_cpp.dir/rosidl_typesupport_introspection_cpp/arm_controller/msg/detail/wrist_torque_breakdown__type_support.cpp.o\n'}
+[12.495921] (arm_controller) StdoutLine: {'line': b'[ 68%] Building CXX object CMakeFiles/arm_controller__rosidl_typesupport_introspection_cpp.dir/rosidl_typesupport_introspection_cpp/arm_controller/msg/detail/motion_event__type_support.cpp.o\n'}
+[12.521317] (-) TimerEvent: {}
+[12.621562] (-) TimerEvent: {}
+[12.721857] (-) TimerEvent: {}
+[12.733852] (arm_controller) StdoutLine: {'line': b'[ 70%] Linking CXX shared library libarm_controller__rosidl_typesupport_cpp.so\n'}
+[12.777707] (arm_controller) StdoutLine: {'line': b'[ 70%] Built target arm_controller__rosidl_typesupport_cpp\n'}
+[12.778054] (arm_controller) StdoutLine: {'line': b'[ 71%] Linking CXX shared library libarm_controller__rosidl_typesupport_fastrtps_c.so\n'}
+[12.821952] (-) TimerEvent: {}
+[12.842899] (arm_controller) StdoutLine: {'line': b'[ 71%] Built target arm_controller__rosidl_typesupport_fastrtps_c\n'}
+[12.843509] (arm_controller) StdoutLine: {'line': b'[ 73%] Linking CXX shared library libarm_controller__rosidl_typesupport_introspection_cpp.so\n'}
+[12.906611] (arm_controller) StdoutLine: {'line': b'[ 73%] Built target arm_controller__rosidl_typesupport_introspection_cpp\n'}
+[12.922032] (-) TimerEvent: {}
+[12.935040] (arm_controller) StdoutLine: {'line': b'[ 75%] Linking CXX shared library libarm_controller__rosidl_typesupport_fastrtps_cpp.so\n'}
+[12.984559] (arm_controller) StdoutLine: {'line': b'[ 75%] Built target arm_controller__rosidl_typesupport_fastrtps_cpp\n'}
+[13.003900] (arm_controller) StdoutLine: {'line': b'[ 75%] Built target arm_controller\n'}
+[13.020509] (arm_controller) StdoutLine: {'line': b'[ 76%] Generating Python code for ROS interfaces\n'}
+[13.022114] (-) TimerEvent: {}
+[13.122246] (-) TimerEvent: {}
+[13.222485] (-) TimerEvent: {}
+[13.322721] (-) TimerEvent: {}
+[13.358867] (arm_controller) StdoutLine: {'line': b'[ 76%] Built target arm_controller__py\n'}
+[13.375729] (arm_controller) StdoutLine: {'line': b'[ 81%] Building C object CMakeFiles/arm_controller__rosidl_generator_py.dir/rosidl_generator_py/arm_controller/msg/_motion_event_s.c.o\n'}
+[13.375890] (arm_controller) StdoutLine: {'line': b'[ 81%] Building C object CMakeFiles/arm_controller__rosidl_generator_py.dir/rosidl_generator_py/arm_controller/msg/_joint_reference_s.c.o\n'}
+[13.375948] (arm_controller) StdoutLine: {'line': b'[ 81%] Building C object CMakeFiles/arm_controller__rosidl_generator_py.dir/rosidl_generator_py/arm_controller/msg/_wrist_torque_breakdown_s.c.o\n'}
+[13.422827] (-) TimerEvent: {}
+[13.447917] (arm_controller) StdoutLine: {'line': b'[ 83%] Linking C shared library rosidl_generator_py/arm_controller/libarm_controller__rosidl_generator_py.so\n'}
+[13.479747] (arm_controller) StdoutLine: {'line': b'[ 83%] Built target arm_controller__rosidl_generator_py\n'}
+[13.496364] (arm_controller) StdoutLine: {'line': b'[ 85%] Building C object CMakeFiles/arm_controller__rosidl_typesupport_introspection_c__pyext.dir/rosidl_generator_py/arm_controller/_arm_controller_s.ep.rosidl_typesupport_introspection_c.c.o\n'}
+[13.497407] (arm_controller) StdoutLine: {'line': b'[ 86%] Building C object CMakeFiles/arm_controller__rosidl_typesupport_c__pyext.dir/rosidl_generator_py/arm_controller/_arm_controller_s.ep.rosidl_typesupport_c.c.o\n'}
+[13.497518] (arm_controller) StdoutLine: {'line': b'[ 88%] Building C object CMakeFiles/arm_controller__rosidl_typesupport_fastrtps_c__pyext.dir/rosidl_generator_py/arm_controller/_arm_controller_s.ep.rosidl_typesupport_fastrtps_c.c.o\n'}
+[13.522920] (-) TimerEvent: {}
+[13.561771] (arm_controller) StdoutLine: {'line': b'[ 90%] Linking C shared library rosidl_generator_py/arm_controller/arm_controller_s__rosidl_typesupport_c.cpython-310-x86_64-linux-gnu.so\n'}
+[13.561933] (arm_controller) StdoutLine: {'line': b'[ 93%] Linking C shared library rosidl_generator_py/arm_controller/arm_controller_s__rosidl_typesupport_introspection_c.cpython-310-x86_64-linux-gnu.so\n'}
+[13.562003] (arm_controller) StdoutLine: {'line': b'[ 93%] Linking C shared library rosidl_generator_py/arm_controller/arm_controller_s__rosidl_typesupport_fastrtps_c.cpython-310-x86_64-linux-gnu.so\n'}
+[13.588464] (arm_controller) StdoutLine: {'line': b'[ 93%] Built target arm_controller__rosidl_typesupport_c__pyext\n'}
+[13.594000] (arm_controller) StdoutLine: {'line': b'[ 93%] Built target arm_controller__rosidl_typesupport_fastrtps_c__pyext\n'}
+[13.594090] (arm_controller) StdoutLine: {'line': b'[ 93%] Built target arm_controller__rosidl_typesupport_introspection_c__pyext\n'}
+[13.623031] (-) TimerEvent: {}
+[13.723240] (-) TimerEvent: {}
+[13.823423] (-) TimerEvent: {}
+[13.923624] (-) TimerEvent: {}
+[14.023789] (-) TimerEvent: {}
+[14.123971] (-) TimerEvent: {}
+[14.224140] (-) TimerEvent: {}
+[14.324387] (-) TimerEvent: {}
+[14.424584] (-) TimerEvent: {}
+[14.524749] (-) TimerEvent: {}
+[14.624936] (-) TimerEvent: {}
+[14.725111] (-) TimerEvent: {}
+[14.825278] (-) TimerEvent: {}
+[14.925524] (-) TimerEvent: {}
+[15.025826] (-) TimerEvent: {}
+[15.126106] (-) TimerEvent: {}
+[15.191019] (arm_controller) StdoutLine: {'line': b'[ 95%] Linking CXX static library libarm_control_core.a\n'}
+[15.226319] (-) TimerEvent: {}
+[15.268475] (arm_controller) StdoutLine: {'line': b'[ 95%] Built target arm_control_core\n'}
+[15.296839] (arm_controller) StdoutLine: {'line': b'[ 96%] Building CXX object CMakeFiles/arm_controller_node.dir/src/main.cpp.o\n'}
+[15.297157] (arm_controller) StdoutLine: {'line': b'[ 98%] Building CXX object CMakeFiles/arm_controller_node.dir/src/ros/controller_node.cpp.o\n'}
+[15.326488] (-) TimerEvent: {}
+[15.426791] (-) TimerEvent: {}
+[15.526967] (-) TimerEvent: {}
+[15.627146] (-) TimerEvent: {}
+[15.727428] (-) TimerEvent: {}
+[15.827706] (-) TimerEvent: {}
+[15.927874] (-) TimerEvent: {}
+[16.028076] (-) TimerEvent: {}
+[16.128277] (-) TimerEvent: {}
+[16.228455] (-) TimerEvent: {}
+[16.328692] (-) TimerEvent: {}
+[16.428866] (-) TimerEvent: {}
+[16.529128] (-) TimerEvent: {}
+[16.629385] (-) TimerEvent: {}
+[16.729582] (-) TimerEvent: {}
+[16.829893] (-) TimerEvent: {}
+[16.930099] (-) TimerEvent: {}
+[17.030384] (-) TimerEvent: {}
+[17.130679] (-) TimerEvent: {}
+[17.230850] (-) TimerEvent: {}
+[17.331129] (-) TimerEvent: {}
+[17.431433] (-) TimerEvent: {}
+[17.531623] (-) TimerEvent: {}
+[17.631812] (-) TimerEvent: {}
+[17.732108] (-) TimerEvent: {}
+[17.832314] (-) TimerEvent: {}
+[17.932617] (-) TimerEvent: {}
+[18.032899] (-) TimerEvent: {}
+[18.133186] (-) TimerEvent: {}
+[18.233472] (-) TimerEvent: {}
+[18.333825] (-) TimerEvent: {}
+[18.434128] (-) TimerEvent: {}
+[18.534307] (-) TimerEvent: {}
+[18.634647] (-) TimerEvent: {}
+[18.734888] (-) TimerEvent: {}
+[18.835083] (-) TimerEvent: {}
+[18.935400] (-) TimerEvent: {}
+[19.035703] (-) TimerEvent: {}
+[19.135864] (-) TimerEvent: {}
+[19.236044] (-) TimerEvent: {}
+[19.336206] (-) TimerEvent: {}
+[19.436475] (-) TimerEvent: {}
+[19.536638] (-) TimerEvent: {}
+[19.636802] (-) TimerEvent: {}
+[19.736959] (-) TimerEvent: {}
+[19.837196] (-) TimerEvent: {}
+[19.937465] (-) TimerEvent: {}
+[20.037747] (-) TimerEvent: {}
+[20.137983] (-) TimerEvent: {}
+[20.238247] (-) TimerEvent: {}
+[20.338521] (-) TimerEvent: {}
+[20.438811] (-) TimerEvent: {}
+[20.539028] (-) TimerEvent: {}
+[20.639327] (-) TimerEvent: {}
+[20.739603] (-) TimerEvent: {}
+[20.839883] (-) TimerEvent: {}
+[20.940154] (-) TimerEvent: {}
+[21.040415] (-) TimerEvent: {}
+[21.140706] (-) TimerEvent: {}
+[21.240874] (-) TimerEvent: {}
+[21.341035] (-) TimerEvent: {}
+[21.441219] (-) TimerEvent: {}
+[21.541491] (-) TimerEvent: {}
+[21.641785] (-) TimerEvent: {}
+[21.742038] (-) TimerEvent: {}
+[21.842225] (-) TimerEvent: {}
+[21.942441] (-) TimerEvent: {}
+[22.042635] (-) TimerEvent: {}
+[22.100272] (arm_controller) StdoutLine: {'line': b'[100%] Linking CXX executable arm_controller_node\n'}
+[22.142766] (-) TimerEvent: {}
+[22.243064] (-) TimerEvent: {}
+[22.343363] (-) TimerEvent: {}
+[22.443680] (-) TimerEvent: {}
+[22.516872] (arm_controller) StdoutLine: {'line': b'[100%] Built target arm_controller_node\n'}
+[22.528284] (arm_controller) CommandEnded: {'returncode': 0}
+[22.529114] (arm_controller) JobProgress: {'identifier': 'arm_controller', 'progress': 'install'}
+[22.529430] (arm_controller) Command: {'cmd': ['/usr/bin/cmake', '--install', '/home/yuehe/RC/arm_main/build/arm_controller'], 'cwd': '/home/yuehe/RC/arm_main/build/arm_controller', 'env': OrderedDict([('CODEX_TECTONIC_PATH', '/home/yuehe/.cache/codex-runtimes/codex-primary-runtime/dependencies/native/tectonic/tectonic'), ('GJS_DEBUG_TOPICS', 'JS ERROR;JS LOG'), ('LESSOPEN', '| /usr/bin/lesspipe %s'), ('CMAKE_BUILD_PARALLEL_LEVEL', '4'), ('CODEX_SAGE_BACKFILL_TRACKER_TAB_REUSE', '1'), ('HTTPS_PROXY', 'http://127.0.0.1:7892/'), ('CODEX_CI', '1'), ('no_proxy', 'localhost,127.0.0.1,::1'), ('LANGUAGE', 'zh_CN:en'), ('USER', 'yuehe'), ('LC_TIME', 'zh_CN.UTF-8'), ('CODEX_INTERNAL_ORIGINATOR_OVERRIDE', 'Codex Desktop'), ('CODEX_SHELL', '1'), ('all_proxy', 'socks://127.0.0.1:7892/'), ('XDG_SESSION_TYPE', 'x11'), ('LOG_FORMAT', 'json'), ('SHLVL', '1'), ('CODEX_APP_RUNTIME_GIT_PATH', '/home/yuehe/.cache/codex-runtimes/codex-primary-runtime/dependencies/bin/fallback/git'), ('LD_LIBRARY_PATH', '/home/yuehe/RC/arm_main/install/motor_pcan/lib:/home/yuehe/mujoco/rl_das_ws/install/unitree_hg/lib:/home/yuehe/mujoco/rl_das_ws/install/unitree_go/lib:/home/yuehe/mujoco/rl_das_ws/install/unitree_api/lib:/home/yuehe/mujoco/rl_das_ws/install/qi/lib:/home/yuehe/mujoco/rl_das_ws/install/mit_msgs/lib:/opt/ros/humble/opt/rviz_ogre_vendor/lib:/opt/ros/humble/lib/x86_64-linux-gnu:/opt/ros/humble/lib'), ('HOME', '/home/yuehe'), ('CHROME_DESKTOP', 'chatgpt.desktop'), ('GIT_CONFIG_COUNT', '10'), ('DISABLE_AUTO_UPDATE', 'true'), ('DESKTOP_SESSION', 'ubuntu'), ('NO_PROXY', 'localhost,127.0.0.1,::1'), ('GIO_LAUNCHED_DESKTOP_FILE', '/home/yuehe/.local/share/applications/chatgpt.desktop'), ('ROS_PYTHON_VERSION', '3'), ('GNOME_SHELL_SESSION_MODE', 'ubuntu'), ('GTK_MODULES', 'gail:atk-bridge'), ('PAGER', 'cat'), ('LC_MONETARY', 'zh_CN.UTF-8'), ('MANAGERPID', '1987'), ('CODEX_APP_TOOLS_PIPE_PATH', '/tmp/codex-app-tools-1000/31870d57-9c3e-44c6-98fe-de48c93585d1.sock'), ('LC_CTYPE', 'C.UTF-8'), ('SYSTEMD_EXEC_PID', '2354'), ('NO_COLOR', '1'), ('DBUS_SESSION_BUS_ADDRESS', 'unix:path=/run/user/1000/bus'), ('COLORTERM', ''), ('CODEX_MCP_NODE_PATH', '/usr/lib/chatgpt/resources/cua_node/bin/node'), ('GIO_LAUNCHED_DESKTOP_FILE_PID', '3677'), ('https_proxy', 'http://127.0.0.1:7892/'), ('COLCON_PREFIX_PATH', '/home/yuehe/mujoco/rl_das_ws/install'), ('CODEX_PERMISSION_PROFILE', ':danger-full-access'), ('CODEX_TOOL_CALL_ID', 'exec-0011aa21-b4d7-4d19-8a88-d3c863440e0e'), ('ROS_DISTRO', 'humble'), ('GTK_IM_MODULE', 'ibus'), ('ZSH_TMUX_AUTOSTARTED', 'true'), ('LOGNAME', 'yuehe'), ('ALL_PROXY', 'socks://127.0.0.1:7892/'), ('http_proxy', 'http://127.0.0.1:7892/'), ('JOURNAL_STREAM', '10:14663'), ('_', '/usr/bin/colcon'), ('ROS_VERSION', '2'), ('XDG_SESSION_CLASS', 'user'), ('CODEX_APPLY_PATCH_PRESERVE_LINE_ENDINGS', '1'), ('RUST_LOG', 'warn'), ('USERNAME', 'yuehe'), ('TERM', 'dumb'), ('GNOME_DESKTOP_SESSION_ID', 'this-is-deprecated'), ('FC_FONTATIONS', '1'), ('ROS_LOCALHOST_ONLY', '0'), ('WINDOWPATH', '2'), ('GIT_CONFIG_VALUE_0', ''), ('PATH', '/home/yuehe/.local/bin:/home/yuehe/.codex/tmp/arg0-linux/codex-arg0Iwxoge:/home/yuehe/.cache/codex-runtimes/codex-primary-runtime/dependencies/bin/override:/home/yuehe/.local/bin:/opt/ros/humble/bin:/home/yuehe/.local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin:/snap/bin:/home/yuehe/.cache/codex-runtimes/codex-primary-runtime/dependencies/bin/fallback:/usr/lib/chatgpt/resources'), ('SESSION_MANAGER', 'local/ubuntu:@/tmp/.ICE-unix/2327,unix/ubuntu:/tmp/.ICE-unix/2327'), ('CODEX_VERSION', '0.171.0-alpha.13.2'), ('CODEX_SESSION_ID', '01a244e4-93bc-7a41-8f06-d4dd3fcb664b'), ('INVOCATION_ID', 'd73be4d77fe04fb1928243f0947f3418'), ('BROWSER_USE_ACCESS_PIPE_PATH', '/tmp/codex-app-tools-1000/31870d57-9c3e-44c6-98fe-de48c93585d1.sock'), ('GIT_CONFIG_VALUE_1', '!exec /usr/lib/chatgpt/resources/codex git-credential'), ('PAPERSIZE', 'a4'), ('XDG_MENU_PREFIX', 'gnome-'), ('LC_ADDRESS', 'zh_CN.UTF-8'), ('GIT_CONFIG_VALUE_2', 'true'), ('XDG_RUNTIME_DIR', '/run/user/1000'), ('GIT_CONFIG_VALUE_3', 'auto'), ('DISPLAY', ':1'), ('LANG', 'zh_CN.UTF-8'), ('XDG_CURRENT_DESKTOP', 'ubuntu:GNOME'), ('GIT_CONFIG_VALUE_4', 'false'), ('LC_TELEPHONE', 'zh_CN.UTF-8'), ('XMODIFIERS', '@im=ibus'), ('GH_PAGER', 'cat'), ('XDG_SESSION_DESKTOP', 'ubuntu'), ('XAUTHORITY', '/run/user/1000/gdm/Xauthority'), ('LS_COLORS', ''), ('GIT_CONFIG_VALUE_5', ''), ('BROWSER_USE_ACCESS_VERIFYING_IDENTITY', 'MCowBQYDK2VwAyEAbZsTNCeP54AVuR0c4wWuePp5KvPd28ZMCYN6+CzyBVg='), ('SSH_AGENT_LAUNCHER', 'gnome-keyring'), ('SSH_AUTH_SOCK', '/run/user/1000/keyring/ssh'), ('AMENT_PREFIX_PATH', '/home/yuehe/RC/arm_main/install/motor_pcan:/home/yuehe/mujoco/rl_das_ws/install/topic_converter:/home/yuehe/mujoco/rl_das_ws/install/unitree_hg:/home/yuehe/mujoco/rl_das_ws/install/unitree_go:/home/yuehe/mujoco/rl_das_ws/install/unitree_api:/home/yuehe/mujoco/rl_das_ws/install/mujoco_simulator_python:/home/yuehe/mujoco/rl_das_ws/install/robot_description:/home/yuehe/mujoco/rl_das_ws/install/rl_deploy_python:/home/yuehe/mujoco/rl_das_ws/install/qi:/home/yuehe/mujoco/rl_das_ws/install/mit_msgs:/opt/ros/humble'), ('GIT_CONFIG_VALUE_6', '!exec /usr/lib/chatgpt/resources/codex git-credential'), ('BROWSER_USE_ACCESS_EXECUTOR_ID', '["a6a7a63a-4332-45b6-9b2b-d9bd2e8ce93e","native-browser-plugin"]'), ('SHELL', '/bin/bash'), ('LC_NAME', 'zh_CN.UTF-8'), ('GIT_CONFIG_VALUE_7', 'true'), ('QT_ACCESSIBILITY', '1'), ('GIT_CONFIG_VALUE_8', 'auto'), ('GDMSESSION', 'ubuntu'), ('GIT_CONFIG_KEY_0', 'credential.https://chatgpt.com/backend-api/codex/sites/git/.helper'), ('LESSCLOSE', '/usr/bin/lesspipe %s %s'), ('GIT_CONFIG_VALUE_9', 'false'), ('GIT_CONFIG_KEY_1', 'credential.https://chatgpt.com/backend-api/codex/sites/git/.helper'), ('CODEX_THREAD_ID', '01a244e4-93bc-7a41-8f06-d4dd3fcb664b'), ('LC_MEASUREMENT', 'zh_CN.UTF-8'), ('GIT_CONFIG_KEY_2', 'credential.https://chatgpt.com/backend-api/codex/sites/git/.useHttpPath'), ('GPG_AGENT_INFO', '/run/user/1000/gnupg/S.gpg-agent:0:1'), ('GJS_DEBUG_OUTPUT', 'stderr'), ('LC_IDENTIFICATION', 'zh_CN.UTF-8'), ('CODEX_TASK_WORKSPACE_VERIFYING_IDENTITY', 'MCowBQYDK2VwAyEAbZsTNCeP54AVuR0c4wWuePp5KvPd28ZMCYN6+CzyBVg='), ('GIT_CONFIG_KEY_3', 'http.https://chatgpt.com/backend-api/codex/sites/git/.proactiveAuth'), ('CODEX_APP_RUNTIME_CLI_PATH', '/usr/lib/chatgpt/resources/codex'), ('GIT_PAGER', 'cat'), ('QT_IM_MODULE', 'ibus'), ('GIT_CONFIG_KEY_4', 'http.https://chatgpt.com/backend-api/codex/sites/git/.followRedirects'), ('PWD', '/home/yuehe/RC/arm_main/build/arm_controller'), ('LC_ALL', 'C.UTF-8'), ('GIT_CONFIG_KEY_5', 'credential.https://chatgpt-staging.com/backend-api/codex/sites/git/.helper'), ('XDG_CONFIG_DIRS', '/etc/xdg/xdg-ubuntu:/etc/xdg'), ('ZSH_TMUX_AUTOSTART', 'false'), ('XDG_DATA_DIRS', '/usr/share/ubuntu:/usr/share/gnome:/usr/local/share/:/usr/share/:/var/lib/snapd/desktop'), ('GIT_CONFIG_KEY_6', 'credential.https://chatgpt-staging.com/backend-api/codex/sites/git/.helper'), ('PYTHONPATH', '/home/yuehe/RC/arm_main/install/motor_pcan/local/lib/python3.10/dist-packages:/home/yuehe/mujoco/rl_das_ws/install/unitree_hg/local/lib/python3.10/dist-packages:/home/yuehe/mujoco/rl_das_ws/install/unitree_go/local/lib/python3.10/dist-packages:/home/yuehe/mujoco/rl_das_ws/install/unitree_api/local/lib/python3.10/dist-packages:/home/yuehe/mujoco/rl_das_ws/install/mujoco_simulator_python/lib/python3.10/site-packages:/home/yuehe/mujoco/rl_das_ws/install/rl_deploy_python/lib/python3.10/site-packages:/home/yuehe/mujoco/rl_das_ws/install/qi/local/lib/python3.10/dist-packages:/home/yuehe/mujoco/rl_das_ws/install/mit_msgs/local/lib/python3.10/dist-packages:/opt/ros/humble/lib/python3.10/site-packages:/opt/ros/humble/local/lib/python3.10/dist-packages'), ('HTTP_PROXY', 'http://127.0.0.1:7892/'), ('GIT_CONFIG_KEY_7', 'credential.https://chatgpt-staging.com/backend-api/codex/sites/git/.useHttpPath'), ('LC_NUMERIC', 'zh_CN.UTF-8'), ('LC_PAPER', 'zh_CN.UTF-8'), ('GIT_CONFIG_KEY_8', 'http.https://chatgpt-staging.com/backend-api/codex/sites/git/.proactiveAuth'), ('COLCON', '1'), ('GIT_CONFIG_KEY_9', 'http.https://chatgpt-staging.com/backend-api/codex/sites/git/.followRedirects'), ('CMAKE_PREFIX_PATH', '/home/yuehe/RC/arm_main/install/motor_pcan:/home/yuehe/mujoco/rl_das_ws/install/topic_converter:/home/yuehe/mujoco/rl_das_ws/install/unitree_hg:/home/yuehe/mujoco/rl_das_ws/install/unitree_go:/home/yuehe/mujoco/rl_das_ws/install/unitree_api:/home/yuehe/mujoco/rl_das_ws/install/robot_description:/home/yuehe/mujoco/rl_das_ws/install/qi:/home/yuehe/mujoco/rl_das_ws/install/mit_msgs:/home/yuehe/mujoco/rl_das_ws/install/mujoco_simulator_python:/home/yuehe/mujoco/rl_das_ws/install/rl_deploy_python:/opt/ros/humble')]), 'shell': False}
+[22.537232] (arm_controller) StdoutLine: {'line': b'-- Install configuration: ""\n'}
+[22.537457] (arm_controller) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/arm_controller/share/ament_index/resource_index/rosidl_interfaces/arm_controller\n'}
+[22.537519] (arm_controller) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/arm_controller/include/arm_controller/arm_controller\n'}
+[22.537572] (arm_controller) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/arm_controller/include/arm_controller/arm_controller/msg\n'}
+[22.537703] (arm_controller) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/arm_controller/include/arm_controller/arm_controller/msg/joint_reference.h\n'}
+[22.537813] (arm_controller) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/arm_controller/include/arm_controller/arm_controller/msg/detail\n'}
+[22.537863] (arm_controller) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/arm_controller/include/arm_controller/arm_controller/msg/detail/motion_event__functions.h\n'}
+[22.537913] (arm_controller) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/arm_controller/include/arm_controller/arm_controller/msg/detail/motion_event__functions.c\n'}
+[22.537963] (arm_controller) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/arm_controller/include/arm_controller/arm_controller/msg/detail/wrist_torque_breakdown__functions.c\n'}
+[22.538012] (arm_controller) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/arm_controller/include/arm_controller/arm_controller/msg/detail/joint_reference__functions.c\n'}
+[22.538060] (arm_controller) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/arm_controller/include/arm_controller/arm_controller/msg/detail/wrist_torque_breakdown__functions.h\n'}
+[22.538242] (arm_controller) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/arm_controller/include/arm_controller/arm_controller/msg/detail/joint_reference__type_support.h\n'}
+[22.538462] (arm_controller) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/arm_controller/include/arm_controller/arm_controller/msg/detail/wrist_torque_breakdown__type_support.h\n'}
+[22.538556] (arm_controller) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/arm_controller/include/arm_controller/arm_controller/msg/detail/joint_reference__functions.h\n'}
+[22.538615] (arm_controller) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/arm_controller/include/arm_controller/arm_controller/msg/detail/motion_event__struct.h\n'}
+[22.538667] (arm_controller) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/arm_controller/include/arm_controller/arm_controller/msg/detail/wrist_torque_breakdown__struct.h\n'}
+[22.538715] (arm_controller) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/arm_controller/include/arm_controller/arm_controller/msg/detail/motion_event__type_support.h\n'}
+[22.538761] (arm_controller) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/arm_controller/include/arm_controller/arm_controller/msg/detail/joint_reference__struct.h\n'}
+[22.538807] (arm_controller) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/arm_controller/include/arm_controller/arm_controller/msg/rosidl_generator_c__visibility_control.h\n'}
+[22.538951] (arm_controller) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/arm_controller/include/arm_controller/arm_controller/msg/wrist_torque_breakdown.h\n'}
+[22.539001] (arm_controller) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/arm_controller/include/arm_controller/arm_controller/msg/motion_event.h\n'}
+[22.539049] (arm_controller) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/arm_controller/share/arm_controller/environment/library_path.sh\n'}
+[22.539140] (arm_controller) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/arm_controller/share/arm_controller/environment/library_path.dsv\n'}
+[22.539187] (arm_controller) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/arm_controller/lib/libarm_controller__rosidl_generator_c.so\n'}
+[22.539232] (arm_controller) StdoutLine: {'line': b'-- Set runtime path of "/home/yuehe/RC/arm_main/install/arm_controller/lib/libarm_controller__rosidl_generator_c.so" to ""\n'}
+[22.539278] (arm_controller) StdoutLine: {'line': b'-- Up-to-date: /home/yuehe/RC/arm_main/install/arm_controller/include/arm_controller/arm_controller\n'}
+[22.539324] (arm_controller) StdoutLine: {'line': b'-- Up-to-date: /home/yuehe/RC/arm_main/install/arm_controller/include/arm_controller/arm_controller/msg\n'}
+[22.539367] (arm_controller) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/arm_controller/include/arm_controller/arm_controller/msg/rosidl_typesupport_fastrtps_c__visibility_control.h\n'}
+[22.539411] (arm_controller) StdoutLine: {'line': b'-- Up-to-date: /home/yuehe/RC/arm_main/install/arm_controller/include/arm_controller/arm_controller/msg/detail\n'}
+[22.539455] (arm_controller) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/arm_controller/include/arm_controller/arm_controller/msg/detail/motion_event__rosidl_typesupport_fastrtps_c.h\n'}
+[22.539499] (arm_controller) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/arm_controller/include/arm_controller/arm_controller/msg/detail/wrist_torque_breakdown__rosidl_typesupport_fastrtps_c.h\n'}
+[22.539543] (arm_controller) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/arm_controller/include/arm_controller/arm_controller/msg/detail/joint_reference__rosidl_typesupport_fastrtps_c.h\n'}
+[22.539895] (arm_controller) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/arm_controller/lib/libarm_controller__rosidl_typesupport_fastrtps_c.so\n'}
+[22.540054] (arm_controller) StdoutLine: {'line': b'-- Set runtime path of "/home/yuehe/RC/arm_main/install/arm_controller/lib/libarm_controller__rosidl_typesupport_fastrtps_c.so" to ""\n'}
+[22.540109] (arm_controller) StdoutLine: {'line': b'-- Up-to-date: /home/yuehe/RC/arm_main/install/arm_controller/include/arm_controller/arm_controller\n'}
+[22.540156] (arm_controller) StdoutLine: {'line': b'-- Up-to-date: /home/yuehe/RC/arm_main/install/arm_controller/include/arm_controller/arm_controller/msg\n'}
+[22.540324] (arm_controller) StdoutLine: {'line': b'-- Up-to-date: /home/yuehe/RC/arm_main/install/arm_controller/include/arm_controller/arm_controller/msg/detail\n'}
+[22.540367] (arm_controller) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/arm_controller/include/arm_controller/arm_controller/msg/detail/motion_event__struct.hpp\n'}
+[22.540410] (arm_controller) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/arm_controller/include/arm_controller/arm_controller/msg/detail/joint_reference__traits.hpp\n'}
+[22.540451] (arm_controller) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/arm_controller/include/arm_controller/arm_controller/msg/detail/motion_event__builder.hpp\n'}
+[22.540491] (arm_controller) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/arm_controller/include/arm_controller/arm_controller/msg/detail/motion_event__traits.hpp\n'}
+[22.540531] (arm_controller) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/arm_controller/include/arm_controller/arm_controller/msg/detail/joint_reference__type_support.hpp\n'}
+[22.540569] (arm_controller) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/arm_controller/include/arm_controller/arm_controller/msg/detail/motion_event__type_support.hpp\n'}
+[22.540641] (arm_controller) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/arm_controller/include/arm_controller/arm_controller/msg/detail/joint_reference__builder.hpp\n'}
+[22.540716] (arm_controller) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/arm_controller/include/arm_controller/arm_controller/msg/detail/wrist_torque_breakdown__traits.hpp\n'}
+[22.540757] (arm_controller) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/arm_controller/include/arm_controller/arm_controller/msg/detail/wrist_torque_breakdown__struct.hpp\n'}
+[22.540798] (arm_controller) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/arm_controller/include/arm_controller/arm_controller/msg/detail/wrist_torque_breakdown__type_support.hpp\n'}
+[22.540839] (arm_controller) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/arm_controller/include/arm_controller/arm_controller/msg/detail/wrist_torque_breakdown__builder.hpp\n'}
+[22.540884] (arm_controller) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/arm_controller/include/arm_controller/arm_controller/msg/detail/joint_reference__struct.hpp\n'}
+[22.540925] (arm_controller) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/arm_controller/include/arm_controller/arm_controller/msg/rosidl_generator_cpp__visibility_control.hpp\n'}
+[22.540964] (arm_controller) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/arm_controller/include/arm_controller/arm_controller/msg/wrist_torque_breakdown.hpp\n'}
+[22.541003] (arm_controller) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/arm_controller/include/arm_controller/arm_controller/msg/motion_event.hpp\n'}
+[22.541043] (arm_controller) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/arm_controller/include/arm_controller/arm_controller/msg/joint_reference.hpp\n'}
+[22.541082] (arm_controller) StdoutLine: {'line': b'-- Up-to-date: /home/yuehe/RC/arm_main/install/arm_controller/include/arm_controller/arm_controller\n'}
+[22.541120] (arm_controller) StdoutLine: {'line': b'-- Up-to-date: /home/yuehe/RC/arm_main/install/arm_controller/include/arm_controller/arm_controller/msg\n'}
+[22.541158] (arm_controller) StdoutLine: {'line': b'-- Up-to-date: /home/yuehe/RC/arm_main/install/arm_controller/include/arm_controller/arm_controller/msg/detail\n'}
+[22.541194] (arm_controller) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/arm_controller/include/arm_controller/arm_controller/msg/detail/wrist_torque_breakdown__rosidl_typesupport_fastrtps_cpp.hpp\n'}
+[22.541968] (arm_controller) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/arm_controller/include/arm_controller/arm_controller/msg/detail/dds_fastrtps\n'}
+[22.542013] (arm_controller) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/arm_controller/include/arm_controller/arm_controller/msg/detail/joint_reference__rosidl_typesupport_fastrtps_cpp.hpp\n'}
+[22.542050] (arm_controller) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/arm_controller/include/arm_controller/arm_controller/msg/detail/motion_event__rosidl_typesupport_fastrtps_cpp.hpp\n'}
+[22.542086] (arm_controller) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/arm_controller/include/arm_controller/arm_controller/msg/rosidl_typesupport_fastrtps_cpp__visibility_control.h\n'}
+[22.542130] (arm_controller) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/arm_controller/lib/libarm_controller__rosidl_typesupport_fastrtps_cpp.so\n'}
+[22.542170] (arm_controller) StdoutLine: {'line': b'-- Set runtime path of "/home/yuehe/RC/arm_main/install/arm_controller/lib/libarm_controller__rosidl_typesupport_fastrtps_cpp.so" to ""\n'}
+[22.542211] (arm_controller) StdoutLine: {'line': b'-- Up-to-date: /home/yuehe/RC/arm_main/install/arm_controller/include/arm_controller/arm_controller\n'}
+[22.542246] (arm_controller) StdoutLine: {'line': b'-- Up-to-date: /home/yuehe/RC/arm_main/install/arm_controller/include/arm_controller/arm_controller/msg\n'}
+[22.542286] (arm_controller) StdoutLine: {'line': b'-- Up-to-date: /home/yuehe/RC/arm_main/install/arm_controller/include/arm_controller/arm_controller/msg/detail\n'}
+[22.542698] (arm_controller) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/arm_controller/include/arm_controller/arm_controller/msg/detail/joint_reference__type_support.c\n'}
+[22.542917] (arm_controller) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/arm_controller/include/arm_controller/arm_controller/msg/detail/joint_reference__rosidl_typesupport_introspection_c.h\n'}
+[22.543165] (arm_controller) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/arm_controller/include/arm_controller/arm_controller/msg/detail/motion_event__type_support.c\n'}
+[22.543502] (arm_controller) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/arm_controller/include/arm_controller/arm_controller/msg/detail/motion_event__rosidl_typesupport_introspection_c.h\n'}
+[22.543633] (arm_controller) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/arm_controller/include/arm_controller/arm_controller/msg/detail/wrist_torque_breakdown__type_support.c\n'}
+[22.543703] (-) TimerEvent: {}
+[22.543728] (arm_controller) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/arm_controller/include/arm_controller/arm_controller/msg/detail/wrist_torque_breakdown__rosidl_typesupport_introspection_c.h\n'}
+[22.543803] (arm_controller) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/arm_controller/include/arm_controller/arm_controller/msg/rosidl_typesupport_introspection_c__visibility_control.h\n'}
+[22.543872] (arm_controller) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/arm_controller/lib/libarm_controller__rosidl_typesupport_introspection_c.so\n'}
+[22.543940] (arm_controller) StdoutLine: {'line': b'-- Set runtime path of "/home/yuehe/RC/arm_main/install/arm_controller/lib/libarm_controller__rosidl_typesupport_introspection_c.so" to ""\n'}
+[22.544010] (arm_controller) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/arm_controller/lib/libarm_controller__rosidl_typesupport_c.so\n'}
+[22.544087] (arm_controller) StdoutLine: {'line': b'-- Set runtime path of "/home/yuehe/RC/arm_main/install/arm_controller/lib/libarm_controller__rosidl_typesupport_c.so" to ""\n'}
+[22.544159] (arm_controller) StdoutLine: {'line': b'-- Up-to-date: /home/yuehe/RC/arm_main/install/arm_controller/include/arm_controller/arm_controller\n'}
+[22.544226] (arm_controller) StdoutLine: {'line': b'-- Up-to-date: /home/yuehe/RC/arm_main/install/arm_controller/include/arm_controller/arm_controller/msg\n'}
+[22.544292] (arm_controller) StdoutLine: {'line': b'-- Up-to-date: /home/yuehe/RC/arm_main/install/arm_controller/include/arm_controller/arm_controller/msg/detail\n'}
+[22.544361] (arm_controller) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/arm_controller/include/arm_controller/arm_controller/msg/detail/wrist_torque_breakdown__rosidl_typesupport_introspection_cpp.hpp\n'}
+[22.544432] (arm_controller) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/arm_controller/include/arm_controller/arm_controller/msg/detail/wrist_torque_breakdown__type_support.cpp\n'}
+[22.544503] (arm_controller) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/arm_controller/include/arm_controller/arm_controller/msg/detail/joint_reference__type_support.cpp\n'}
+[22.544573] (arm_controller) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/arm_controller/include/arm_controller/arm_controller/msg/detail/motion_event__type_support.cpp\n'}
+[22.544677] (arm_controller) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/arm_controller/include/arm_controller/arm_controller/msg/detail/motion_event__rosidl_typesupport_introspection_cpp.hpp\n'}
+[22.544722] (arm_controller) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/arm_controller/include/arm_controller/arm_controller/msg/detail/joint_reference__rosidl_typesupport_introspection_cpp.hpp\n'}
+[22.544756] (arm_controller) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/arm_controller/lib/libarm_controller__rosidl_typesupport_introspection_cpp.so\n'}
+[22.544783] (arm_controller) StdoutLine: {'line': b'-- Set runtime path of "/home/yuehe/RC/arm_main/install/arm_controller/lib/libarm_controller__rosidl_typesupport_introspection_cpp.so" to ""\n'}
+[22.544810] (arm_controller) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/arm_controller/lib/libarm_controller__rosidl_typesupport_cpp.so\n'}
+[22.544836] (arm_controller) StdoutLine: {'line': b'-- Set runtime path of "/home/yuehe/RC/arm_main/install/arm_controller/lib/libarm_controller__rosidl_typesupport_cpp.so" to ""\n'}
+[22.544862] (arm_controller) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/arm_controller/share/arm_controller/environment/pythonpath.sh\n'}
+[22.544889] (arm_controller) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/arm_controller/share/arm_controller/environment/pythonpath.dsv\n'}
+[22.544917] (arm_controller) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/arm_controller/local/lib/python3.10/dist-packages/arm_controller-0.1.0-py3.10.egg-info\n'}
+[22.544944] (arm_controller) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/arm_controller/local/lib/python3.10/dist-packages/arm_controller-0.1.0-py3.10.egg-info/SOURCES.txt\n'}
+[22.544970] (arm_controller) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/arm_controller/local/lib/python3.10/dist-packages/arm_controller-0.1.0-py3.10.egg-info/top_level.txt\n'}
+[22.544995] (arm_controller) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/arm_controller/local/lib/python3.10/dist-packages/arm_controller-0.1.0-py3.10.egg-info/PKG-INFO\n'}
+[22.545020] (arm_controller) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/arm_controller/local/lib/python3.10/dist-packages/arm_controller-0.1.0-py3.10.egg-info/dependency_links.txt\n'}
+[22.545048] (arm_controller) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/arm_controller/local/lib/python3.10/dist-packages/arm_controller\n'}
+[22.545071] (arm_controller) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/arm_controller/local/lib/python3.10/dist-packages/arm_controller/libarm_controller__rosidl_generator_py.so\n'}
+[22.545096] (arm_controller) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/arm_controller/local/lib/python3.10/dist-packages/arm_controller/__init__.py\n'}
+[22.545120] (arm_controller) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/arm_controller/local/lib/python3.10/dist-packages/arm_controller/arm_controller_s__rosidl_typesupport_c.cpython-310-x86_64-linux-gnu.so\n'}
+[22.545146] (arm_controller) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/arm_controller/local/lib/python3.10/dist-packages/arm_controller/msg\n'}
+[22.545170] (arm_controller) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/arm_controller/local/lib/python3.10/dist-packages/arm_controller/msg/_motion_event_s.c\n'}
+[22.545193] (arm_controller) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/arm_controller/local/lib/python3.10/dist-packages/arm_controller/msg/_wrist_torque_breakdown.py\n'}
+[22.545217] (arm_controller) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/arm_controller/local/lib/python3.10/dist-packages/arm_controller/msg/__init__.py\n'}
+[22.545239] (arm_controller) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/arm_controller/local/lib/python3.10/dist-packages/arm_controller/msg/_motion_event.py\n'}
+[22.545262] (arm_controller) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/arm_controller/local/lib/python3.10/dist-packages/arm_controller/msg/_joint_reference.py\n'}
+[22.545284] (arm_controller) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/arm_controller/local/lib/python3.10/dist-packages/arm_controller/msg/_wrist_torque_breakdown_s.c\n'}
+[22.545308] (arm_controller) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/arm_controller/local/lib/python3.10/dist-packages/arm_controller/msg/_joint_reference_s.c\n'}
+[22.545331] (arm_controller) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/arm_controller/local/lib/python3.10/dist-packages/arm_controller/_arm_controller_s.ep.rosidl_typesupport_c.c\n'}
+[22.545353] (arm_controller) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/arm_controller/local/lib/python3.10/dist-packages/arm_controller/arm_controller_s__rosidl_typesupport_fastrtps_c.cpython-310-x86_64-linux-gnu.so\n'}
+[22.545376] (arm_controller) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/arm_controller/local/lib/python3.10/dist-packages/arm_controller/arm_controller_s__rosidl_typesupport_introspection_c.cpython-310-x86_64-linux-gnu.so\n'}
+[22.545400] (arm_controller) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/arm_controller/local/lib/python3.10/dist-packages/arm_controller/_arm_controller_s.ep.rosidl_typesupport_fastrtps_c.c\n'}
+[22.545423] (arm_controller) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/arm_controller/local/lib/python3.10/dist-packages/arm_controller/_arm_controller_s.ep.rosidl_typesupport_introspection_c.c\n'}
+[22.583769] (arm_controller) StdoutLine: {'line': b"Listing '/home/yuehe/RC/arm_main/install/arm_controller/local/lib/python3.10/dist-packages/arm_controller'...\n"}
+[22.583940] (arm_controller) StdoutLine: {'line': b"Compiling '/home/yuehe/RC/arm_main/install/arm_controller/local/lib/python3.10/dist-packages/arm_controller/__init__.py'...\n"}
+[22.584018] (arm_controller) StdoutLine: {'line': b"Listing '/home/yuehe/RC/arm_main/install/arm_controller/local/lib/python3.10/dist-packages/arm_controller/msg'...\n"}
+[22.584088] (arm_controller) StdoutLine: {'line': b"Compiling '/home/yuehe/RC/arm_main/install/arm_controller/local/lib/python3.10/dist-packages/arm_controller/msg/__init__.py'...\n"}
+[22.584158] (arm_controller) StdoutLine: {'line': b"Compiling '/home/yuehe/RC/arm_main/install/arm_controller/local/lib/python3.10/dist-packages/arm_controller/msg/_joint_reference.py'...\n"}
+[22.584226] (arm_controller) StdoutLine: {'line': b"Compiling '/home/yuehe/RC/arm_main/install/arm_controller/local/lib/python3.10/dist-packages/arm_controller/msg/_motion_event.py'...\n"}
+[22.584292] (arm_controller) StdoutLine: {'line': b"Compiling '/home/yuehe/RC/arm_main/install/arm_controller/local/lib/python3.10/dist-packages/arm_controller/msg/_wrist_torque_breakdown.py'...\n"}
+[22.587473] (arm_controller) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/arm_controller/local/lib/python3.10/dist-packages/arm_controller/arm_controller_s__rosidl_typesupport_fastrtps_c.cpython-310-x86_64-linux-gnu.so\n'}
+[22.587632] (arm_controller) StdoutLine: {'line': b'-- Set runtime path of "/home/yuehe/RC/arm_main/install/arm_controller/local/lib/python3.10/dist-packages/arm_controller/arm_controller_s__rosidl_typesupport_fastrtps_c.cpython-310-x86_64-linux-gnu.so" to ""\n'}
+[22.587733] (arm_controller) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/arm_controller/local/lib/python3.10/dist-packages/arm_controller/arm_controller_s__rosidl_typesupport_introspection_c.cpython-310-x86_64-linux-gnu.so\n'}
+[22.587835] (arm_controller) StdoutLine: {'line': b'-- Set runtime path of "/home/yuehe/RC/arm_main/install/arm_controller/local/lib/python3.10/dist-packages/arm_controller/arm_controller_s__rosidl_typesupport_introspection_c.cpython-310-x86_64-linux-gnu.so" to ""\n'}
+[22.587942] (arm_controller) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/arm_controller/local/lib/python3.10/dist-packages/arm_controller/arm_controller_s__rosidl_typesupport_c.cpython-310-x86_64-linux-gnu.so\n'}
+[22.588004] (arm_controller) StdoutLine: {'line': b'-- Set runtime path of "/home/yuehe/RC/arm_main/install/arm_controller/local/lib/python3.10/dist-packages/arm_controller/arm_controller_s__rosidl_typesupport_c.cpython-310-x86_64-linux-gnu.so" to ""\n'}
+[22.588125] (arm_controller) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/arm_controller/lib/libarm_controller__rosidl_generator_py.so\n'}
+[22.588260] (arm_controller) StdoutLine: {'line': b'-- Set runtime path of "/home/yuehe/RC/arm_main/install/arm_controller/lib/libarm_controller__rosidl_generator_py.so" to ""\n'}
+[22.588563] (arm_controller) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/arm_controller/share/arm_controller/rust\n'}
+[22.588677] (arm_controller) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/arm_controller/share/arm_controller/rust/build.rs\n'}
+[22.588718] (arm_controller) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/arm_controller/share/arm_controller/rust/Cargo.toml\n'}
+[22.588746] (arm_controller) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/arm_controller/share/arm_controller/rust/src\n'}
+[22.588771] (arm_controller) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/arm_controller/share/arm_controller/rust/src/lib.rs\n'}
+[22.588796] (arm_controller) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/arm_controller/share/arm_controller/rust/src/msg.rs\n'}
+[22.588821] (arm_controller) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/arm_controller/share/arm_controller/rust/src/msg\n'}
+[22.588845] (arm_controller) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/arm_controller/share/arm_controller/rust/src/msg/rmw.rs\n'}
+[22.588869] (arm_controller) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/arm_controller/share/arm_controller/msg/JointReference.idl\n'}
+[22.588892] (arm_controller) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/arm_controller/share/arm_controller/msg/WristTorqueBreakdown.idl\n'}
+[22.588914] (arm_controller) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/arm_controller/share/arm_controller/msg/MotionEvent.idl\n'}
+[22.588937] (arm_controller) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/arm_controller/share/arm_controller/msg/JointReference.msg\n'}
+[22.588959] (arm_controller) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/arm_controller/share/arm_controller/msg/WristTorqueBreakdown.msg\n'}
+[22.588981] (arm_controller) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/arm_controller/share/arm_controller/msg/MotionEvent.msg\n'}
+[22.589004] (arm_controller) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/arm_controller/lib/arm_controller/arm_controller_node\n'}
+[22.592056] (arm_controller) StdoutLine: {'line': b'-- Set runtime path of "/home/yuehe/RC/arm_main/install/arm_controller/lib/arm_controller/arm_controller_node" to ""\n'}
+[22.592204] (arm_controller) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/arm_controller/share/arm_controller/config\n'}
+[22.592259] (arm_controller) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/arm_controller/share/arm_controller/config/arm_controller.yaml\n'}
+[22.592293] (arm_controller) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/arm_controller/share/arm_controller/config/arm_targets.yaml\n'}
+[22.592325] (arm_controller) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/arm_controller/share/arm_controller/launch\n'}
+[22.592355] (arm_controller) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/arm_controller/share/arm_controller/launch/__pycache__\n'}
+[22.592385] (arm_controller) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/arm_controller/share/arm_controller/launch/__pycache__/arm_controller.launch.cpython-310.pyc\n'}
+[22.592415] (arm_controller) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/arm_controller/share/arm_controller/launch/arm_controller.launch.py\n'}
+[22.592658] (arm_controller) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/arm_controller/share/ament_index/resource_index/package_run_dependencies/arm_controller\n'}
+[22.592814] (arm_controller) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/arm_controller/share/ament_index/resource_index/parent_prefix_path/arm_controller\n'}
+[22.592921] (arm_controller) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/arm_controller/share/arm_controller/environment/ament_prefix_path.sh\n'}
+[22.593360] (arm_controller) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/arm_controller/share/arm_controller/environment/ament_prefix_path.dsv\n'}
+[22.593864] (arm_controller) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/arm_controller/share/arm_controller/environment/path.sh\n'}
+[22.594211] (arm_controller) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/arm_controller/share/arm_controller/environment/path.dsv\n'}
+[22.594297] (arm_controller) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/arm_controller/share/arm_controller/local_setup.bash\n'}
+[22.594376] (arm_controller) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/arm_controller/share/arm_controller/local_setup.sh\n'}
+[22.594486] (arm_controller) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/arm_controller/share/arm_controller/local_setup.zsh\n'}
+[22.594570] (arm_controller) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/arm_controller/share/arm_controller/local_setup.dsv\n'}
+[22.594666] (arm_controller) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/arm_controller/share/arm_controller/package.dsv\n'}
+[22.594746] (arm_controller) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/arm_controller/share/ament_index/resource_index/packages/arm_controller\n'}
+[22.594830] (arm_controller) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/arm_controller/share/arm_controller/cmake/export_arm_controller__rosidl_generator_cExport.cmake\n'}
+[22.594907] (arm_controller) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/arm_controller/share/arm_controller/cmake/export_arm_controller__rosidl_generator_cExport-noconfig.cmake\n'}
+[22.594982] (arm_controller) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/arm_controller/share/arm_controller/cmake/export_arm_controller__rosidl_typesupport_fastrtps_cExport.cmake\n'}
+[22.595056] (arm_controller) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/arm_controller/share/arm_controller/cmake/export_arm_controller__rosidl_typesupport_fastrtps_cExport-noconfig.cmake\n'}
+[22.595130] (arm_controller) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/arm_controller/share/arm_controller/cmake/export_arm_controller__rosidl_generator_cppExport.cmake\n'}
+[22.595203] (arm_controller) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/arm_controller/share/arm_controller/cmake/export_arm_controller__rosidl_typesupport_fastrtps_cppExport.cmake\n'}
+[22.595276] (arm_controller) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/arm_controller/share/arm_controller/cmake/export_arm_controller__rosidl_typesupport_fastrtps_cppExport-noconfig.cmake\n'}
+[22.595359] (arm_controller) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/arm_controller/share/arm_controller/cmake/arm_controller__rosidl_typesupport_introspection_cExport.cmake\n'}
+[22.595448] (arm_controller) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/arm_controller/share/arm_controller/cmake/arm_controller__rosidl_typesupport_introspection_cExport-noconfig.cmake\n'}
+[22.595692] (arm_controller) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/arm_controller/share/arm_controller/cmake/arm_controller__rosidl_typesupport_cExport.cmake\n'}
+[22.595980] (arm_controller) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/arm_controller/share/arm_controller/cmake/arm_controller__rosidl_typesupport_cExport-noconfig.cmake\n'}
+[22.596032] (arm_controller) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/arm_controller/share/arm_controller/cmake/arm_controller__rosidl_typesupport_introspection_cppExport.cmake\n'}
+[22.596073] (arm_controller) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/arm_controller/share/arm_controller/cmake/arm_controller__rosidl_typesupport_introspection_cppExport-noconfig.cmake\n'}
+[22.596110] (arm_controller) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/arm_controller/share/arm_controller/cmake/arm_controller__rosidl_typesupport_cppExport.cmake\n'}
+[22.596147] (arm_controller) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/arm_controller/share/arm_controller/cmake/arm_controller__rosidl_typesupport_cppExport-noconfig.cmake\n'}
+[22.596184] (arm_controller) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/arm_controller/share/arm_controller/cmake/export_arm_controller__rosidl_generator_pyExport.cmake\n'}
+[22.596220] (arm_controller) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/arm_controller/share/arm_controller/cmake/export_arm_controller__rosidl_generator_pyExport-noconfig.cmake\n'}
+[22.596256] (arm_controller) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/arm_controller/share/arm_controller/cmake/rosidl_cmake-extras.cmake\n'}
+[22.596293] (arm_controller) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/arm_controller/share/arm_controller/cmake/ament_cmake_export_dependencies-extras.cmake\n'}
+[22.596327] (arm_controller) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/arm_controller/share/arm_controller/cmake/ament_cmake_export_include_directories-extras.cmake\n'}
+[22.596361] (arm_controller) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/arm_controller/share/arm_controller/cmake/ament_cmake_export_libraries-extras.cmake\n'}
+[22.596394] (arm_controller) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/arm_controller/share/arm_controller/cmake/ament_cmake_export_targets-extras.cmake\n'}
+[22.596427] (arm_controller) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/arm_controller/share/arm_controller/cmake/rosidl_cmake_export_typesupport_targets-extras.cmake\n'}
+[22.596462] (arm_controller) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/arm_controller/share/arm_controller/cmake/rosidl_cmake_export_typesupport_libraries-extras.cmake\n'}
+[22.596495] (arm_controller) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/arm_controller/share/arm_controller/cmake/rosidl_cmake_aggregate_target-extras.cmake\n'}
+[22.596604] (arm_controller) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/arm_controller/share/arm_controller/cmake/arm_controllerConfig.cmake\n'}
+[22.596645] (arm_controller) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/arm_controller/share/arm_controller/cmake/arm_controllerConfig-version.cmake\n'}
+[22.596684] (arm_controller) StdoutLine: {'line': b'-- Installing: /home/yuehe/RC/arm_main/install/arm_controller/share/arm_controller/package.xml\n'}
+[22.597367] (arm_controller) CommandEnded: {'returncode': 0}
+[22.606535] (arm_controller) JobEnded: {'identifier': 'arm_controller', 'rc': 0}
+[22.606998] (-) EventReactorShutdown: {}

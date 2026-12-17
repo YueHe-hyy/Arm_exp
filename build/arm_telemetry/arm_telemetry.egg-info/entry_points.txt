@@ -1,0 +1,3 @@
+[console_scripts]
+arm_telemetry_node = arm_telemetry.recorder:main
+

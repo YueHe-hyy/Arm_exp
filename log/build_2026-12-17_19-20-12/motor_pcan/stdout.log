@@ -1,0 +1,399 @@
+-- The C compiler identification is GNU 12.3.0
+-- The CXX compiler identification is GNU 12.3.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/cc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Found ament_cmake: 1.3.14 (/opt/ros/humble/share/ament_cmake/cmake)
+-- Found Python3: /usr/bin/python3 (found version "3.10.12") found components: Interpreter 
+-- Found builtin_interfaces: 1.2.3 (/opt/ros/humble/share/builtin_interfaces/cmake)
+-- Found rosidl_generator_c: 3.1.9 (/opt/ros/humble/share/rosidl_generator_c/cmake)
+-- Found rosidl_adapter: 3.1.9 (/opt/ros/humble/share/rosidl_adapter/cmake)
+-- Found rosidl_generator_cpp: 3.1.9 (/opt/ros/humble/share/rosidl_generator_cpp/cmake)
+-- Using all available rosidl_typesupport_c: rosidl_typesupport_fastrtps_c;rosidl_typesupport_introspection_c
+-- Using all available rosidl_typesupport_cpp: rosidl_typesupport_fastrtps_cpp;rosidl_typesupport_introspection_cpp
+-- Found rclcpp: 16.0.21 (/opt/ros/humble/share/rclcpp/cmake)
+-- Found rmw_implementation_cmake: 6.1.4 (/opt/ros/humble/share/rmw_implementation_cmake/cmake)
+-- Found rmw_fastrtps_cpp: 6.2.10 (/opt/ros/humble/share/rmw_fastrtps_cpp/cmake)
+-- Found OpenSSL: /usr/lib/x86_64-linux-gnu/libcrypto.so (found version "3.0.2")  
+-- Found FastRTPS: /opt/ros/humble/include  
+-- Using RMW implementation 'rmw_fastrtps_cpp' as default
+-- Looking for pthread.h
+-- Looking for pthread.h - found
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+-- Found Threads: TRUE  
+-- Found std_srvs: 4.9.2 (/opt/ros/humble/share/std_srvs/cmake)
+-- Found rosidl_default_generators: 1.2.1 (/opt/ros/humble/share/rosidl_default_generators/cmake)
+-- Found ament_cmake_ros: 0.10.1 (/opt/ros/humble/share/ament_cmake_ros/cmake)
+-- Using all available rosidl_typesupport_c: rosidl_typesupport_fastrtps_c;rosidl_typesupport_introspection_c
+-- Using all available rosidl_typesupport_cpp: rosidl_typesupport_fastrtps_cpp;rosidl_typesupport_introspection_cpp
+-- Found PythonInterp: /usr/bin/python3 (found suitable version "3.10.12", minimum required is "3.6") 
+-- Found python_cmake_module: 0.10.0 (/opt/ros/humble/share/python_cmake_module/cmake)
+-- Found PythonLibs: /usr/lib/x86_64-linux-gnu/libpython3.10.so (found suitable version "3.10.12", minimum required is "3.5") 
+-- Using PYTHON_EXECUTABLE: /usr/bin/python3
+-- Using PYTHON_INCLUDE_DIRS: /usr/include/python3.10
+-- Using PYTHON_LIBRARIES: /usr/lib/x86_64-linux-gnu/libpython3.10.so
+-- Found PythonExtra: .so  
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /home/yuehe/RC/arm_main/build/motor_pcan
+[  1%] Generating C code for ROS interfaces
+[  2%] Generating Rust code for ROS interfaces
+[  4%] Generating C++ code for ROS interfaces
+[  4%] Built target ament_cmake_python_copy_motor_pcan
+running egg_info
+creating motor_pcan.egg-info
+writing motor_pcan.egg-info/PKG-INFO
+writing dependency_links to motor_pcan.egg-info/dependency_links.txt
+writing top-level names to motor_pcan.egg-info/top_level.txt
+writing manifest file 'motor_pcan.egg-info/SOURCES.txt'
+reading manifest file 'motor_pcan.egg-info/SOURCES.txt'
+writing manifest file 'motor_pcan.egg-info/SOURCES.txt'
+[  4%] Built target ament_cmake_python_build_motor_pcan_egg
+[  4%] Built target motor_pcan__rs
+[  4%] Built target motor_pcan__cpp
+[  5%] Building C object CMakeFiles/motor_pcan__rosidl_generator_c.dir/rosidl_generator_c/motor_pcan/msg/detail/mit_command__functions.c.o
+[  6%] Building C object CMakeFiles/motor_pcan__rosidl_generator_c.dir/rosidl_generator_c/motor_pcan/msg/detail/motor_state__functions.c.o
+[  8%] Building C object CMakeFiles/motor_pcan__rosidl_generator_c.dir/rosidl_generator_c/motor_pcan/msg/detail/arm_state__functions.c.o
+[  9%] Building C object CMakeFiles/motor_pcan__rosidl_generator_c.dir/rosidl_generator_c/motor_pcan/msg/detail/arm_command__functions.c.o
+[ 11%] Building C object CMakeFiles/motor_pcan__rosidl_generator_c.dir/rosidl_generator_c/motor_pcan/srv/detail/dm4310_move__functions.c.o
+[ 13%] Generating C++ introspection for ROS interfaces
+[ 13%] Generating C++ type support for eProsima Fast-RTPS
+[ 15%] Generating C++ type support dispatch for ROS interfaces
+[ 16%] Linking C shared library libmotor_pcan__rosidl_generator_c.so
+[ 16%] Built target motor_pcan__rosidl_generator_c
+[ 20%] Generating C introspection for ROS interfaces
+[ 20%] Generating C type support dispatch for ROS interfaces
+[ 20%] Generating C type support for eProsima Fast-RTPS
+[ 26%] Building CXX object CMakeFiles/motor_pcan__rosidl_typesupport_cpp.dir/rosidl_typesupport_cpp/motor_pcan/msg/arm_command__type_support.cpp.o
+[ 26%] Building CXX object CMakeFiles/motor_pcan__rosidl_typesupport_cpp.dir/rosidl_typesupport_cpp/motor_pcan/msg/mit_command__type_support.cpp.o
+[ 26%] Building CXX object CMakeFiles/motor_pcan__rosidl_typesupport_cpp.dir/rosidl_typesupport_cpp/motor_pcan/msg/motor_state__type_support.cpp.o
+[ 26%] Building CXX object CMakeFiles/motor_pcan__rosidl_typesupport_cpp.dir/rosidl_typesupport_cpp/motor_pcan/msg/arm_state__type_support.cpp.o
+[ 27%] Building CXX object CMakeFiles/motor_pcan__rosidl_typesupport_cpp.dir/rosidl_typesupport_cpp/motor_pcan/srv/dm4310_move__type_support.cpp.o
+[ 31%] Building CXX object CMakeFiles/motor_pcan__rosidl_typesupport_introspection_cpp.dir/rosidl_typesupport_introspection_cpp/motor_pcan/srv/detail/dm4310_move__type_support.cpp.o
+[ 31%] Building CXX object CMakeFiles/motor_pcan__rosidl_typesupport_introspection_cpp.dir/rosidl_typesupport_introspection_cpp/motor_pcan/msg/detail/mit_command__type_support.cpp.o
+[ 31%] Building CXX object CMakeFiles/motor_pcan__rosidl_typesupport_introspection_cpp.dir/rosidl_typesupport_introspection_cpp/motor_pcan/msg/detail/arm_state__type_support.cpp.o
+[ 34%] Building CXX object CMakeFiles/motor_pcan__rosidl_typesupport_introspection_cpp.dir/rosidl_typesupport_introspection_cpp/motor_pcan/msg/detail/arm_command__type_support.cpp.o
+[ 34%] Building CXX object CMakeFiles/motor_pcan__rosidl_typesupport_introspection_cpp.dir/rosidl_typesupport_introspection_cpp/motor_pcan/msg/detail/motor_state__type_support.cpp.o
+[ 40%] Building CXX object CMakeFiles/motor_pcan__rosidl_typesupport_fastrtps_cpp.dir/rosidl_typesupport_fastrtps_cpp/motor_pcan/msg/detail/dds_fastrtps/arm_command__type_support.cpp.o
+[ 40%] Building CXX object CMakeFiles/motor_pcan__rosidl_typesupport_fastrtps_cpp.dir/rosidl_typesupport_fastrtps_cpp/motor_pcan/msg/detail/dds_fastrtps/arm_state__type_support.cpp.o
+[ 40%] Building CXX object CMakeFiles/motor_pcan__rosidl_typesupport_fastrtps_cpp.dir/rosidl_typesupport_fastrtps_cpp/motor_pcan/msg/detail/dds_fastrtps/mit_command__type_support.cpp.o
+[ 40%] Building CXX object CMakeFiles/motor_pcan__rosidl_typesupport_fastrtps_cpp.dir/rosidl_typesupport_fastrtps_cpp/motor_pcan/msg/detail/dds_fastrtps/motor_state__type_support.cpp.o
+[ 41%] Building CXX object CMakeFiles/motor_pcan__rosidl_typesupport_fastrtps_cpp.dir/rosidl_typesupport_fastrtps_cpp/motor_pcan/srv/detail/dds_fastrtps/dm4310_move__type_support.cpp.o
+[ 43%] Building CXX object CMakeFiles/motor_pcan__rosidl_typesupport_c.dir/rosidl_typesupport_c/motor_pcan/msg/mit_command__type_support.cpp.o
+[ 44%] Building CXX object CMakeFiles/motor_pcan__rosidl_typesupport_c.dir/rosidl_typesupport_c/motor_pcan/msg/arm_command__type_support.cpp.o
+[ 45%] Building CXX object CMakeFiles/motor_pcan__rosidl_typesupport_c.dir/rosidl_typesupport_c/motor_pcan/msg/arm_state__type_support.cpp.o
+[ 47%] Building CXX object CMakeFiles/motor_pcan__rosidl_typesupport_c.dir/rosidl_typesupport_c/motor_pcan/srv/dm4310_move__type_support.cpp.o
+[ 48%] Building CXX object CMakeFiles/motor_pcan__rosidl_typesupport_c.dir/rosidl_typesupport_c/motor_pcan/msg/motor_state__type_support.cpp.o
+[ 50%] Linking CXX shared library libmotor_pcan__rosidl_typesupport_c.so
+[ 52%] Building C object CMakeFiles/motor_pcan__rosidl_typesupport_introspection_c.dir/rosidl_typesupport_introspection_c/motor_pcan/msg/detail/mit_command__type_support.c.o
+[ 52%] Building C object CMakeFiles/motor_pcan__rosidl_typesupport_introspection_c.dir/rosidl_typesupport_introspection_c/motor_pcan/msg/detail/arm_state__type_support.c.o
+[ 52%] Built target motor_pcan__rosidl_typesupport_c
+[ 54%] Building C object CMakeFiles/motor_pcan__rosidl_typesupport_introspection_c.dir/rosidl_typesupport_introspection_c/motor_pcan/srv/detail/dm4310_move__type_support.c.o
+[ 56%] Building C object CMakeFiles/motor_pcan__rosidl_typesupport_introspection_c.dir/rosidl_typesupport_introspection_c/motor_pcan/msg/detail/arm_command__type_support.c.o
+[ 56%] Building C object CMakeFiles/motor_pcan__rosidl_typesupport_introspection_c.dir/rosidl_typesupport_introspection_c/motor_pcan/msg/detail/motor_state__type_support.c.o
+[ 58%] Building CXX object CMakeFiles/motor_pcan__rosidl_typesupport_fastrtps_c.dir/rosidl_typesupport_fastrtps_c/motor_pcan/msg/detail/arm_state__type_support_c.cpp.o
+[ 59%] Building CXX object CMakeFiles/motor_pcan__rosidl_typesupport_fastrtps_c.dir/rosidl_typesupport_fastrtps_c/motor_pcan/msg/detail/motor_state__type_support_c.cpp.o
+[ 61%] Building CXX object CMakeFiles/motor_pcan__rosidl_typesupport_fastrtps_c.dir/rosidl_typesupport_fastrtps_c/motor_pcan/msg/detail/mit_command__type_support_c.cpp.o
+[ 62%] Building CXX object CMakeFiles/motor_pcan__rosidl_typesupport_fastrtps_c.dir/rosidl_typesupport_fastrtps_c/motor_pcan/srv/detail/dm4310_move__type_support_c.cpp.o
+[ 63%] Building CXX object CMakeFiles/motor_pcan__rosidl_typesupport_fastrtps_c.dir/rosidl_typesupport_fastrtps_c/motor_pcan/msg/detail/arm_command__type_support_c.cpp.o
+[ 65%] Linking C shared library libmotor_pcan__rosidl_typesupport_introspection_c.so
+[ 65%] Built target motor_pcan__rosidl_typesupport_introspection_c
+[ 66%] Linking CXX shared library libmotor_pcan__rosidl_typesupport_cpp.so
+[ 66%] Built target motor_pcan__rosidl_typesupport_cpp
+[ 69%] Building CXX object CMakeFiles/motor_node.dir/src/can/pcan_transport.cpp.o
+[ 69%] Building C object CMakeFiles/motor_node.dir/src/motor/DM_Motor.c.o
+[ 72%] Building CXX object CMakeFiles/motor_node.dir/src/main.cpp.o
+[ 72%] Building CXX object CMakeFiles/motor_node.dir/src/ros/motor_node.cpp.o
+[ 75%] Building C object CMakeFiles/motor_node.dir/src/motor/HTDW_Motor.c.o
+[ 75%] Building C object CMakeFiles/motor_node.dir/src/motor/AK_Motor.c.o
+[ 76%] Building C object CMakeFiles/motor_node.dir/src/motor/PID.c.o
+[ 77%] Linking CXX shared library libmotor_pcan__rosidl_typesupport_introspection_cpp.so
+[ 77%] Built target motor_pcan__rosidl_typesupport_introspection_cpp
+[ 79%] Linking CXX shared library libmotor_pcan__rosidl_typesupport_fastrtps_cpp.so
+[ 80%] Linking CXX shared library libmotor_pcan__rosidl_typesupport_fastrtps_c.so
+[ 80%] Built target motor_pcan__rosidl_typesupport_fastrtps_cpp
+[ 80%] Built target motor_pcan__rosidl_typesupport_fastrtps_c
+[ 80%] Built target motor_pcan
+[ 81%] Generating Python code for ROS interfaces
+[ 81%] Built target motor_pcan__py
+[ 83%] Building C object CMakeFiles/motor_pcan__rosidl_generator_py.dir/rosidl_generator_py/motor_pcan/msg/_mit_command_s.c.o
+[ 84%] Building C object CMakeFiles/motor_pcan__rosidl_generator_py.dir/rosidl_generator_py/motor_pcan/msg/_arm_command_s.c.o
+[ 86%] Building C object CMakeFiles/motor_pcan__rosidl_generator_py.dir/rosidl_generator_py/motor_pcan/srv/_dm4310_move_s.c.o
+[ 88%] Building C object CMakeFiles/motor_pcan__rosidl_generator_py.dir/rosidl_generator_py/motor_pcan/msg/_arm_state_s.c.o
+[ 88%] Building C object CMakeFiles/motor_pcan__rosidl_generator_py.dir/rosidl_generator_py/motor_pcan/msg/_motor_state_s.c.o
+[ 90%] Linking C shared library rosidl_generator_py/motor_pcan/libmotor_pcan__rosidl_generator_py.so
+[ 90%] Built target motor_pcan__rosidl_generator_py
+[ 91%] Building C object CMakeFiles/motor_pcan__rosidl_typesupport_c__pyext.dir/rosidl_generator_py/motor_pcan/_motor_pcan_s.ep.rosidl_typesupport_c.c.o
+[ 94%] Building C object CMakeFiles/motor_pcan__rosidl_typesupport_fastrtps_c__pyext.dir/rosidl_generator_py/motor_pcan/_motor_pcan_s.ep.rosidl_typesupport_fastrtps_c.c.o
+[ 94%] Building C object CMakeFiles/motor_pcan__rosidl_typesupport_introspection_c__pyext.dir/rosidl_generator_py/motor_pcan/_motor_pcan_s.ep.rosidl_typesupport_introspection_c.c.o
+[ 95%] Linking C shared library rosidl_generator_py/motor_pcan/motor_pcan_s__rosidl_typesupport_c.cpython-310-x86_64-linux-gnu.so
+[ 98%] Linking C shared library rosidl_generator_py/motor_pcan/motor_pcan_s__rosidl_typesupport_introspection_c.cpython-310-x86_64-linux-gnu.so
+[ 98%] Linking C shared library rosidl_generator_py/motor_pcan/motor_pcan_s__rosidl_typesupport_fastrtps_c.cpython-310-x86_64-linux-gnu.so
+[ 98%] Built target motor_pcan__rosidl_typesupport_c__pyext
+[ 98%] Built target motor_pcan__rosidl_typesupport_introspection_c__pyext
+[ 98%] Built target motor_pcan__rosidl_typesupport_fastrtps_c__pyext
+[100%] Linking CXX executable motor_node
+[100%] Built target motor_node
+-- Install configuration: ""
+-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/share/ament_index/resource_index/rosidl_interfaces/motor_pcan
+-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/include/motor_pcan/motor_pcan
+-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/include/motor_pcan/motor_pcan/msg
+-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/include/motor_pcan/motor_pcan/msg/arm_command.h
+-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/include/motor_pcan/motor_pcan/msg/detail
+-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/include/motor_pcan/motor_pcan/msg/detail/motor_state__type_support.h
+-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/include/motor_pcan/motor_pcan/msg/detail/arm_command__functions.c
+-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/include/motor_pcan/motor_pcan/msg/detail/arm_state__functions.h
+-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/include/motor_pcan/motor_pcan/msg/detail/arm_command__struct.h
+-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/include/motor_pcan/motor_pcan/msg/detail/motor_state__struct.h
+-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/include/motor_pcan/motor_pcan/msg/detail/motor_state__functions.c
+-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/include/motor_pcan/motor_pcan/msg/detail/mit_command__type_support.h
+-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/include/motor_pcan/motor_pcan/msg/detail/motor_state__functions.h
+-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/include/motor_pcan/motor_pcan/msg/detail/arm_state__type_support.h
+-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/include/motor_pcan/motor_pcan/msg/detail/mit_command__functions.h
+-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/include/motor_pcan/motor_pcan/msg/detail/arm_state__struct.h
+-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/include/motor_pcan/motor_pcan/msg/detail/mit_command__struct.h
+-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/include/motor_pcan/motor_pcan/msg/detail/arm_state__functions.c
+-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/include/motor_pcan/motor_pcan/msg/detail/mit_command__functions.c
+-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/include/motor_pcan/motor_pcan/msg/detail/arm_command__functions.h
+-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/include/motor_pcan/motor_pcan/msg/detail/arm_command__type_support.h
+-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/include/motor_pcan/motor_pcan/msg/rosidl_generator_c__visibility_control.h
+-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/include/motor_pcan/motor_pcan/msg/arm_state.h
+-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/include/motor_pcan/motor_pcan/msg/motor_state.h
+-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/include/motor_pcan/motor_pcan/msg/mit_command.h
+-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/include/motor_pcan/motor_pcan/srv
+-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/include/motor_pcan/motor_pcan/srv/detail
+-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/include/motor_pcan/motor_pcan/srv/detail/dm4310_move__functions.h
+-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/include/motor_pcan/motor_pcan/srv/detail/dm4310_move__struct.h
+-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/include/motor_pcan/motor_pcan/srv/detail/dm4310_move__functions.c
+-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/include/motor_pcan/motor_pcan/srv/detail/dm4310_move__type_support.h
+-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/include/motor_pcan/motor_pcan/srv/dm4310_move.h
+-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/share/motor_pcan/environment/library_path.sh
+-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/share/motor_pcan/environment/library_path.dsv
+-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/lib/libmotor_pcan__rosidl_generator_c.so
+-- Set runtime path of "/home/yuehe/RC/arm_main/install/motor_pcan/lib/libmotor_pcan__rosidl_generator_c.so" to ""
+-- Up-to-date: /home/yuehe/RC/arm_main/install/motor_pcan/include/motor_pcan/motor_pcan
+-- Up-to-date: /home/yuehe/RC/arm_main/install/motor_pcan/include/motor_pcan/motor_pcan/msg
+-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/include/motor_pcan/motor_pcan/msg/rosidl_typesupport_fastrtps_c__visibility_control.h
+-- Up-to-date: /home/yuehe/RC/arm_main/install/motor_pcan/include/motor_pcan/motor_pcan/msg/detail
+-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/include/motor_pcan/motor_pcan/msg/detail/mit_command__rosidl_typesupport_fastrtps_c.h
+-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/include/motor_pcan/motor_pcan/msg/detail/arm_command__rosidl_typesupport_fastrtps_c.h
+-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/include/motor_pcan/motor_pcan/msg/detail/arm_state__rosidl_typesupport_fastrtps_c.h
+-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/include/motor_pcan/motor_pcan/msg/detail/motor_state__rosidl_typesupport_fastrtps_c.h
+-- Up-to-date: /home/yuehe/RC/arm_main/install/motor_pcan/include/motor_pcan/motor_pcan/srv
+-- Up-to-date: /home/yuehe/RC/arm_main/install/motor_pcan/include/motor_pcan/motor_pcan/srv/detail
+-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/include/motor_pcan/motor_pcan/srv/detail/dm4310_move__rosidl_typesupport_fastrtps_c.h
+-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/lib/libmotor_pcan__rosidl_typesupport_fastrtps_c.so
+-- Set runtime path of "/home/yuehe/RC/arm_main/install/motor_pcan/lib/libmotor_pcan__rosidl_typesupport_fastrtps_c.so" to ""
+-- Up-to-date: /home/yuehe/RC/arm_main/install/motor_pcan/include/motor_pcan/motor_pcan
+-- Up-to-date: /home/yuehe/RC/arm_main/install/motor_pcan/include/motor_pcan/motor_pcan/msg
+-- Up-to-date: /home/yuehe/RC/arm_main/install/motor_pcan/include/motor_pcan/motor_pcan/msg/detail
+-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/include/motor_pcan/motor_pcan/msg/detail/mit_command__traits.hpp
+-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/include/motor_pcan/motor_pcan/msg/detail/arm_state__struct.hpp
+-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/include/motor_pcan/motor_pcan/msg/detail/motor_state__type_support.hpp
+-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/include/motor_pcan/motor_pcan/msg/detail/arm_command__type_support.hpp
+-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/include/motor_pcan/motor_pcan/msg/detail/mit_command__type_support.hpp
+-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/include/motor_pcan/motor_pcan/msg/detail/motor_state__builder.hpp
+-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/include/motor_pcan/motor_pcan/msg/detail/arm_state__builder.hpp
+-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/include/motor_pcan/motor_pcan/msg/detail/arm_command__struct.hpp
+-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/include/motor_pcan/motor_pcan/msg/detail/arm_command__builder.hpp
+-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/include/motor_pcan/motor_pcan/msg/detail/mit_command__builder.hpp
+-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/include/motor_pcan/motor_pcan/msg/detail/arm_state__traits.hpp
+-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/include/motor_pcan/motor_pcan/msg/detail/motor_state__traits.hpp
+-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/include/motor_pcan/motor_pcan/msg/detail/arm_command__traits.hpp
+-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/include/motor_pcan/motor_pcan/msg/detail/motor_state__struct.hpp
+-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/include/motor_pcan/motor_pcan/msg/detail/arm_state__type_support.hpp
+-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/include/motor_pcan/motor_pcan/msg/detail/mit_command__struct.hpp
+-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/include/motor_pcan/motor_pcan/msg/arm_command.hpp
+-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/include/motor_pcan/motor_pcan/msg/motor_state.hpp
+-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/include/motor_pcan/motor_pcan/msg/rosidl_generator_cpp__visibility_control.hpp
+-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/include/motor_pcan/motor_pcan/msg/arm_state.hpp
+-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/include/motor_pcan/motor_pcan/msg/mit_command.hpp
+-- Up-to-date: /home/yuehe/RC/arm_main/install/motor_pcan/include/motor_pcan/motor_pcan/srv
+-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/include/motor_pcan/motor_pcan/srv/dm4310_move.hpp
+-- Up-to-date: /home/yuehe/RC/arm_main/install/motor_pcan/include/motor_pcan/motor_pcan/srv/detail
+-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/include/motor_pcan/motor_pcan/srv/detail/dm4310_move__type_support.hpp
+-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/include/motor_pcan/motor_pcan/srv/detail/dm4310_move__struct.hpp
+-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/include/motor_pcan/motor_pcan/srv/detail/dm4310_move__builder.hpp
+-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/include/motor_pcan/motor_pcan/srv/detail/dm4310_move__traits.hpp
+-- Up-to-date: /home/yuehe/RC/arm_main/install/motor_pcan/include/motor_pcan/motor_pcan
+-- Up-to-date: /home/yuehe/RC/arm_main/install/motor_pcan/include/motor_pcan/motor_pcan/msg
+-- Up-to-date: /home/yuehe/RC/arm_main/install/motor_pcan/include/motor_pcan/motor_pcan/msg/detail
+-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/include/motor_pcan/motor_pcan/msg/detail/arm_command__rosidl_typesupport_fastrtps_cpp.hpp
+-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/include/motor_pcan/motor_pcan/msg/detail/arm_state__rosidl_typesupport_fastrtps_cpp.hpp
+-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/include/motor_pcan/motor_pcan/msg/detail/motor_state__rosidl_typesupport_fastrtps_cpp.hpp
+-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/include/motor_pcan/motor_pcan/msg/detail/dds_fastrtps
+-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/include/motor_pcan/motor_pcan/msg/detail/mit_command__rosidl_typesupport_fastrtps_cpp.hpp
+-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/include/motor_pcan/motor_pcan/msg/rosidl_typesupport_fastrtps_cpp__visibility_control.h
+-- Up-to-date: /home/yuehe/RC/arm_main/install/motor_pcan/include/motor_pcan/motor_pcan/srv
+-- Up-to-date: /home/yuehe/RC/arm_main/install/motor_pcan/include/motor_pcan/motor_pcan/srv/detail
+-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/include/motor_pcan/motor_pcan/srv/detail/dm4310_move__rosidl_typesupport_fastrtps_cpp.hpp
+-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/include/motor_pcan/motor_pcan/srv/detail/dds_fastrtps
+-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/lib/libmotor_pcan__rosidl_typesupport_fastrtps_cpp.so
+-- Set runtime path of "/home/yuehe/RC/arm_main/install/motor_pcan/lib/libmotor_pcan__rosidl_typesupport_fastrtps_cpp.so" to ""
+-- Up-to-date: /home/yuehe/RC/arm_main/install/motor_pcan/include/motor_pcan/motor_pcan
+-- Up-to-date: /home/yuehe/RC/arm_main/install/motor_pcan/include/motor_pcan/motor_pcan/msg
+-- Up-to-date: /home/yuehe/RC/arm_main/install/motor_pcan/include/motor_pcan/motor_pcan/msg/detail
+-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/include/motor_pcan/motor_pcan/msg/detail/mit_command__type_support.c
+-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/include/motor_pcan/motor_pcan/msg/detail/motor_state__type_support.c
+-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/include/motor_pcan/motor_pcan/msg/detail/arm_command__type_support.c
+-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/include/motor_pcan/motor_pcan/msg/detail/arm_command__rosidl_typesupport_introspection_c.h
+-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/include/motor_pcan/motor_pcan/msg/detail/mit_command__rosidl_typesupport_introspection_c.h
+-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/include/motor_pcan/motor_pcan/msg/detail/motor_state__rosidl_typesupport_introspection_c.h
+-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/include/motor_pcan/motor_pcan/msg/detail/arm_state__rosidl_typesupport_introspection_c.h
+-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/include/motor_pcan/motor_pcan/msg/detail/arm_state__type_support.c
+-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/include/motor_pcan/motor_pcan/msg/rosidl_typesupport_introspection_c__visibility_control.h
+-- Up-to-date: /home/yuehe/RC/arm_main/install/motor_pcan/include/motor_pcan/motor_pcan/srv
+-- Up-to-date: /home/yuehe/RC/arm_main/install/motor_pcan/include/motor_pcan/motor_pcan/srv/detail
+-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/include/motor_pcan/motor_pcan/srv/detail/dm4310_move__rosidl_typesupport_introspection_c.h
+-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/include/motor_pcan/motor_pcan/srv/detail/dm4310_move__type_support.c
+-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/lib/libmotor_pcan__rosidl_typesupport_introspection_c.so
+-- Set runtime path of "/home/yuehe/RC/arm_main/install/motor_pcan/lib/libmotor_pcan__rosidl_typesupport_introspection_c.so" to ""
+-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/lib/libmotor_pcan__rosidl_typesupport_c.so
+-- Set runtime path of "/home/yuehe/RC/arm_main/install/motor_pcan/lib/libmotor_pcan__rosidl_typesupport_c.so" to ""
+-- Up-to-date: /home/yuehe/RC/arm_main/install/motor_pcan/include/motor_pcan/motor_pcan
+-- Up-to-date: /home/yuehe/RC/arm_main/install/motor_pcan/include/motor_pcan/motor_pcan/msg
+-- Up-to-date: /home/yuehe/RC/arm_main/install/motor_pcan/include/motor_pcan/motor_pcan/msg/detail
+-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/include/motor_pcan/motor_pcan/msg/detail/arm_command__rosidl_typesupport_introspection_cpp.hpp
+-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/include/motor_pcan/motor_pcan/msg/detail/motor_state__type_support.cpp
+-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/include/motor_pcan/motor_pcan/msg/detail/arm_state__type_support.cpp
+-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/include/motor_pcan/motor_pcan/msg/detail/mit_command__type_support.cpp
+-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/include/motor_pcan/motor_pcan/msg/detail/motor_state__rosidl_typesupport_introspection_cpp.hpp
+-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/include/motor_pcan/motor_pcan/msg/detail/mit_command__rosidl_typesupport_introspection_cpp.hpp
+-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/include/motor_pcan/motor_pcan/msg/detail/arm_state__rosidl_typesupport_introspection_cpp.hpp
+-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/include/motor_pcan/motor_pcan/msg/detail/arm_command__type_support.cpp
+-- Up-to-date: /home/yuehe/RC/arm_main/install/motor_pcan/include/motor_pcan/motor_pcan/srv
+-- Up-to-date: /home/yuehe/RC/arm_main/install/motor_pcan/include/motor_pcan/motor_pcan/srv/detail
+-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/include/motor_pcan/motor_pcan/srv/detail/dm4310_move__type_support.cpp
+-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/include/motor_pcan/motor_pcan/srv/detail/dm4310_move__rosidl_typesupport_introspection_cpp.hpp
+-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/lib/libmotor_pcan__rosidl_typesupport_introspection_cpp.so
+-- Set runtime path of "/home/yuehe/RC/arm_main/install/motor_pcan/lib/libmotor_pcan__rosidl_typesupport_introspection_cpp.so" to ""
+-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/lib/libmotor_pcan__rosidl_typesupport_cpp.so
+-- Set runtime path of "/home/yuehe/RC/arm_main/install/motor_pcan/lib/libmotor_pcan__rosidl_typesupport_cpp.so" to ""
+-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/share/motor_pcan/environment/pythonpath.sh
+-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/share/motor_pcan/environment/pythonpath.dsv
+-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/local/lib/python3.10/dist-packages/motor_pcan-0.1.0-py3.10.egg-info
+-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/local/lib/python3.10/dist-packages/motor_pcan-0.1.0-py3.10.egg-info/SOURCES.txt
+-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/local/lib/python3.10/dist-packages/motor_pcan-0.1.0-py3.10.egg-info/top_level.txt
+-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/local/lib/python3.10/dist-packages/motor_pcan-0.1.0-py3.10.egg-info/PKG-INFO
+-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/local/lib/python3.10/dist-packages/motor_pcan-0.1.0-py3.10.egg-info/dependency_links.txt
+-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/local/lib/python3.10/dist-packages/motor_pcan
+-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/local/lib/python3.10/dist-packages/motor_pcan/_motor_pcan_s.ep.rosidl_typesupport_c.c
+-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/local/lib/python3.10/dist-packages/motor_pcan/_motor_pcan_s.ep.rosidl_typesupport_introspection_c.c
+-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/local/lib/python3.10/dist-packages/motor_pcan/__init__.py
+-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/local/lib/python3.10/dist-packages/motor_pcan/libmotor_pcan__rosidl_generator_py.so
+-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/local/lib/python3.10/dist-packages/motor_pcan/motor_pcan_s__rosidl_typesupport_introspection_c.cpython-310-x86_64-linux-gnu.so
+-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/local/lib/python3.10/dist-packages/motor_pcan/motor_pcan_s__rosidl_typesupport_c.cpython-310-x86_64-linux-gnu.so
+-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/local/lib/python3.10/dist-packages/motor_pcan/msg
+-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/local/lib/python3.10/dist-packages/motor_pcan/msg/_arm_state_s.c
+-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/local/lib/python3.10/dist-packages/motor_pcan/msg/_mit_command.py
+-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/local/lib/python3.10/dist-packages/motor_pcan/msg/__init__.py
+-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/local/lib/python3.10/dist-packages/motor_pcan/msg/_arm_command.py
+-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/local/lib/python3.10/dist-packages/motor_pcan/msg/_arm_command_s.c
+-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/local/lib/python3.10/dist-packages/motor_pcan/msg/_motor_state_s.c
+-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/local/lib/python3.10/dist-packages/motor_pcan/msg/_mit_command_s.c
+-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/local/lib/python3.10/dist-packages/motor_pcan/msg/_arm_state.py
+-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/local/lib/python3.10/dist-packages/motor_pcan/msg/_motor_state.py
+-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/local/lib/python3.10/dist-packages/motor_pcan/_motor_pcan_s.ep.rosidl_typesupport_fastrtps_c.c
+-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/local/lib/python3.10/dist-packages/motor_pcan/srv
+-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/local/lib/python3.10/dist-packages/motor_pcan/srv/__init__.py
+-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/local/lib/python3.10/dist-packages/motor_pcan/srv/_dm4310_move.py
+-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/local/lib/python3.10/dist-packages/motor_pcan/srv/_dm4310_move_s.c
+-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/local/lib/python3.10/dist-packages/motor_pcan/motor_pcan_s__rosidl_typesupport_fastrtps_c.cpython-310-x86_64-linux-gnu.so
+Listing '/home/yuehe/RC/arm_main/install/motor_pcan/local/lib/python3.10/dist-packages/motor_pcan'...
+Compiling '/home/yuehe/RC/arm_main/install/motor_pcan/local/lib/python3.10/dist-packages/motor_pcan/__init__.py'...
+Listing '/home/yuehe/RC/arm_main/install/motor_pcan/local/lib/python3.10/dist-packages/motor_pcan/msg'...
+Compiling '/home/yuehe/RC/arm_main/install/motor_pcan/local/lib/python3.10/dist-packages/motor_pcan/msg/__init__.py'...
+Compiling '/home/yuehe/RC/arm_main/install/motor_pcan/local/lib/python3.10/dist-packages/motor_pcan/msg/_arm_command.py'...
+Compiling '/home/yuehe/RC/arm_main/install/motor_pcan/local/lib/python3.10/dist-packages/motor_pcan/msg/_arm_state.py'...
+Compiling '/home/yuehe/RC/arm_main/install/motor_pcan/local/lib/python3.10/dist-packages/motor_pcan/msg/_mit_command.py'...
+Compiling '/home/yuehe/RC/arm_main/install/motor_pcan/local/lib/python3.10/dist-packages/motor_pcan/msg/_motor_state.py'...
+Listing '/home/yuehe/RC/arm_main/install/motor_pcan/local/lib/python3.10/dist-packages/motor_pcan/srv'...
+Compiling '/home/yuehe/RC/arm_main/install/motor_pcan/local/lib/python3.10/dist-packages/motor_pcan/srv/__init__.py'...
+Compiling '/home/yuehe/RC/arm_main/install/motor_pcan/local/lib/python3.10/dist-packages/motor_pcan/srv/_dm4310_move.py'...
+-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/local/lib/python3.10/dist-packages/motor_pcan/motor_pcan_s__rosidl_typesupport_fastrtps_c.cpython-310-x86_64-linux-gnu.so
+-- Set runtime path of "/home/yuehe/RC/arm_main/install/motor_pcan/local/lib/python3.10/dist-packages/motor_pcan/motor_pcan_s__rosidl_typesupport_fastrtps_c.cpython-310-x86_64-linux-gnu.so" to ""
+-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/local/lib/python3.10/dist-packages/motor_pcan/motor_pcan_s__rosidl_typesupport_introspection_c.cpython-310-x86_64-linux-gnu.so
+-- Set runtime path of "/home/yuehe/RC/arm_main/install/motor_pcan/local/lib/python3.10/dist-packages/motor_pcan/motor_pcan_s__rosidl_typesupport_introspection_c.cpython-310-x86_64-linux-gnu.so" to ""
+-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/local/lib/python3.10/dist-packages/motor_pcan/motor_pcan_s__rosidl_typesupport_c.cpython-310-x86_64-linux-gnu.so
+-- Set runtime path of "/home/yuehe/RC/arm_main/install/motor_pcan/local/lib/python3.10/dist-packages/motor_pcan/motor_pcan_s__rosidl_typesupport_c.cpython-310-x86_64-linux-gnu.so" to ""
+-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/lib/libmotor_pcan__rosidl_generator_py.so
+-- Set runtime path of "/home/yuehe/RC/arm_main/install/motor_pcan/lib/libmotor_pcan__rosidl_generator_py.so" to ""
+-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/share/motor_pcan/rust
+-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/share/motor_pcan/rust/build.rs
+-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/share/motor_pcan/rust/Cargo.toml
+-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/share/motor_pcan/rust/src
+-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/share/motor_pcan/rust/src/srv.rs
+-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/share/motor_pcan/rust/src/lib.rs
+-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/share/motor_pcan/rust/src/msg.rs
+-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/share/motor_pcan/rust/src/msg
+-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/share/motor_pcan/rust/src/msg/rmw.rs
+-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/share/motor_pcan/rust/src/srv
+-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/share/motor_pcan/rust/src/srv/rmw.rs
+-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/share/motor_pcan/msg/MitCommand.idl
+-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/share/motor_pcan/msg/MotorState.idl
+-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/share/motor_pcan/msg/ArmCommand.idl
+-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/share/motor_pcan/msg/ArmState.idl
+-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/share/motor_pcan/srv/Dm4310Move.idl
+-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/share/motor_pcan/msg/MitCommand.msg
+-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/share/motor_pcan/msg/MotorState.msg
+-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/share/motor_pcan/msg/ArmCommand.msg
+-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/share/motor_pcan/msg/ArmState.msg
+-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/share/motor_pcan/srv/Dm4310Move.srv
+-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/share/motor_pcan/srv/Dm4310Move_Request.msg
+-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/share/motor_pcan/srv/Dm4310Move_Response.msg
+-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/lib/motor_pcan/motor_node
+-- Set runtime path of "/home/yuehe/RC/arm_main/install/motor_pcan/lib/motor_pcan/motor_node" to ""
+-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/share/motor_pcan/config
+-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/share/motor_pcan/config/motor.yaml
+-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/share/motor_pcan/launch
+-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/share/motor_pcan/launch/motor.launch.py
+-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/share/motor_pcan/launch/__pycache__
+-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/share/motor_pcan/launch/__pycache__/motor.launch.cpython-310.pyc
+-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/share/ament_index/resource_index/package_run_dependencies/motor_pcan
+-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/share/ament_index/resource_index/parent_prefix_path/motor_pcan
+-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/share/motor_pcan/environment/ament_prefix_path.sh
+-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/share/motor_pcan/environment/ament_prefix_path.dsv
+-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/share/motor_pcan/environment/path.sh
+-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/share/motor_pcan/environment/path.dsv
+-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/share/motor_pcan/local_setup.bash
+-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/share/motor_pcan/local_setup.sh
+-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/share/motor_pcan/local_setup.zsh
+-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/share/motor_pcan/local_setup.dsv
+-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/share/motor_pcan/package.dsv
+-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/share/ament_index/resource_index/packages/motor_pcan
+-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/share/motor_pcan/cmake/export_motor_pcan__rosidl_generator_cExport.cmake
+-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/share/motor_pcan/cmake/export_motor_pcan__rosidl_generator_cExport-noconfig.cmake
+-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/share/motor_pcan/cmake/export_motor_pcan__rosidl_typesupport_fastrtps_cExport.cmake
+-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/share/motor_pcan/cmake/export_motor_pcan__rosidl_typesupport_fastrtps_cExport-noconfig.cmake
+-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/share/motor_pcan/cmake/export_motor_pcan__rosidl_generator_cppExport.cmake
+-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/share/motor_pcan/cmake/export_motor_pcan__rosidl_typesupport_fastrtps_cppExport.cmake
+-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/share/motor_pcan/cmake/export_motor_pcan__rosidl_typesupport_fastrtps_cppExport-noconfig.cmake
+-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/share/motor_pcan/cmake/motor_pcan__rosidl_typesupport_introspection_cExport.cmake
+-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/share/motor_pcan/cmake/motor_pcan__rosidl_typesupport_introspection_cExport-noconfig.cmake
+-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/share/motor_pcan/cmake/motor_pcan__rosidl_typesupport_cExport.cmake
+-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/share/motor_pcan/cmake/motor_pcan__rosidl_typesupport_cExport-noconfig.cmake
+-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/share/motor_pcan/cmake/motor_pcan__rosidl_typesupport_introspection_cppExport.cmake
+-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/share/motor_pcan/cmake/motor_pcan__rosidl_typesupport_introspection_cppExport-noconfig.cmake
+-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/share/motor_pcan/cmake/motor_pcan__rosidl_typesupport_cppExport.cmake
+-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/share/motor_pcan/cmake/motor_pcan__rosidl_typesupport_cppExport-noconfig.cmake
+-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/share/motor_pcan/cmake/export_motor_pcan__rosidl_generator_pyExport.cmake
+-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/share/motor_pcan/cmake/export_motor_pcan__rosidl_generator_pyExport-noconfig.cmake
+-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/share/motor_pcan/cmake/rosidl_cmake-extras.cmake
+-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/share/motor_pcan/cmake/ament_cmake_export_dependencies-extras.cmake
+-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/share/motor_pcan/cmake/ament_cmake_export_include_directories-extras.cmake
+-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/share/motor_pcan/cmake/ament_cmake_export_libraries-extras.cmake
+-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/share/motor_pcan/cmake/ament_cmake_export_targets-extras.cmake
+-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/share/motor_pcan/cmake/rosidl_cmake_export_typesupport_targets-extras.cmake
+-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/share/motor_pcan/cmake/rosidl_cmake_export_typesupport_libraries-extras.cmake
+-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/share/motor_pcan/cmake/rosidl_cmake_aggregate_target-extras.cmake
+-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/share/motor_pcan/cmake/motor_pcanConfig.cmake
+-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/share/motor_pcan/cmake/motor_pcanConfig-version.cmake
+-- Installing: /home/yuehe/RC/arm_main/install/motor_pcan/share/motor_pcan/package.xml

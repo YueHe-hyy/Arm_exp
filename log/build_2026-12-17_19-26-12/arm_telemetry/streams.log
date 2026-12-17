@@ -1,0 +1,42 @@
+[0.354s] Invoking command in '/home/yuehe/RC/arm_main/src/arm_telemetry': PYTHONPATH=/home/yuehe/RC/arm_main/build/arm_telemetry/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/yuehe/RC/arm_main/install/arm_telemetry/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../../build/arm_telemetry build --build-base /home/yuehe/RC/arm_main/build/arm_telemetry/build install --record /home/yuehe/RC/arm_main/build/arm_telemetry/install.log --install-scripts $base/lib/arm_telemetry --single-version-externally-managed install_data
+[0.462s] running egg_info
+[0.463s] creating ../../build/arm_telemetry/arm_telemetry.egg-info
+[0.463s] writing ../../build/arm_telemetry/arm_telemetry.egg-info/PKG-INFO
+[0.463s] writing dependency_links to ../../build/arm_telemetry/arm_telemetry.egg-info/dependency_links.txt
+[0.463s] writing entry points to ../../build/arm_telemetry/arm_telemetry.egg-info/entry_points.txt
+[0.463s] writing requirements to ../../build/arm_telemetry/arm_telemetry.egg-info/requires.txt
+[0.463s] writing top-level names to ../../build/arm_telemetry/arm_telemetry.egg-info/top_level.txt
+[0.463s] writing manifest file '../../build/arm_telemetry/arm_telemetry.egg-info/SOURCES.txt'
+[0.464s] reading manifest file '../../build/arm_telemetry/arm_telemetry.egg-info/SOURCES.txt'
+[0.464s] writing manifest file '../../build/arm_telemetry/arm_telemetry.egg-info/SOURCES.txt'
+[0.464s] running build
+[0.464s] running build_py
+[0.464s] creating /home/yuehe/RC/arm_main/build/arm_telemetry/build
+[0.464s] creating /home/yuehe/RC/arm_main/build/arm_telemetry/build/lib
+[0.464s] creating /home/yuehe/RC/arm_main/build/arm_telemetry/build/lib/arm_telemetry
+[0.464s] copying arm_telemetry/plotting.py -> /home/yuehe/RC/arm_main/build/arm_telemetry/build/lib/arm_telemetry
+[0.464s] copying arm_telemetry/__init__.py -> /home/yuehe/RC/arm_main/build/arm_telemetry/build/lib/arm_telemetry
+[0.464s] copying arm_telemetry/recorder.py -> /home/yuehe/RC/arm_main/build/arm_telemetry/build/lib/arm_telemetry
+[0.464s] running install
+[0.464s] running install_lib
+[0.465s] creating /home/yuehe/RC/arm_main/install/arm_telemetry/lib/python3.10/site-packages/arm_telemetry
+[0.465s] copying /home/yuehe/RC/arm_main/build/arm_telemetry/build/lib/arm_telemetry/plotting.py -> /home/yuehe/RC/arm_main/install/arm_telemetry/lib/python3.10/site-packages/arm_telemetry
+[0.465s] copying /home/yuehe/RC/arm_main/build/arm_telemetry/build/lib/arm_telemetry/__init__.py -> /home/yuehe/RC/arm_main/install/arm_telemetry/lib/python3.10/site-packages/arm_telemetry
+[0.465s] copying /home/yuehe/RC/arm_main/build/arm_telemetry/build/lib/arm_telemetry/recorder.py -> /home/yuehe/RC/arm_main/install/arm_telemetry/lib/python3.10/site-packages/arm_telemetry
+[0.465s] byte-compiling /home/yuehe/RC/arm_main/install/arm_telemetry/lib/python3.10/site-packages/arm_telemetry/plotting.py to plotting.cpython-310.pyc
+[0.466s] byte-compiling /home/yuehe/RC/arm_main/install/arm_telemetry/lib/python3.10/site-packages/arm_telemetry/__init__.py to __init__.cpython-310.pyc
+[0.466s] byte-compiling /home/yuehe/RC/arm_main/install/arm_telemetry/lib/python3.10/site-packages/arm_telemetry/recorder.py to recorder.cpython-310.pyc
+[0.467s] running install_data
+[0.467s] creating /home/yuehe/RC/arm_main/install/arm_telemetry/share/ament_index
+[0.468s] creating /home/yuehe/RC/arm_main/install/arm_telemetry/share/ament_index/resource_index
+[0.468s] creating /home/yuehe/RC/arm_main/install/arm_telemetry/share/ament_index/resource_index/packages
+[0.468s] copying resource/arm_telemetry -> /home/yuehe/RC/arm_main/install/arm_telemetry/share/ament_index/resource_index/packages
+[0.468s] copying package.xml -> /home/yuehe/RC/arm_main/install/arm_telemetry/share/arm_telemetry
+[0.468s] creating /home/yuehe/RC/arm_main/install/arm_telemetry/share/arm_telemetry/launch
+[0.468s] copying launch/arm_telemetry.launch.py -> /home/yuehe/RC/arm_main/install/arm_telemetry/share/arm_telemetry/launch
+[0.468s] running install_egg_info
+[0.469s] Copying ../../build/arm_telemetry/arm_telemetry.egg-info to /home/yuehe/RC/arm_main/install/arm_telemetry/lib/python3.10/site-packages/arm_telemetry-0.1.0-py3.10.egg-info
+[0.469s] running install_scripts
+[0.480s] Installing arm_telemetry_node script to /home/yuehe/RC/arm_main/install/arm_telemetry/lib/arm_telemetry
+[0.480s] writing list of installed files to '/home/yuehe/RC/arm_main/build/arm_telemetry/install.log'
+[0.491s] Invoked command in '/home/yuehe/RC/arm_main/src/arm_telemetry' returned '0': PYTHONPATH=/home/yuehe/RC/arm_main/build/arm_telemetry/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/yuehe/RC/arm_main/install/arm_telemetry/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../../build/arm_telemetry build --build-base /home/yuehe/RC/arm_main/build/arm_telemetry/build install --record /home/yuehe/RC/arm_main/build/arm_telemetry/install.log --install-scripts $base/lib/arm_telemetry --single-version-externally-managed install_data

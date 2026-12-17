@@ -1,0 +1,22 @@
+// generated from rosidl_adapter/resource/msg.idl.em
+// with input from motor_pcan/msg/ArmCommand.msg
+// generated code does not contain a copyright notice
+
+
+module motor_pcan {
+  module msg {
+    typedef string string__3[3];
+    typedef float float__3[3];
+    @verbatim (language="comment", text=
+      "三自由度顺序与各控制数组下标一致。")
+    struct ArmCommand {
+      string__3 motor_name;
+
+      float__3 joint_angle;
+
+      float__3 joint_velocity;
+
+      float__3 joint_torque;
+    };
+  };
+};

@@ -1,0 +1,7 @@
+[0.000000] (-) TimerEvent: {}
+[0.000060] (-) JobUnselected: {'identifier': 'arm_telemetry'}
+[0.000080] (-) JobUnselected: {'identifier': 'motor_pcan'}
+[0.000099] (arm_controller) JobQueued: {'identifier': 'arm_controller', 'dependencies': OrderedDict([('motor_pcan', '/home/yuehe/RC/arm_main/install/motor_pcan')])}
+[0.000138] (arm_controller) JobStarted: {'identifier': 'arm_controller'}
+[0.010444] (arm_controller) JobEnded: {'identifier': 'arm_controller', 'rc': 1}
+[0.020896] (-) EventReactorShutdown: {}

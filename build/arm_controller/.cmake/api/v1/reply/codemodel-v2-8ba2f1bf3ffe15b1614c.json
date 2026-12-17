@@ -1,0 +1,276 @@
+{
+	"configurations" : 
+	[
+		{
+			"directories" : 
+			[
+				{
+					"build" : ".",
+					"childIndexes" : 
+					[
+						1,
+						2
+					],
+					"hasInstallRule" : true,
+					"jsonFile" : "directory-.-710e68799376efd4361e.json",
+					"minimumCMakeVersion" : 
+					{
+						"string" : "3.12"
+					},
+					"projectIndex" : 0,
+					"source" : ".",
+					"targetIndexes" : 
+					[
+						0,
+						1,
+						2,
+						3,
+						4,
+						6,
+						7,
+						8,
+						9,
+						10,
+						11,
+						12,
+						13,
+						14,
+						15,
+						16,
+						18,
+						19,
+						20
+					]
+				},
+				{
+					"build" : "arm_controller__py",
+					"jsonFile" : "directory-arm_controller__py-28011831e2e21bb6f38d.json",
+					"minimumCMakeVersion" : 
+					{
+						"string" : "3.12"
+					},
+					"parentIndex" : 0,
+					"projectIndex" : 0,
+					"source" : "/home/yuehe/RC/arm_main/build/arm_controller/arm_controller__py",
+					"targetIndexes" : 
+					[
+						5
+					]
+				},
+				{
+					"build" : "arm_controller__rs",
+					"jsonFile" : "directory-arm_controller__rs-eef43baa7323261f60c8.json",
+					"minimumCMakeVersion" : 
+					{
+						"string" : "3.12"
+					},
+					"parentIndex" : 0,
+					"projectIndex" : 0,
+					"source" : "/home/yuehe/RC/arm_main/build/arm_controller/arm_controller__rs",
+					"targetIndexes" : 
+					[
+						17
+					]
+				}
+			],
+			"name" : "",
+			"projects" : 
+			[
+				{
+					"directoryIndexes" : 
+					[
+						0,
+						1,
+						2
+					],
+					"name" : "arm_controller",
+					"targetIndexes" : 
+					[
+						0,
+						1,
+						2,
+						3,
+						4,
+						5,
+						6,
+						7,
+						8,
+						9,
+						10,
+						11,
+						12,
+						13,
+						14,
+						15,
+						16,
+						17,
+						18,
+						19,
+						20
+					]
+				}
+			],
+			"targets" : 
+			[
+				{
+					"directoryIndex" : 0,
+					"id" : "ament_cmake_python_build_arm_controller_egg::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-ament_cmake_python_build_arm_controller_egg-b95ca36850cf800cbec3.json",
+					"name" : "ament_cmake_python_build_arm_controller_egg",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "ament_cmake_python_copy_arm_controller::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-ament_cmake_python_copy_arm_controller-dd9fbd190b489a7f7fcd.json",
+					"name" : "ament_cmake_python_copy_arm_controller",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "arm_control_core::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-arm_control_core-4c8bc7ea6651199bea53.json",
+					"name" : "arm_control_core",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "arm_controller::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-arm_controller-f82908c620178b802315.json",
+					"name" : "arm_controller",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "arm_controller__cpp::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-arm_controller__cpp-9ee892ef71f7d64ee236.json",
+					"name" : "arm_controller__cpp",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 1,
+					"id" : "arm_controller__py::@57c01713723a9f810259",
+					"jsonFile" : "target-arm_controller__py-d0b5e1e1ba5b6234ccfe.json",
+					"name" : "arm_controller__py",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "arm_controller__rosidl_generator_c::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-arm_controller__rosidl_generator_c-42505cb8422deaffed2d.json",
+					"name" : "arm_controller__rosidl_generator_c",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "arm_controller__rosidl_generator_py::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-arm_controller__rosidl_generator_py-f564f7221dc2231ce1ad.json",
+					"name" : "arm_controller__rosidl_generator_py",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "arm_controller__rosidl_typesupport_c::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-arm_controller__rosidl_typesupport_c-4ff0ce9bf62bb79835ac.json",
+					"name" : "arm_controller__rosidl_typesupport_c",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "arm_controller__rosidl_typesupport_c__pyext::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-arm_controller__rosidl_typesupport_c__pyext-3fc6642b1299b8a20c5d.json",
+					"name" : "arm_controller__rosidl_typesupport_c__pyext",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "arm_controller__rosidl_typesupport_cpp::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-arm_controller__rosidl_typesupport_cpp-4d3ae5c76c6e3170b8b6.json",
+					"name" : "arm_controller__rosidl_typesupport_cpp",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "arm_controller__rosidl_typesupport_fastrtps_c::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-arm_controller__rosidl_typesupport_fastrtps_c-d209c8f4d6e6a299cc06.json",
+					"name" : "arm_controller__rosidl_typesupport_fastrtps_c",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "arm_controller__rosidl_typesupport_fastrtps_c__pyext::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-arm_controller__rosidl_typesupport_fastrtps_c__pyext-200bc00b5654859da88e.json",
+					"name" : "arm_controller__rosidl_typesupport_fastrtps_c__pyext",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "arm_controller__rosidl_typesupport_fastrtps_cpp::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-arm_controller__rosidl_typesupport_fastrtps_cpp-2d87d4e4a401188d8518.json",
+					"name" : "arm_controller__rosidl_typesupport_fastrtps_cpp",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "arm_controller__rosidl_typesupport_introspection_c::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-arm_controller__rosidl_typesupport_introspection_c-8d5b426a8fc9fb56c027.json",
+					"name" : "arm_controller__rosidl_typesupport_introspection_c",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "arm_controller__rosidl_typesupport_introspection_c__pyext::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-arm_controller__rosidl_typesupport_introspection_c__pyext-c0fc53d9cfc0ef94c591.json",
+					"name" : "arm_controller__rosidl_typesupport_introspection_c__pyext",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "arm_controller__rosidl_typesupport_introspection_cpp::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-arm_controller__rosidl_typesupport_introspection_cpp-c5a1abfd4bf233d0425d.json",
+					"name" : "arm_controller__rosidl_typesupport_introspection_cpp",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 2,
+					"id" : "arm_controller__rs::@ff8fbc7532faf4f0e125",
+					"jsonFile" : "target-arm_controller__rs-8173c13f61e448b7c7e5.json",
+					"name" : "arm_controller__rs",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "arm_controller_node::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-arm_controller_node-6be06c140ee29a9613cb.json",
+					"name" : "arm_controller_node",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "arm_controller_uninstall::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-arm_controller_uninstall-53bb35292f3ebac404b4.json",
+					"name" : "arm_controller_uninstall",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "uninstall::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-uninstall-0fb32699f63f441067fb.json",
+					"name" : "uninstall",
+					"projectIndex" : 0
+				}
+			]
+		}
+	],
+	"kind" : "codemodel",
+	"paths" : 
+	{
+		"build" : "/home/yuehe/RC/arm_main/build/arm_controller",
+		"source" : "/home/yuehe/RC/arm_main/src/arm_controller"
+	},
+	"version" : 
+	{
+		"major" : 2,
+		"minor" : 3
+	}
+}

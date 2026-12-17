@@ -1,0 +1,9 @@
+uint8 MIT=1
+uint8 MIT_POS=2
+uint8 MIT_POS_SPD=3
+uint8 mode
+float32 position
+float32 velocity
+float32 torque
+float32 kp
+float32 kd

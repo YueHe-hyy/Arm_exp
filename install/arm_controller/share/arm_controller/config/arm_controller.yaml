@@ -1,0 +1,64 @@
+arm_controller_node:
+  ros__parameters:
+    # 上层计算力矩控制的三轴 PD 增益，节点启动时读取。
+    computed_torque_gains:
+      big: {kp: 80.0, kd: 20.0}
+      small: {kp: 80.0, kd: 20.0}
+      wrist: {kp: 80.0, kd: 20.0}
+      #50 15
+    # 150 45
+    # 关节侧运动补偿最大值，单位 N·m。参考速度从 0 到 5°/s 时线性渐入。
+    motion_torque_feedforward:
+      big_nm: 0.4 #0.4
+      small_nm: 0.4
+      wrist_nm: 0.01
+
+    # 大臂关节侧起步补偿，节点启动时读取。力矩为 0 时关闭。
+    big_joint_startup:
+      torque_nm: 0.0
+      max_duration_sec: 0.20
+      ramp_duration_sec: 0.04
+      movement_threshold_deg: 0.20
+
+    # 库仑摩擦补偿：恒定幅值、方向随实测速度（N·m）。
+    friction_compensation:
+      # 实测关节速度绝对值超过各自阈值才补偿，单位为度/秒。
+      big_deadband_deg_s: 1.0
+      small_deadband_deg_s: 1.0
+      wrist_deadband_deg_s: 100.0
+      big_nm: 0.4 #0.4
+      small_nm: 0.4
+      wrist_nm: 0.08
+
+    # 腕部在轨迹末段和 HOLD 低速时积分，补偿加在关节侧。Ki 为 0 时关闭。
+    wrist_hold_integral:
+      ki_nm_per_deg_sec: 0.0
+      max_torque_nm: 0.10
+      error_deadband_deg: 0.5
+      settle_speed_deg_s: 6.0
+      tail_duration_sec: 0.15
+
+    small_motor_inertia:
+      # 高擎 4530-02，按 4438 电机端转子惯量和 30:1 减速比折算。
+      rotor_kg_m2: 2.9355e-8
+      reduction: 30.0
+      # 关节 rad / 输出轴 rad 的绝对值，与 motor.yaml 的小臂标定和耦合系数对应。
+      joint_rad_per_output_rad: 0.7882148293107197
+      big_to_small_ratio: 0.800
+
+    # 实测反馈和规划轨迹共用的关节角度限位，包含端点，单位为度。
+    joint_limits:
+      big:
+        min_deg: 0.0
+        max_deg: 135.0
+      small:
+        min_deg: -145.0
+        max_deg: 145.0
+      wrist:
+        min_deg: -125.0
+        max_deg: 125.0
+
+    # 控制周期需与 motor_pcan 的 state_publish_period_ms 一致（5ms，200Hz）。
+    control_dt: 0.005
+    # 看门狗检测 ROS 状态消息中断的阈值，单位为秒。
+    feedback_timeout: 0.10

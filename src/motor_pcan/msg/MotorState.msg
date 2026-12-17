@@ -1,0 +1,9 @@
+builtin_interfaces/Time stamp
+bool online
+bool enabled
+uint8 drive_state
+float32 position
+float32 velocity
+float32 torque
+float32 mos_temperature
+float32 coil_temperature
