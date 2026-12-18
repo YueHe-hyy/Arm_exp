@@ -1,0 +1,775 @@
+1797582927.5727963 [INFO] [launch]: All log files can be found below /home/yuehe/RC/arm_main/runtime_logs/2026-12-18-16-35-27-572321-ubuntu-31967
+1797582927.5728629 [INFO] [launch]: Default logging verbosity is set to INFO
+1797582927.5952506 [INFO] [motor_node-1]: process started with pid [31973]
+1797582928.1025436 [motor_node-1] [INFO] [1797582928.102247800] [motor_node]: 大臂 waiting for encoder feedback
+1797582928.1026504 [motor_node-1] [INFO] [1797582928.102334703] [motor_node]: DM4310 waiting for encoder feedback
+1797582928.1026759 [motor_node-1] [INFO] [1797582928.102342568] [motor_node]: 小臂 waiting for encoder feedback
+1797582928.1026955 [motor_node-1] [INFO] [1797582928.102346500] [motor_node]: 腕部 waiting for encoder feedback
+1797582928.6025736 [motor_node-1] [INFO] [1797582928.602330711] [motor_node]: 大臂 waiting for encoder feedback
+1797582928.6027339 [motor_node-1] [INFO] [1797582928.602378163] [motor_node]: DM4310 waiting for encoder feedback
+1797582928.6027884 [motor_node-1] [INFO] [1797582928.602388088] [motor_node]: 小臂 waiting for encoder feedback
+1797582928.6028395 [motor_node-1] [INFO] [1797582928.602395258] [motor_node]: 腕部 waiting for encoder feedback
+1797582929.1026306 [motor_node-1] [INFO] [1797582929.102381425] [motor_node]: 大臂 waiting for encoder feedback
+1797582929.1027403 [motor_node-1] [INFO] [1797582929.102445525] [motor_node]: DM4310 waiting for encoder feedback
+1797582929.1027663 [motor_node-1] [INFO] [1797582929.102453180] [motor_node]: 小臂 waiting for encoder feedback
+1797582929.1027873 [motor_node-1] [INFO] [1797582929.102458772] [motor_node]: 腕部 waiting for encoder feedback
+1797582929.6026442 [motor_node-1] [INFO] [1797582929.602439335] [motor_node]: 大臂 waiting for encoder feedback
+1797582929.6027792 [motor_node-1] [INFO] [1797582929.602477706] [motor_node]: DM4310 waiting for encoder feedback
+1797582929.6028256 [motor_node-1] [INFO] [1797582929.602486770] [motor_node]: 小臂 waiting for encoder feedback
+1797582929.6029799 [motor_node-1] [INFO] [1797582929.602494017] [motor_node]: 腕部 waiting for encoder feedback
+1797582930.1027765 [motor_node-1] [INFO] [1797582930.102566017] [motor_node]: 大臂 waiting for encoder feedback
+1797582930.1029062 [motor_node-1] [INFO] [1797582930.102616980] [motor_node]: DM4310 waiting for encoder feedback
+1797582930.1029348 [motor_node-1] [INFO] [1797582930.102621611] [motor_node]: 小臂 waiting for encoder feedback
+1797582930.1029568 [motor_node-1] [INFO] [1797582930.102624892] [motor_node]: 腕部 waiting for encoder feedback
+1797582930.6027944 [motor_node-1] [INFO] [1797582930.602569712] [motor_node]: 大臂 waiting for encoder feedback
+1797582930.6028993 [motor_node-1] [INFO] [1797582930.602603440] [motor_node]: DM4310 waiting for encoder feedback
+1797582930.6029274 [motor_node-1] [INFO] [1797582930.602607763] [motor_node]: 小臂 waiting for encoder feedback
+1797582930.6029491 [motor_node-1] [INFO] [1797582930.602610910] [motor_node]: 腕部 waiting for encoder feedback
+1797582931.1028457 [motor_node-1] [INFO] [1797582931.102656826] [motor_node]: 大臂 waiting for encoder feedback
+1797582931.1029668 [motor_node-1] [INFO] [1797582931.102699351] [motor_node]: DM4310 waiting for encoder feedback
+1797582931.1029942 [motor_node-1] [INFO] [1797582931.102704026] [motor_node]: 小臂 waiting for encoder feedback
+1797582931.1030166 [motor_node-1] [INFO] [1797582931.102707383] [motor_node]: 腕部 waiting for encoder feedback
+1797582931.6028786 [motor_node-1] [INFO] [1797582931.602664068] [motor_node]: 大臂 waiting for encoder feedback
+1797582931.6030099 [motor_node-1] [INFO] [1797582931.602716688] [motor_node]: DM4310 waiting for encoder feedback
+1797582931.6030397 [motor_node-1] [INFO] [1797582931.602720358] [motor_node]: 小臂 waiting for encoder feedback
+1797582931.6030636 [motor_node-1] [INFO] [1797582931.602723077] [motor_node]: 腕部 waiting for encoder feedback
+1797582932.1030653 [motor_node-1] [INFO] [1797582932.102739686] [motor_node]: 大臂 waiting for encoder feedback
+1797582932.1031935 [motor_node-1] [INFO] [1797582932.102786609] [motor_node]: DM4310 waiting for encoder feedback
+1797582932.1032317 [motor_node-1] [INFO] [1797582932.102789862] [motor_node]: 小臂 waiting for encoder feedback
+1797582932.1032529 [motor_node-1] [INFO] [1797582932.102792337] [motor_node]: 腕部 waiting for encoder feedback
+1797582932.6029854 [motor_node-1] [INFO] [1797582932.602797619] [motor_node]: 大臂 waiting for encoder feedback
+1797582932.6030774 [motor_node-1] [INFO] [1797582932.602831171] [motor_node]: DM4310 waiting for encoder feedback
+1797582932.6031027 [motor_node-1] [INFO] [1797582932.602835567] [motor_node]: 小臂 waiting for encoder feedback
+1797582932.6031227 [motor_node-1] [INFO] [1797582932.602838065] [motor_node]: 腕部 waiting for encoder feedback
+1797582933.1030893 [motor_node-1] [INFO] [1797582933.102855417] [motor_node]: 大臂 waiting for encoder feedback
+1797582933.1031766 [motor_node-1] [INFO] [1797582933.102891313] [motor_node]: DM4310 waiting for encoder feedback
+1797582933.1032035 [motor_node-1] [INFO] [1797582933.102894556] [motor_node]: 小臂 waiting for encoder feedback
+1797582933.1032321 [motor_node-1] [INFO] [1797582933.102897037] [motor_node]: 腕部 waiting for encoder feedback
+1797582933.6031978 [motor_node-1] [INFO] [1797582933.602962027] [motor_node]: 大臂 waiting for encoder feedback
+1797582933.6032851 [motor_node-1] [INFO] [1797582933.602991148] [motor_node]: DM4310 waiting for encoder feedback
+1797582933.6033103 [motor_node-1] [INFO] [1797582933.602994422] [motor_node]: 小臂 waiting for encoder feedback
+1797582933.6033309 [motor_node-1] [INFO] [1797582933.602996932] [motor_node]: 腕部 waiting for encoder feedback
+1797582934.1033013 [motor_node-1] [INFO] [1797582934.103003950] [motor_node]: 大臂 waiting for encoder feedback
+1797582934.1034381 [motor_node-1] [INFO] [1797582934.103060318] [motor_node]: DM4310 waiting for encoder feedback
+1797582934.1034667 [motor_node-1] [INFO] [1797582934.103063696] [motor_node]: 小臂 waiting for encoder feedback
+1797582934.1034873 [motor_node-1] [INFO] [1797582934.103066319] [motor_node]: 腕部 waiting for encoder feedback
+1797582934.6032670 [motor_node-1] [INFO] [1797582934.603056158] [motor_node]: 大臂 waiting for encoder feedback
+1797582934.6033981 [motor_node-1] [INFO] [1797582934.603098755] [motor_node]: DM4310 waiting for encoder feedback
+1797582934.6034245 [motor_node-1] [INFO] [1797582934.603102412] [motor_node]: 小臂 waiting for encoder feedback
+1797582934.6034458 [motor_node-1] [INFO] [1797582934.603104909] [motor_node]: 腕部 waiting for encoder feedback
+1797582935.1034255 [motor_node-1] [INFO] [1797582935.103122380] [motor_node]: 大臂 waiting for encoder feedback
+1797582935.1035426 [motor_node-1] [INFO] [1797582935.103165957] [motor_node]: DM4310 waiting for encoder feedback
+1797582935.1035683 [motor_node-1] [INFO] [1797582935.103169455] [motor_node]: 小臂 waiting for encoder feedback
+1797582935.1035886 [motor_node-1] [INFO] [1797582935.103172064] [motor_node]: 腕部 waiting for encoder feedback
+1797582935.6034009 [motor_node-1] [INFO] [1797582935.603141258] [motor_node]: 大臂 waiting for encoder feedback
+1797582935.6035054 [motor_node-1] [INFO] [1797582935.603169656] [motor_node]: DM4310 waiting for encoder feedback
+1797582935.6035380 [motor_node-1] [INFO] [1797582935.603172904] [motor_node]: 小臂 waiting for encoder feedback
+1797582935.6035595 [motor_node-1] [INFO] [1797582935.603175448] [motor_node]: 腕部 waiting for encoder feedback
+1797582936.1035080 [motor_node-1] [INFO] [1797582936.103165595] [motor_node]: 大臂 waiting for encoder feedback
+1797582936.1036677 [motor_node-1] [INFO] [1797582936.103245324] [motor_node]: DM4310 waiting for encoder feedback
+1797582936.1036918 [motor_node-1] [INFO] [1797582936.103248895] [motor_node]: 小臂 waiting for encoder feedback
+1797582936.1037116 [motor_node-1] [INFO] [1797582936.103256531] [motor_node]: 腕部 waiting for encoder feedback
+1797582936.6035471 [motor_node-1] [INFO] [1797582936.603256440] [motor_node]: 大臂 waiting for encoder feedback
+1797582936.6036780 [motor_node-1] [INFO] [1797582936.603309589] [motor_node]: DM4310 waiting for encoder feedback
+1797582936.6037078 [motor_node-1] [INFO] [1797582936.603313264] [motor_node]: 小臂 waiting for encoder feedback
+1797582936.6037302 [motor_node-1] [INFO] [1797582936.603315829] [motor_node]: 腕部 waiting for encoder feedback
+1797582937.1036353 [motor_node-1] [INFO] [1797582937.103349297] [motor_node]: 大臂 waiting for encoder feedback
+1797582937.1037598 [motor_node-1] [INFO] [1797582937.103397378] [motor_node]: DM4310 waiting for encoder feedback
+1797582937.1037834 [motor_node-1] [INFO] [1797582937.103400823] [motor_node]: 小臂 waiting for encoder feedback
+1797582937.1038079 [motor_node-1] [INFO] [1797582937.103403489] [motor_node]: 腕部 waiting for encoder feedback
+1797582937.6036651 [motor_node-1] [INFO] [1797582937.603392035] [motor_node]: 大臂 waiting for encoder feedback
+1797582937.6037643 [motor_node-1] [INFO] [1797582937.603424383] [motor_node]: DM4310 waiting for encoder feedback
+1797582937.6037881 [motor_node-1] [INFO] [1797582937.603427495] [motor_node]: 小臂 waiting for encoder feedback
+1797582937.6038110 [motor_node-1] [INFO] [1797582937.603429965] [motor_node]: 腕部 waiting for encoder feedback
+1797582938.1037073 [motor_node-1] [INFO] [1797582938.103447734] [motor_node]: 大臂 waiting for encoder feedback
+1797582938.1038013 [motor_node-1] [INFO] [1797582938.103480531] [motor_node]: DM4310 waiting for encoder feedback
+1797582938.1038406 [motor_node-1] [INFO] [1797582938.103483797] [motor_node]: 小臂 waiting for encoder feedback
+1797582938.1038630 [motor_node-1] [INFO] [1797582938.103486424] [motor_node]: 腕部 waiting for encoder feedback
+1797582938.6038005 [motor_node-1] [INFO] [1797582938.603519675] [motor_node]: 大臂 waiting for encoder feedback
+1797582938.6038904 [motor_node-1] [INFO] [1797582938.603560564] [motor_node]: DM4310 waiting for encoder feedback
+1797582938.6039147 [motor_node-1] [INFO] [1797582938.603563807] [motor_node]: 小臂 waiting for encoder feedback
+1797582938.6039331 [motor_node-1] [INFO] [1797582938.603566502] [motor_node]: 腕部 waiting for encoder feedback
+1797582939.1039319 [motor_node-1] [INFO] [1797582939.103581507] [motor_node]: 大臂 waiting for encoder feedback
+1797582939.1040964 [motor_node-1] [INFO] [1797582939.103627865] [motor_node]: DM4310 waiting for encoder feedback
+1797582939.1041319 [motor_node-1] [INFO] [1797582939.103631919] [motor_node]: 小臂 waiting for encoder feedback
+1797582939.1041534 [motor_node-1] [INFO] [1797582939.103635325] [motor_node]: 腕部 waiting for encoder feedback
+1797582939.6038477 [motor_node-1] [INFO] [1797582939.603583237] [motor_node]: 大臂 waiting for encoder feedback
+1797582939.6039543 [motor_node-1] [INFO] [1797582939.603615796] [motor_node]: DM4310 waiting for encoder feedback
+1797582939.6039779 [motor_node-1] [INFO] [1797582939.603619308] [motor_node]: 小臂 waiting for encoder feedback
+1797582939.6039963 [motor_node-1] [INFO] [1797582939.603622129] [motor_node]: 腕部 waiting for encoder feedback
+1797582940.1039872 [motor_node-1] [INFO] [1797582940.103638040] [motor_node]: 大臂 waiting for encoder feedback
+1797582940.1041510 [motor_node-1] [INFO] [1797582940.103696003] [motor_node]: DM4310 waiting for encoder feedback
+1797582940.1042209 [motor_node-1] [INFO] [1797582940.103708934] [motor_node]: 小臂 waiting for encoder feedback
+1797582940.1042836 [motor_node-1] [INFO] [1797582940.103719004] [motor_node]: 腕部 waiting for encoder feedback
+1797582940.2228720 [motor_node-1] [INFO] [1797582940.222616600] [motor_node]: Enabling the joint motors
+1797582940.3237734 [motor_node-1] [WARN] [1797582940.323551750] [motor_node]: Enable failed: three joints did not report feedback within 100 ms
+1797582940.3239081 [motor_node-1] [INFO] [1797582940.323618202] [motor_node]: Disabling the joint motors
+1797582940.6039152 [motor_node-1] [INFO] [1797582940.603705756] [motor_node]: 大臂 waiting for encoder feedback
+1797582940.6040642 [motor_node-1] [INFO] [1797582940.603738955] [motor_node]: DM4310 waiting for encoder feedback
+1797582940.6041203 [motor_node-1] [INFO] [1797582940.603742868] [motor_node]: 小臂 waiting for encoder feedback
+1797582940.6041763 [motor_node-1] [INFO] [1797582940.603745858] [motor_node]: 腕部 waiting for encoder feedback
+1797582941.1040909 [motor_node-1] [INFO] [1797582941.103806566] [motor_node]: 大臂 waiting for encoder feedback
+1797582941.1042662 [motor_node-1] [INFO] [1797582941.103876457] [motor_node]: DM4310 waiting for encoder feedback
+1797582941.1043143 [motor_node-1] [INFO] [1797582941.103886161] [motor_node]: 小臂 waiting for encoder feedback
+1797582941.1043558 [motor_node-1] [INFO] [1797582941.103893371] [motor_node]: 腕部 waiting for encoder feedback
+1797582941.6040225 [motor_node-1] [INFO] [1797582941.603832632] [motor_node]: 大臂 waiting for encoder feedback
+1797582941.6041486 [motor_node-1] [INFO] [1797582941.603874167] [motor_node]: DM4310 waiting for encoder feedback
+1797582941.6041951 [motor_node-1] [INFO] [1797582941.603883015] [motor_node]: 小臂 waiting for encoder feedback
+1797582941.6043477 [motor_node-1] [INFO] [1797582941.603890188] [motor_node]: 腕部 waiting for encoder feedback
+1797582942.1041937 [motor_node-1] [INFO] [1797582942.103893556] [motor_node]: 大臂 waiting for encoder feedback
+1797582942.1043699 [motor_node-1] [INFO] [1797582942.103952965] [motor_node]: DM4310 waiting for encoder feedback
+1797582942.1044180 [motor_node-1] [INFO] [1797582942.103961833] [motor_node]: 小臂 waiting for encoder feedback
+1797582942.1044610 [motor_node-1] [INFO] [1797582942.103969421] [motor_node]: 腕部 waiting for encoder feedback
+1797582942.6041746 [motor_node-1] [INFO] [1797582942.603949688] [motor_node]: 大臂 waiting for encoder feedback
+1797582942.6042922 [motor_node-1] [INFO] [1797582942.603986006] [motor_node]: DM4310 waiting for encoder feedback
+1797582942.6043386 [motor_node-1] [INFO] [1797582942.603994580] [motor_node]: 小臂 waiting for encoder feedback
+1797582942.6043804 [motor_node-1] [INFO] [1797582942.604001806] [motor_node]: 腕部 waiting for encoder feedback
+1797582943.1041846 [motor_node-1] [INFO] [1797582943.103970265] [motor_node]: 大臂 waiting for encoder feedback
+1797582943.1043098 [motor_node-1] [INFO] [1797582943.104009910] [motor_node]: DM4310 waiting for encoder feedback
+1797582943.1043575 [motor_node-1] [INFO] [1797582943.104018845] [motor_node]: 小臂 waiting for encoder feedback
+1797582943.1043990 [motor_node-1] [INFO] [1797582943.104025954] [motor_node]: 腕部 waiting for encoder feedback
+1797582943.6042409 [motor_node-1] [INFO] [1797582943.604025728] [motor_node]: 大臂 waiting for encoder feedback
+1797582943.6043742 [motor_node-1] [INFO] [1797582943.604065713] [motor_node]: DM4310 waiting for encoder feedback
+1797582943.6044304 [motor_node-1] [INFO] [1797582943.604076202] [motor_node]: 小臂 waiting for encoder feedback
+1797582943.6044829 [motor_node-1] [INFO] [1797582943.604084823] [motor_node]: 腕部 waiting for encoder feedback
+1797582944.1045709 [motor_node-1] [INFO] [1797582944.104114856] [motor_node]: 大臂 waiting for encoder feedback
+1797582944.1048596 [motor_node-1] [INFO] [1797582944.104216373] [motor_node]: DM4310 waiting for encoder feedback
+1797582944.1049814 [motor_node-1] [INFO] [1797582944.104242901] [motor_node]: 小臂 waiting for encoder feedback
+1797582944.1050951 [motor_node-1] [INFO] [1797582944.104263360] [motor_node]: 腕部 waiting for encoder feedback
+1797582944.6043818 [motor_node-1] [INFO] [1797582944.604183770] [motor_node]: 大臂 waiting for encoder feedback
+1797582944.6045201 [motor_node-1] [INFO] [1797582944.604221274] [motor_node]: DM4310 waiting for encoder feedback
+1797582944.6045682 [motor_node-1] [INFO] [1797582944.604229933] [motor_node]: 小臂 waiting for encoder feedback
+1797582944.6047344 [motor_node-1] [INFO] [1797582944.604237011] [motor_node]: 腕部 waiting for encoder feedback
+1797582945.1045682 [motor_node-1] [INFO] [1797582945.104275126] [motor_node]: 大臂 waiting for encoder feedback
+1797582945.1047540 [motor_node-1] [INFO] [1797582945.104332499] [motor_node]: DM4310 waiting for encoder feedback
+1797582945.1048267 [motor_node-1] [INFO] [1797582945.104347824] [motor_node]: 小臂 waiting for encoder feedback
+1797582945.1050744 [motor_node-1] [INFO] [1797582945.104358212] [motor_node]: 腕部 waiting for encoder feedback
+1797582945.6046374 [motor_node-1] [INFO] [1797582945.604410195] [motor_node]: 大臂 waiting for encoder feedback
+1797582945.6047769 [motor_node-1] [INFO] [1797582945.604449062] [motor_node]: DM4310 waiting for encoder feedback
+1797582945.6048245 [motor_node-1] [INFO] [1797582945.604457302] [motor_node]: 小臂 waiting for encoder feedback
+1797582945.6048892 [motor_node-1] [INFO] [1797582945.604464397] [motor_node]: 腕部 waiting for encoder feedback
+1797582946.1049442 [motor_node-1] [INFO] [1797582946.104460455] [motor_node]: 大臂 waiting for encoder feedback
+1797582946.1051199 [motor_node-1] [INFO] [1797582946.104554796] [motor_node]: DM4310 waiting for encoder feedback
+1797582946.1051700 [motor_node-1] [INFO] [1797582946.104575715] [motor_node]: 小臂 waiting for encoder feedback
+1797582946.1052158 [motor_node-1] [INFO] [1797582946.104594091] [motor_node]: 腕部 waiting for encoder feedback
+1797582946.6048684 [motor_node-1] [INFO] [1797582946.604510329] [motor_node]: 大臂 waiting for encoder feedback
+1797582946.6049657 [motor_node-1] [INFO] [1797582946.604547249] [motor_node]: DM4310 waiting for encoder feedback
+1797582946.6049895 [motor_node-1] [INFO] [1797582946.604572911] [motor_node]: 小臂 waiting for encoder feedback
+1797582946.6050088 [motor_node-1] [INFO] [1797582946.604575430] [motor_node]: 腕部 waiting for encoder feedback
+1797582947.1046758 [motor_node-1] [INFO] [1797582947.104405435] [motor_node]: 大臂 waiting for encoder feedback
+1797582947.1048031 [motor_node-1] [INFO] [1797582947.104445892] [motor_node]: DM4310 waiting for encoder feedback
+1797582947.1048272 [motor_node-1] [INFO] [1797582947.104449462] [motor_node]: 小臂 waiting for encoder feedback
+1797582947.1048455 [motor_node-1] [INFO] [1797582947.104456378] [motor_node]: 腕部 waiting for encoder feedback
+1797582947.6047938 [motor_node-1] [INFO] [1797582947.604470192] [motor_node]: 大臂 waiting for encoder feedback
+1797582947.6048932 [motor_node-1] [INFO] [1797582947.604497825] [motor_node]: DM4310 waiting for encoder feedback
+1797582947.6049163 [motor_node-1] [INFO] [1797582947.604501142] [motor_node]: 小臂 waiting for encoder feedback
+1797582947.6049345 [motor_node-1] [INFO] [1797582947.604503876] [motor_node]: 腕部 waiting for encoder feedback
+1797582948.1048634 [motor_node-1] [INFO] [1797582948.104526825] [motor_node]: 大臂 waiting for encoder feedback
+1797582948.1050262 [motor_node-1] [INFO] [1797582948.104593237] [motor_node]: DM4310 waiting for encoder feedback
+1797582948.1050727 [motor_node-1] [INFO] [1797582948.104596856] [motor_node]: 小臂 waiting for encoder feedback
+1797582948.1051137 [motor_node-1] [INFO] [1797582948.104599639] [motor_node]: 腕部 waiting for encoder feedback
+1797582948.6049273 [motor_node-1] [INFO] [1797582948.604655055] [motor_node]: 大臂 waiting for encoder feedback
+1797582948.6050172 [motor_node-1] [INFO] [1797582948.604683534] [motor_node]: DM4310 waiting for encoder feedback
+1797582948.6050403 [motor_node-1] [INFO] [1797582948.604696869] [motor_node]: 小臂 waiting for encoder feedback
+1797582948.6050611 [motor_node-1] [INFO] [1797582948.604699659] [motor_node]: 腕部 waiting for encoder feedback
+1797582949.1049051 [motor_node-1] [INFO] [1797582949.104613816] [motor_node]: 大臂 waiting for encoder feedback
+1797582949.1050715 [motor_node-1] [INFO] [1797582949.104667711] [motor_node]: DM4310 waiting for encoder feedback
+1797582949.1051190 [motor_node-1] [INFO] [1797582949.104676692] [motor_node]: 小臂 waiting for encoder feedback
+1797582949.1051607 [motor_node-1] [INFO] [1797582949.104683645] [motor_node]: 腕部 waiting for encoder feedback
+1797582949.6049075 [motor_node-1] [INFO] [1797582949.604690929] [motor_node]: 大臂 waiting for encoder feedback
+1797582949.6050282 [motor_node-1] [INFO] [1797582949.604728362] [motor_node]: DM4310 waiting for encoder feedback
+1797582949.6050811 [motor_node-1] [INFO] [1797582949.604736597] [motor_node]: 小臂 waiting for encoder feedback
+1797582949.6051285 [motor_node-1] [INFO] [1797582949.604743110] [motor_node]: 腕部 waiting for encoder feedback
+1797582950.1050687 [motor_node-1] [INFO] [1797582950.104812610] [motor_node]: 大臂 waiting for encoder feedback
+1797582950.1052151 [motor_node-1] [INFO] [1797582950.104859454] [motor_node]: DM4310 waiting for encoder feedback
+1797582950.1052606 [motor_node-1] [INFO] [1797582950.104868509] [motor_node]: 小臂 waiting for encoder feedback
+1797582950.1053026 [motor_node-1] [INFO] [1797582950.104875611] [motor_node]: 腕部 waiting for encoder feedback
+1797582950.6050773 [motor_node-1] [INFO] [1797582950.604845552] [motor_node]: 大臂 waiting for encoder feedback
+1797582950.6052139 [motor_node-1] [INFO] [1797582950.604886487] [motor_node]: DM4310 waiting for encoder feedback
+1797582950.6052601 [motor_node-1] [INFO] [1797582950.604895512] [motor_node]: 小臂 waiting for encoder feedback
+1797582950.6053140 [motor_node-1] [INFO] [1797582950.604902617] [motor_node]: 腕部 waiting for encoder feedback
+1797582951.1051438 [motor_node-1] [INFO] [1797582951.104853116] [motor_node]: 大臂 waiting for encoder feedback
+1797582951.1052759 [motor_node-1] [INFO] [1797582951.104899591] [motor_node]: DM4310 waiting for encoder feedback
+1797582951.1053133 [motor_node-1] [INFO] [1797582951.104903194] [motor_node]: 小臂 waiting for encoder feedback
+1797582951.1053355 [motor_node-1] [INFO] [1797582951.104906145] [motor_node]: 腕部 waiting for encoder feedback
+1797582951.6051180 [motor_node-1] [INFO] [1797582951.604907069] [motor_node]: 大臂 waiting for encoder feedback
+1797582951.6052201 [motor_node-1] [INFO] [1797582951.604933469] [motor_node]: DM4310 waiting for encoder feedback
+1797582951.6052449 [motor_node-1] [INFO] [1797582951.604936818] [motor_node]: 小臂 waiting for encoder feedback
+1797582951.6052630 [motor_node-1] [INFO] [1797582951.604939549] [motor_node]: 腕部 waiting for encoder feedback
+1797582952.1052394 [motor_node-1] [INFO] [1797582952.104997528] [motor_node]: 大臂 waiting for encoder feedback
+1797582952.1053405 [motor_node-1] [INFO] [1797582952.105037876] [motor_node]: DM4310 waiting for encoder feedback
+1797582952.1053748 [motor_node-1] [INFO] [1797582952.105041545] [motor_node]: 小臂 waiting for encoder feedback
+1797582952.1053944 [motor_node-1] [INFO] [1797582952.105044279] [motor_node]: 腕部 waiting for encoder feedback
+1797582952.6052921 [motor_node-1] [INFO] [1797582952.605056977] [motor_node]: 大臂 waiting for encoder feedback
+1797582952.6053927 [motor_node-1] [INFO] [1797582952.605084820] [motor_node]: DM4310 waiting for encoder feedback
+1797582952.6054287 [motor_node-1] [INFO] [1797582952.605088018] [motor_node]: 小臂 waiting for encoder feedback
+1797582952.6054463 [motor_node-1] [INFO] [1797582952.605090597] [motor_node]: 腕部 waiting for encoder feedback
+1797582952.9334648 [motor_node-1] [INFO] [1797582952.933214347] [motor_node]: Enabling the joint motors
+1797582953.0342710 [motor_node-1] [WARN] [1797582953.034040277] [motor_node]: Enable failed: three joints did not report feedback within 100 ms
+1797582953.0343866 [motor_node-1] [INFO] [1797582953.034090495] [motor_node]: Disabling the joint motors
+1797582953.0345397 [motor_node-1] [INFO] [1797582953.034232184] [motor_node]: HTDW motor online
+1797582953.0345776 [motor_node-1] [INFO] [1797582953.034240742] [motor_node]: DM4310 motor online
+1797582953.1052835 [motor_node-1] [INFO] [1797582953.105088603] [motor_node]: joint 大臂   raw_pos=+2.4104 rad raw_vel=+0.0024 rad/s | angle= +134.63 deg vel=   +0.14 deg/s tor=  -0.007 N·m temp=27℃
+1797582953.1053913 [motor_node-1] [INFO] [1797582953.105123357] [motor_node]: joint DM4310 raw_pos=-1.7657 rad raw_vel=-0.0110 rad/s | angle=   -0.04 deg vel=   -0.63 deg/s tor=  -0.004 N·m temp=27℃
+1797582953.1054189 [motor_node-1] [INFO] [1797582953.105129313] [motor_node]: joint 小臂   raw_pos=+0.0079 turn raw_vel=+0.0010 turn/s | angle= -142.66 deg vel=   -0.39 deg/s tor=  +0.000 N·m temp=0℃
+1797582953.1054480 [motor_node-1] [INFO] [1797582953.105134501] [motor_node]: 腕部 waiting for encoder feedback
+1797582953.1054692 [motor_node-1] [INFO] [1797582953.105144119] [motor_node]: Damiao motor online
+1797582953.6053281 [motor_node-1] [INFO] [1797582953.605131374] [motor_node]: joint 大臂   raw_pos=+2.4104 rad raw_vel=+0.0024 rad/s | angle= +134.63 deg vel=   +0.14 deg/s tor=  -0.007 N·m temp=27℃
+1797582953.6054294 [motor_node-1] [INFO] [1797582953.605184274] [motor_node]: joint DM4310 raw_pos=-1.7657 rad raw_vel=-0.0110 rad/s | angle=   -0.04 deg vel=   -0.63 deg/s tor=  -0.004 N·m temp=27℃
+1797582953.6054614 [motor_node-1] [INFO] [1797582953.605190653] [motor_node]: joint 小臂   raw_pos=+0.0078 turn raw_vel=+0.0003 turn/s | angle= -142.63 deg vel=   -0.18 deg/s tor=  +0.000 N·m temp=0℃
+1797582953.6054845 [motor_node-1] [INFO] [1797582953.605196726] [motor_node]: 腕部 waiting for encoder feedback
+1797582954.1055250 [motor_node-1] [INFO] [1797582954.105260962] [motor_node]: joint 大臂   raw_pos=+2.4104 rad raw_vel=+0.0024 rad/s | angle= +134.63 deg vel=   +0.14 deg/s tor=  -0.007 N·m temp=27℃
+1797582954.1056864 [motor_node-1] [INFO] [1797582954.105323200] [motor_node]: joint DM4310 raw_pos=-1.7657 rad raw_vel=-0.0110 rad/s | angle=   -0.04 deg vel=   -0.63 deg/s tor=  -0.004 N·m temp=27℃
+1797582954.1057160 [motor_node-1] [INFO] [1797582954.105329221] [motor_node]: joint 小臂   raw_pos=+0.0078 turn raw_vel=+0.0000 turn/s | angle= -142.63 deg vel=   -0.11 deg/s tor=  +0.000 N·m temp=0℃
+1797582954.1057394 [motor_node-1] [INFO] [1797582954.105335453] [motor_node]: 腕部 waiting for encoder feedback
+1797582954.6054201 [motor_node-1] [INFO] [1797582954.605240580] [motor_node]: joint 大臂   raw_pos=+2.4104 rad raw_vel=+0.0024 rad/s | angle= +134.63 deg vel=   +0.14 deg/s tor=  -0.007 N·m temp=27℃
+1797582954.6055362 [motor_node-1] [INFO] [1797582954.605275744] [motor_node]: joint DM4310 raw_pos=-1.7657 rad raw_vel=-0.0110 rad/s | angle=   -0.04 deg vel=   -0.63 deg/s tor=  -0.004 N·m temp=27℃
+1797582954.6055605 [motor_node-1] [INFO] [1797582954.605281264] [motor_node]: joint 小臂   raw_pos=+0.0078 turn raw_vel=+0.0003 turn/s | angle= -142.63 deg vel=   -0.18 deg/s tor=  +0.000 N·m temp=0℃
+1797582954.6056068 [motor_node-1] [INFO] [1797582954.605286480] [motor_node]: 腕部 waiting for encoder feedback
+1797582955.1056352 [motor_node-1] [INFO] [1797582955.105328501] [motor_node]: joint 大臂   raw_pos=+2.4104 rad raw_vel=+0.0024 rad/s | angle= +134.63 deg vel=   +0.14 deg/s tor=  -0.007 N·m temp=27℃
+1797582955.1057608 [motor_node-1] [INFO] [1797582955.105376217] [motor_node]: joint DM4310 raw_pos=-1.7657 rad raw_vel=-0.0110 rad/s | angle=   -0.04 deg vel=   -0.63 deg/s tor=  -0.004 N·m temp=27℃
+1797582955.1057851 [motor_node-1] [INFO] [1797582955.105381392] [motor_node]: joint 小臂   raw_pos=+0.0078 turn raw_vel=+0.0008 turn/s | angle= -142.63 deg vel=   -0.32 deg/s tor=  +0.000 N·m temp=0℃
+1797582955.1058040 [motor_node-1] [INFO] [1797582955.105386238] [motor_node]: 腕部 waiting for encoder feedback
+1797582955.6057503 [motor_node-1] [INFO] [1797582955.605319328] [motor_node]: joint 大臂   raw_pos=+2.4104 rad raw_vel=+0.0024 rad/s | angle= +134.63 deg vel=   +0.14 deg/s tor=  -0.007 N·m temp=27℃
+1797582955.6058824 [motor_node-1] [INFO] [1797582955.605365227] [motor_node]: joint DM4310 raw_pos=-1.7657 rad raw_vel=-0.0110 rad/s | angle=   -0.04 deg vel=   -0.63 deg/s tor=  -0.004 N·m temp=27℃
+1797582955.6059070 [motor_node-1] [INFO] [1797582955.605370768] [motor_node]: joint 小臂   raw_pos=+0.0078 turn raw_vel=+0.0008 turn/s | angle= -142.63 deg vel=   -0.32 deg/s tor=  +0.000 N·m temp=0℃
+1797582955.6059258 [motor_node-1] [INFO] [1797582955.605406636] [motor_node]: 腕部 waiting for encoder feedback
+1797582956.1056175 [motor_node-1] [INFO] [1797582956.105435471] [motor_node]: joint 大臂   raw_pos=+2.4104 rad raw_vel=+0.0024 rad/s | angle= +134.63 deg vel=   +0.14 deg/s tor=  -0.007 N·m temp=27℃
+1797582956.1057305 [motor_node-1] [INFO] [1797582956.105470491] [motor_node]: joint DM4310 raw_pos=-1.7657 rad raw_vel=-0.0110 rad/s | angle=   -0.04 deg vel=   -0.63 deg/s tor=  -0.004 N·m temp=27℃
+1797582956.1057851 [motor_node-1] [INFO] [1797582956.105476056] [motor_node]: joint 小臂   raw_pos=+0.0078 turn raw_vel=+0.0000 turn/s | angle= -142.63 deg vel=   -0.11 deg/s tor=  +0.000 N·m temp=0℃
+1797582956.1058233 [motor_node-1] [INFO] [1797582956.105480911] [motor_node]: 腕部 waiting for encoder feedback
+1797582956.6057167 [motor_node-1] [INFO] [1797582956.605488690] [motor_node]: joint 大臂   raw_pos=+2.4104 rad raw_vel=+0.0024 rad/s | angle= +134.63 deg vel=   +0.14 deg/s tor=  -0.007 N·m temp=27℃
+1797582956.6058588 [motor_node-1] [INFO] [1797582956.605540504] [motor_node]: joint DM4310 raw_pos=-1.7657 rad raw_vel=-0.0110 rad/s | angle=   -0.04 deg vel=   -0.63 deg/s tor=  -0.004 N·m temp=27℃
+1797582956.6059000 [motor_node-1] [INFO] [1797582956.605545972] [motor_node]: joint 小臂   raw_pos=+0.0078 turn raw_vel=+0.0000 turn/s | angle= -142.63 deg vel=   -0.11 deg/s tor=  +0.000 N·m temp=0℃
+1797582956.6059330 [motor_node-1] [INFO] [1797582956.605550919] [motor_node]: 腕部 waiting for encoder feedback
+1797582957.1058486 [motor_node-1] [INFO] [1797582957.105569759] [motor_node]: joint 大臂   raw_pos=+2.4104 rad raw_vel=+0.0024 rad/s | angle= +134.63 deg vel=   +0.14 deg/s tor=  -0.007 N·m temp=27℃
+1797582957.1060276 [motor_node-1] [INFO] [1797582957.105619104] [motor_node]: joint DM4310 raw_pos=-1.7657 rad raw_vel=-0.0110 rad/s | angle=   -0.04 deg vel=   -0.63 deg/s tor=  -0.004 N·m temp=27℃
+1797582957.1060534 [motor_node-1] [INFO] [1797582957.105624402] [motor_node]: joint 小臂   raw_pos=+0.0078 turn raw_vel=+0.0000 turn/s | angle= -142.63 deg vel=   -0.11 deg/s tor=  +0.000 N·m temp=0℃
+1797582957.1060731 [motor_node-1] [INFO] [1797582957.105629871] [motor_node]: 腕部 waiting for encoder feedback
+1797582957.6056955 [motor_node-1] [INFO] [1797582957.605534118] [motor_node]: joint 大臂   raw_pos=+2.4104 rad raw_vel=+0.0024 rad/s | angle= +134.63 deg vel=   +0.14 deg/s tor=  -0.007 N·m temp=27℃
+1797582957.6058006 [motor_node-1] [INFO] [1797582957.605565675] [motor_node]: joint DM4310 raw_pos=-1.7657 rad raw_vel=-0.0110 rad/s | angle=   -0.04 deg vel=   -0.63 deg/s tor=  -0.004 N·m temp=27℃
+1797582957.6058388 [motor_node-1] [INFO] [1797582957.605571060] [motor_node]: joint 小臂   raw_pos=+0.0078 turn raw_vel=+0.0003 turn/s | angle= -142.63 deg vel=   -0.18 deg/s tor=  +0.000 N·m temp=0℃
+1797582957.6058695 [motor_node-1] [INFO] [1797582957.605575881] [motor_node]: 腕部 waiting for encoder feedback
+1797582958.1058266 [motor_node-1] [INFO] [1797582958.105582969] [motor_node]: joint 大臂   raw_pos=+2.4104 rad raw_vel=+0.0024 rad/s | angle= +134.63 deg vel=   +0.14 deg/s tor=  -0.007 N·m temp=27℃
+1797582958.1059790 [motor_node-1] [INFO] [1797582958.105643502] [motor_node]: joint DM4310 raw_pos=-1.7657 rad raw_vel=-0.0110 rad/s | angle=   -0.04 deg vel=   -0.63 deg/s tor=  -0.004 N·m temp=27℃
+1797582958.1060224 [motor_node-1] [INFO] [1797582958.105649433] [motor_node]: joint 小臂   raw_pos=+0.0078 turn raw_vel=-0.0003 turn/s | angle= -142.63 deg vel=   -0.04 deg/s tor=  +0.000 N·m temp=0℃
+1797582958.1060560 [motor_node-1] [INFO] [1797582958.105654789] [motor_node]: 腕部 waiting for encoder feedback
+1797582958.1062245 [motor_node-1] [WARN] [1797582958.105669925] [motor_node]: Damiao motor offline: drive state disabled (0x0), CAN status 0x0
+1797582958.1062789 [motor_node-1] [WARN] [1797582958.105694841] [motor_node]: DM4310 motor offline: drive state disabled (0x0), CAN status 0x0
+1797582958.2059376 [motor_node-1] [INFO] [1797582958.205754133] [motor_node]: Damiao motor online
+1797582958.2060573 [motor_node-1] [INFO] [1797582958.205795367] [motor_node]: DM4310 motor online
+1797582958.6058190 [motor_node-1] [INFO] [1797582958.605646703] [motor_node]: joint 大臂   raw_pos=+2.4104 rad raw_vel=-0.0073 rad/s | angle= +134.63 deg vel=   -0.41 deg/s tor=  -0.021 N·m temp=27℃
+1797582958.6059365 [motor_node-1] [INFO] [1797582958.605684295] [motor_node]: joint DM4310 raw_pos=-1.7657 rad raw_vel=-0.0110 rad/s | angle=   -0.04 deg vel=   -0.63 deg/s tor=  +0.004 N·m temp=27℃
+1797582958.6060123 [motor_node-1] [INFO] [1797582958.605690364] [motor_node]: joint 小臂   raw_pos=+0.0078 turn raw_vel=+0.0003 turn/s | angle= -142.63 deg vel=   +0.26 deg/s tor=  +0.000 N·m temp=0℃
+1797582958.6158533 [motor_node-1] [INFO] [1797582958.605695577] [motor_node]: 腕部 waiting for encoder feedback
+1797582959.1060913 [motor_node-1] [INFO] [1797582959.105785006] [motor_node]: joint 大臂   raw_pos=+2.4104 rad raw_vel=-0.0073 rad/s | angle= +134.63 deg vel=   -0.41 deg/s tor=  -0.021 N·m temp=27℃
+1797582959.1061964 [motor_node-1] [INFO] [1797582959.105821043] [motor_node]: joint DM4310 raw_pos=-1.7657 rad raw_vel=-0.0110 rad/s | angle=   -0.04 deg vel=   -0.63 deg/s tor=  +0.004 N·m temp=27℃
+1797582959.1062346 [motor_node-1] [INFO] [1797582959.105826226] [motor_node]: joint 小臂   raw_pos=+0.0078 turn raw_vel=-0.0003 turn/s | angle= -142.63 deg vel=   +0.40 deg/s tor=  +0.000 N·m temp=0℃
+1797582959.1062593 [motor_node-1] [INFO] [1797582959.105831023] [motor_node]: 腕部 waiting for encoder feedback
+1797582959.6059344 [motor_node-1] [INFO] [1797582959.605783640] [motor_node]: joint 大臂   raw_pos=+2.4104 rad raw_vel=-0.0073 rad/s | angle= +134.63 deg vel=   -0.41 deg/s tor=  -0.021 N·m temp=27℃
+1797582959.6060421 [motor_node-1] [INFO] [1797582959.605817929] [motor_node]: joint DM4310 raw_pos=-1.7657 rad raw_vel=-0.0110 rad/s | angle=   -0.04 deg vel=   -0.63 deg/s tor=  +0.004 N·m temp=27℃
+1797582959.6060786 [motor_node-1] [INFO] [1797582959.605823065] [motor_node]: joint 小臂   raw_pos=+0.0078 turn raw_vel=+0.0003 turn/s | angle= -142.63 deg vel=   +0.26 deg/s tor=  +0.000 N·m temp=0℃
+1797582959.6060979 [motor_node-1] [INFO] [1797582959.605827706] [motor_node]: 腕部 waiting for encoder feedback
+1797582960.1059928 [motor_node-1] [INFO] [1797582960.105798655] [motor_node]: joint 大臂   raw_pos=+2.4104 rad raw_vel=-0.0073 rad/s | angle= +134.63 deg vel=   -0.41 deg/s tor=  -0.021 N·m temp=27℃
+1797582960.1061168 [motor_node-1] [INFO] [1797582960.105841538] [motor_node]: joint DM4310 raw_pos=-1.7657 rad raw_vel=-0.0110 rad/s | angle=   -0.04 deg vel=   -0.63 deg/s tor=  +0.004 N·m temp=27℃
+1797582960.1061428 [motor_node-1] [INFO] [1797582960.105847463] [motor_node]: joint 小臂   raw_pos=+0.0078 turn raw_vel=+0.0005 turn/s | angle= -142.63 deg vel=   +0.19 deg/s tor=  +0.000 N·m temp=0℃
+1797582960.1061630 [motor_node-1] [INFO] [1797582960.105852615] [motor_node]: 腕部 waiting for encoder feedback
+1797582960.6060979 [motor_node-1] [INFO] [1797582960.605876683] [motor_node]: joint 大臂   raw_pos=+2.4104 rad raw_vel=-0.0073 rad/s | angle= +134.63 deg vel=   -0.41 deg/s tor=  -0.021 N·m temp=27℃
+1797582960.6062114 [motor_node-1] [INFO] [1797582960.605919116] [motor_node]: joint DM4310 raw_pos=-1.7657 rad raw_vel=-0.0110 rad/s | angle=   -0.04 deg vel=   -0.63 deg/s tor=  +0.004 N·m temp=27℃
+1797582960.6062448 [motor_node-1] [INFO] [1797582960.605955943] [motor_node]: joint 小臂   raw_pos=+0.0078 turn raw_vel=+0.0005 turn/s | angle= -142.63 deg vel=   +0.19 deg/s tor=  +0.000 N·m temp=0℃
+1797582960.6063843 [motor_node-1] [INFO] [1797582960.605963656] [motor_node]: 腕部 waiting for encoder feedback
+1797582961.1061070 [motor_node-1] [INFO] [1797582961.105922435] [motor_node]: joint 大臂   raw_pos=+2.4104 rad raw_vel=-0.0073 rad/s | angle= +134.63 deg vel=   -0.41 deg/s tor=  -0.021 N·m temp=27℃
+1797582961.1062272 [motor_node-1] [INFO] [1797582961.105972698] [motor_node]: joint DM4310 raw_pos=-1.7657 rad raw_vel=-0.0110 rad/s | angle=   -0.04 deg vel=   -0.63 deg/s tor=  +0.004 N·m temp=27℃
+1797582961.1062510 [motor_node-1] [INFO] [1797582961.105978715] [motor_node]: joint 小臂   raw_pos=+0.0078 turn raw_vel=+0.0000 turn/s | angle= -142.63 deg vel=   +0.33 deg/s tor=  +0.000 N·m temp=0℃
+1797582961.1062706 [motor_node-1] [INFO] [1797582961.105983704] [motor_node]: 腕部 waiting for encoder feedback
+1797582961.6063673 [motor_node-1] [INFO] [1797582961.606083230] [motor_node]: joint 大臂   raw_pos=+2.4104 rad raw_vel=-0.0073 rad/s | angle= +134.63 deg vel=   -0.41 deg/s tor=  -0.021 N·m temp=27℃
+1797582961.6065483 [motor_node-1] [INFO] [1797582961.606146018] [motor_node]: joint DM4310 raw_pos=-1.7657 rad raw_vel=-0.0110 rad/s | angle=   -0.04 deg vel=   -0.63 deg/s tor=  +0.004 N·m temp=27℃
+1797582961.6066289 [motor_node-1] [INFO] [1797582961.606165123] [motor_node]: joint 小臂   raw_pos=+0.0078 turn raw_vel=-0.0003 turn/s | angle= -142.63 deg vel=   +0.40 deg/s tor=  +0.000 N·m temp=0℃
+1797582961.6066988 [motor_node-1] [INFO] [1797582961.606181573] [motor_node]: 腕部 waiting for encoder feedback
+1797582962.1062267 [motor_node-1] [INFO] [1797582962.106054389] [motor_node]: joint 大臂   raw_pos=+2.4104 rad raw_vel=-0.0073 rad/s | angle= +134.63 deg vel=   -0.41 deg/s tor=  -0.021 N·m temp=27℃
+1797582962.1063168 [motor_node-1] [INFO] [1797582962.106102443] [motor_node]: joint DM4310 raw_pos=-1.7657 rad raw_vel=-0.0110 rad/s | angle=   -0.04 deg vel=   -0.63 deg/s tor=  +0.004 N·m temp=27℃
+1797582962.1063540 [motor_node-1] [INFO] [1797582962.106111800] [motor_node]: joint 小臂   raw_pos=+0.0078 turn raw_vel=-0.0008 turn/s | angle= -142.63 deg vel=   +0.54 deg/s tor=  +0.000 N·m temp=0℃
+1797582962.1063766 [motor_node-1] [INFO] [1797582962.106119898] [motor_node]: 腕部 waiting for encoder feedback
+1797582962.6063943 [motor_node-1] [INFO] [1797582962.606141199] [motor_node]: joint 大臂   raw_pos=+2.4104 rad raw_vel=-0.0073 rad/s | angle= +134.63 deg vel=   -0.41 deg/s tor=  -0.021 N·m temp=27℃
+1797582962.6065004 [motor_node-1] [INFO] [1797582962.606177731] [motor_node]: joint DM4310 raw_pos=-1.7657 rad raw_vel=-0.0110 rad/s | angle=   -0.04 deg vel=   -0.63 deg/s tor=  +0.004 N·m temp=27℃
+1797582962.6065357 [motor_node-1] [INFO] [1797582962.606184218] [motor_node]: joint 小臂   raw_pos=+0.0078 turn raw_vel=+0.0000 turn/s | angle= -142.63 deg vel=   +0.33 deg/s tor=  +0.000 N·m temp=0℃
+1797582962.6065595 [motor_node-1] [INFO] [1797582962.606190085] [motor_node]: 腕部 waiting for encoder feedback
+1797582963.1065195 [motor_node-1] [INFO] [1797582963.106194028] [motor_node]: joint 大臂   raw_pos=+2.4104 rad raw_vel=-0.0073 rad/s | angle= +134.63 deg vel=   -0.41 deg/s tor=  -0.021 N·m temp=27℃
+1797582963.1067255 [motor_node-1] [INFO] [1797582963.106274684] [motor_node]: joint DM4310 raw_pos=-1.7657 rad raw_vel=-0.0110 rad/s | angle=   -0.04 deg vel=   -0.63 deg/s tor=  +0.004 N·m temp=27℃
+1797582963.1068058 [motor_node-1] [INFO] [1797582963.106290729] [motor_node]: joint 小臂   raw_pos=+0.0078 turn raw_vel=+0.0008 turn/s | angle= -142.63 deg vel=   +0.12 deg/s tor=  +0.000 N·m temp=0℃
+1797582963.1070931 [motor_node-1] [INFO] [1797582963.106305458] [motor_node]: 腕部 waiting for encoder feedback
+1797582963.2063417 [motor_node-1] [WARN] [1797582963.206146331] [motor_node]: Damiao motor offline: drive state disabled (0x0), CAN status 0x0
+1797582963.2065744 [motor_node-1] [WARN] [1797582963.206216230] [motor_node]: DM4310 motor offline: drive state disabled (0x0), CAN status 0x0
+1797582963.3065579 [motor_node-1] [INFO] [1797582963.306174113] [motor_node]: Damiao motor online
+1797582963.3068209 [motor_node-1] [INFO] [1797582963.306244002] [motor_node]: DM4310 motor online
+1797582963.6064045 [motor_node-1] [INFO] [1797582963.606222333] [motor_node]: joint 大臂   raw_pos=+2.4104 rad raw_vel=+0.0024 rad/s | angle= +134.63 deg vel=   +0.14 deg/s tor=  -0.021 N·m temp=27℃
+1797582963.6065056 [motor_node-1] [INFO] [1797582963.606282460] [motor_node]: joint DM4310 raw_pos=-1.7657 rad raw_vel=-0.0110 rad/s | angle=   -0.04 deg vel=   -0.63 deg/s tor=  -0.004 N·m temp=27℃
+1797582963.6065385 [motor_node-1] [INFO] [1797582963.606288429] [motor_node]: joint 小臂   raw_pos=+0.0079 turn raw_vel=+0.0003 turn/s | angle= -142.66 deg vel=   -0.18 deg/s tor=  +0.000 N·m temp=0℃
+1797582963.6065609 [motor_node-1] [INFO] [1797582963.606293757] [motor_node]: 腕部 waiting for encoder feedback
+1797582964.1067035 [motor_node-1] [INFO] [1797582964.106366647] [motor_node]: joint 大臂   raw_pos=+2.4104 rad raw_vel=+0.0024 rad/s | angle= +134.63 deg vel=   +0.14 deg/s tor=  -0.021 N·m temp=27℃
+1797582964.1068392 [motor_node-1] [INFO] [1797582964.106420455] [motor_node]: joint DM4310 raw_pos=-1.7657 rad raw_vel=-0.0110 rad/s | angle=   -0.04 deg vel=   -0.63 deg/s tor=  -0.004 N·m temp=27℃
+1797582964.1068645 [motor_node-1] [INFO] [1797582964.106426004] [motor_node]: joint 小臂   raw_pos=+0.0078 turn raw_vel=-0.0003 turn/s | angle= -142.63 deg vel=   -0.04 deg/s tor=  +0.000 N·m temp=0℃
+1797582964.1068962 [motor_node-1] [INFO] [1797582964.106430664] [motor_node]: 腕部 waiting for encoder feedback
+1797582964.6065364 [motor_node-1] [INFO] [1797582964.606337864] [motor_node]: joint 大臂   raw_pos=+2.4104 rad raw_vel=+0.0024 rad/s | angle= +134.63 deg vel=   +0.14 deg/s tor=  -0.021 N·m temp=27℃
+1797582964.6066871 [motor_node-1] [INFO] [1797582964.606378628] [motor_node]: joint DM4310 raw_pos=-1.7657 rad raw_vel=-0.0110 rad/s | angle=   -0.04 deg vel=   -0.63 deg/s tor=  -0.004 N·m temp=27℃
+1797582964.6067395 [motor_node-1] [INFO] [1797582964.606384210] [motor_node]: joint 小臂   raw_pos=+0.0078 turn raw_vel=+0.0000 turn/s | angle= -142.63 deg vel=   -0.11 deg/s tor=  +0.000 N·m temp=0℃
+1797582964.6067901 [motor_node-1] [INFO] [1797582964.606389402] [motor_node]: 腕部 waiting for encoder feedback
+1797582965.1068280 [motor_node-1] [INFO] [1797582965.106556837] [motor_node]: joint 大臂   raw_pos=+2.4104 rad raw_vel=+0.0024 rad/s | angle= +134.63 deg vel=   +0.14 deg/s tor=  -0.021 N·m temp=27℃
+1797582965.1069179 [motor_node-1] [INFO] [1797582965.106609034] [motor_node]: joint DM4310 raw_pos=-1.7657 rad raw_vel=-0.0110 rad/s | angle=   -0.04 deg vel=   -0.63 deg/s tor=  -0.004 N·m temp=27℃
+1797582965.1069455 [motor_node-1] [INFO] [1797582965.106625477] [motor_node]: joint 小臂   raw_pos=+0.0078 turn raw_vel=+0.0008 turn/s | angle= -142.63 deg vel=   -0.32 deg/s tor=  +0.000 N·m temp=0℃
+1797582965.1069639 [motor_node-1] [INFO] [1797582965.106630252] [motor_node]: 腕部 waiting for encoder feedback
+1797582965.6067467 [motor_node-1] [INFO] [1797582965.606501669] [motor_node]: joint 大臂   raw_pos=+2.4104 rad raw_vel=+0.0024 rad/s | angle= +134.63 deg vel=   +0.14 deg/s tor=  -0.021 N·m temp=27℃
+1797582965.6069062 [motor_node-1] [INFO] [1797582965.606551338] [motor_node]: joint DM4310 raw_pos=-1.7657 rad raw_vel=-0.0110 rad/s | angle=   -0.04 deg vel=   -0.63 deg/s tor=  -0.004 N·m temp=27℃
+1797582965.6069562 [motor_node-1] [INFO] [1797582965.606593862] [motor_node]: joint 小臂   raw_pos=+0.0078 turn raw_vel=+0.0000 turn/s | angle= -142.63 deg vel=   -0.11 deg/s tor=  +0.000 N·m temp=0℃
+1797582965.6070023 [motor_node-1] [INFO] [1797582965.606607173] [motor_node]: 腕部 waiting for encoder feedback
+1797582966.1068168 [motor_node-1] [INFO] [1797582966.106503183] [motor_node]: joint 大臂   raw_pos=+2.4104 rad raw_vel=+0.0024 rad/s | angle= +134.63 deg vel=   +0.14 deg/s tor=  -0.021 N·m temp=27℃
+1797582966.1069140 [motor_node-1] [INFO] [1797582966.106567187] [motor_node]: joint DM4310 raw_pos=-1.7657 rad raw_vel=-0.0110 rad/s | angle=   -0.04 deg vel=   -0.63 deg/s tor=  -0.004 N·m temp=27℃
+1797582966.1069517 [motor_node-1] [INFO] [1797582966.106572546] [motor_node]: joint 小臂   raw_pos=+0.0078 turn raw_vel=+0.0000 turn/s | angle= -142.63 deg vel=   -0.11 deg/s tor=  +0.000 N·m temp=0℃
+1797582966.1069767 [motor_node-1] [INFO] [1797582966.106577251] [motor_node]: 腕部 waiting for encoder feedback
+1797582966.6068089 [motor_node-1] [INFO] [1797582966.606535503] [motor_node]: joint 大臂   raw_pos=+2.4104 rad raw_vel=+0.0024 rad/s | angle= +134.63 deg vel=   +0.14 deg/s tor=  -0.021 N·m temp=27℃
+1797582966.6069114 [motor_node-1] [INFO] [1797582966.606585973] [motor_node]: joint DM4310 raw_pos=-1.7657 rad raw_vel=-0.0110 rad/s | angle=   -0.04 deg vel=   -0.63 deg/s tor=  -0.004 N·m temp=27℃
+1797582966.6069367 [motor_node-1] [INFO] [1797582966.606595331] [motor_node]: joint 小臂   raw_pos=+0.0078 turn raw_vel=+0.0000 turn/s | angle= -142.63 deg vel=   -0.11 deg/s tor=  +0.000 N·m temp=0℃
+1797582966.6069624 [motor_node-1] [INFO] [1797582966.606602280] [motor_node]: 腕部 waiting for encoder feedback
+1797582967.1069114 [motor_node-1] [INFO] [1797582967.106610585] [motor_node]: joint 大臂   raw_pos=+2.4104 rad raw_vel=+0.0024 rad/s | angle= +134.63 deg vel=   +0.14 deg/s tor=  -0.021 N·m temp=27℃
+1797582967.1070302 [motor_node-1] [INFO] [1797582967.106653335] [motor_node]: joint DM4310 raw_pos=-1.7657 rad raw_vel=-0.0110 rad/s | angle=   -0.04 deg vel=   -0.63 deg/s tor=  -0.004 N·m temp=27℃
+1797582967.1070602 [motor_node-1] [INFO] [1797582967.106658541] [motor_node]: joint 小臂   raw_pos=+0.0078 turn raw_vel=+0.0000 turn/s | angle= -142.63 deg vel=   -0.11 deg/s tor=  +0.000 N·m temp=0℃
+1797582967.1070812 [motor_node-1] [INFO] [1797582967.106663174] [motor_node]: 腕部 waiting for encoder feedback
+1797582967.6068857 [motor_node-1] [INFO] [1797582967.606657304] [motor_node]: joint 大臂   raw_pos=+2.4104 rad raw_vel=+0.0024 rad/s | angle= +134.63 deg vel=   +0.14 deg/s tor=  -0.021 N·m temp=27℃
+1797582967.6069779 [motor_node-1] [INFO] [1797582967.606703384] [motor_node]: joint DM4310 raw_pos=-1.7657 rad raw_vel=-0.0110 rad/s | angle=   -0.04 deg vel=   -0.63 deg/s tor=  -0.004 N·m temp=27℃
+1797582967.6070030 [motor_node-1] [INFO] [1797582967.606708607] [motor_node]: joint 小臂   raw_pos=+0.0078 turn raw_vel=+0.0000 turn/s | angle= -142.63 deg vel=   -0.11 deg/s tor=  +0.000 N·m temp=0℃
+1797582967.6070235 [motor_node-1] [INFO] [1797582967.606713546] [motor_node]: 腕部 waiting for encoder feedback
+1797582968.1069164 [motor_node-1] [INFO] [1797582968.106696858] [motor_node]: joint 大臂   raw_pos=+2.4104 rad raw_vel=+0.0024 rad/s | angle= +134.63 deg vel=   +0.14 deg/s tor=  -0.021 N·m temp=27℃
+1797582968.1070483 [motor_node-1] [INFO] [1797582968.106749625] [motor_node]: joint DM4310 raw_pos=-1.7657 rad raw_vel=-0.0110 rad/s | angle=   -0.04 deg vel=   -0.63 deg/s tor=  -0.004 N·m temp=27℃
+1797582968.1071000 [motor_node-1] [INFO] [1797582968.106761744] [motor_node]: joint 小臂   raw_pos=+0.0078 turn raw_vel=+0.0000 turn/s | angle= -142.63 deg vel=   -0.11 deg/s tor=  +0.000 N·m temp=0℃
+1797582968.1071446 [motor_node-1] [INFO] [1797582968.106772239] [motor_node]: 腕部 waiting for encoder feedback
+1797582968.3070164 [motor_node-1] [WARN] [1797582968.306725774] [motor_node]: Damiao motor offline: drive state disabled (0x0), CAN status 0x0
+1797582968.3071442 [motor_node-1] [WARN] [1797582968.306799248] [motor_node]: DM4310 motor offline: drive state disabled (0x0), CAN status 0x0
+1797582968.6070900 [motor_node-1] [INFO] [1797582968.606811607] [motor_node]: joint 大臂   raw_pos=+2.4104 rad raw_vel=+0.0024 rad/s | angle= +134.63 deg vel=   +0.14 deg/s tor=  -0.021 N·m temp=27℃
+1797582968.6071835 [motor_node-1] [INFO] [1797582968.606846480] [motor_node]: joint DM4310 raw_pos=-1.7657 rad raw_vel=-0.0110 rad/s | angle=   -0.04 deg vel=   -0.63 deg/s tor=  -0.004 N·m temp=27℃
+1797582968.6072078 [motor_node-1] [INFO] [1797582968.606851702] [motor_node]: joint 小臂   raw_pos=+0.0078 turn raw_vel=+0.0000 turn/s | angle= -142.63 deg vel=   -0.11 deg/s tor=  +0.000 N·m temp=0℃
+1797582968.6072264 [motor_node-1] [INFO] [1797582968.606856624] [motor_node]: 腕部 waiting for encoder feedback
+1797582969.1070096 [motor_node-1] [INFO] [1797582969.106792981] [motor_node]: joint 大臂   raw_pos=+2.4104 rad raw_vel=+0.0024 rad/s | angle= +134.63 deg vel=   +0.14 deg/s tor=  -0.021 N·m temp=27℃
+1797582969.1071424 [motor_node-1] [INFO] [1797582969.106844935] [motor_node]: joint DM4310 raw_pos=-1.7657 rad raw_vel=-0.0110 rad/s | angle=   -0.04 deg vel=   -0.63 deg/s tor=  -0.004 N·m temp=27℃
+1797582969.1071918 [motor_node-1] [INFO] [1797582969.106857851] [motor_node]: joint 小臂   raw_pos=+0.0078 turn raw_vel=+0.0000 turn/s | angle= -142.63 deg vel=   -0.11 deg/s tor=  +0.000 N·m temp=0℃
+1797582969.1072452 [motor_node-1] [INFO] [1797582969.106868645] [motor_node]: 腕部 waiting for encoder feedback
+1797582969.6070912 [motor_node-1] [INFO] [1797582969.606859105] [motor_node]: joint 大臂   raw_pos=+2.4104 rad raw_vel=+0.0024 rad/s | angle= +134.63 deg vel=   +0.14 deg/s tor=  -0.021 N·m temp=27℃
+1797582969.6072085 [motor_node-1] [INFO] [1797582969.606895810] [motor_node]: joint DM4310 raw_pos=-1.7657 rad raw_vel=-0.0110 rad/s | angle=   -0.04 deg vel=   -0.63 deg/s tor=  -0.004 N·m temp=27℃
+1797582969.6072333 [motor_node-1] [INFO] [1797582969.606901066] [motor_node]: joint 小臂   raw_pos=+0.0078 turn raw_vel=+0.0000 turn/s | angle= -142.63 deg vel=   -0.11 deg/s tor=  +0.000 N·m temp=0℃
+1797582969.6072514 [motor_node-1] [INFO] [1797582969.606905768] [motor_node]: 腕部 waiting for encoder feedback
+1797582970.1072023 [motor_node-1] [INFO] [1797582970.106874797] [motor_node]: joint 大臂   raw_pos=+2.4104 rad raw_vel=+0.0024 rad/s | angle= +134.63 deg vel=   +0.14 deg/s tor=  -0.021 N·m temp=27℃
+1797582970.1073461 [motor_node-1] [INFO] [1797582970.106927030] [motor_node]: joint DM4310 raw_pos=-1.7657 rad raw_vel=-0.0110 rad/s | angle=   -0.04 deg vel=   -0.63 deg/s tor=  -0.004 N·m temp=27℃
+1797582970.1073818 [motor_node-1] [INFO] [1797582970.106932857] [motor_node]: joint 小臂   raw_pos=+0.0078 turn raw_vel=+0.0000 turn/s | angle= -142.63 deg vel=   -0.11 deg/s tor=  +0.000 N·m temp=0℃
+1797582970.1074233 [motor_node-1] [INFO] [1797582970.106937935] [motor_node]: 腕部 waiting for encoder feedback
+1797582970.4071896 [motor_node-1] [WARN] [1797582970.406905125] [motor_node]: HTDW motor offline: fault 0x0, CAN status 0x0
+1797582970.6072319 [motor_node-1] [INFO] [1797582970.606924610] [motor_node]: joint 大臂   raw_pos=+2.4104 rad raw_vel=+0.0024 rad/s | angle= +134.63 deg vel=   +0.14 deg/s tor=  -0.021 N·m temp=27℃
+1797582970.6073437 [motor_node-1] [INFO] [1797582970.606973337] [motor_node]: joint DM4310 raw_pos=-1.7657 rad raw_vel=-0.0110 rad/s | angle=   -0.04 deg vel=   -0.63 deg/s tor=  -0.004 N·m temp=27℃
+1797582970.6073694 [motor_node-1] [INFO] [1797582970.607008005] [motor_node]: joint 小臂   raw_pos=+0.0078 turn raw_vel=+0.0000 turn/s | angle= -142.63 deg vel=   -0.11 deg/s tor=  +0.000 N·m temp=0℃
+1797582970.6073880 [motor_node-1] [INFO] [1797582970.607013362] [motor_node]: 腕部 waiting for encoder feedback
+1797582971.1072519 [motor_node-1] [INFO] [1797582971.107005511] [motor_node]: joint 大臂   raw_pos=+2.4104 rad raw_vel=+0.0024 rad/s | angle= +134.63 deg vel=   +0.14 deg/s tor=  -0.021 N·m temp=27℃
+1797582971.1073716 [motor_node-1] [INFO] [1797582971.107044106] [motor_node]: joint DM4310 raw_pos=-1.7657 rad raw_vel=-0.0110 rad/s | angle=   -0.04 deg vel=   -0.63 deg/s tor=  -0.004 N·m temp=27℃
+1797582971.1073976 [motor_node-1] [INFO] [1797582971.107049330] [motor_node]: joint 小臂   raw_pos=+0.0078 turn raw_vel=+0.0000 turn/s | angle= -142.63 deg vel=   -0.11 deg/s tor=  +0.000 N·m temp=0℃
+1797582971.1074374 [motor_node-1] [INFO] [1797582971.107054040] [motor_node]: 腕部 waiting for encoder feedback
+1797582971.6073537 [motor_node-1] [INFO] [1797582971.607068068] [motor_node]: joint 大臂   raw_pos=+2.4104 rad raw_vel=+0.0024 rad/s | angle= +134.63 deg vel=   +0.14 deg/s tor=  -0.021 N·m temp=27℃
+1797582971.6074812 [motor_node-1] [INFO] [1797582971.607113398] [motor_node]: joint DM4310 raw_pos=-1.7657 rad raw_vel=-0.0110 rad/s | angle=   -0.04 deg vel=   -0.63 deg/s tor=  -0.004 N·m temp=27℃
+1797582971.6075063 [motor_node-1] [INFO] [1797582971.607118709] [motor_node]: joint 小臂   raw_pos=+0.0078 turn raw_vel=+0.0000 turn/s | angle= -142.63 deg vel=   -0.11 deg/s tor=  +0.000 N·m temp=0℃
+1797582971.6075335 [motor_node-1] [INFO] [1797582971.607123715] [motor_node]: 腕部 waiting for encoder feedback
+1797582972.1073928 [motor_node-1] [INFO] [1797582972.107106674] [motor_node]: joint 大臂   raw_pos=+2.4104 rad raw_vel=+0.0024 rad/s | angle= +134.63 deg vel=   +0.14 deg/s tor=  -0.021 N·m temp=27℃
+1797582972.1075311 [motor_node-1] [INFO] [1797582972.107156588] [motor_node]: joint DM4310 raw_pos=-1.7657 rad raw_vel=-0.0110 rad/s | angle=   -0.04 deg vel=   -0.63 deg/s tor=  -0.004 N·m temp=27℃
+1797582972.1075778 [motor_node-1] [INFO] [1797582972.107162217] [motor_node]: joint 小臂   raw_pos=+0.0078 turn raw_vel=+0.0000 turn/s | angle= -142.63 deg vel=   -0.11 deg/s tor=  +0.000 N·m temp=0℃
+1797582972.1075976 [motor_node-1] [INFO] [1797582972.107167088] [motor_node]: 腕部 waiting for encoder feedback
+1797582972.6074517 [motor_node-1] [INFO] [1797582972.607169862] [motor_node]: joint 大臂   raw_pos=+2.4104 rad raw_vel=+0.0024 rad/s | angle= +134.63 deg vel=   +0.14 deg/s tor=  -0.021 N·m temp=27℃
+1797582972.6077578 [motor_node-1] [INFO] [1797582972.607216047] [motor_node]: joint DM4310 raw_pos=-1.7657 rad raw_vel=-0.0110 rad/s | angle=   -0.04 deg vel=   -0.63 deg/s tor=  -0.004 N·m temp=27℃
+1797582972.6078284 [motor_node-1] [INFO] [1797582972.607221360] [motor_node]: joint 小臂   raw_pos=+0.0078 turn raw_vel=+0.0000 turn/s | angle= -142.63 deg vel=   -0.11 deg/s tor=  +0.000 N·m temp=0℃
+1797582972.6078506 [motor_node-1] [INFO] [1797582972.607226289] [motor_node]: 腕部 waiting for encoder feedback
+1797582973.1074691 [motor_node-1] [INFO] [1797582973.107218038] [motor_node]: joint 大臂   raw_pos=+2.4104 rad raw_vel=+0.0024 rad/s | angle= +134.63 deg vel=   +0.14 deg/s tor=  -0.021 N·m temp=27℃
+1797582973.1075819 [motor_node-1] [INFO] [1797582973.107263031] [motor_node]: joint DM4310 raw_pos=-1.7657 rad raw_vel=-0.0110 rad/s | angle=   -0.04 deg vel=   -0.63 deg/s tor=  -0.004 N·m temp=27℃
+1797582973.1076069 [motor_node-1] [INFO] [1797582973.107269337] [motor_node]: joint 小臂   raw_pos=+0.0078 turn raw_vel=+0.0000 turn/s | angle= -142.63 deg vel=   -0.11 deg/s tor=  +0.000 N·m temp=0℃
+1797582973.1076262 [motor_node-1] [INFO] [1797582973.107274434] [motor_node]: 腕部 waiting for encoder feedback
+1797582973.6074734 [motor_node-1] [INFO] [1797582973.607209139] [motor_node]: joint 大臂   raw_pos=+2.4104 rad raw_vel=+0.0024 rad/s | angle= +134.63 deg vel=   +0.14 deg/s tor=  -0.021 N·m temp=27℃
+1797582973.6076844 [motor_node-1] [INFO] [1797582973.607256261] [motor_node]: joint DM4310 raw_pos=-1.7657 rad raw_vel=-0.0110 rad/s | angle=   -0.04 deg vel=   -0.63 deg/s tor=  -0.004 N·m temp=27℃
+1797582973.6077850 [motor_node-1] [INFO] [1797582973.607262360] [motor_node]: joint 小臂   raw_pos=+0.0078 turn raw_vel=+0.0000 turn/s | angle= -142.63 deg vel=   -0.11 deg/s tor=  +0.000 N·m temp=0℃
+1797582973.6078362 [motor_node-1] [INFO] [1797582973.607267974] [motor_node]: 腕部 waiting for encoder feedback
+1797582974.1075966 [motor_node-1] [INFO] [1797582974.107368471] [motor_node]: joint 大臂   raw_pos=+2.4104 rad raw_vel=+0.0024 rad/s | angle= +134.63 deg vel=   +0.14 deg/s tor=  -0.021 N·m temp=27℃
+1797582974.1077287 [motor_node-1] [INFO] [1797582974.107420970] [motor_node]: joint DM4310 raw_pos=-1.7657 rad raw_vel=-0.0110 rad/s | angle=   -0.04 deg vel=   -0.63 deg/s tor=  -0.004 N·m temp=27℃
+1797582974.1077807 [motor_node-1] [INFO] [1797582974.107433412] [motor_node]: joint 小臂   raw_pos=+0.0078 turn raw_vel=+0.0000 turn/s | angle= -142.63 deg vel=   -0.11 deg/s tor=  +0.000 N·m temp=0℃
+1797582974.1078250 [motor_node-1] [INFO] [1797582974.107444324] [motor_node]: 腕部 waiting for encoder feedback
+1797582974.6076756 [motor_node-1] [INFO] [1797582974.607420964] [motor_node]: joint 大臂   raw_pos=+2.4104 rad raw_vel=+0.0024 rad/s | angle= +134.63 deg vel=   +0.14 deg/s tor=  -0.021 N·m temp=27℃
+1797582974.6078398 [motor_node-1] [INFO] [1797582974.607484888] [motor_node]: joint DM4310 raw_pos=-1.7657 rad raw_vel=-0.0110 rad/s | angle=   -0.04 deg vel=   -0.63 deg/s tor=  -0.004 N·m temp=27℃
+1797582974.6078904 [motor_node-1] [INFO] [1797582974.607497160] [motor_node]: joint 小臂   raw_pos=+0.0078 turn raw_vel=+0.0000 turn/s | angle= -142.63 deg vel=   -0.11 deg/s tor=  +0.000 N·m temp=0℃
+1797582974.6080606 [motor_node-1] [INFO] [1797582974.607508205] [motor_node]: 腕部 waiting for encoder feedback
+1797582975.1078956 [motor_node-1] [INFO] [1797582975.107484951] [motor_node]: joint 大臂   raw_pos=+2.4104 rad raw_vel=+0.0024 rad/s | angle= +134.63 deg vel=   +0.14 deg/s tor=  -0.021 N·m temp=27℃
+1797582975.1080914 [motor_node-1] [INFO] [1797582975.107571232] [motor_node]: joint DM4310 raw_pos=-1.7657 rad raw_vel=-0.0110 rad/s | angle=   -0.04 deg vel=   -0.63 deg/s tor=  -0.004 N·m temp=27℃
+1797582975.1081493 [motor_node-1] [INFO] [1797582975.107582834] [motor_node]: joint 小臂   raw_pos=+0.0078 turn raw_vel=+0.0000 turn/s | angle= -142.63 deg vel=   -0.11 deg/s tor=  +0.000 N·m temp=0℃
+1797582975.1081936 [motor_node-1] [INFO] [1797582975.107593695] [motor_node]: 腕部 waiting for encoder feedback
+1797582975.6078715 [motor_node-1] [INFO] [1797582975.607557891] [motor_node]: joint 大臂   raw_pos=+2.4104 rad raw_vel=+0.0024 rad/s | angle= +134.63 deg vel=   +0.14 deg/s tor=  -0.021 N·m temp=27℃
+1797582975.6080086 [motor_node-1] [INFO] [1797582975.607613230] [motor_node]: joint DM4310 raw_pos=-1.7657 rad raw_vel=-0.0110 rad/s | angle=   -0.04 deg vel=   -0.63 deg/s tor=  -0.004 N·m temp=27℃
+1797582975.6080663 [motor_node-1] [INFO] [1797582975.607623224] [motor_node]: joint 小臂   raw_pos=+0.0078 turn raw_vel=+0.0000 turn/s | angle= -142.63 deg vel=   -0.11 deg/s tor=  +0.000 N·m temp=0℃
+1797582975.6081076 [motor_node-1] [INFO] [1797582975.607632047] [motor_node]: 腕部 waiting for encoder feedback
+1797582976.1078269 [motor_node-1] [INFO] [1797582976.107479527] [motor_node]: joint 大臂   raw_pos=+2.4104 rad raw_vel=+0.0024 rad/s | angle= +134.63 deg vel=   +0.14 deg/s tor=  -0.021 N·m temp=27℃
+1797582976.1079834 [motor_node-1] [INFO] [1797582976.107541759] [motor_node]: joint DM4310 raw_pos=-1.7657 rad raw_vel=-0.0110 rad/s | angle=   -0.04 deg vel=   -0.63 deg/s tor=  -0.004 N·m temp=27℃
+1797582976.1080225 [motor_node-1] [INFO] [1797582976.107548979] [motor_node]: joint 小臂   raw_pos=+0.0078 turn raw_vel=+0.0000 turn/s | angle= -142.63 deg vel=   -0.11 deg/s tor=  +0.000 N·m temp=0℃
+1797582976.1080501 [motor_node-1] [INFO] [1797582976.107555336] [motor_node]: 腕部 waiting for encoder feedback
+1797582976.6078951 [motor_node-1] [INFO] [1797582976.607605179] [motor_node]: joint 大臂   raw_pos=+2.4104 rad raw_vel=+0.0024 rad/s | angle= +134.63 deg vel=   +0.14 deg/s tor=  -0.021 N·m temp=27℃
+1797582976.6080086 [motor_node-1] [INFO] [1797582976.607650574] [motor_node]: joint DM4310 raw_pos=-1.7657 rad raw_vel=-0.0110 rad/s | angle=   -0.04 deg vel=   -0.63 deg/s tor=  -0.004 N·m temp=27℃
+1797582976.6080348 [motor_node-1] [INFO] [1797582976.607655837] [motor_node]: joint 小臂   raw_pos=+0.0078 turn raw_vel=+0.0000 turn/s | angle= -142.63 deg vel=   -0.11 deg/s tor=  +0.000 N·m temp=0℃
+1797582976.6080542 [motor_node-1] [INFO] [1797582976.607661041] [motor_node]: 腕部 waiting for encoder feedback
+1797582977.1079738 [motor_node-1] [INFO] [1797582977.107690626] [motor_node]: joint 大臂   raw_pos=+2.4104 rad raw_vel=+0.0024 rad/s | angle= +134.63 deg vel=   +0.14 deg/s tor=  -0.021 N·m temp=27℃
+1797582977.1080844 [motor_node-1] [INFO] [1797582977.107735869] [motor_node]: joint DM4310 raw_pos=-1.7657 rad raw_vel=-0.0110 rad/s | angle=   -0.04 deg vel=   -0.63 deg/s tor=  -0.004 N·m temp=27℃
+1797582977.1081104 [motor_node-1] [INFO] [1797582977.107741130] [motor_node]: joint 小臂   raw_pos=+0.0078 turn raw_vel=+0.0000 turn/s | angle= -142.63 deg vel=   -0.11 deg/s tor=  +0.000 N·m temp=0℃
+1797582977.1081293 [motor_node-1] [INFO] [1797582977.107745811] [motor_node]: 腕部 waiting for encoder feedback
+1797582977.6079555 [motor_node-1] [INFO] [1797582977.607667413] [motor_node]: joint 大臂   raw_pos=+2.4104 rad raw_vel=+0.0024 rad/s | angle= +134.63 deg vel=   +0.14 deg/s tor=  -0.021 N·m temp=27℃
+1797582977.6080840 [motor_node-1] [INFO] [1797582977.607703537] [motor_node]: joint DM4310 raw_pos=-1.7657 rad raw_vel=-0.0110 rad/s | angle=   -0.04 deg vel=   -0.63 deg/s tor=  -0.004 N·m temp=27℃
+1797582977.6081128 [motor_node-1] [INFO] [1797582977.607708705] [motor_node]: joint 小臂   raw_pos=+0.0078 turn raw_vel=+0.0000 turn/s | angle= -142.63 deg vel=   -0.11 deg/s tor=  +0.000 N·m temp=0℃
+1797582977.6081400 [motor_node-1] [INFO] [1797582977.607713716] [motor_node]: 腕部 waiting for encoder feedback
+1797582978.1079388 [motor_node-1] [INFO] [1797582978.107655594] [motor_node]: joint 大臂   raw_pos=+2.4104 rad raw_vel=+0.0024 rad/s | angle= +134.63 deg vel=   +0.14 deg/s tor=  -0.021 N·m temp=27℃
+1797582978.1080546 [motor_node-1] [INFO] [1797582978.107712034] [motor_node]: joint DM4310 raw_pos=-1.7657 rad raw_vel=-0.0110 rad/s | angle=   -0.04 deg vel=   -0.63 deg/s tor=  -0.004 N·m temp=27℃
+1797582978.1080792 [motor_node-1] [INFO] [1797582978.107722025] [motor_node]: joint 小臂   raw_pos=+0.0078 turn raw_vel=+0.0000 turn/s | angle= -142.63 deg vel=   -0.11 deg/s tor=  +0.000 N·m temp=0℃
+1797582978.1080978 [motor_node-1] [INFO] [1797582978.107726816] [motor_node]: 腕部 waiting for encoder feedback
+1797582978.6079221 [motor_node-1] [INFO] [1797582978.607734154] [motor_node]: joint 大臂   raw_pos=+2.4104 rad raw_vel=+0.0024 rad/s | angle= +134.63 deg vel=   +0.14 deg/s tor=  -0.021 N·m temp=27℃
+1797582978.6080241 [motor_node-1] [INFO] [1797582978.607768866] [motor_node]: joint DM4310 raw_pos=-1.7657 rad raw_vel=-0.0110 rad/s | angle=   -0.04 deg vel=   -0.63 deg/s tor=  -0.004 N·m temp=27℃
+1797582978.6080494 [motor_node-1] [INFO] [1797582978.607787046] [motor_node]: joint 小臂   raw_pos=+0.0078 turn raw_vel=+0.0000 turn/s | angle= -142.63 deg vel=   -0.11 deg/s tor=  +0.000 N·m temp=0℃
+1797582978.6080687 [motor_node-1] [INFO] [1797582978.607791847] [motor_node]: 腕部 waiting for encoder feedback
+1797582979.1081009 [motor_node-1] [INFO] [1797582979.107816682] [motor_node]: joint 大臂   raw_pos=+2.4104 rad raw_vel=+0.0024 rad/s | angle= +134.63 deg vel=   +0.14 deg/s tor=  -0.021 N·m temp=27℃
+1797582979.1082423 [motor_node-1] [INFO] [1797582979.107867019] [motor_node]: joint DM4310 raw_pos=-1.7657 rad raw_vel=-0.0110 rad/s | angle=   -0.04 deg vel=   -0.63 deg/s tor=  -0.004 N·m temp=27℃
+1797582979.1082878 [motor_node-1] [INFO] [1797582979.107872529] [motor_node]: joint 小臂   raw_pos=+0.0078 turn raw_vel=+0.0000 turn/s | angle= -142.63 deg vel=   -0.11 deg/s tor=  +0.000 N·m temp=0℃
+1797582979.1083064 [motor_node-1] [INFO] [1797582979.107877584] [motor_node]: 腕部 waiting for encoder feedback
+1797582979.6081486 [motor_node-1] [INFO] [1797582979.607857472] [motor_node]: joint 大臂   raw_pos=+2.4104 rad raw_vel=+0.0024 rad/s | angle= +134.63 deg vel=   +0.14 deg/s tor=  -0.021 N·m temp=27℃
+1797582979.6082931 [motor_node-1] [INFO] [1797582979.607905354] [motor_node]: joint DM4310 raw_pos=-1.7657 rad raw_vel=-0.0110 rad/s | angle=   -0.04 deg vel=   -0.63 deg/s tor=  -0.004 N·m temp=27℃
+1797582979.6083443 [motor_node-1] [INFO] [1797582979.607910709] [motor_node]: joint 小臂   raw_pos=+0.0078 turn raw_vel=+0.0000 turn/s | angle= -142.63 deg vel=   -0.11 deg/s tor=  +0.000 N·m temp=0℃
+1797582979.6083899 [motor_node-1] [INFO] [1797582979.607915425] [motor_node]: 腕部 waiting for encoder feedback
+1797582980.1082158 [motor_node-1] [INFO] [1797582980.107985794] [motor_node]: joint 大臂   raw_pos=+2.4104 rad raw_vel=+0.0024 rad/s | angle= +134.63 deg vel=   +0.14 deg/s tor=  -0.021 N·m temp=27℃
+1797582980.1083646 [motor_node-1] [INFO] [1797582980.108039430] [motor_node]: joint DM4310 raw_pos=-1.7657 rad raw_vel=-0.0110 rad/s | angle=   -0.04 deg vel=   -0.63 deg/s tor=  -0.004 N·m temp=27℃
+1797582980.1084163 [motor_node-1] [INFO] [1797582980.108052185] [motor_node]: joint 小臂   raw_pos=+0.0078 turn raw_vel=+0.0000 turn/s | angle= -142.63 deg vel=   -0.11 deg/s tor=  +0.000 N·m temp=0℃
+1797582980.1084604 [motor_node-1] [INFO] [1797582980.108062885] [motor_node]: 腕部 waiting for encoder feedback
+1797582980.6082001 [motor_node-1] [INFO] [1797582980.607976310] [motor_node]: joint 大臂   raw_pos=+2.4104 rad raw_vel=+0.0024 rad/s | angle= +134.63 deg vel=   +0.14 deg/s tor=  -0.021 N·m temp=27℃
+1797582980.6083424 [motor_node-1] [INFO] [1797582980.608024484] [motor_node]: joint DM4310 raw_pos=-1.7657 rad raw_vel=-0.0110 rad/s | angle=   -0.04 deg vel=   -0.63 deg/s tor=  -0.004 N·m temp=27℃
+1797582980.6083949 [motor_node-1] [INFO] [1797582980.608036041] [motor_node]: joint 小臂   raw_pos=+0.0078 turn raw_vel=+0.0000 turn/s | angle= -142.63 deg vel=   -0.11 deg/s tor=  +0.000 N·m temp=0℃
+1797582980.6084394 [motor_node-1] [INFO] [1797582980.608046522] [motor_node]: 腕部 waiting for encoder feedback
+1797582981.1083741 [motor_node-1] [INFO] [1797582981.108092813] [motor_node]: joint 大臂   raw_pos=+2.4104 rad raw_vel=+0.0024 rad/s | angle= +134.63 deg vel=   +0.14 deg/s tor=  -0.021 N·m temp=27℃
+1797582981.1085482 [motor_node-1] [INFO] [1797582981.108162392] [motor_node]: joint DM4310 raw_pos=-1.7657 rad raw_vel=-0.0110 rad/s | angle=   -0.04 deg vel=   -0.63 deg/s tor=  -0.004 N·m temp=27℃
+1797582981.1086011 [motor_node-1] [INFO] [1797582981.108175534] [motor_node]: joint 小臂   raw_pos=+0.0078 turn raw_vel=+0.0000 turn/s | angle= -142.63 deg vel=   -0.11 deg/s tor=  +0.000 N·m temp=0℃
+1797582981.1086442 [motor_node-1] [INFO] [1797582981.108186480] [motor_node]: 腕部 waiting for encoder feedback
+1797582981.6083393 [motor_node-1] [INFO] [1797582981.608116594] [motor_node]: joint 大臂   raw_pos=+2.4104 rad raw_vel=+0.0024 rad/s | angle= +134.63 deg vel=   +0.14 deg/s tor=  -0.021 N·m temp=27℃
+1797582981.6084669 [motor_node-1] [INFO] [1797582981.608165073] [motor_node]: joint DM4310 raw_pos=-1.7657 rad raw_vel=-0.0110 rad/s | angle=   -0.04 deg vel=   -0.63 deg/s tor=  -0.004 N·m temp=27℃
+1797582981.6085227 [motor_node-1] [INFO] [1797582981.608176990] [motor_node]: joint 小臂   raw_pos=+0.0078 turn raw_vel=+0.0000 turn/s | angle= -142.63 deg vel=   -0.11 deg/s tor=  +0.000 N·m temp=0℃
+1797582981.6088674 [motor_node-1] [INFO] [1797582981.608187600] [motor_node]: 腕部 waiting for encoder feedback
+1797582982.1084633 [motor_node-1] [INFO] [1797582982.108183092] [motor_node]: joint 大臂   raw_pos=+2.4104 rad raw_vel=+0.0024 rad/s | angle= +134.63 deg vel=   +0.14 deg/s tor=  -0.021 N·m temp=27℃
+1797582982.1086428 [motor_node-1] [INFO] [1797582982.108250088] [motor_node]: joint DM4310 raw_pos=-1.7657 rad raw_vel=-0.0110 rad/s | angle=   -0.04 deg vel=   -0.63 deg/s tor=  -0.004 N·m temp=27℃
+1797582982.1086948 [motor_node-1] [INFO] [1797582982.108263267] [motor_node]: joint 小臂   raw_pos=+0.0078 turn raw_vel=+0.0000 turn/s | angle= -142.63 deg vel=   -0.11 deg/s tor=  +0.000 N·m temp=0℃
+1797582982.1087387 [motor_node-1] [INFO] [1797582982.108274581] [motor_node]: 腕部 waiting for encoder feedback
+1797582982.6084871 [motor_node-1] [INFO] [1797582982.608261740] [motor_node]: joint 大臂   raw_pos=+2.4104 rad raw_vel=+0.0024 rad/s | angle= +134.63 deg vel=   +0.14 deg/s tor=  -0.021 N·m temp=27℃
+1797582982.6103418 [motor_node-1] [INFO] [1797582982.608309544] [motor_node]: joint DM4310 raw_pos=-1.7657 rad raw_vel=-0.0110 rad/s | angle=   -0.04 deg vel=   -0.63 deg/s tor=  -0.004 N·m temp=27℃
+1797582982.6104274 [motor_node-1] [INFO] [1797582982.608321725] [motor_node]: joint 小臂   raw_pos=+0.0078 turn raw_vel=+0.0000 turn/s | angle= -142.63 deg vel=   -0.11 deg/s tor=  +0.000 N·m temp=0℃
+1797582982.6104515 [motor_node-1] [INFO] [1797582982.608332427] [motor_node]: 腕部 waiting for encoder feedback
+1797582983.1086543 [motor_node-1] [INFO] [1797582983.108349248] [motor_node]: joint 大臂   raw_pos=+2.4104 rad raw_vel=+0.0024 rad/s | angle= +134.63 deg vel=   +0.14 deg/s tor=  -0.021 N·m temp=27℃
+1797582983.1088254 [motor_node-1] [INFO] [1797582983.108416988] [motor_node]: joint DM4310 raw_pos=-1.7657 rad raw_vel=-0.0110 rad/s | angle=   -0.04 deg vel=   -0.63 deg/s tor=  -0.004 N·m temp=27℃
+1797582983.1088769 [motor_node-1] [INFO] [1797582983.108429559] [motor_node]: joint 小臂   raw_pos=+0.0078 turn raw_vel=+0.0000 turn/s | angle= -142.63 deg vel=   -0.11 deg/s tor=  +0.000 N·m temp=0℃
+1797582983.1089206 [motor_node-1] [INFO] [1797582983.108441514] [motor_node]: 腕部 waiting for encoder feedback
+1797582983.6086180 [motor_node-1] [INFO] [1797582983.608323965] [motor_node]: joint 大臂   raw_pos=+2.4104 rad raw_vel=+0.0024 rad/s | angle= +134.63 deg vel=   +0.14 deg/s tor=  -0.021 N·m temp=27℃
+1797582983.6087906 [motor_node-1] [INFO] [1797582983.608385578] [motor_node]: joint DM4310 raw_pos=-1.7657 rad raw_vel=-0.0110 rad/s | angle=   -0.04 deg vel=   -0.63 deg/s tor=  -0.004 N·m temp=27℃
+1797582983.6088514 [motor_node-1] [INFO] [1797582983.608399257] [motor_node]: joint 小臂   raw_pos=+0.0078 turn raw_vel=+0.0000 turn/s | angle= -142.63 deg vel=   -0.11 deg/s tor=  +0.000 N·m temp=0℃
+1797582983.6089056 [motor_node-1] [INFO] [1797582983.608412554] [motor_node]: 腕部 waiting for encoder feedback
+1797582984.1086693 [motor_node-1] [INFO] [1797582984.108386414] [motor_node]: joint 大臂   raw_pos=+2.4104 rad raw_vel=+0.0024 rad/s | angle= +134.63 deg vel=   +0.14 deg/s tor=  -0.021 N·m temp=27℃
+1797582984.1088378 [motor_node-1] [INFO] [1797582984.108446946] [motor_node]: joint DM4310 raw_pos=-1.7657 rad raw_vel=-0.0110 rad/s | angle=   -0.04 deg vel=   -0.63 deg/s tor=  -0.004 N·m temp=27℃
+1797582984.1088920 [motor_node-1] [INFO] [1797582984.108459664] [motor_node]: joint 小臂   raw_pos=+0.0078 turn raw_vel=+0.0000 turn/s | angle= -142.63 deg vel=   -0.11 deg/s tor=  +0.000 N·m temp=0℃
+1797582984.1089370 [motor_node-1] [INFO] [1797582984.108471110] [motor_node]: 腕部 waiting for encoder feedback
+1797582984.6086740 [motor_node-1] [INFO] [1797582984.608388447] [motor_node]: joint 大臂   raw_pos=+2.4104 rad raw_vel=+0.0024 rad/s | angle= +134.63 deg vel=   +0.14 deg/s tor=  -0.021 N·m temp=27℃
+1797582984.6088479 [motor_node-1] [INFO] [1797582984.608453057] [motor_node]: joint DM4310 raw_pos=-1.7657 rad raw_vel=-0.0110 rad/s | angle=   -0.04 deg vel=   -0.63 deg/s tor=  -0.004 N·m temp=27℃
+1797582984.6088994 [motor_node-1] [INFO] [1797582984.608465371] [motor_node]: joint 小臂   raw_pos=+0.0078 turn raw_vel=+0.0000 turn/s | angle= -142.63 deg vel=   -0.11 deg/s tor=  +0.000 N·m temp=0℃
+1797582984.6089425 [motor_node-1] [INFO] [1797582984.608476026] [motor_node]: 腕部 waiting for encoder feedback
+1797582985.1087248 [motor_node-1] [INFO] [1797582985.108459918] [motor_node]: joint 大臂   raw_pos=+2.4104 rad raw_vel=+0.0024 rad/s | angle= +134.63 deg vel=   +0.14 deg/s tor=  -0.021 N·m temp=27℃
+1797582985.1088324 [motor_node-1] [INFO] [1797582985.108503069] [motor_node]: joint DM4310 raw_pos=-1.7657 rad raw_vel=-0.0110 rad/s | angle=   -0.04 deg vel=   -0.63 deg/s tor=  -0.004 N·m temp=27℃
+1797582985.1088631 [motor_node-1] [INFO] [1797582985.108509190] [motor_node]: joint 小臂   raw_pos=+0.0078 turn raw_vel=+0.0000 turn/s | angle= -142.63 deg vel=   -0.11 deg/s tor=  +0.000 N·m temp=0℃
+1797582985.1088824 [motor_node-1] [INFO] [1797582985.108518027] [motor_node]: 腕部 waiting for encoder feedback
+1797582985.6087003 [motor_node-1] [INFO] [1797582985.608462814] [motor_node]: joint 大臂   raw_pos=+2.4104 rad raw_vel=+0.0024 rad/s | angle= +134.63 deg vel=   +0.14 deg/s tor=  -0.021 N·m temp=27℃
+1797582985.6088006 [motor_node-1] [INFO] [1797582985.608497569] [motor_node]: joint DM4310 raw_pos=-1.7657 rad raw_vel=-0.0110 rad/s | angle=   -0.04 deg vel=   -0.63 deg/s tor=  -0.004 N·m temp=27℃
+1797582985.6088269 [motor_node-1] [INFO] [1797582985.608503306] [motor_node]: joint 小臂   raw_pos=+0.0078 turn raw_vel=+0.0000 turn/s | angle= -142.63 deg vel=   -0.11 deg/s tor=  +0.000 N·m temp=0℃
+1797582985.6088479 [motor_node-1] [INFO] [1797582985.608508872] [motor_node]: 腕部 waiting for encoder feedback
+1797582986.1090164 [motor_node-1] [INFO] [1797582986.108551525] [motor_node]: joint 大臂   raw_pos=+2.4104 rad raw_vel=+0.0024 rad/s | angle= +134.63 deg vel=   +0.14 deg/s tor=  -0.021 N·m temp=27℃
+1797582986.1092613 [motor_node-1] [INFO] [1797582986.108635137] [motor_node]: joint DM4310 raw_pos=-1.7657 rad raw_vel=-0.0110 rad/s | angle=   -0.04 deg vel=   -0.63 deg/s tor=  -0.004 N·m temp=27℃
+1797582986.1093352 [motor_node-1] [INFO] [1797582986.108651498] [motor_node]: joint 小臂   raw_pos=+0.0078 turn raw_vel=+0.0000 turn/s | angle= -142.63 deg vel=   -0.11 deg/s tor=  +0.000 N·m temp=0℃
+1797582986.1094062 [motor_node-1] [INFO] [1797582986.108665966] [motor_node]: 腕部 waiting for encoder feedback
+1797582986.6089475 [motor_node-1] [INFO] [1797582986.608581777] [motor_node]: joint 大臂   raw_pos=+2.4104 rad raw_vel=+0.0024 rad/s | angle= +134.63 deg vel=   +0.14 deg/s tor=  -0.021 N·m temp=27℃
+1797582986.6091430 [motor_node-1] [INFO] [1797582986.608641847] [motor_node]: joint DM4310 raw_pos=-1.7657 rad raw_vel=-0.0110 rad/s | angle=   -0.04 deg vel=   -0.63 deg/s tor=  -0.004 N·m temp=27℃
+1797582986.6092067 [motor_node-1] [INFO] [1797582986.608653641] [motor_node]: joint 小臂   raw_pos=+0.0078 turn raw_vel=+0.0000 turn/s | angle= -142.63 deg vel=   -0.11 deg/s tor=  +0.000 N·m temp=0℃
+1797582986.6092544 [motor_node-1] [INFO] [1797582986.608664449] [motor_node]: 腕部 waiting for encoder feedback
+1797582987.1088419 [motor_node-1] [INFO] [1797582987.108636009] [motor_node]: joint 大臂   raw_pos=+2.4104 rad raw_vel=+0.0024 rad/s | angle= +134.63 deg vel=   +0.14 deg/s tor=  -0.021 N·m temp=27℃
+1797582987.1089489 [motor_node-1] [INFO] [1797582987.108678174] [motor_node]: joint DM4310 raw_pos=-1.7657 rad raw_vel=-0.0110 rad/s | angle=   -0.04 deg vel=   -0.63 deg/s tor=  -0.004 N·m temp=27℃
+1797582987.1089742 [motor_node-1] [INFO] [1797582987.108684679] [motor_node]: joint 小臂   raw_pos=+0.0078 turn raw_vel=+0.0000 turn/s | angle= -142.63 deg vel=   -0.11 deg/s tor=  +0.000 N·m temp=0℃
+1797582987.1090014 [motor_node-1] [INFO] [1797582987.108690249] [motor_node]: 腕部 waiting for encoder feedback
+1797582987.6090417 [motor_node-1] [INFO] [1797582987.608789654] [motor_node]: joint 大臂   raw_pos=+2.4104 rad raw_vel=+0.0024 rad/s | angle= +134.63 deg vel=   +0.14 deg/s tor=  -0.021 N·m temp=27℃
+1797582987.6091313 [motor_node-1] [INFO] [1797582987.608826648] [motor_node]: joint DM4310 raw_pos=-1.7657 rad raw_vel=-0.0110 rad/s | angle=   -0.04 deg vel=   -0.63 deg/s tor=  -0.004 N·m temp=27℃
+1797582987.6091547 [motor_node-1] [INFO] [1797582987.608831553] [motor_node]: joint 小臂   raw_pos=+0.0078 turn raw_vel=+0.0000 turn/s | angle= -142.63 deg vel=   -0.11 deg/s tor=  +0.000 N·m temp=0℃
+1797582987.6091740 [motor_node-1] [INFO] [1797582987.608836066] [motor_node]: 腕部 waiting for encoder feedback
+1797582988.1088796 [motor_node-1] [INFO] [1797582988.108655989] [motor_node]: joint 大臂   raw_pos=+2.4104 rad raw_vel=+0.0024 rad/s | angle= +134.63 deg vel=   +0.14 deg/s tor=  -0.021 N·m temp=27℃
+1797582988.1089694 [motor_node-1] [INFO] [1797582988.108688278] [motor_node]: joint DM4310 raw_pos=-1.7657 rad raw_vel=-0.0110 rad/s | angle=   -0.04 deg vel=   -0.63 deg/s tor=  -0.004 N·m temp=27℃
+1797582988.1090145 [motor_node-1] [INFO] [1797582988.108693889] [motor_node]: joint 小臂   raw_pos=+0.0078 turn raw_vel=+0.0000 turn/s | angle= -142.63 deg vel=   -0.11 deg/s tor=  +0.000 N·m temp=0℃
+1797582988.1090338 [motor_node-1] [INFO] [1797582988.108698724] [motor_node]: 腕部 waiting for encoder feedback
+1797582988.6088839 [motor_node-1] [INFO] [1797582988.608705611] [motor_node]: joint 大臂   raw_pos=+2.4104 rad raw_vel=+0.0024 rad/s | angle= +134.63 deg vel=   +0.14 deg/s tor=  -0.021 N·m temp=27℃
+1797582988.6089714 [motor_node-1] [INFO] [1797582988.608746501] [motor_node]: joint DM4310 raw_pos=-1.7657 rad raw_vel=-0.0110 rad/s | angle=   -0.04 deg vel=   -0.63 deg/s tor=  -0.004 N·m temp=27℃
+1797582988.6089950 [motor_node-1] [INFO] [1797582988.608752483] [motor_node]: joint 小臂   raw_pos=+0.0078 turn raw_vel=+0.0000 turn/s | angle= -142.63 deg vel=   -0.11 deg/s tor=  +0.000 N·m temp=0℃
+1797582988.6090143 [motor_node-1] [INFO] [1797582988.608757460] [motor_node]: 腕部 waiting for encoder feedback
+1797582989.1090510 [motor_node-1] [INFO] [1797582989.108767047] [motor_node]: joint 大臂   raw_pos=+2.4104 rad raw_vel=+0.0024 rad/s | angle= +134.63 deg vel=   +0.14 deg/s tor=  -0.021 N·m temp=27℃
+1797582989.1091874 [motor_node-1] [INFO] [1797582989.108813084] [motor_node]: joint DM4310 raw_pos=-1.7657 rad raw_vel=-0.0110 rad/s | angle=   -0.04 deg vel=   -0.63 deg/s tor=  -0.004 N·m temp=27℃
+1797582989.1092472 [motor_node-1] [INFO] [1797582989.108818660] [motor_node]: joint 小臂   raw_pos=+0.0078 turn raw_vel=+0.0000 turn/s | angle= -142.63 deg vel=   -0.11 deg/s tor=  +0.000 N·m temp=0℃
+1797582989.1092665 [motor_node-1] [INFO] [1797582989.108823612] [motor_node]: 腕部 waiting for encoder feedback
+1797582989.6090951 [motor_node-1] [INFO] [1797582989.608856821] [motor_node]: joint 大臂   raw_pos=+2.4104 rad raw_vel=+0.0024 rad/s | angle= +134.63 deg vel=   +0.14 deg/s tor=  -0.021 N·m temp=27℃
+1797582989.6092384 [motor_node-1] [INFO] [1797582989.608908399] [motor_node]: joint DM4310 raw_pos=-1.7657 rad raw_vel=-0.0110 rad/s | angle=   -0.04 deg vel=   -0.63 deg/s tor=  -0.004 N·m temp=27℃
+1797582989.6092906 [motor_node-1] [INFO] [1797582989.608920090] [motor_node]: joint 小臂   raw_pos=+0.0078 turn raw_vel=+0.0000 turn/s | angle= -142.63 deg vel=   -0.11 deg/s tor=  +0.000 N·m temp=0℃
+1797582989.6093359 [motor_node-1] [INFO] [1797582989.608930699] [motor_node]: 腕部 waiting for encoder feedback
+1797582990.1092136 [motor_node-1] [INFO] [1797582990.108977951] [motor_node]: joint 大臂   raw_pos=+2.4104 rad raw_vel=+0.0024 rad/s | angle= +134.63 deg vel=   +0.14 deg/s tor=  -0.021 N·m temp=27℃
+1797582990.1093538 [motor_node-1] [INFO] [1797582990.109028529] [motor_node]: joint DM4310 raw_pos=-1.7657 rad raw_vel=-0.0110 rad/s | angle=   -0.04 deg vel=   -0.63 deg/s tor=  -0.004 N·m temp=27℃
+1797582990.1094050 [motor_node-1] [INFO] [1797582990.109041489] [motor_node]: joint 小臂   raw_pos=+0.0078 turn raw_vel=+0.0000 turn/s | angle= -142.63 deg vel=   -0.11 deg/s tor=  +0.000 N·m temp=0℃
+1797582990.1094537 [motor_node-1] [INFO] [1797582990.109052293] [motor_node]: 腕部 waiting for encoder feedback
+1797582990.6092558 [motor_node-1] [INFO] [1797582990.609008392] [motor_node]: joint 大臂   raw_pos=+2.4104 rad raw_vel=+0.0024 rad/s | angle= +134.63 deg vel=   +0.14 deg/s tor=  -0.021 N·m temp=27℃
+1797582990.6093962 [motor_node-1] [INFO] [1797582990.609053573] [motor_node]: joint DM4310 raw_pos=-1.7657 rad raw_vel=-0.0110 rad/s | angle=   -0.04 deg vel=   -0.63 deg/s tor=  -0.004 N·m temp=27℃
+1797582990.6094582 [motor_node-1] [INFO] [1797582990.609065097] [motor_node]: joint 小臂   raw_pos=+0.0078 turn raw_vel=+0.0000 turn/s | angle= -142.63 deg vel=   -0.11 deg/s tor=  +0.000 N·m temp=0℃
+1797582990.6095040 [motor_node-1] [INFO] [1797582990.609075751] [motor_node]: 腕部 waiting for encoder feedback
+1797582991.1091623 [motor_node-1] [INFO] [1797582991.108942223] [motor_node]: joint 大臂   raw_pos=+2.4104 rad raw_vel=+0.0024 rad/s | angle= +134.63 deg vel=   +0.14 deg/s tor=  -0.021 N·m temp=27℃
+1797582991.1092966 [motor_node-1] [INFO] [1797582991.108993204] [motor_node]: joint DM4310 raw_pos=-1.7657 rad raw_vel=-0.0110 rad/s | angle=   -0.04 deg vel=   -0.63 deg/s tor=  -0.004 N·m temp=27℃
+1797582991.1093483 [motor_node-1] [INFO] [1797582991.109005638] [motor_node]: joint 小臂   raw_pos=+0.0078 turn raw_vel=+0.0000 turn/s | angle= -142.63 deg vel=   -0.11 deg/s tor=  +0.000 N·m temp=0℃
+1797582991.1093936 [motor_node-1] [INFO] [1797582991.109016369] [motor_node]: 腕部 waiting for encoder feedback
+1797582991.6092210 [motor_node-1] [INFO] [1797582991.608994609] [motor_node]: joint 大臂   raw_pos=+2.4104 rad raw_vel=+0.0024 rad/s | angle= +134.63 deg vel=   +0.14 deg/s tor=  -0.021 N·m temp=27℃
+1797582991.6093581 [motor_node-1] [INFO] [1797582991.609038512] [motor_node]: joint DM4310 raw_pos=-1.7657 rad raw_vel=-0.0110 rad/s | angle=   -0.04 deg vel=   -0.63 deg/s tor=  -0.004 N·m temp=27℃
+1797582991.6094108 [motor_node-1] [INFO] [1797582991.609049617] [motor_node]: joint 小臂   raw_pos=+0.0078 turn raw_vel=+0.0000 turn/s | angle= -142.63 deg vel=   -0.11 deg/s tor=  +0.000 N·m temp=0℃
+1797582991.6094553 [motor_node-1] [INFO] [1797582991.609060079] [motor_node]: 腕部 waiting for encoder feedback
+1797582992.1094062 [motor_node-1] [INFO] [1797582992.109182442] [motor_node]: joint 大臂   raw_pos=+2.4104 rad raw_vel=+0.0024 rad/s | angle= +134.63 deg vel=   +0.14 deg/s tor=  -0.021 N·m temp=27℃
+1797582992.1095529 [motor_node-1] [INFO] [1797582992.109232377] [motor_node]: joint DM4310 raw_pos=-1.7657 rad raw_vel=-0.0110 rad/s | angle=   -0.04 deg vel=   -0.63 deg/s tor=  -0.004 N·m temp=27℃
+1797582992.1096220 [motor_node-1] [INFO] [1797582992.109244476] [motor_node]: joint 小臂   raw_pos=+0.0078 turn raw_vel=+0.0000 turn/s | angle= -142.63 deg vel=   -0.11 deg/s tor=  +0.000 N·m temp=0℃
+1797582992.1096940 [motor_node-1] [INFO] [1797582992.109255648] [motor_node]: 腕部 waiting for encoder feedback
+1797582992.6094191 [motor_node-1] [INFO] [1797582992.609190377] [motor_node]: joint 大臂   raw_pos=+2.4104 rad raw_vel=+0.0024 rad/s | angle= +134.63 deg vel=   +0.14 deg/s tor=  -0.021 N·m temp=27℃
+1797582992.6095550 [motor_node-1] [INFO] [1797582992.609239984] [motor_node]: joint DM4310 raw_pos=-1.7657 rad raw_vel=-0.0110 rad/s | angle=   -0.04 deg vel=   -0.63 deg/s tor=  -0.004 N·m temp=27℃
+1797582992.6096070 [motor_node-1] [INFO] [1797582992.609251993] [motor_node]: joint 小臂   raw_pos=+0.0078 turn raw_vel=+0.0000 turn/s | angle= -142.63 deg vel=   -0.11 deg/s tor=  +0.000 N·m temp=0℃
+1797582992.6096525 [motor_node-1] [INFO] [1797582992.609262602] [motor_node]: 腕部 waiting for encoder feedback
+1797582993.1094849 [motor_node-1] [INFO] [1797582993.109241600] [motor_node]: joint 大臂   raw_pos=+2.4104 rad raw_vel=+0.0024 rad/s | angle= +134.63 deg vel=   +0.14 deg/s tor=  -0.021 N·m temp=27℃
+1797582993.1096337 [motor_node-1] [INFO] [1797582993.109295110] [motor_node]: joint DM4310 raw_pos=-1.7657 rad raw_vel=-0.0110 rad/s | angle=   -0.04 deg vel=   -0.63 deg/s tor=  -0.004 N·m temp=27℃
+1797582993.1096852 [motor_node-1] [INFO] [1797582993.109307205] [motor_node]: joint 小臂   raw_pos=+0.0078 turn raw_vel=+0.0000 turn/s | angle= -142.63 deg vel=   -0.11 deg/s tor=  +0.000 N·m temp=0℃
+1797582993.1097295 [motor_node-1] [INFO] [1797582993.109318220] [motor_node]: 腕部 waiting for encoder feedback
+1797582993.6095302 [motor_node-1] [INFO] [1797582993.609299021] [motor_node]: joint 大臂   raw_pos=+2.4104 rad raw_vel=+0.0024 rad/s | angle= +134.63 deg vel=   +0.14 deg/s tor=  -0.021 N·m temp=27℃
+1797582993.6096640 [motor_node-1] [INFO] [1797582993.609345381] [motor_node]: joint DM4310 raw_pos=-1.7657 rad raw_vel=-0.0110 rad/s | angle=   -0.04 deg vel=   -0.63 deg/s tor=  -0.004 N·m temp=27℃
+1797582993.6097143 [motor_node-1] [INFO] [1797582993.609357052] [motor_node]: joint 小臂   raw_pos=+0.0078 turn raw_vel=+0.0000 turn/s | angle= -142.63 deg vel=   -0.11 deg/s tor=  +0.000 N·m temp=0℃
+1797582993.6097598 [motor_node-1] [INFO] [1797582993.609367881] [motor_node]: 腕部 waiting for encoder feedback
+1797582994.1095233 [motor_node-1] [INFO] [1797582994.109270172] [motor_node]: joint 大臂   raw_pos=+2.4104 rad raw_vel=+0.0024 rad/s | angle= +134.63 deg vel=   +0.14 deg/s tor=  -0.021 N·m temp=27℃
+1797582994.1096344 [motor_node-1] [INFO] [1797582994.109305702] [motor_node]: joint DM4310 raw_pos=-1.7657 rad raw_vel=-0.0110 rad/s | angle=   -0.04 deg vel=   -0.63 deg/s tor=  -0.004 N·m temp=27℃
+1797582994.1096585 [motor_node-1] [INFO] [1797582994.109310953] [motor_node]: joint 小臂   raw_pos=+0.0078 turn raw_vel=+0.0000 turn/s | angle= -142.63 deg vel=   -0.11 deg/s tor=  +0.000 N·m temp=0℃
+1797582994.1096764 [motor_node-1] [INFO] [1797582994.109315819] [motor_node]: 腕部 waiting for encoder feedback
+1797582994.6096210 [motor_node-1] [INFO] [1797582994.609380445] [motor_node]: joint 大臂   raw_pos=+2.4104 rad raw_vel=+0.0024 rad/s | angle= +134.63 deg vel=   +0.14 deg/s tor=  -0.021 N·m temp=27℃
+1797582994.6097510 [motor_node-1] [INFO] [1797582994.609426321] [motor_node]: joint DM4310 raw_pos=-1.7657 rad raw_vel=-0.0110 rad/s | angle=   -0.04 deg vel=   -0.63 deg/s tor=  -0.004 N·m temp=27℃
+1797582994.6098096 [motor_node-1] [INFO] [1797582994.609438180] [motor_node]: joint 小臂   raw_pos=+0.0078 turn raw_vel=+0.0000 turn/s | angle= -142.63 deg vel=   -0.11 deg/s tor=  +0.000 N·m temp=0℃
+1797582994.6098533 [motor_node-1] [INFO] [1797582994.609448452] [motor_node]: 腕部 waiting for encoder feedback
+1797582995.1096139 [motor_node-1] [INFO] [1797582995.109369327] [motor_node]: joint 大臂   raw_pos=+2.4104 rad raw_vel=+0.0024 rad/s | angle= +134.63 deg vel=   +0.14 deg/s tor=  -0.021 N·m temp=27℃
+1797582995.1097388 [motor_node-1] [INFO] [1797582995.109420646] [motor_node]: joint DM4310 raw_pos=-1.7657 rad raw_vel=-0.0110 rad/s | angle=   -0.04 deg vel=   -0.63 deg/s tor=  -0.004 N·m temp=27℃
+1797582995.1097887 [motor_node-1] [INFO] [1797582995.109434791] [motor_node]: joint 小臂   raw_pos=+0.0078 turn raw_vel=+0.0000 turn/s | angle= -142.63 deg vel=   -0.11 deg/s tor=  +0.000 N·m temp=0℃
+1797582995.1098309 [motor_node-1] [INFO] [1797582995.109447058] [motor_node]: 腕部 waiting for encoder feedback
+1797582995.6096959 [motor_node-1] [INFO] [1797582995.609409426] [motor_node]: joint 大臂   raw_pos=+2.4104 rad raw_vel=+0.0024 rad/s | angle= +134.63 deg vel=   +0.14 deg/s tor=  -0.021 N·m temp=27℃
+1797582995.6098728 [motor_node-1] [INFO] [1797582995.609471996] [motor_node]: joint DM4310 raw_pos=-1.7657 rad raw_vel=-0.0110 rad/s | angle=   -0.04 deg vel=   -0.63 deg/s tor=  -0.004 N·m temp=27℃
+1797582995.6099346 [motor_node-1] [INFO] [1797582995.609485883] [motor_node]: joint 小臂   raw_pos=+0.0078 turn raw_vel=+0.0000 turn/s | angle= -142.63 deg vel=   -0.11 deg/s tor=  +0.000 N·m temp=0℃
+1797582995.6099839 [motor_node-1] [INFO] [1797582995.609498231] [motor_node]: 腕部 waiting for encoder feedback
+1797582996.1099560 [motor_node-1] [INFO] [1797582996.109529890] [motor_node]: joint 大臂   raw_pos=+2.4104 rad raw_vel=+0.0024 rad/s | angle= +134.63 deg vel=   +0.14 deg/s tor=  -0.021 N·m temp=27℃
+1797582996.1102028 [motor_node-1] [INFO] [1797582996.109615017] [motor_node]: joint DM4310 raw_pos=-1.7657 rad raw_vel=-0.0110 rad/s | angle=   -0.04 deg vel=   -0.63 deg/s tor=  -0.004 N·m temp=27℃
+1797582996.1102846 [motor_node-1] [INFO] [1797582996.109631799] [motor_node]: joint 小臂   raw_pos=+0.0078 turn raw_vel=+0.0000 turn/s | angle= -142.63 deg vel=   -0.11 deg/s tor=  +0.000 N·m temp=0℃
+1797582996.1103466 [motor_node-1] [INFO] [1797582996.109646951] [motor_node]: 腕部 waiting for encoder feedback
+1797582996.6097772 [motor_node-1] [INFO] [1797582996.609505040] [motor_node]: joint 大臂   raw_pos=+2.4104 rad raw_vel=+0.0024 rad/s | angle= +134.63 deg vel=   +0.14 deg/s tor=  -0.021 N·m temp=27℃
+1797582996.6098878 [motor_node-1] [INFO] [1797582996.609554969] [motor_node]: joint DM4310 raw_pos=-1.7657 rad raw_vel=-0.0110 rad/s | angle=   -0.04 deg vel=   -0.63 deg/s tor=  -0.004 N·m temp=27℃
+1797582996.6099136 [motor_node-1] [INFO] [1797582996.609560213] [motor_node]: joint 小臂   raw_pos=+0.0078 turn raw_vel=+0.0000 turn/s | angle= -142.63 deg vel=   -0.11 deg/s tor=  +0.000 N·m temp=0℃
+1797582996.6099322 [motor_node-1] [INFO] [1797582996.609565022] [motor_node]: 腕部 waiting for encoder feedback
+1797582997.1099365 [motor_node-1] [INFO] [1797582997.109575947] [motor_node]: joint 大臂   raw_pos=+2.4104 rad raw_vel=+0.0024 rad/s | angle= +134.63 deg vel=   +0.14 deg/s tor=  -0.021 N·m temp=27℃
+1797582997.1101038 [motor_node-1] [INFO] [1797582997.109620118] [motor_node]: joint DM4310 raw_pos=-1.7657 rad raw_vel=-0.0110 rad/s | angle=   -0.04 deg vel=   -0.63 deg/s tor=  -0.004 N·m temp=27℃
+1797582997.1101706 [motor_node-1] [INFO] [1797582997.109626986] [motor_node]: joint 小臂   raw_pos=+0.0078 turn raw_vel=+0.0000 turn/s | angle= -142.63 deg vel=   -0.11 deg/s tor=  +0.000 N·m temp=0℃
+1797582997.1102281 [motor_node-1] [INFO] [1797582997.109633337] [motor_node]: 腕部 waiting for encoder feedback
+1797582997.6098957 [motor_node-1] [INFO] [1797582997.609576843] [motor_node]: joint 大臂   raw_pos=+2.4104 rad raw_vel=+0.0024 rad/s | angle= +134.63 deg vel=   +0.14 deg/s tor=  -0.021 N·m temp=27℃
+1797582997.6100249 [motor_node-1] [INFO] [1797582997.609609607] [motor_node]: joint DM4310 raw_pos=-1.7657 rad raw_vel=-0.0110 rad/s | angle=   -0.04 deg vel=   -0.63 deg/s tor=  -0.004 N·m temp=27℃
+1797582997.6100535 [motor_node-1] [INFO] [1797582997.609614483] [motor_node]: joint 小臂   raw_pos=+0.0078 turn raw_vel=+0.0000 turn/s | angle= -142.63 deg vel=   -0.11 deg/s tor=  +0.000 N·m temp=0℃
+1797582997.6100731 [motor_node-1] [INFO] [1797582997.609619097] [motor_node]: 腕部 waiting for encoder feedback
+1797582998.1098800 [motor_node-1] [INFO] [1797582998.109642571] [motor_node]: joint 大臂   raw_pos=+2.4104 rad raw_vel=+0.0024 rad/s | angle= +134.63 deg vel=   +0.14 deg/s tor=  -0.021 N·m temp=27℃
+1797582998.1099772 [motor_node-1] [INFO] [1797582998.109680646] [motor_node]: joint DM4310 raw_pos=-1.7657 rad raw_vel=-0.0110 rad/s | angle=   -0.04 deg vel=   -0.63 deg/s tor=  -0.004 N·m temp=27℃
+1797582998.1100025 [motor_node-1] [INFO] [1797582998.109685815] [motor_node]: joint 小臂   raw_pos=+0.0078 turn raw_vel=+0.0000 turn/s | angle= -142.63 deg vel=   -0.11 deg/s tor=  +0.000 N·m temp=0℃
+1797582998.1100216 [motor_node-1] [INFO] [1797582998.109690652] [motor_node]: 腕部 waiting for encoder feedback
+1797582998.6098971 [motor_node-1] [INFO] [1797582998.609663784] [motor_node]: joint 大臂   raw_pos=+2.4104 rad raw_vel=+0.0024 rad/s | angle= +134.63 deg vel=   +0.14 deg/s tor=  -0.021 N·m temp=27℃
+1797582998.6100154 [motor_node-1] [INFO] [1797582998.609697914] [motor_node]: joint DM4310 raw_pos=-1.7657 rad raw_vel=-0.0110 rad/s | angle=   -0.04 deg vel=   -0.63 deg/s tor=  -0.004 N·m temp=27℃
+1797582998.6100423 [motor_node-1] [INFO] [1797582998.609703049] [motor_node]: joint 小臂   raw_pos=+0.0078 turn raw_vel=+0.0000 turn/s | angle= -142.63 deg vel=   -0.11 deg/s tor=  +0.000 N·m temp=0℃
+1797582998.6100616 [motor_node-1] [INFO] [1797582998.609707731] [motor_node]: 腕部 waiting for encoder feedback
+1797582999.1100204 [motor_node-1] [INFO] [1797582999.109727665] [motor_node]: joint 大臂   raw_pos=+2.4104 rad raw_vel=+0.0024 rad/s | angle= +134.63 deg vel=   +0.14 deg/s tor=  -0.021 N·m temp=27℃
+1797582999.1101673 [motor_node-1] [INFO] [1797582999.109765170] [motor_node]: joint DM4310 raw_pos=-1.7657 rad raw_vel=-0.0110 rad/s | angle=   -0.04 deg vel=   -0.63 deg/s tor=  -0.004 N·m temp=27℃
+1797582999.1101968 [motor_node-1] [INFO] [1797582999.109770627] [motor_node]: joint 小臂   raw_pos=+0.0078 turn raw_vel=+0.0000 turn/s | angle= -142.63 deg vel=   -0.11 deg/s tor=  +0.000 N·m temp=0℃
+1797582999.1102159 [motor_node-1] [INFO] [1797582999.109775509] [motor_node]: 腕部 waiting for encoder feedback
+1797582999.6100070 [motor_node-1] [INFO] [1797582999.609754209] [motor_node]: joint 大臂   raw_pos=+2.4104 rad raw_vel=+0.0024 rad/s | angle= +134.63 deg vel=   +0.14 deg/s tor=  -0.021 N·m temp=27℃
+1797582999.6101251 [motor_node-1] [INFO] [1797582999.609784567] [motor_node]: joint DM4310 raw_pos=-1.7657 rad raw_vel=-0.0110 rad/s | angle=   -0.04 deg vel=   -0.63 deg/s tor=  -0.004 N·m temp=27℃
+1797582999.6101508 [motor_node-1] [INFO] [1797582999.609789750] [motor_node]: joint 小臂   raw_pos=+0.0078 turn raw_vel=+0.0000 turn/s | angle= -142.63 deg vel=   -0.11 deg/s tor=  +0.000 N·m temp=0℃
+1797582999.6101696 [motor_node-1] [INFO] [1797582999.609794658] [motor_node]: 腕部 waiting for encoder feedback
+1797583000.1101384 [motor_node-1] [INFO] [1797583000.109815258] [motor_node]: joint 大臂   raw_pos=+2.4104 rad raw_vel=+0.0024 rad/s | angle= +134.63 deg vel=   +0.14 deg/s tor=  -0.021 N·m temp=27℃
+1797583000.1102455 [motor_node-1] [INFO] [1797583000.109853786] [motor_node]: joint DM4310 raw_pos=-1.7657 rad raw_vel=-0.0110 rad/s | angle=   -0.04 deg vel=   -0.63 deg/s tor=  -0.004 N·m temp=27℃
+1797583000.1102717 [motor_node-1] [INFO] [1797583000.109859181] [motor_node]: joint 小臂   raw_pos=+0.0078 turn raw_vel=+0.0000 turn/s | angle= -142.63 deg vel=   -0.11 deg/s tor=  +0.000 N·m temp=0℃
+1797583000.1102977 [motor_node-1] [INFO] [1797583000.109864176] [motor_node]: 腕部 waiting for encoder feedback
+1797583000.6101639 [motor_node-1] [INFO] [1797583000.609901049] [motor_node]: joint 大臂   raw_pos=+2.4104 rad raw_vel=+0.0024 rad/s | angle= +134.63 deg vel=   +0.14 deg/s tor=  -0.021 N·m temp=27℃
+1797583000.6102486 [motor_node-1] [INFO] [1797583000.609933665] [motor_node]: joint DM4310 raw_pos=-1.7657 rad raw_vel=-0.0110 rad/s | angle=   -0.04 deg vel=   -0.63 deg/s tor=  -0.004 N·m temp=27℃
+1797583000.6102855 [motor_node-1] [INFO] [1797583000.609938812] [motor_node]: joint 小臂   raw_pos=+0.0078 turn raw_vel=+0.0000 turn/s | angle= -142.63 deg vel=   -0.11 deg/s tor=  +0.000 N·m temp=0℃
+1797583000.6103048 [motor_node-1] [INFO] [1797583000.609943551] [motor_node]: 腕部 waiting for encoder feedback
+1797583001.1102397 [motor_node-1] [INFO] [1797583001.109984462] [motor_node]: joint 大臂   raw_pos=+2.4104 rad raw_vel=+0.0024 rad/s | angle= +134.63 deg vel=   +0.14 deg/s tor=  -0.021 N·m temp=27℃
+1797583001.1103308 [motor_node-1] [INFO] [1797583001.110019315] [motor_node]: joint DM4310 raw_pos=-1.7657 rad raw_vel=-0.0110 rad/s | angle=   -0.04 deg vel=   -0.63 deg/s tor=  -0.004 N·m temp=27℃
+1797583001.1103604 [motor_node-1] [INFO] [1797583001.110024374] [motor_node]: joint 小臂   raw_pos=+0.0078 turn raw_vel=+0.0000 turn/s | angle= -142.63 deg vel=   -0.11 deg/s tor=  +0.000 N·m temp=0℃
+1797583001.1103857 [motor_node-1] [INFO] [1797583001.110029165] [motor_node]: 腕部 waiting for encoder feedback
+1797583001.6101866 [motor_node-1] [INFO] [1797583001.609955788] [motor_node]: joint 大臂   raw_pos=+2.4104 rad raw_vel=+0.0024 rad/s | angle= +134.63 deg vel=   +0.14 deg/s tor=  -0.021 N·m temp=27℃
+1797583001.6102781 [motor_node-1] [INFO] [1797583001.609988428] [motor_node]: joint DM4310 raw_pos=-1.7657 rad raw_vel=-0.0110 rad/s | angle=   -0.04 deg vel=   -0.63 deg/s tor=  -0.004 N·m temp=27℃
+1797583001.6103237 [motor_node-1] [INFO] [1797583001.609993577] [motor_node]: joint 小臂   raw_pos=+0.0078 turn raw_vel=+0.0000 turn/s | angle= -142.63 deg vel=   -0.11 deg/s tor=  +0.000 N·m temp=0℃
+1797583001.6103439 [motor_node-1] [INFO] [1797583001.609998365] [motor_node]: 腕部 waiting for encoder feedback
+1797583002.1102533 [motor_node-1] [INFO] [1797583002.109985270] [motor_node]: joint 大臂   raw_pos=+2.4104 rad raw_vel=+0.0024 rad/s | angle= +134.63 deg vel=   +0.14 deg/s tor=  -0.021 N·m temp=27℃
+1797583002.1103876 [motor_node-1] [INFO] [1797583002.110034925] [motor_node]: joint DM4310 raw_pos=-1.7657 rad raw_vel=-0.0110 rad/s | angle=   -0.04 deg vel=   -0.63 deg/s tor=  -0.004 N·m temp=27℃
+1797583002.1104398 [motor_node-1] [INFO] [1797583002.110046964] [motor_node]: joint 小臂   raw_pos=+0.0078 turn raw_vel=+0.0000 turn/s | angle= -142.63 deg vel=   -0.11 deg/s tor=  +0.000 N·m temp=0℃
+1797583002.1104860 [motor_node-1] [INFO] [1797583002.110057759] [motor_node]: 腕部 waiting for encoder feedback
+1797583002.6104548 [motor_node-1] [INFO] [1797583002.610064122] [motor_node]: joint 大臂   raw_pos=+2.4104 rad raw_vel=+0.0024 rad/s | angle= +134.63 deg vel=   +0.14 deg/s tor=  -0.021 N·m temp=27℃
+1797583002.6106162 [motor_node-1] [INFO] [1797583002.610129131] [motor_node]: joint DM4310 raw_pos=-1.7657 rad raw_vel=-0.0110 rad/s | angle=   -0.04 deg vel=   -0.63 deg/s tor=  -0.004 N·m temp=27℃
+1797583002.6106453 [motor_node-1] [INFO] [1797583002.610134078] [motor_node]: joint 小臂   raw_pos=+0.0078 turn raw_vel=+0.0000 turn/s | angle= -142.63 deg vel=   -0.11 deg/s tor=  +0.000 N·m temp=0℃
+1797583002.6106644 [motor_node-1] [INFO] [1797583002.610139151] [motor_node]: 腕部 waiting for encoder feedback
+1797583003.1103911 [motor_node-1] [INFO] [1797583003.110128779] [motor_node]: joint 大臂   raw_pos=+2.4104 rad raw_vel=+0.0024 rad/s | angle= +134.63 deg vel=   +0.14 deg/s tor=  -0.021 N·m temp=27℃
+1797583003.1104851 [motor_node-1] [INFO] [1797583003.110163101] [motor_node]: joint DM4310 raw_pos=-1.7657 rad raw_vel=-0.0110 rad/s | angle=   -0.04 deg vel=   -0.63 deg/s tor=  -0.004 N·m temp=27℃
+1797583003.1105456 [motor_node-1] [INFO] [1797583003.110168510] [motor_node]: joint 小臂   raw_pos=+0.0078 turn raw_vel=+0.0000 turn/s | angle= -142.63 deg vel=   -0.11 deg/s tor=  +0.000 N·m temp=0℃
+1797583003.1105652 [motor_node-1] [INFO] [1797583003.110173262] [motor_node]: 腕部 waiting for encoder feedback
+1797583003.6103754 [motor_node-1] [INFO] [1797583003.610142051] [motor_node]: joint 大臂   raw_pos=+2.4104 rad raw_vel=+0.0024 rad/s | angle= +134.63 deg vel=   +0.14 deg/s tor=  -0.021 N·m temp=27℃
+1797583003.6104660 [motor_node-1] [INFO] [1797583003.610174652] [motor_node]: joint DM4310 raw_pos=-1.7657 rad raw_vel=-0.0110 rad/s | angle=   -0.04 deg vel=   -0.63 deg/s tor=  -0.004 N·m temp=27℃
+1797583003.6105187 [motor_node-1] [INFO] [1797583003.610179647] [motor_node]: joint 小臂   raw_pos=+0.0078 turn raw_vel=+0.0000 turn/s | angle= -142.63 deg vel=   -0.11 deg/s tor=  +0.000 N·m temp=0℃
+1797583003.6105382 [motor_node-1] [INFO] [1797583003.610184401] [motor_node]: 腕部 waiting for encoder feedback
+1797583004.1105092 [motor_node-1] [INFO] [1797583004.110228014] [motor_node]: joint 大臂   raw_pos=+2.4104 rad raw_vel=+0.0024 rad/s | angle= +134.63 deg vel=   +0.14 deg/s tor=  -0.021 N·m temp=27℃
+1797583004.1107810 [motor_node-1] [INFO] [1797583004.110276431] [motor_node]: joint DM4310 raw_pos=-1.7657 rad raw_vel=-0.0110 rad/s | angle=   -0.04 deg vel=   -0.63 deg/s tor=  -0.004 N·m temp=27℃
+1797583004.1108136 [motor_node-1] [INFO] [1797583004.110281675] [motor_node]: joint 小臂   raw_pos=+0.0078 turn raw_vel=+0.0000 turn/s | angle= -142.63 deg vel=   -0.11 deg/s tor=  +0.000 N·m temp=0℃
+1797583004.1108339 [motor_node-1] [INFO] [1797583004.110286475] [motor_node]: 腕部 waiting for encoder feedback
+1797583004.6105516 [motor_node-1] [INFO] [1797583004.610275149] [motor_node]: joint 大臂   raw_pos=+2.4104 rad raw_vel=+0.0024 rad/s | angle= +134.63 deg vel=   +0.14 deg/s tor=  -0.021 N·m temp=27℃
+1797583004.6106524 [motor_node-1] [INFO] [1797583004.610315899] [motor_node]: joint DM4310 raw_pos=-1.7657 rad raw_vel=-0.0110 rad/s | angle=   -0.04 deg vel=   -0.63 deg/s tor=  -0.004 N·m temp=27℃
+1797583004.6106765 [motor_node-1] [INFO] [1797583004.610321301] [motor_node]: joint 小臂   raw_pos=+0.0078 turn raw_vel=+0.0000 turn/s | angle= -142.63 deg vel=   -0.11 deg/s tor=  +0.000 N·m temp=0℃
+1797583004.6106949 [motor_node-1] [INFO] [1797583004.610325964] [motor_node]: 腕部 waiting for encoder feedback
+1797583005.1105742 [motor_node-1] [INFO] [1797583005.110329970] [motor_node]: joint 大臂   raw_pos=+2.4104 rad raw_vel=+0.0024 rad/s | angle= +134.63 deg vel=   +0.14 deg/s tor=  -0.021 N·m temp=27℃
+1797583005.1107042 [motor_node-1] [INFO] [1797583005.110373912] [motor_node]: joint DM4310 raw_pos=-1.7657 rad raw_vel=-0.0110 rad/s | angle=   -0.04 deg vel=   -0.63 deg/s tor=  -0.004 N·m temp=27℃
+1797583005.1107547 [motor_node-1] [INFO] [1797583005.110380009] [motor_node]: joint 小臂   raw_pos=+0.0078 turn raw_vel=+0.0000 turn/s | angle= -142.63 deg vel=   -0.11 deg/s tor=  +0.000 N·m temp=0℃
+1797583005.1107981 [motor_node-1] [INFO] [1797583005.110385146] [motor_node]: 腕部 waiting for encoder feedback
+1797583005.6106699 [motor_node-1] [INFO] [1797583005.610400711] [motor_node]: joint 大臂   raw_pos=+2.4104 rad raw_vel=+0.0024 rad/s | angle= +134.63 deg vel=   +0.14 deg/s tor=  -0.021 N·m temp=27℃
+1797583005.6107931 [motor_node-1] [INFO] [1797583005.610446880] [motor_node]: joint DM4310 raw_pos=-1.7657 rad raw_vel=-0.0110 rad/s | angle=   -0.04 deg vel=   -0.63 deg/s tor=  -0.004 N·m temp=27℃
+1797583005.6108644 [motor_node-1] [INFO] [1797583005.610458890] [motor_node]: joint 小臂   raw_pos=+0.0078 turn raw_vel=+0.0000 turn/s | angle= -142.63 deg vel=   -0.11 deg/s tor=  +0.000 N·m temp=0℃
+1797583005.6109076 [motor_node-1] [INFO] [1797583005.610469638] [motor_node]: 腕部 waiting for encoder feedback
+1797583006.1106319 [motor_node-1] [INFO] [1797583006.110392208] [motor_node]: joint 大臂   raw_pos=+2.4104 rad raw_vel=+0.0024 rad/s | angle= +134.63 deg vel=   +0.14 deg/s tor=  -0.021 N·m temp=27℃
+1797583006.1107755 [motor_node-1] [INFO] [1797583006.110444135] [motor_node]: joint DM4310 raw_pos=-1.7657 rad raw_vel=-0.0110 rad/s | angle=   -0.04 deg vel=   -0.63 deg/s tor=  -0.004 N·m temp=27℃
+1797583006.1108334 [motor_node-1] [INFO] [1797583006.110457920] [motor_node]: joint 小臂   raw_pos=+0.0078 turn raw_vel=+0.0000 turn/s | angle= -142.63 deg vel=   -0.11 deg/s tor=  +0.000 N·m temp=0℃
+1797583006.1108828 [motor_node-1] [INFO] [1797583006.110470150] [motor_node]: 腕部 waiting for encoder feedback
+1797583006.6108596 [motor_node-1] [INFO] [1797583006.610503806] [motor_node]: joint 大臂   raw_pos=+2.4104 rad raw_vel=+0.0024 rad/s | angle= +134.63 deg vel=   +0.14 deg/s tor=  -0.021 N·m temp=27℃
+1797583006.6110289 [motor_node-1] [INFO] [1797583006.610550065] [motor_node]: joint DM4310 raw_pos=-1.7657 rad raw_vel=-0.0110 rad/s | angle=   -0.04 deg vel=   -0.63 deg/s tor=  -0.004 N·m temp=27℃
+1797583006.6110983 [motor_node-1] [INFO] [1797583006.610557201] [motor_node]: joint 小臂   raw_pos=+0.0078 turn raw_vel=+0.0000 turn/s | angle= -142.63 deg vel=   -0.11 deg/s tor=  +0.000 N·m temp=0℃
+1797583006.6111588 [motor_node-1] [INFO] [1797583006.610563413] [motor_node]: 腕部 waiting for encoder feedback
+1797583007.1108134 [motor_node-1] [INFO] [1797583007.110583945] [motor_node]: joint 大臂   raw_pos=+2.4104 rad raw_vel=+0.0024 rad/s | angle= +134.63 deg vel=   +0.14 deg/s tor=  -0.021 N·m temp=27℃
+1797583007.1109469 [motor_node-1] [INFO] [1797583007.110634683] [motor_node]: joint DM4310 raw_pos=-1.7657 rad raw_vel=-0.0110 rad/s | angle=   -0.04 deg vel=   -0.63 deg/s tor=  -0.004 N·m temp=27℃
+1797583007.1109934 [motor_node-1] [INFO] [1797583007.110643818] [motor_node]: joint 小臂   raw_pos=+0.0078 turn raw_vel=+0.0000 turn/s | angle= -142.63 deg vel=   -0.11 deg/s tor=  +0.000 N·m temp=0℃
+1797583007.1110265 [motor_node-1] [INFO] [1797583007.110651910] [motor_node]: 腕部 waiting for encoder feedback
+1797583007.6108618 [motor_node-1] [INFO] [1797583007.610584253] [motor_node]: joint 大臂   raw_pos=+2.4104 rad raw_vel=+0.0024 rad/s | angle= +134.63 deg vel=   +0.14 deg/s tor=  -0.021 N·m temp=27℃
+1797583007.6110466 [motor_node-1] [INFO] [1797583007.610648874] [motor_node]: joint DM4310 raw_pos=-1.7657 rad raw_vel=-0.0110 rad/s | angle=   -0.04 deg vel=   -0.63 deg/s tor=  -0.004 N·m temp=27℃
+1797583007.6111155 [motor_node-1] [INFO] [1797583007.610664927] [motor_node]: joint 小臂   raw_pos=+0.0078 turn raw_vel=+0.0000 turn/s | angle= -142.63 deg vel=   -0.11 deg/s tor=  +0.000 N·m temp=0℃
+1797583007.6113343 [motor_node-1] [INFO] [1797583007.610679475] [motor_node]: 腕部 waiting for encoder feedback
+1797583008.1108773 [motor_node-1] [INFO] [1797583008.110564711] [motor_node]: joint 大臂   raw_pos=+2.4104 rad raw_vel=+0.0024 rad/s | angle= +134.63 deg vel=   +0.14 deg/s tor=  -0.021 N·m temp=27℃
+1797583008.1110458 [motor_node-1] [INFO] [1797583008.110638951] [motor_node]: joint DM4310 raw_pos=-1.7657 rad raw_vel=-0.0110 rad/s | angle=   -0.04 deg vel=   -0.63 deg/s tor=  -0.004 N·m temp=27℃
+1797583008.1111121 [motor_node-1] [INFO] [1797583008.110655268] [motor_node]: joint 小臂   raw_pos=+0.0078 turn raw_vel=+0.0000 turn/s | angle= -142.63 deg vel=   -0.11 deg/s tor=  +0.000 N·m temp=0℃
+1797583008.1111667 [motor_node-1] [INFO] [1797583008.110669602] [motor_node]: 腕部 waiting for encoder feedback
+1797583008.6107948 [motor_node-1] [INFO] [1797583008.610626128] [motor_node]: joint 大臂   raw_pos=+2.4104 rad raw_vel=+0.0024 rad/s | angle= +134.63 deg vel=   +0.14 deg/s tor=  -0.021 N·m temp=27℃
+1797583008.6109021 [motor_node-1] [INFO] [1797583008.610665217] [motor_node]: joint DM4310 raw_pos=-1.7657 rad raw_vel=-0.0110 rad/s | angle=   -0.04 deg vel=   -0.63 deg/s tor=  -0.004 N·m temp=27℃
+1797583008.6109364 [motor_node-1] [INFO] [1797583008.610670795] [motor_node]: joint 小臂   raw_pos=+0.0078 turn raw_vel=+0.0000 turn/s | angle= -142.63 deg vel=   -0.11 deg/s tor=  +0.000 N·m temp=0℃
+1797583008.6109655 [motor_node-1] [INFO] [1797583008.610675862] [motor_node]: 腕部 waiting for encoder feedback
+1797583009.1110101 [motor_node-1] [INFO] [1797583009.110769626] [motor_node]: joint 大臂   raw_pos=+2.4104 rad raw_vel=+0.0024 rad/s | angle= +134.63 deg vel=   +0.14 deg/s tor=  -0.021 N·m temp=27℃
+1797583009.1111252 [motor_node-1] [INFO] [1797583009.110819115] [motor_node]: joint DM4310 raw_pos=-1.7657 rad raw_vel=-0.0110 rad/s | angle=   -0.04 deg vel=   -0.63 deg/s tor=  -0.004 N·m temp=27℃
+1797583009.1111522 [motor_node-1] [INFO] [1797583009.110824598] [motor_node]: joint 小臂   raw_pos=+0.0078 turn raw_vel=+0.0000 turn/s | angle= -142.63 deg vel=   -0.11 deg/s tor=  +0.000 N·m temp=0℃
+1797583009.1111717 [motor_node-1] [INFO] [1797583009.110829438] [motor_node]: 腕部 waiting for encoder feedback
+1797583009.6109459 [motor_node-1] [INFO] [1797583009.610662411] [motor_node]: joint 大臂   raw_pos=+2.4104 rad raw_vel=+0.0024 rad/s | angle= +134.63 deg vel=   +0.14 deg/s tor=  -0.021 N·m temp=27℃
+1797583009.6110466 [motor_node-1] [INFO] [1797583009.610697308] [motor_node]: joint DM4310 raw_pos=-1.7657 rad raw_vel=-0.0110 rad/s | angle=   -0.04 deg vel=   -0.63 deg/s tor=  -0.004 N·m temp=27℃
+1797583009.6110845 [motor_node-1] [INFO] [1797583009.610713525] [motor_node]: joint 小臂   raw_pos=+0.0078 turn raw_vel=+0.0000 turn/s | angle= -142.63 deg vel=   -0.11 deg/s tor=  +0.000 N·m temp=0℃
+1797583009.6111131 [motor_node-1] [INFO] [1797583009.610718244] [motor_node]: 腕部 waiting for encoder feedback
+1797583010.1109755 [motor_node-1] [INFO] [1797583010.110740224] [motor_node]: joint 大臂   raw_pos=+2.4104 rad raw_vel=+0.0024 rad/s | angle= +134.63 deg vel=   +0.14 deg/s tor=  -0.021 N·m temp=27℃
+1797583010.1110833 [motor_node-1] [INFO] [1797583010.110780470] [motor_node]: joint DM4310 raw_pos=-1.7657 rad raw_vel=-0.0110 rad/s | angle=   -0.04 deg vel=   -0.63 deg/s tor=  -0.004 N·m temp=27℃
+1797583010.1111152 [motor_node-1] [INFO] [1797583010.110785917] [motor_node]: joint 小臂   raw_pos=+0.0078 turn raw_vel=+0.0000 turn/s | angle= -142.63 deg vel=   -0.11 deg/s tor=  +0.000 N·m temp=0℃
+1797583010.1111355 [motor_node-1] [INFO] [1797583010.110790973] [motor_node]: 腕部 waiting for encoder feedback
+1797583010.6110511 [motor_node-1] [INFO] [1797583010.610798750] [motor_node]: joint 大臂   raw_pos=+2.4104 rad raw_vel=+0.0024 rad/s | angle= +134.63 deg vel=   +0.14 deg/s tor=  -0.021 N·m temp=27℃
+1797583010.6111934 [motor_node-1] [INFO] [1797583010.610849410] [motor_node]: joint DM4310 raw_pos=-1.7657 rad raw_vel=-0.0110 rad/s | angle=   -0.04 deg vel=   -0.63 deg/s tor=  -0.004 N·m temp=27℃
+1797583010.6112535 [motor_node-1] [INFO] [1797583010.610861243] [motor_node]: joint 小臂   raw_pos=+0.0078 turn raw_vel=+0.0000 turn/s | angle= -142.63 deg vel=   -0.11 deg/s tor=  +0.000 N·m temp=0℃
+1797583010.6112983 [motor_node-1] [INFO] [1797583010.610871867] [motor_node]: 腕部 waiting for encoder feedback
+1797583011.1110272 [motor_node-1] [INFO] [1797583011.110819456] [motor_node]: joint 大臂   raw_pos=+2.4104 rad raw_vel=+0.0024 rad/s | angle= +134.63 deg vel=   +0.14 deg/s tor=  -0.021 N·m temp=27℃
+1797583011.1111641 [motor_node-1] [INFO] [1797583011.110871751] [motor_node]: joint DM4310 raw_pos=-1.7657 rad raw_vel=-0.0110 rad/s | angle=   -0.04 deg vel=   -0.63 deg/s tor=  -0.004 N·m temp=27℃
+1797583011.1113327 [motor_node-1] [INFO] [1797583011.110884678] [motor_node]: joint 小臂   raw_pos=+0.0078 turn raw_vel=+0.0000 turn/s | angle= -142.63 deg vel=   -0.11 deg/s tor=  +0.000 N·m temp=0℃
+1797583011.1113853 [motor_node-1] [INFO] [1797583011.110896370] [motor_node]: 腕部 waiting for encoder feedback
+1797583011.6111350 [motor_node-1] [INFO] [1797583011.610887264] [motor_node]: joint 大臂   raw_pos=+2.4104 rad raw_vel=+0.0024 rad/s | angle= +134.63 deg vel=   +0.14 deg/s tor=  -0.021 N·m temp=27℃
+1797583011.6112716 [motor_node-1] [INFO] [1797583011.610932949] [motor_node]: joint DM4310 raw_pos=-1.7657 rad raw_vel=-0.0110 rad/s | angle=   -0.04 deg vel=   -0.63 deg/s tor=  -0.004 N·m temp=27℃
+1797583011.6113451 [motor_node-1] [INFO] [1797583011.610944713] [motor_node]: joint 小臂   raw_pos=+0.0078 turn raw_vel=+0.0000 turn/s | angle= -142.63 deg vel=   -0.11 deg/s tor=  +0.000 N·m temp=0℃
+1797583011.6113932 [motor_node-1] [INFO] [1797583011.610954949] [motor_node]: 腕部 waiting for encoder feedback
+1797583012.1111531 [motor_node-1] [INFO] [1797583012.110978843] [motor_node]: joint 大臂   raw_pos=+2.4104 rad raw_vel=+0.0024 rad/s | angle= +134.63 deg vel=   +0.14 deg/s tor=  -0.021 N·m temp=27℃
+1797583012.1112630 [motor_node-1] [INFO] [1797583012.111022347] [motor_node]: joint DM4310 raw_pos=-1.7657 rad raw_vel=-0.0110 rad/s | angle=   -0.04 deg vel=   -0.63 deg/s tor=  -0.004 N·m temp=27℃
+1797583012.1112878 [motor_node-1] [INFO] [1797583012.111027834] [motor_node]: joint 小臂   raw_pos=+0.0078 turn raw_vel=+0.0000 turn/s | angle= -142.63 deg vel=   -0.11 deg/s tor=  +0.000 N·m temp=0℃
+1797583012.1113086 [motor_node-1] [INFO] [1797583012.111032529] [motor_node]: 腕部 waiting for encoder feedback
+1797583012.6111894 [motor_node-1] [INFO] [1797583012.610939018] [motor_node]: joint 大臂   raw_pos=+2.4104 rad raw_vel=+0.0024 rad/s | angle= +134.63 deg vel=   +0.14 deg/s tor=  -0.021 N·m temp=27℃
+1797583012.6113205 [motor_node-1] [INFO] [1797583012.610985616] [motor_node]: joint DM4310 raw_pos=-1.7657 rad raw_vel=-0.0110 rad/s | angle=   -0.04 deg vel=   -0.63 deg/s tor=  -0.004 N·m temp=27℃
+1797583012.6113498 [motor_node-1] [INFO] [1797583012.610991098] [motor_node]: joint 小臂   raw_pos=+0.0078 turn raw_vel=+0.0000 turn/s | angle= -142.63 deg vel=   -0.11 deg/s tor=  +0.000 N·m temp=0℃
+1797583012.6113737 [motor_node-1] [INFO] [1797583012.610996185] [motor_node]: 腕部 waiting for encoder feedback
+1797583013.1113331 [motor_node-1] [INFO] [1797583013.111004562] [motor_node]: joint 大臂   raw_pos=+2.4104 rad raw_vel=+0.0024 rad/s | angle= +134.63 deg vel=   +0.14 deg/s tor=  -0.021 N·m temp=27℃
+1797583013.1114900 [motor_node-1] [INFO] [1797583013.111063623] [motor_node]: joint DM4310 raw_pos=-1.7657 rad raw_vel=-0.0110 rad/s | angle=   -0.04 deg vel=   -0.63 deg/s tor=  -0.004 N·m temp=27℃
+1797583013.1115355 [motor_node-1] [INFO] [1797583013.111071312] [motor_node]: joint 小臂   raw_pos=+0.0078 turn raw_vel=+0.0000 turn/s | angle= -142.63 deg vel=   -0.11 deg/s tor=  +0.000 N·m temp=0℃
+1797583013.1115668 [motor_node-1] [INFO] [1797583013.111078683] [motor_node]: 腕部 waiting for encoder feedback
+1797583013.6113474 [motor_node-1] [INFO] [1797583013.611093418] [motor_node]: joint 大臂   raw_pos=+2.4104 rad raw_vel=+0.0024 rad/s | angle= +134.63 deg vel=   +0.14 deg/s tor=  -0.021 N·m temp=27℃
+1797583013.6114476 [motor_node-1] [INFO] [1797583013.611147570] [motor_node]: joint DM4310 raw_pos=-1.7657 rad raw_vel=-0.0110 rad/s | angle=   -0.04 deg vel=   -0.63 deg/s tor=  -0.004 N·m temp=27℃
+1797583013.6114748 [motor_node-1] [INFO] [1797583013.611152931] [motor_node]: joint 小臂   raw_pos=+0.0078 turn raw_vel=+0.0000 turn/s | angle= -142.63 deg vel=   -0.11 deg/s tor=  +0.000 N·m temp=0℃
+1797583013.6114969 [motor_node-1] [INFO] [1797583013.611158602] [motor_node]: 腕部 waiting for encoder feedback
+1797583014.1114054 [motor_node-1] [INFO] [1797583014.111121379] [motor_node]: joint 大臂   raw_pos=+2.4104 rad raw_vel=+0.0024 rad/s | angle= +134.63 deg vel=   +0.14 deg/s tor=  -0.021 N·m temp=27℃
+1797583014.1116025 [motor_node-1] [INFO] [1797583014.111218447] [motor_node]: joint DM4310 raw_pos=-1.7657 rad raw_vel=-0.0110 rad/s | angle=   -0.04 deg vel=   -0.63 deg/s tor=  -0.004 N·m temp=27℃
+1797583014.1116560 [motor_node-1] [INFO] [1797583014.111233406] [motor_node]: joint 小臂   raw_pos=+0.0078 turn raw_vel=+0.0000 turn/s | angle= -142.63 deg vel=   -0.11 deg/s tor=  +0.000 N·m temp=0℃
+1797583014.1119032 [motor_node-1] [INFO] [1797583014.111245601] [motor_node]: 腕部 waiting for encoder feedback
+1797583014.6114898 [motor_node-1] [INFO] [1797583014.611251769] [motor_node]: joint 大臂   raw_pos=+2.4104 rad raw_vel=+0.0024 rad/s | angle= +134.63 deg vel=   +0.14 deg/s tor=  -0.021 N·m temp=27℃
+1797583014.6116540 [motor_node-1] [INFO] [1797583014.611302736] [motor_node]: joint DM4310 raw_pos=-1.7657 rad raw_vel=-0.0110 rad/s | angle=   -0.04 deg vel=   -0.63 deg/s tor=  -0.004 N·m temp=27℃
+1797583014.6117051 [motor_node-1] [INFO] [1797583014.611314519] [motor_node]: joint 小臂   raw_pos=+0.0078 turn raw_vel=+0.0000 turn/s | angle= -142.63 deg vel=   -0.11 deg/s tor=  +0.000 N·m temp=0℃
+1797583014.6117513 [motor_node-1] [INFO] [1797583014.611325115] [motor_node]: 腕部 waiting for encoder feedback
+1797583015.1115348 [motor_node-1] [INFO] [1797583015.111287552] [motor_node]: joint 大臂   raw_pos=+2.4104 rad raw_vel=+0.0024 rad/s | angle= +134.63 deg vel=   +0.14 deg/s tor=  -0.021 N·m temp=27℃
+1797583015.1117034 [motor_node-1] [INFO] [1797583015.111347390] [motor_node]: joint DM4310 raw_pos=-1.7657 rad raw_vel=-0.0110 rad/s | angle=   -0.04 deg vel=   -0.63 deg/s tor=  -0.004 N·m temp=27℃
+1797583015.1117580 [motor_node-1] [INFO] [1797583015.111359873] [motor_node]: joint 小臂   raw_pos=+0.0078 turn raw_vel=+0.0000 turn/s | angle= -142.63 deg vel=   -0.11 deg/s tor=  +0.000 N·m temp=0℃
+1797583015.1118033 [motor_node-1] [INFO] [1797583015.111370319] [motor_node]: 腕部 waiting for encoder feedback
+1797583015.6117368 [motor_node-1] [INFO] [1797583015.611385455] [motor_node]: joint 大臂   raw_pos=+2.4104 rad raw_vel=+0.0024 rad/s | angle= +134.63 deg vel=   +0.14 deg/s tor=  -0.021 N·m temp=27℃
+1797583015.6118875 [motor_node-1] [INFO] [1797583015.611455419] [motor_node]: joint DM4310 raw_pos=-1.7657 rad raw_vel=-0.0110 rad/s | angle=   -0.04 deg vel=   -0.63 deg/s tor=  -0.004 N·m temp=27℃
+1797583015.6119378 [motor_node-1] [INFO] [1797583015.611467185] [motor_node]: joint 小臂   raw_pos=+0.0078 turn raw_vel=+0.0000 turn/s | angle= -142.63 deg vel=   -0.11 deg/s tor=  +0.000 N·m temp=0℃
+1797583015.6119850 [motor_node-1] [INFO] [1797583015.611479474] [motor_node]: 腕部 waiting for encoder feedback
+1797583016.1115201 [motor_node-1] [INFO] [1797583016.111272178] [motor_node]: joint 大臂   raw_pos=+2.4104 rad raw_vel=+0.0024 rad/s | angle= +134.63 deg vel=   +0.14 deg/s tor=  -0.021 N·m temp=27℃
+1797583016.1116719 [motor_node-1] [INFO] [1797583016.111325769] [motor_node]: joint DM4310 raw_pos=-1.7657 rad raw_vel=-0.0110 rad/s | angle=   -0.04 deg vel=   -0.63 deg/s tor=  -0.004 N·m temp=27℃
+1797583016.1117225 [motor_node-1] [INFO] [1797583016.111338457] [motor_node]: joint 小臂   raw_pos=+0.0078 turn raw_vel=+0.0000 turn/s | angle= -142.63 deg vel=   -0.11 deg/s tor=  +0.000 N·m temp=0℃
+1797583016.1117673 [motor_node-1] [INFO] [1797583016.111349359] [motor_node]: 腕部 waiting for encoder feedback
+1797583016.6116755 [motor_node-1] [INFO] [1797583016.611431180] [motor_node]: joint 大臂   raw_pos=+2.4104 rad raw_vel=+0.0024 rad/s | angle= +134.63 deg vel=   +0.14 deg/s tor=  -0.021 N·m temp=27℃
+1797583016.6118183 [motor_node-1] [INFO] [1797583016.611483330] [motor_node]: joint DM4310 raw_pos=-1.7657 rad raw_vel=-0.0110 rad/s | angle=   -0.04 deg vel=   -0.63 deg/s tor=  -0.004 N·m temp=27℃
+1797583016.6118703 [motor_node-1] [INFO] [1797583016.611495032] [motor_node]: joint 小臂   raw_pos=+0.0078 turn raw_vel=+0.0000 turn/s | angle= -142.63 deg vel=   -0.11 deg/s tor=  +0.000 N·m temp=0℃
+1797583016.6119163 [motor_node-1] [INFO] [1797583016.611505627] [motor_node]: 腕部 waiting for encoder feedback
+1797583017.1116912 [motor_node-1] [INFO] [1797583017.111451126] [motor_node]: joint 大臂   raw_pos=+2.4104 rad raw_vel=+0.0024 rad/s | angle= +134.63 deg vel=   +0.14 deg/s tor=  -0.021 N·m temp=27℃
+1797583017.1118388 [motor_node-1] [INFO] [1797583017.111507461] [motor_node]: joint DM4310 raw_pos=-1.7657 rad raw_vel=-0.0110 rad/s | angle=   -0.04 deg vel=   -0.63 deg/s tor=  -0.004 N·m temp=27℃
+1797583017.1118903 [motor_node-1] [INFO] [1797583017.111524804] [motor_node]: joint 小臂   raw_pos=+0.0078 turn raw_vel=+0.0000 turn/s | angle= -142.63 deg vel=   -0.11 deg/s tor=  +0.000 N·m temp=0℃
+1797583017.1119452 [motor_node-1] [INFO] [1797583017.111535713] [motor_node]: 腕部 waiting for encoder feedback
+1797583017.6120565 [motor_node-1] [INFO] [1797583017.611682247] [motor_node]: joint 大臂   raw_pos=+2.4104 rad raw_vel=+0.0024 rad/s | angle= +134.63 deg vel=   +0.14 deg/s tor=  -0.021 N·m temp=27℃
+1797583017.6121743 [motor_node-1] [INFO] [1797583017.611718688] [motor_node]: joint DM4310 raw_pos=-1.7657 rad raw_vel=-0.0110 rad/s | angle=   -0.04 deg vel=   -0.63 deg/s tor=  -0.004 N·m temp=27℃
+1797583017.6122017 [motor_node-1] [INFO] [1797583017.611723985] [motor_node]: joint 小臂   raw_pos=+0.0078 turn raw_vel=+0.0000 turn/s | angle= -142.63 deg vel=   -0.11 deg/s tor=  +0.000 N·m temp=0℃
+1797583017.6122229 [motor_node-1] [INFO] [1797583017.611728670] [motor_node]: 腕部 waiting for encoder feedback
+1797583018.1116951 [motor_node-1] [INFO] [1797583018.111433763] [motor_node]: joint 大臂   raw_pos=+2.4104 rad raw_vel=+0.0024 rad/s | angle= +134.63 deg vel=   +0.14 deg/s tor=  -0.021 N·m temp=27℃
+1797583018.1118248 [motor_node-1] [INFO] [1797583018.111488686] [motor_node]: joint DM4310 raw_pos=-1.7657 rad raw_vel=-0.0110 rad/s | angle=   -0.04 deg vel=   -0.63 deg/s tor=  -0.004 N·m temp=27℃
+1797583018.1118505 [motor_node-1] [INFO] [1797583018.111498986] [motor_node]: joint 小臂   raw_pos=+0.0078 turn raw_vel=+0.0000 turn/s | angle= -142.63 deg vel=   -0.11 deg/s tor=  +0.000 N·m temp=0℃
+1797583018.1118691 [motor_node-1] [INFO] [1797583018.111508508] [motor_node]: 腕部 waiting for encoder feedback
+1797583018.6117733 [motor_node-1] [INFO] [1797583018.611556672] [motor_node]: joint 大臂   raw_pos=+2.4104 rad raw_vel=+0.0024 rad/s | angle= +134.63 deg vel=   +0.14 deg/s tor=  -0.021 N·m temp=27℃
+1797583018.6118793 [motor_node-1] [INFO] [1797583018.611598715] [motor_node]: joint DM4310 raw_pos=-1.7657 rad raw_vel=-0.0110 rad/s | angle=   -0.04 deg vel=   -0.63 deg/s tor=  -0.004 N·m temp=27℃
+1797583018.6119125 [motor_node-1] [INFO] [1797583018.611605147] [motor_node]: joint 小臂   raw_pos=+0.0078 turn raw_vel=+0.0000 turn/s | angle= -142.63 deg vel=   -0.11 deg/s tor=  +0.000 N·m temp=0℃
+1797583018.6119349 [motor_node-1] [INFO] [1797583018.611610997] [motor_node]: 腕部 waiting for encoder feedback
+1797583019.1120486 [motor_node-1] [INFO] [1797583019.111650920] [motor_node]: joint 大臂   raw_pos=+2.4104 rad raw_vel=+0.0024 rad/s | angle= +134.63 deg vel=   +0.14 deg/s tor=  -0.021 N·m temp=27℃
+1797583019.1122119 [motor_node-1] [INFO] [1797583019.111825970] [motor_node]: joint DM4310 raw_pos=-1.7657 rad raw_vel=-0.0110 rad/s | angle=   -0.04 deg vel=   -0.63 deg/s tor=  -0.004 N·m temp=27℃
+1797583019.1122439 [motor_node-1] [INFO] [1797583019.111832321] [motor_node]: joint 小臂   raw_pos=+0.0078 turn raw_vel=+0.0000 turn/s | angle= -142.63 deg vel=   -0.11 deg/s tor=  +0.000 N·m temp=0℃
+1797583019.1122637 [motor_node-1] [INFO] [1797583019.111838114] [motor_node]: 腕部 waiting for encoder feedback
+1797583019.6118171 [motor_node-1] [INFO] [1797583019.611593778] [motor_node]: joint 大臂   raw_pos=+2.4104 rad raw_vel=+0.0024 rad/s | angle= +134.63 deg vel=   +0.14 deg/s tor=  -0.021 N·m temp=27℃
+1797583019.6119397 [motor_node-1] [INFO] [1797583019.611640746] [motor_node]: joint DM4310 raw_pos=-1.7657 rad raw_vel=-0.0110 rad/s | angle=   -0.04 deg vel=   -0.63 deg/s tor=  -0.004 N·m temp=27℃
+1797583019.6119657 [motor_node-1] [INFO] [1797583019.611648146] [motor_node]: joint 小臂   raw_pos=+0.0078 turn raw_vel=+0.0000 turn/s | angle= -142.63 deg vel=   -0.11 deg/s tor=  +0.000 N·m temp=0℃
+1797583019.6119866 [motor_node-1] [INFO] [1797583019.611652871] [motor_node]: 腕部 waiting for encoder feedback
+1797583020.1118238 [motor_node-1] [INFO] [1797583020.111633841] [motor_node]: joint 大臂   raw_pos=+2.4104 rad raw_vel=+0.0024 rad/s | angle= +134.63 deg vel=   +0.14 deg/s tor=  -0.021 N·m temp=27℃
+1797583020.1119540 [motor_node-1] [INFO] [1797583020.111683933] [motor_node]: joint DM4310 raw_pos=-1.7657 rad raw_vel=-0.0110 rad/s | angle=   -0.04 deg vel=   -0.63 deg/s tor=  -0.004 N·m temp=27℃
+1797583020.1119964 [motor_node-1] [INFO] [1797583020.111690198] [motor_node]: joint 小臂   raw_pos=+0.0078 turn raw_vel=+0.0000 turn/s | angle= -142.63 deg vel=   -0.11 deg/s tor=  +0.000 N·m temp=0℃
+1797583020.1121213 [motor_node-1] [INFO] [1797583020.111695832] [motor_node]: 腕部 waiting for encoder feedback
+1797583020.6119049 [motor_node-1] [INFO] [1797583020.611677503] [motor_node]: joint 大臂   raw_pos=+2.4104 rad raw_vel=+0.0024 rad/s | angle= +134.63 deg vel=   +0.14 deg/s tor=  -0.021 N·m temp=27℃
+1797583020.6120167 [motor_node-1] [INFO] [1797583020.611731026] [motor_node]: joint DM4310 raw_pos=-1.7657 rad raw_vel=-0.0110 rad/s | angle=   -0.04 deg vel=   -0.63 deg/s tor=  -0.004 N·m temp=27℃
+1797583020.6120543 [motor_node-1] [INFO] [1797583020.611738245] [motor_node]: joint 小臂   raw_pos=+0.0078 turn raw_vel=+0.0000 turn/s | angle= -142.63 deg vel=   -0.11 deg/s tor=  +0.000 N·m temp=0℃
+1797583020.6120811 [motor_node-1] [INFO] [1797583020.611744086] [motor_node]: 腕部 waiting for encoder feedback
+1797583021.1119804 [motor_node-1] [INFO] [1797583021.111699188] [motor_node]: joint 大臂   raw_pos=+2.4104 rad raw_vel=+0.0024 rad/s | angle= +134.63 deg vel=   +0.14 deg/s tor=  -0.021 N·m temp=27℃
+1797583021.1121118 [motor_node-1] [INFO] [1797583021.111757645] [motor_node]: joint DM4310 raw_pos=-1.7657 rad raw_vel=-0.0110 rad/s | angle=   -0.04 deg vel=   -0.63 deg/s tor=  -0.004 N·m temp=27℃
+1797583021.1121392 [motor_node-1] [INFO] [1797583021.111763728] [motor_node]: joint 小臂   raw_pos=+0.0078 turn raw_vel=+0.0000 turn/s | angle= -142.63 deg vel=   -0.11 deg/s tor=  +0.000 N·m temp=0℃
+1797583021.1121607 [motor_node-1] [INFO] [1797583021.111768985] [motor_node]: 腕部 waiting for encoder feedback
+1797583021.6120174 [motor_node-1] [INFO] [1797583021.611743398] [motor_node]: joint 大臂   raw_pos=+2.4104 rad raw_vel=+0.0024 rad/s | angle= +134.63 deg vel=   +0.14 deg/s tor=  -0.021 N·m temp=27℃
+1797583021.6121469 [motor_node-1] [INFO] [1797583021.611793417] [motor_node]: joint DM4310 raw_pos=-1.7657 rad raw_vel=-0.0110 rad/s | angle=   -0.04 deg vel=   -0.63 deg/s tor=  -0.004 N·m temp=27℃
+1797583021.6121771 [motor_node-1] [INFO] [1797583021.611798558] [motor_node]: joint 小臂   raw_pos=+0.0078 turn raw_vel=+0.0000 turn/s | angle= -142.63 deg vel=   -0.11 deg/s tor=  +0.000 N·m temp=0℃
+1797583021.6121984 [motor_node-1] [INFO] [1797583021.611803485] [motor_node]: 腕部 waiting for encoder feedback

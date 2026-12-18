@@ -1,0 +1,11 @@
+[INFO] [1797576640.767309336] [arm_telemetry_node]: Recording /motor_node/arm/state, /motor_node/arm/command, and /arm_controller_node/joint_reference to /home/yuehe/RC/arm_main/telemetry_logs/2026-12-18_14-50-40_dnapvf11
+[INFO] [1797576737.579413805] [arm_telemetry_node]: Saved motion plot to /home/yuehe/RC/arm_main/telemetry_logs/2026-12-18_14-50-40_dnapvf11/motion_001_14-52-15-333_moving_joint.png
+[INFO] [1797576899.908350619] [arm_telemetry_node]: Saved motion plot to /home/yuehe/RC/arm_main/telemetry_logs/2026-12-18_14-50-40_dnapvf11/motion_002_14-54-57-737_moving_joint.png
+[INFO] [1797576970.593822976] [arm_telemetry_node]: Saved motion plot to /home/yuehe/RC/arm_main/telemetry_logs/2026-12-18_14-50-40_dnapvf11/motion_003_14-56-08-450_moving_joint.png
+[INFO] [1797577047.748111709] [arm_telemetry_node]: Saved motion plot to /home/yuehe/RC/arm_main/telemetry_logs/2026-12-18_14-50-40_dnapvf11/motion_004_14-57-25-492_moving_joint.png
+[INFO] [1797577157.533681961] [arm_telemetry_node]: Saved motion plot to /home/yuehe/RC/arm_main/telemetry_logs/2026-12-18_14-50-40_dnapvf11/motion_005_14-59-14-757_moving_cartesian.png
+[INFO] [1797577213.987283343] [arm_telemetry_node]: Saved motion plot to /home/yuehe/RC/arm_main/telemetry_logs/2026-12-18_14-50-40_dnapvf11/motion_006_15-00-11-729_moving_joint.png
+[INFO] [1797577242.054594648] [arm_telemetry_node]: Saved motion plot to /home/yuehe/RC/arm_main/telemetry_logs/2026-12-18_14-50-40_dnapvf11/motion_007_15-00-39-341_moving_cartesian.png
+[INFO] [1797577337.899591243] [arm_telemetry_node]: Saved motion plot to /home/yuehe/RC/arm_main/telemetry_logs/2026-12-18_14-50-40_dnapvf11/motion_008_15-02-15-590_moving_joint.png
+[INFO] [1797577444.762308605] [arm_telemetry_node]: Saved motion plot to /home/yuehe/RC/arm_main/telemetry_logs/2026-12-18_14-50-40_dnapvf11/motion_009_15-04-02-128_moving_cartesian.png
+[INFO] [1797577554.186074580] [arm_telemetry_node]: Saved CSV files and overview.png in /home/yuehe/RC/arm_main/telemetry_logs/2026-12-18_14-50-40_dnapvf11
