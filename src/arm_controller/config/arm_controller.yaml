@@ -28,12 +28,12 @@ arm_controller_node:
       big: {position_gain: 10.0, motor_kd: 5.0, max_velocity_deg_s: 400.0, max_acceleration_deg_s2: 1000.0, max_tracking_error_deg: 30.0}
       small: {position_gain: 12.0, motor_kd: 5.0, max_velocity_deg_s: 400.0, max_acceleration_deg_s2: 1000.0, max_tracking_error_deg: 30.0}
       wrist: {position_gain: 4.0, motor_kd: 0.2, max_velocity_deg_s: 400.0, max_acceleration_deg_s2: 1000.0, max_tracking_error_deg: 45.0}
-    # Preserve the old gravity model. Offset signs/physical COM need verification.
+    # Wrist effective COM fitted from Dec 19 bidirectional sweeps; see docs/wrist-com-fit-2026-12-19.md.
     gravity:
       acceleration: 9.81
       big: {mass_kg: 0.252, com_along_m: 0.153859, com_offset_m: 0.0}
       small: {mass_kg: 0.263, com_along_m: 0.219637, com_offset_m: 0.0}
-      wrist: {mass_kg: 0.431, com_along_m: 0.070850, com_offset_m: -0.003484}
+      wrist: {mass_kg: 0.431, com_along_m: 0.055048, com_offset_m: -0.005990}
     joint_limits:
       big: {min_deg: 0.0, max_deg: 135.0}
       small: {min_deg: -145.0, max_deg: 145.0}

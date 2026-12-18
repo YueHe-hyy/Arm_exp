@@ -53,8 +53,9 @@ Trajectory planFrictionSweep(const Joints& start, int axis, double end_deg,
 struct GravityModel
 {
     Joints mass_kg{0.252, 0.263, 0.431};
-    Joints com_along_m{0.153859, 0.219637, 0.070850};
-    Joints com_offset_m{0.0, 0.0, -0.003484};
+    // Wrist effective COM: Dec 19 bidirectional sweep fit (see docs).
+    Joints com_along_m{0.153859, 0.219637, 0.055048};
+    Joints com_offset_m{0.0, 0.0, -0.005990};
     double acceleration = 9.81;
 };
 Joints gravityTorque(const Joints& angles_deg, const GravityModel& model);

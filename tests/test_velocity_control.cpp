@@ -19,9 +19,9 @@ int main() {
     }
     GravityModel gravity;
     const Joints zero=gravityTorque(Joints::Zero(),gravity);
-    const double expected=9.81*(.252*.153859+(.263+.431)*.32+.263*.219637+.431*.24+.431*.070850);
+    const double expected=9.81*(.252*.153859+(.263+.431)*.32+.263*.219637+.431*.24+.431*.055048);
     assert(std::abs(zero(0)-expected)<1e-10);
-    assert(std::abs(gravityTorque(Joints(90,0,0),gravity)(2)-9.81*.431*.003484)<1e-10);
+    assert(std::abs(gravityTorque(Joints(90,0,0),gravity)(2)-9.81*.431*.005990)<1e-10);
     Settings settings;
     settings.joint_limits={Joints(-180,-180,-180),Joints(180,180,180)};
     settings.targets={Joints(5,0,0),2.0,Target{.30,-.18,-90,.20,.8,.5}};
