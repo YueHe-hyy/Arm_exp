@@ -150,3 +150,25 @@ void HTDWMotor_UpdateConnection(HTDWMotor *motor) {
   if (motor->lost_count >= HTDW_FEEDBACK_LOST_LIMIT)
     motor->connected = false;
 }
+
+// Ported from D:/ROBOCAN/2027R1_upper/BSP/Motor/HTDW_Protocol.c.
+// H730 MIT uses little-endian packed fields and 2^bits bins, unlike AK/DM.
+static uint16_t HTDW_EncodeMIT(float value, float min, float max, unsigned int bits) {
+  const uint32_t levels = 1U << bits;
+  return (uint16_t)fminf(fmaxf((value-min)*(float)levels/(max-min), 0.0f), (float)(levels-1U));
+}
+bool HTDWMotor_TransmitVelocityGravity(HTDWMotor *motor, float position_turn,
+    float velocity_turn_s, float damping, float torque_nm) {
+  if (!isfinite(position_turn) || !isfinite(velocity_turn_s) || !isfinite(damping) ||
+      !isfinite(torque_nm) || damping<0.0f || damping>100.0f) return false;
+  const uint16_t p=HTDW_EncodeMIT(position_turn,-3.2768f,3.2767f,16U);
+  const uint16_t v=HTDW_EncodeMIT(velocity_turn_s,-2.0f,2.0f,12U);
+  const uint16_t t=HTDW_EncodeMIT(torque_nm,-10.0f,10.0f,12U);
+  const uint16_t kp=HTDW_EncodeMIT(0.0f,-400.0f,400.0f,12U);
+  const uint16_t kd=HTDW_EncodeMIT(damping,-100.0f,100.0f,12U);
+  const uint8_t data[8]={(uint8_t)p,(uint8_t)(p>>8U),(uint8_t)v,
+    (uint8_t)((v>>8U)|((t&0xFU)<<4U)),(uint8_t)(t>>4U),(uint8_t)kp,
+    (uint8_t)((kp>>8U)|((kd&0xFU)<<4U)),(uint8_t)(kd>>4U)};
+  // No 0.62 pure-torque-command scaling here: MIT has its own N*m field.
+  return motor->send(motor->send_context,0x18000U|motor->id,data,sizeof(data));
+}

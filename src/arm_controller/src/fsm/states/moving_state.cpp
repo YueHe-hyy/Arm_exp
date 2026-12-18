@@ -39,7 +39,7 @@ std::optional<Transition> MovingState::checkTransitions(Event event, const State
     if (event == Event::Idle)
         return Transition{Mode::Hold, input.joint_position};
     if (event == Event::Tick && sampleIndex(input) == trajectory_.size() - 1)
-        return Transition{Mode::Hold, trajectory_.back().position, true};
+        return Transition{Mode::Hold, trajectory_.back().position};
     return std::nullopt;
 }
 
@@ -48,12 +48,4 @@ std::optional<Reference> MovingState::run(const StateInput& input) const
     return trajectory_[sampleIndex(input)];
 }
 
-bool MovingState::inTrajectoryTail(const StateInput& input) const
-{
-    const auto period = std::chrono::round<std::chrono::nanoseconds>(
-        std::chrono::duration<double>(input.settings.dt));
-    const auto remaining = period * static_cast<std::chrono::nanoseconds::rep>(
-        trajectory_.size() - 1) - input.trajectory_elapsed;
-    return remaining <= std::chrono::duration<double>(input.settings.wrist_hold_integral.tail_duration_sec);
-}
 }

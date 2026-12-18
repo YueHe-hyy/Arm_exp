@@ -8,7 +8,7 @@ find_package(std_srvs REQUIRED)
 find_package(rosidl_default_generators REQUIRED)
 
 rosidl_generate_interfaces(${PROJECT_NAME}
-  "msg/MitCommand.msg" "msg/MotorState.msg" "msg/ArmCommand.msg" "msg/ArmState.msg"
+  "msg/MotorControlState.msg" "msg/MitCommand.msg" "msg/MotorState.msg" "msg/ArmCommand.msg" "msg/ArmState.msg"
   "srv/Dm4310Move.srv"
   DEPENDENCIES builtin_interfaces)
 rosidl_get_typesupport_target(cpp_typesupport ${PROJECT_NAME} rosidl_typesupport_cpp)

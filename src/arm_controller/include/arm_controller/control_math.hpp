@@ -47,28 +47,13 @@ void validateTrajectoryJointLimits(const Trajectory& trajectory, const JointLimi
 Trajectory planTarget(const Reference& start, const Target& target, double dt);
 Trajectory planJointMove(const Reference& start, const Joints& end, double duration, double dt);
 
-struct SmallMotorInertia
+// Gravity only. Joint angles in degrees; masses/COM in SI units.
+struct GravityModel
 {
-    double rotor_kg_m2 = 0.0;
-    double reduction = 30.0;
-    double joint_rad_per_output_rad = 0.7882148293107197;
-    double big_to_small_ratio = 0.800;
+    Joints mass_kg{0.252, 0.263, 0.431};
+    Joints com_along_m{0.153859, 0.219637, 0.070850};
+    Joints com_offset_m{0.0, 0.0, -0.003484};
+    double acceleration = 9.81;
 };
-struct WristTorqueBreakdown
-{
-    double m31_u1 = 0.0, m32_u2 = 0.0, m33_u3 = 0.0;
-    double coriolis = 0.0, gravity = 0.0, other_compensation = 0.0;
-    double before_controller_limit = 0.0, after_controller_limit = 0.0;
-    double fsm_compensation = 0.0, controller_command = 0.0;
-};
-// 根据实测状态和参考值计算三轴力矩，单位为 N·m。
-Joints computedTorque(const Joints& angles_deg, const Joints& velocity_deg_per_s,
-                      const Reference& reference, const Joints& kp, const Joints& kd,
-                      const Joints& motion_torque_feedforward_nm = Joints::Zero(),
-                      const Joints& friction_compensation_nm = Joints::Zero(),
-                      double small_friction_deadband_deg_s = 0.0,
-                      double big_friction_deadband_deg_s = 0.0,
-                      const SmallMotorInertia& small_motor_inertia = {},
-                      double wrist_friction_deadband_deg_s = 0.0,
-                      WristTorqueBreakdown* wrist_breakdown = nullptr);
+Joints gravityTorque(const Joints& angles_deg, const GravityModel& model);
 }

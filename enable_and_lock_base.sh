@@ -19,7 +19,7 @@ case "${1:-}" in
         ;;
 esac
 
-for setup in /opt/ros/humble/setup.bash "$workspace/install/setup.bash"; do
+for setup in /opt/ros/humble/setup.bash "${ARM_INSTALL_PREFIX:-$workspace/install_velocity}/setup.bash"; do
     if [[ ! -f "$setup" ]]; then
         printf '找不到环境脚本：%s\n' "$setup" >&2
         exit 1

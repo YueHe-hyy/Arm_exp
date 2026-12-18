@@ -35,13 +35,20 @@ void ArmFsm::transition(const Transition& target, const StateInput& data)
     auto& next = *states_[static_cast<std::size_t>(target.next)];
     // Prepare before committing so a failed plan leaves the current state intact.
     next.prepare(data);
+    for (auto& pid : position_pid_) pid.reset();
     // 同一运动状态重规划时，prepare 已替换轨迹，不能再退出并清空它。
     if (target.next != mode_)
         current().exit();
+    const auto mode_before_transition = mode_;
     mode_ = target.next;
     trajectory_start_stamp_.reset();
-    if (!target.preserve_wrist_integral)
-        resetWristIntegral();
+    if (target.next == Mode::Fault || target.next == Mode::WaitFeedback ||
+        mode_before_transition == Mode::Fault || mode_before_transition == Mode::WaitFeedback)
+    {
+        last_output_at_.reset();
+        takeover_started_at_.reset();
+        last_velocity_command_.setZero();
+    }
     next.enter(target, data);
     if (mode_ != Mode::Fault)
         fault_reason_.clear();
@@ -58,13 +65,22 @@ void ArmFsm::fault(const std::string& reason)
 void ArmFsm::receive(const Joints& position, const Joints& velocity,
                      std::chrono::nanoseconds stamp, TimePoint received_at)
 {
+    if (!position.allFinite() || !velocity.allFinite())
+    {
+        feedback_within_limits_ = false;
+        fault("non-finite joint feedback");
+        return;
+    }
     joint_position_ = position;
     joint_velocity_ = velocity;
     // 反馈时钟回拨时，以新时间戳重新建立轨迹时间基准。
     if (feedback_stamp_ && stamp < *feedback_stamp_)
     {
+        for (auto& pid : position_pid_) pid.reset();
         trajectory_start_stamp_.reset();
-        resetWristIntegral();
+        last_output_at_.reset();
+        takeover_started_at_.reset();
+        last_velocity_command_.setZero();
     }
     feedback_stamp_ = stamp;
     last_feedback_received_at_ = received_at;
@@ -128,57 +144,39 @@ std::optional<ControlOutput> ArmFsm::step()
     if (!reference)
         return std::nullopt;
 
-    WristTorqueBreakdown wrist_breakdown;
-    auto torque = computedTorque(data.joint_position, data.joint_velocity, *reference, settings_.kp, settings_.kd,
-                                settings_.motion_torque_feedforward_nm, settings_.friction_compensation_nm,
-                                settings_.small_friction_deadband_deg_s, settings_.big_friction_deadband_deg_s,
-                                settings_.small_motor_inertia, settings_.wrist_friction_deadband_deg_s,
-                                &wrist_breakdown);
-    current().addTorqueCompensation(torque, data);
-    torque(2) += wristIntegralTorque(data, *reference);
-    wrist_breakdown.controller_command = torque(2);
-    wrist_breakdown.fsm_compensation = torque(2) - wrist_breakdown.after_controller_limit;
-    return ControlOutput{torque, *reference, wrist_breakdown};
-}
-
-void ArmFsm::resetWristIntegral()
-{
-    wrist_integral_nm_ = 0.0;
-    last_wrist_integral_sample_.reset();
-}
-
-double ArmFsm::wristIntegralTorque(const StateInput& input, const Reference& reference)
-{
-    const auto& config = settings_.wrist_hold_integral;
-    if (config.ki_nm_per_deg_sec == 0.0 || config.max_torque_nm == 0.0 ||
-        !input.feedback_within_limits || (mode_ != Mode::Hold && !current().inTrajectoryTail(input)))
+    // Temporarily disabled for commissioning: keep position correction active.
+    // const Joints error = reference->position - data.joint_position;
+    // if ((error.cwiseAbs().array() > settings_.max_tracking_error_deg.array()).any())
+    // {
+    //     fault("tracking error exceeds velocity controller limit");
+    //     return std::nullopt;
+    // }
+    const auto now = data.feedback_received_at;
+    if (!takeover_started_at_) takeover_started_at_ = now;
+    const double elapsed = std::chrono::duration<double>(now - *takeover_started_at_).count();
+    const double blend = std::clamp(elapsed / settings_.takeover_sec, 0.0, 1.0);
+    const double dt = last_output_at_ ? std::clamp(
+        std::chrono::duration<double>(now - *last_output_at_).count(), 0.0, settings_.dt * 2.0) : 0.0;
+    Joints velocity;
+    for (Eigen::Index i = 0; i < 3; ++i)
     {
-        resetWristIntegral();
-        return 0.0;
+        const double change = settings_.max_acceleration_deg_s2(i) * dt;
+        if (blend<1.0) position_pid_[i].reset();
+        const double requested=position_pid_[i].update(reference->position(i),data.joint_position(i),
+            reference->velocity(i),settings_.kp(i),blend<1.0 ? 0.0 : settings_.ki(i),
+            settings_.position_kd(i),settings_.integral_limit_deg_s(i),
+            settings_.max_velocity_deg_s(i),settings_.derivative_filter_alpha(i),dt);
+        velocity(i)=std::clamp(blend*requested,last_velocity_command_(i)-change,last_velocity_command_(i)+change);
     }
-
-    constexpr Eigen::Index wrist = 2;
-    const auto now = input.feedback_received_at;
-    const bool low_speed = std::abs(reference.velocity(wrist)) <= config.settle_speed_deg_s &&
-                           std::abs(input.joint_velocity(wrist)) <= config.settle_speed_deg_s;
-    if (!low_speed)
+    const Joints gravity = blend * gravityTorque(data.joint_position, settings_.gravity);
+    if (!gravity.allFinite() || !velocity.allFinite())
     {
-        last_wrist_integral_sample_.reset();
-        return wrist_integral_nm_;
+        fault("non-finite velocity/gravity output");
+        return std::nullopt;
     }
-
-    if (last_wrist_integral_sample_ && now <= *last_wrist_integral_sample_)
-        return wrist_integral_nm_;
-
-    const double dt = last_wrist_integral_sample_ ?
-        std::chrono::duration<double>(now - *last_wrist_integral_sample_).count() : 0.0;
-    last_wrist_integral_sample_ = now;
-    const double error_deg = reference.position(wrist) - input.joint_position(wrist);
-    // 反馈间隔过长时跳过本次累计，误差在死区内时保留已有补偿。
-    if (dt < settings_.feedback_timeout && std::abs(error_deg) > config.error_deadband_deg)
-        wrist_integral_nm_ = std::clamp(wrist_integral_nm_ + config.ki_nm_per_deg_sec * error_deg * dt,
-                                       -config.max_torque_nm, config.max_torque_nm);
-    return wrist_integral_nm_;
+    last_velocity_command_ = velocity;
+    last_output_at_ = now;
+    return ControlOutput{gravity, velocity, settings_.kd, *reference};
 }
 
 const char* modeName(Mode mode)

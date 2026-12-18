@@ -1,6 +1,7 @@
 #pragma once
 
 #include "arm_controller/control_math.hpp"
+#include "arm_controller/position_pid.hpp"
 
 #include <array>
 #include <chrono>
@@ -23,39 +24,23 @@ struct MotionTargets
     Target cartesian;
 };
 
-struct BigJointStartupCompensation
-{
-    double torque_nm = 0.0;
-    double max_duration_sec = 0.20;
-    double ramp_duration_sec = 0.04;
-    double movement_threshold_deg = 0.20;
-};
-
-struct WristHoldIntegral
-{
-    double ki_nm_per_deg_sec = 0.0;
-    double max_torque_nm = 0.10;
-    double error_deadband_deg = 0.5;
-    double settle_speed_deg_s = 6.0;
-    double tail_duration_sec = 0.15;
-};
-
 struct Settings
 {
     MotionTargets targets;
-    double dt;
-    Joints kp;
-    Joints kd;
+    double dt = 0.005;
+    Joints kp{2.0, 2.0, 2.0}; // position error deg -> velocity deg/s; s^-1
+    Joints ki{0.0, 0.0, 0.0}; // R1-style integral increment at the 10 ms base period
+    Joints position_kd{0.0, 0.0, 0.0}; // software derivative, distinct from MIT Kd
+    Joints derivative_filter_alpha{0.2, 0.2, 0.2};
+    Joints integral_limit_deg_s{5.0, 5.0, 5.0};
+    Joints kd{1.0, 1.0, 0.2}; // motor-native MIT velocity gains, not old computed-torque Kd
     JointLimits joint_limits;
-    double feedback_timeout; // 秒，仅由看门狗检查。
-    Joints motion_torque_feedforward_nm = Joints::Zero();
-    Joints friction_compensation_nm = Joints::Zero();
-    BigJointStartupCompensation big_joint_startup;
-    double small_friction_deadband_deg_s = 0.0;
-    double big_friction_deadband_deg_s = 0.0;
-    SmallMotorInertia small_motor_inertia{};
-    double wrist_friction_deadband_deg_s = 0.0;
-    WristHoldIntegral wrist_hold_integral{};
+    double feedback_timeout = 0.10;
+    Joints max_velocity_deg_s{60.0, 60.0, 90.0};
+    Joints max_acceleration_deg_s2{120.0, 120.0, 180.0};
+    Joints max_tracking_error_deg{30.0, 30.0, 45.0};
+    double takeover_sec = 0.5;
+    GravityModel gravity;
 };
 
 // 状态提出切换请求。进入 Hold 时，转换请求同时携带保持位置。
@@ -63,7 +48,6 @@ struct Transition
 {
     Mode next;
     std::optional<Joints> hold_position = std::nullopt;
-    bool preserve_wrist_integral = false;
 };
 
 // 状态机为本次事件提供最新反馈、控制参数和时间。
@@ -90,8 +74,6 @@ public:
     virtual void exit() {}
     // 返回空值时，本周期不生成力矩命令。
     virtual std::optional<Reference> run(const StateInput&) const = 0;
-    virtual bool inTrajectoryTail(const StateInput&) const { return false; }
-    virtual void addTorqueCompensation(Joints&, const StateInput&) {}
 };
 
 struct RequestResult
@@ -102,9 +84,10 @@ struct RequestResult
 
 struct ControlOutput
 {
-    Joints torque;
+    Joints torque; // joint-side gravity feedforward only
+    Joints velocity; // corrected, limited velocity command in deg/s
+    Joints damping; // motor-native MIT Kd
     Reference reference;
-    WristTorqueBreakdown wrist_breakdown;
 };
 
 // 统一管理各状态、最新反馈、关节限位和力矩输出。
@@ -123,26 +106,23 @@ public:
     // 返回该节拍的力矩和用于计算它的参考值，空值表示没有力矩命令。
     std::optional<ControlOutput> step();
     // 查询当前状态。
+    void restartFeedbackSession()
+    {
+        transition({Mode::WaitFeedback}, makeStateInput());
+        feedback_stamp_.reset();
+        last_feedback_received_at_.reset();
+        feedback_within_limits_=false;
+    }
     Mode mode() const { return mode_; }
     // 获取当前故障原因。离开故障状态时清空。
     const std::string& faultReason() const { return fault_reason_; }
     const Joints& kp() const { return settings_.kp; }
     const Joints& kd() const { return settings_.kd; }
-    // 运行时更新可调控制参数（增益、前馈、摩擦），供 ros2 param set 实时调参。
-    void setTuning(const Joints& kp, const Joints& kd,
-                   const Joints& motion_torque_feedforward_nm,
-                   const Joints& friction_compensation_nm,
-                   double small_friction_deadband_deg_s,
-                   double big_friction_deadband_deg_s,
-                   double wrist_friction_deadband_deg_s)
+    void setTuning(const Joints& position_gain, const Joints& motor_damping)
     {
-        settings_.kp = kp;
-        settings_.kd = kd;
-        settings_.motion_torque_feedforward_nm = motion_torque_feedforward_nm;
-        settings_.friction_compensation_nm = friction_compensation_nm;
-        settings_.small_friction_deadband_deg_s = small_friction_deadband_deg_s;
-        settings_.big_friction_deadband_deg_s = big_friction_deadband_deg_s;
-        settings_.wrist_friction_deadband_deg_s = wrist_friction_deadband_deg_s;
+        if (settings_.kp != position_gain || settings_.kd != motor_damping)
+            for (auto& pid : position_pid_) pid.reset();
+        settings_.kp = position_gain; settings_.kd = motor_damping;
     }
 
 private:
@@ -154,8 +134,7 @@ private:
     void transition(const Transition& target, const StateInput& input);
     // 记录故障原因并切换到故障状态。已在故障状态时保留原原因。
     void fault(const std::string& reason);
-    void resetWristIntegral();
-    double wristIntegralTorque(const StateInput& input, const Reference& reference);
+
 
     // 启动时传入的控制配置。
     Settings settings_;
@@ -167,8 +146,10 @@ private:
     // 最近一帧的对齐节拍。空值表示尚未收到反馈。
     std::optional<std::chrono::nanoseconds> feedback_stamp_;
     std::optional<std::chrono::nanoseconds> trajectory_start_stamp_;
-    double wrist_integral_nm_ = 0.0;
-    std::optional<TimePoint> last_wrist_integral_sample_;
+    Joints last_velocity_command_ = Joints::Zero();
+    std::array<PositionPid,3> position_pid_;
+    std::optional<TimePoint> last_output_at_;
+    std::optional<TimePoint> takeover_started_at_;
     // 当前状态。启动后先等待关节反馈。
     Mode mode_ = Mode::WaitFeedback;
     // 本次进入故障状态的原因。

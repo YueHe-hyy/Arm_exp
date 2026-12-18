@@ -3,6 +3,7 @@
 #include "motor_pcan/can/pcan_transport.h"
 #include "motor_pcan/msg/arm_command.hpp"
 #include "motor_pcan/msg/arm_state.hpp"
+#include "motor_pcan/msg/motor_control_state.hpp"
 #include "motor_pcan/srv/dm4310_move.hpp"
 #include <rclcpp/rclcpp.hpp>
 #include <std_srvs/srv/set_bool.hpp>
@@ -15,6 +16,8 @@ extern "C" {
 }
 
 #include <chrono>
+#include <cmath>
+#include <stdexcept>
 #include <atomic>
 #include <array>
 #include <cstdint>
@@ -22,6 +25,7 @@ extern "C" {
 #include <mutex>
 #include <thread>
 #include <vector>
+#include <optional>
 
 class MotorNode : public rclcpp::Node {
 public:
@@ -37,6 +41,8 @@ private:
   // Caller holds all three motor mutexes.
   std::array<uint32_t, 3> feedback_counts() const;
   bool startup_feedback_ready() const;
+  bool feedback_fresh() const; // caller holds all three axis mutexes
+  void control_watchdog();
   bool disable_motors();
   void command_callback(const ArmCommand &command);
   void receive_frames();
@@ -70,6 +76,7 @@ private:
   std::atomic_bool receiving_{true};
   std::thread receive_thread_{};
   rclcpp::Publisher<ArmState>::SharedPtr arm_state_publisher_{};
+  rclcpp::Publisher<motor_pcan::msg::MotorControlState>::SharedPtr motor_control_publisher_{};
   rclcpp::Subscription<ArmCommand>::SharedPtr arm_command_subscription_{};
   rclcpp::TimerBase::SharedPtr state_publish_timer_{};
   rclcpp::TimerBase::SharedPtr can_check_timer_{};
@@ -83,6 +90,18 @@ private:
   rclcpp::TimerBase::SharedPtr htdw_small_transmit_timer_{};
   rclcpp::TimerBase::SharedPtr cubemars_transmit_timer_{};
   rclcpp::TimerBase::SharedPtr raw_feedback_timer_{};
+  using SteadyClock = std::chrono::steady_clock;
+  std::array<SteadyClock::time_point,3> last_feedback_{};
+  std::optional<SteadyClock::time_point> last_command_;
+  std::optional<SteadyClock::time_point> enabled_at_;
+  std::atomic_bool tx_failed_{false};
+  bool stop_retry_pending_{false};
+  SteadyClock::time_point next_stop_retry_{};
+  uint64_t enable_sequence_{0};
+  rclcpp::node_interfaces::OnSetParametersCallbackHandle::SharedPtr parameter_guard_{};
+  double feedback_timeout_sec_{0.1};
+  double command_timeout_sec_{0.1};
+  rclcpp::TimerBase::SharedPtr control_watchdog_timer_{};
   bool calibration_mode_{false};
   bool startup_frames_sent_{false};
   std::array<uint32_t, 3> feedback_before_enable_{};
@@ -95,14 +114,11 @@ private:
 inline MotorNode::MotorNode() : Node("motor_node") {
   declare_parameter<std::vector<double>>("joint_mapping.big.motor_endpoints_rad", {2.417, 0.02});
   declare_parameter<std::vector<double>>("joint_mapping.big.joint_endpoints_deg", {135.0, 0.0});
-  declare_parameter<std::vector<double>>("joint_mapping.big.work_range_deg", {0.0, 135.0});
   declare_parameter<std::vector<double>>("joint_mapping.small.motor_endpoints_turn", {0.04, -0.471});
   declare_parameter<std::vector<double>>("joint_mapping.small.joint_endpoints_deg", {-145.0, 0.0});
   declare_parameter<double>("joint_mapping.small.big_to_small_compensation_ratio", 0.800);
-  declare_parameter<std::vector<double>>("joint_mapping.small.work_range_deg", {-145.0, 145.0});
   declare_parameter<std::vector<double>>("joint_mapping.wrist.motor_endpoints_rad", {0.035, 2.324});
   declare_parameter<std::vector<double>>("joint_mapping.wrist.joint_endpoints_deg", {125.0, 0.0});
-  declare_parameter<std::vector<double>>("joint_mapping.wrist.work_range_deg", {-125.0, 125.0});
 
   DamiaoMotor_Init(
       &damiao_big_joint,
@@ -155,6 +171,7 @@ inline MotorNode::MotorNode() : Node("motor_node") {
   htdw_feedback_period_ms_ = static_cast<uint16_t>(
       declare_parameter<int>("htdw_small_joint.feedback_period_ms", 10));
   callback_group_ = create_callback_group(rclcpp::CallbackGroupType::Reentrant);
+  motor_control_publisher_=create_publisher<motor_pcan::msg::MotorControlState>("~/arm/motor_control",rclcpp::SensorDataQoS());
   arm_state_publisher_ = create_publisher<ArmState>("~/arm/state", rclcpp::SensorDataQoS());
   rclcpp::SubscriptionOptions subscription_options;
   subscription_options.callback_group = callback_group_;
@@ -221,5 +238,31 @@ inline MotorNode::MotorNode() : Node("motor_node") {
       std::chrono::milliseconds(
           declare_parameter<int>("can_check_period_ms", 100)),
       [this] { check_can_status(); }, callback_group_);
+  feedback_timeout_sec_=declare_parameter<double>("feedback_timeout_sec",0.1);
+  command_timeout_sec_=declare_parameter<double>("command_timeout_sec",0.1);
+  if (!std::isfinite(feedback_timeout_sec_) || feedback_timeout_sec_<=0 ||
+      !std::isfinite(command_timeout_sec_) || command_timeout_sec_<=0)
+    throw std::invalid_argument("driver timeouts must be positive and finite");
+  // Validate mappings once; parameters are frozen after construction to avoid partial calibration changes.
+  for (const auto& axis : {"big", "small", "wrist"}) {
+    const auto prefix=std::string("joint_mapping.")+axis;
+    const auto motor=get_parameter(prefix+(std::string(axis)=="small"?".motor_endpoints_turn":".motor_endpoints_rad")).as_double_array();
+    const auto joint=get_parameter(prefix+".joint_endpoints_deg").as_double_array();
+    if (motor.size()!=2 || joint.size()!=2 || !std::isfinite(motor[0]) || !std::isfinite(motor[1]) ||
+        !std::isfinite(joint[0]) || !std::isfinite(joint[1]) || motor[0]==motor[1] || joint[0]==joint[1])
+      throw std::invalid_argument("invalid joint calibration endpoints");
+  }
+  if (!std::isfinite(get_parameter("joint_mapping.small.big_to_small_compensation_ratio").as_double()) ||
+      !std::isfinite(damiao_big_joint_torque_limit_) || damiao_big_joint_torque_limit_<=0 || damiao_big_joint_torque_limit_>28 ||
+      !std::isfinite(htdw_small_joint_torque_limit_) || htdw_small_joint_torque_limit_<=0 || htdw_small_joint_torque_limit_>10 ||
+      !std::isfinite(cubemars_wrist_joint_torque_limit_) || cubemars_wrist_joint_torque_limit_<=0 || cubemars_wrist_joint_torque_limit_>5)
+    throw std::invalid_argument("invalid transmission ratio or motor torque limit");
+  control_watchdog_timer_=create_wall_timer(std::chrono::milliseconds(5),[this]{control_watchdog();});
+  parameter_guard_=add_on_set_parameters_callback([](const std::vector<rclcpp::Parameter>& params) {
+    rcl_interfaces::msg::SetParametersResult result;
+    result.successful=params.empty();
+    result.reason="Driver calibration/limits require restart; live partial changes are rejected";
+    return result;
+  });
   receive_thread_ = std::thread(&MotorNode::receive_frames, this);
 }

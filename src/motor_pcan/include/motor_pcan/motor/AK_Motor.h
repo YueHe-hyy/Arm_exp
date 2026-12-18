@@ -34,6 +34,7 @@ void AKMotor_Init(AKMotor *motor, uint8_t id);
 bool AKMotor_EnterControlMode(AKMotor *motor);
 bool AKMotor_ExitControlMode(AKMotor *motor);
 bool AKMotor_SetCurrentPositionAsZero(AKMotor *motor);
+bool AKMotor_TransmitVelocityGravity(AKMotor *motor, float velocity_rad_s, float damping, float torque_nm);
 bool AKMotor_TransmitTorque(AKMotor *motor, float torque_nm);
 bool AKMotor_ProcessFrame(AKMotor *motor, uint32_t can_id, bool extended,
                           const uint8_t *data, uint8_t length);

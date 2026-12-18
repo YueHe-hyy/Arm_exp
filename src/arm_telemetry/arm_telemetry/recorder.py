@@ -14,7 +14,7 @@ from typing import Optional
 
 import rclpy
 from arm_controller.msg import JointReference, MotionEvent, WristTorqueBreakdown
-from motor_pcan.msg import ArmCommand, ArmState
+from motor_pcan.msg import ArmCommand, ArmState, MotorControlState
 from rclpy.executors import SingleThreadedExecutor
 from rclpy.node import Node
 from rclpy.qos import QoSProfile, ReliabilityPolicy
@@ -69,6 +69,19 @@ class Recording:
     def __init__(self, directory, window, started_at, started_ns, files):
         self.state_file = files.enter_context(
             (directory / "joint_state.csv").open("x", newline="", encoding="utf-8"))
+        self.motor_file = files.enter_context(
+            (directory / "motor_control.csv").open("x", newline="", encoding="utf-8"))
+        self.motor_writer = csv.writer(self.motor_file)
+        self.motor_fields = ("velocity_command_native", "velocity_feedback_native", "motor_kd",
+            "gravity_feedforward_nm", "modeled_total_torque_nm", "feedback_torque_nm", "feedback_age_sec")
+        self.motor_writer.writerow((*TIME_COLUMNS, "stamp_sec", "stamp_nanosec", "enable_sequence",
+            *(f"{j}_{field}" for field in self.motor_fields for j in JOINTS)))
+        self.velocity_file = files.enter_context(
+            (directory / "velocity_command.csv").open("x", newline="", encoding="utf-8"))
+        self.velocity_writer = csv.writer(self.velocity_file)
+        self.velocity_writer.writerow((*TIME_COLUMNS, "stamp_sec", "stamp_nanosec", "enable_sequence",
+            *(f"{j}_commanded_velocity_deg_s" for j in JOINTS),
+            *(f"{j}_motor_kd" for j in JOINTS)))
         self.command_file = files.enter_context(
             (directory / "torque_command.csv").open("x", newline="", encoding="utf-8"))
         self.reference_file = files.enter_context(
@@ -126,10 +139,18 @@ class Recording:
 
     def on_command(self, msg):
         elapsed, wall = self.stamp()
-        torques = tuple(msg.joint_torque)
+        self.velocity_writer.writerow((elapsed, self.started_at, self.received_text(wall), wall,
+            msg.stamp.sec, msg.stamp.nanosec, msg.enable_sequence, *msg.joint_velocity, *msg.motor_kd))
+        torques = tuple(msg.joint_torque) # gravity feedforward, NOT total motor torque
         self.command_writer.writerow((elapsed, self.started_at, self.received_text(wall),
                                       wall, *torques))
         self.remember("command", (elapsed, *torques))
+
+    def on_motor_control(self, msg):
+        elapsed, wall = self.stamp()
+        self.motor_writer.writerow((elapsed, self.started_at, self.received_text(wall), wall,
+            msg.stamp.sec, msg.stamp.nanosec, msg.enable_sequence,
+            *(v for field in self.motor_fields for v in getattr(msg, field))))
 
     def on_reference(self, msg):
         elapsed, wall = self.stamp()
@@ -186,6 +207,8 @@ class Recording:
             return (*samples, elapsed)
 
     def flush(self):
+        self.motor_file.flush()
+        self.velocity_file.flush()
         self.state_file.flush()
         self.command_file.flush()
         self.reference_file.flush()
@@ -209,7 +232,7 @@ def export_ready_motions(recording, directory, logger):
             f"{joint}: Kp={kp}, Kd={kd}"
             for joint, kp, kd in zip(ArmPlot.joints, motion.kp, motion.kd))
         title = (f"Motion {motion.number:03d} | {motion.mode} | {motion.outcome} | {duration:.2f} s\n"
-                 f"{motion.started_at.isoformat(timespec='milliseconds')}\nPD at start: {gains}")
+                 f"{motion.started_at.isoformat(timespec='milliseconds')}\nVelocity controller at start (Kp=position s^-1, Kd=motor native): {gains}")
         try:
             save_motion_plot(path, title, *samples, duration, MOTION_PRE_SEC,
                              motion.capture_until - motion.end)
@@ -255,6 +278,7 @@ def run(node, stopped, started_at, started_ns):
         node.create_subscription(WristTorqueBreakdown, wrist_breakdown_topic,
                                  recording.on_wrist_breakdown, sensor_qos)
         node.create_subscription(ArmCommand, command_topic, recording.on_command, 100)
+        node.create_subscription(MotorControlState, "/motor_node/arm/motor_control", recording.on_motor_control, sensor_qos)
         node.create_subscription(MotionEvent, motion_event_topic, recording.on_motion_event, 32)
         node.create_timer(1.0, recording.flush)
         node.create_timer(0.10, recording.finish_ready)

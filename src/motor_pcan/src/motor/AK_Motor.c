@@ -118,10 +118,16 @@ bool AKMotor_SetCurrentPositionAsZero(AKMotor *motor) {
  *     - <em>true</em> 发送成功。
  */
 bool AKMotor_TransmitTorque(AKMotor *motor, float torque_nm) {
+  return AKMotor_TransmitVelocityGravity(motor, 0.0f, 0.0f, torque_nm);
+}
+
+bool AKMotor_TransmitVelocityGravity(AKMotor *motor, float velocity_rad_s, float damping, float torque_nm) {
+  if (!isfinite(velocity_rad_s) || !isfinite(damping) || !isfinite(torque_nm) || damping < 0.0f || damping > 5.0f)
+    return false;
   const uint16_t position = AKMotor_EncodeMIT(0.0f, AK40_10_POSITION_MIN, AK40_10_POSITION_MAX, 16U);
-  const uint16_t velocity = AKMotor_EncodeMIT(0.0f, AK40_10_VELOCITY_MIN, AK40_10_VELOCITY_MAX, 12U);
+  const uint16_t velocity = AKMotor_EncodeMIT(velocity_rad_s, AK40_10_VELOCITY_MIN, AK40_10_VELOCITY_MAX, 12U);
   const uint16_t kp =AKMotor_EncodeMIT(0.0f, AK40_10_KP_MIN, AK40_10_KP_MAX, 12U);
-  const uint16_t kd =AKMotor_EncodeMIT(0.0f, AK40_10_KD_MIN, AK40_10_KD_MAX, 12U);
+  const uint16_t kd =AKMotor_EncodeMIT(damping, AK40_10_KD_MIN, AK40_10_KD_MAX, 12U);
   const uint16_t torque = AKMotor_EncodeMIT(torque_nm, AK40_10_TORQUE_MIN, AK40_10_TORQUE_MAX, 12U);
   const uint8_t data[8] = {
       (uint8_t)(position >> 8U),

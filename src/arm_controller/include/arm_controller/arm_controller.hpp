@@ -51,6 +51,7 @@ private:
     rclcpp::TimerBase::SharedPtr feedback_watchdog_timer_;
     rclcpp::node_interfaces::OnSetParametersCallbackHandle::SharedPtr param_callback_;
     // 记录驱动失能应答、在途请求和下一次重试时间。
+    std::optional<uint64_t> enable_sequence_;
     bool disable_acknowledged_ = false;
     std::optional<std::int64_t> disable_request_id_;
     TimePoint next_disable_attempt_{};

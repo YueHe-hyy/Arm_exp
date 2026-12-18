@@ -42,6 +42,7 @@ typedef struct {
 void HTDWMotor_Init(HTDWMotor *motor, uint8_t id, HTDWMotorModel model);
 bool HTDWMotor_SetFeedbackPeriod(HTDWMotor *motor, uint16_t period_ms);
 bool HTDWMotor_Stop(HTDWMotor *motor);
+bool HTDWMotor_TransmitVelocityGravity(HTDWMotor *motor, float position_turn, float velocity_turn_s, float damping, float torque_nm);
 bool HTDWMotor_TransmitTorque(HTDWMotor *motor, float torque_nm);
 bool HTDWMotor_ProcessFrame(HTDWMotor *motor, uint32_t can_id,
                             bool extended, const uint8_t *data,

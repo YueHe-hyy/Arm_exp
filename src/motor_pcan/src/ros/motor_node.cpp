@@ -5,6 +5,7 @@
 #include <memory>
 #include <stdexcept>
 #include <thread>
+#include "motor_pcan/motor/velocity_gravity.hpp"
 
 namespace 
 {
@@ -190,6 +191,7 @@ MotorNode::~MotorNode() {
 bool MotorNode::write_frame(uint32_t id, const uint8_t *data, uint8_t len) {
   const auto status = transport_->write(id, data, len);
   if (status != 0) {
+    tx_failed_=true;
     RCLCPP_ERROR_THROTTLE(get_logger(), *get_clock(), 1000,
                            "CAN write failed (0x%x)", status);
   }
@@ -205,7 +207,7 @@ bool MotorNode::write_frame(uint32_t id, const uint8_t *data, uint8_t len) {
 void MotorNode::receive_frames() {
   while (receiving_) {
     // 事件驱动：阻塞等数据（最多 100ms），替代空轮询。
-    transport_->wait_readable(100);
+    if (!transport_->wait_readable(20)) continue;
     CanFrame frame;
     uint32_t status{};
     const auto result = transport_->read(frame, status);
@@ -229,14 +231,18 @@ void MotorNode::receive_frames() {
       if (id == damiao_big_joint.mst_id) {
         // 达妙大臂与 DM4310 共用 master 反馈 ID，按 data[0]&0x0F 的从机号区分。
         std::scoped_lock lock(damiao_mutex_, dm4310_mutex_);
+        const auto before=damiao_big_joint.rx_count;
         Process_Damiao_Motor_Frame(id, frame.data, frame.length, &damiao_big_joint);
+        if (damiao_big_joint.rx_count!=before) last_feedback_[0]=SteadyClock::now();
         Process_Damiao_Motor_Frame(id, frame.data, frame.length, &dm4310_joint);
       } else if (id == (static_cast<uint32_t>(htdw_small_joint.id) << 8U)) {
         std::lock_guard<std::mutex> lock(htdw_mutex_);
-        HTDWMotor_ProcessFrame(&htdw_small_joint, id, false, frame.data, frame.length);
+        if (HTDWMotor_ProcessFrame(&htdw_small_joint, id, false, frame.data, frame.length))
+          last_feedback_[1]=SteadyClock::now();
       } else if (id == cubemars_wrist_joint.id) {
         std::lock_guard<std::mutex> lock(cubemars_mutex_);
-        AKMotor_ProcessFrame(&cubemars_wrist_joint, id, false, frame.data, frame.length);
+        if (AKMotor_ProcessFrame(&cubemars_wrist_joint, id, false, frame.data, frame.length))
+          last_feedback_[2]=SteadyClock::now();
       }
     }
   }
@@ -247,32 +253,116 @@ void MotorNode::receive_frames() {
  * @param command 三个关节的目标力矩，下标0为达妙大臂，下标1为高擎小臂，
  * 下标2为CubeMars AK40-10腕部。
  */
-void MotorNode::command_callback(const ArmCommand &command) 
+void MotorNode::command_callback(const ArmCommand &command)
 {
-  const auto calibration = readBigSmallCalibration(*this);
-  const double small_joint_torque = command.joint_torque[1];
-  // 大臂直驱，力矩按 1:1 输出，并扣除小臂传动的耦合项。
-  const float big_motor_torque = static_cast<float>(
-      command.joint_torque[0] - calibration.big_to_small_ratio * small_joint_torque);
-  // 小臂按关节 rad / 电机输出轴 rad 的斜率换算力矩。
-  const float small_motor_torque = static_cast<float>(
-      small_joint_torque * calibration.small.joint_deg_per_motor_unit / 360.0);
-
-  std::scoped_lock lock(damiao_mutex_, htdw_mutex_, cubemars_mutex_);
-  if (calibration_mode_ || !startup_feedback_ready())
+  if (command.control_mode!=ArmCommand::VELOCITY_GRAVITY) {
+    RCLCPP_ERROR_THROTTLE(get_logger(),*get_clock(),1000,"Rejected legacy/unknown arm command mode");
+    disable_motors();
     return;
-  damiao_big_joint.Pos = 0.0f;
-  damiao_big_joint.W = 0.0f;
-  damiao_big_joint.T = std::clamp(
-      big_motor_torque, -damiao_big_joint_torque_limit_, damiao_big_joint_torque_limit_);
-  damiao_big_joint.K_P = 0.0f;
-  damiao_big_joint.K_W = 0.0f;
-  DamiaoMotor_Transmit(&damiao_big_joint);
-  // 腕部的电机正方向与当前关节正方向相反。
-  const float wrist_motor_torque = std::clamp( -command.joint_torque[2], -cubemars_wrist_joint_torque_limit_, cubemars_wrist_joint_torque_limit_);
-  HTDWMotor_TransmitTorque(&htdw_small_joint, std::clamp(
-      small_motor_torque, -htdw_small_joint_torque_limit_, htdw_small_joint_torque_limit_));
-  AKMotor_TransmitTorque(&cubemars_wrist_joint, wrist_motor_torque);
+  }
+  for (std::size_t i=0;i<3;++i) {
+    if (!std::isfinite(command.joint_velocity[i]) || !std::isfinite(command.joint_torque[i]) ||
+        !std::isfinite(command.joint_angle[i]) || !std::isfinite(command.motor_kd[i]) ||
+        command.motor_kd[i]<=0 || command.motor_kd[i]>(i==1?100.0:5.0)) {
+      RCLCPP_ERROR(get_logger(),"Invalid velocity/gravity command; disabling motors");
+      disable_motors();
+      return;
+    }
+  }
+  // Reject delayed DDS samples. Controller and driver must share synchronized ROS time.
+  const auto age=(now()-rclcpp::Time(command.stamp)).seconds();
+  if (age < -command_timeout_sec_ || age > command_timeout_sec_) {
+    RCLCPP_ERROR(get_logger(),"Stale command or unsynchronized ROS clocks");
+    disable_motors();
+    return;
+  }
+  const auto calibration=readBigSmallCalibration(*this);
+  const auto wm=get_parameter("joint_mapping.wrist.motor_endpoints_rad").as_double_array();
+  const auto wj=get_parameter("joint_mapping.wrist.joint_endpoints_deg").as_double_array();
+  const motor_control::Mapping mapping{calibration.big.joint_deg_per_motor_unit,
+    calibration.small.joint_deg_per_motor_unit,(wj[1]-wj[0])/(wm[1]-wm[0]),calibration.big_to_small_ratio};
+  auto velocity=mapping.velocity({command.joint_velocity[0],command.joint_velocity[1],command.joint_velocity[2]});
+  auto torque=mapping.torque({command.joint_torque[0],command.joint_torque[1],command.joint_torque[2]});
+  bool success=true;
+  {
+    std::scoped_lock lock(damiao_mutex_,htdw_mutex_,cubemars_mutex_);
+    if (command.enable_sequence!=enable_sequence_ || calibration_mode_ || !startup_feedback_ready() || !feedback_fresh() || stop_retry_pending_)
+      return;
+    const std::array<double,3> limits{damiao_big_joint_torque_limit_,htdw_small_joint_torque_limit_,cubemars_wrist_joint_torque_limit_};
+    const std::array<double,3> speed_limits{10.0,2.0,45.5};
+    const std::array<double,3> measured{damiao_big_joint.rx_W,htdw_small_joint.state.velocity,cubemars_wrist_joint.state.velocity};
+    for (std::size_t i=0;i<3;++i) {
+      if (!std::isfinite(measured[i]) || std::abs(measured[i])>speed_limits[i]) {
+        tx_failed_=true;
+        return;
+      }
+      torque[i]=std::clamp(torque[i],-limits[i],limits[i]);
+      velocity[i]=motor_control::boundedVelocity(velocity[i],measured[i],command.motor_kd[i],torque[i],limits[i],speed_limits[i]);
+    }
+    damiao_big_joint.Pos=damiao_big_joint.rx_Pos;
+    damiao_big_joint.W=static_cast<float>(velocity[0]);
+    damiao_big_joint.T=static_cast<float>(torque[0]);
+    damiao_big_joint.K_P=0;
+    damiao_big_joint.K_W=command.motor_kd[0];
+    success=DamiaoMotor_Transmit(&damiao_big_joint);
+    // Evaluate all sends even if an earlier send fails, then latch whole-arm disable.
+    success=HTDWMotor_TransmitVelocityGravity(&htdw_small_joint,htdw_small_joint.state.position,
+      velocity[1],command.motor_kd[1],torque[1]) && success;
+    success=AKMotor_TransmitVelocityGravity(&cubemars_wrist_joint,velocity[2],command.motor_kd[2],torque[2]) && success;
+    if (success) {
+      last_command_=SteadyClock::now();
+      motor_pcan::msg::MotorControlState diagnostic;
+      diagnostic.stamp=now();
+      diagnostic.enable_sequence=enable_sequence_;
+      diagnostic.velocity_command_native=velocity;
+      diagnostic.velocity_feedback_native=measured;
+      diagnostic.gravity_feedforward_nm=torque;
+      diagnostic.feedback_torque_nm={damiao_big_joint.rx_T,htdw_small_joint.state.torque,cubemars_wrist_joint.state.torque};
+      for (std::size_t i=0;i<3;++i) {
+        diagnostic.motor_kd[i]=command.motor_kd[i];
+        diagnostic.modeled_total_torque_nm[i]=command.motor_kd[i]*(velocity[i]-measured[i])+torque[i];
+        diagnostic.feedback_age_sec[i]=std::chrono::duration<double>(*last_command_-last_feedback_[i]).count();
+      }
+      motor_control_publisher_->publish(diagnostic);
+    }
+  }
+  if (!success) disable_motors();
+}
+
+bool MotorNode::feedback_fresh() const
+{
+  const auto now=SteadyClock::now();
+  for (const auto stamp:last_feedback_)
+    if (stamp==SteadyClock::time_point{} ||
+        std::chrono::duration<double>(now-stamp).count()>feedback_timeout_sec_) return false;
+  return true;
+}
+
+void MotorNode::control_watchdog()
+{
+  bool stop=false;
+  {
+    std::scoped_lock lock(damiao_mutex_,htdw_mutex_,cubemars_mutex_);
+    const auto now=SteadyClock::now();
+    if (stop_retry_pending_ && now>=next_stop_retry_) stop=true;
+    const bool active=startup_frames_sent_ || calibration_mode_;
+    if (active && tx_failed_.exchange(false)) stop=true;
+    if (active && !feedback_fresh() && enabled_at_ &&
+        now-*enabled_at_>std::chrono::duration<double>(feedback_timeout_sec_)) stop=true;
+    if (startup_frames_sent_ && !calibration_mode_ && enabled_at_) {
+      const auto since=last_command_.value_or(*enabled_at_);
+      if (now-since>std::chrono::duration<double>(command_timeout_sec_)) stop=true;
+    }
+    if (active && (std::abs(damiao_big_joint.rx_W)>10.0 ||
+        std::abs(htdw_small_joint.state.velocity)>2.0 ||
+        std::abs(cubemars_wrist_joint.state.velocity)>45.5)) stop=true;
+    if (active && (damiao_big_joint.connected>=DAMIAO_STATE_OVERVOLTAGE ||
+        htdw_small_joint.state.fault!=0 || cubemars_wrist_joint.state.fault!=0)) stop=true;
+  }
+  if (stop) {
+    RCLCPP_ERROR_THROTTLE(get_logger(),*get_clock(),1000,"Driver safety stop: feedback/command timeout, drive fault, or CAN send failure");
+    disable_motors();
+  }
 }
 
 /**
@@ -293,8 +383,9 @@ void MotorNode::publish_arm_state() {
 
   {
     std::scoped_lock lock(damiao_mutex_, htdw_mutex_, cubemars_mutex_);
-    if (!startup_feedback_ready())
+    if (calibration_mode_ || !startup_feedback_ready() || !feedback_fresh())
       return;
+    state.enable_sequence=enable_sequence_;
     const auto &big = calibration.big;
     const auto &small = calibration.small;
     const double big_angle_delta = big.joint_deg_per_motor_unit *
@@ -332,6 +423,7 @@ bool MotorNode::startup_feedback_ready() const
 
 bool MotorNode::enable_motors()
 {
+  if (stop_retry_pending_) return false;
   RCLCPP_INFO(get_logger(), "Enabling the joint motors");
 
   bool dm4310_ok = false;
@@ -347,13 +439,22 @@ bool MotorNode::enable_motors()
     dm4310_joint.K_W = 0.0f;
     dm4310_ok = DamiaoMotor_Enable(&dm4310_joint) &&
                 DamiaoMotor_Transmit(&dm4310_joint);
-    if (!dm4310_ok)
+    if (!dm4310_ok) {
       RCLCPP_WARN(get_logger(), "DM4310: failed to enable or send free command");
+      startup_frames_sent_=false;
+      stop_retry_pending_=true;
+      next_stop_retry_=SteadyClock::now();
+      return false;
+    }
 
     if (startup_feedback_ready())
       return dm4310_ok;
 
     feedback_before_enable_ = feedback_counts();
+    enabled_at_=SteadyClock::now();
+    last_command_.reset();
+    tx_failed_=false;
+    ++enable_sequence_;
 
     damiao_big_joint.ctrl_mode = DAMIAO_CTRL_MIT;
     damiao_big_joint.Pos = 0.0f;
@@ -377,8 +478,11 @@ bool MotorNode::enable_motors()
       RCLCPP_WARN(get_logger(), "CubeMars: failed to enter control mode or send startup zero-torque command");
 
     startup_frames_sent_ = damiao_ok && htdw_ok && cubemars_ok;
-    if (!startup_frames_sent_)
+    if (!startup_frames_sent_) {
+      stop_retry_pending_=true;
+      next_stop_retry_=SteadyClock::now();
       return false;
+    }
   }
 
   // 检查一次：等三轴都收到新反馈（最多 1s），超时则返回 false 给 enable 服务。
@@ -388,8 +492,10 @@ bool MotorNode::enable_motors()
   {
     {
       std::scoped_lock lock(damiao_mutex_, htdw_mutex_, cubemars_mutex_);
-      if (startup_feedback_ready())
+      if (startup_feedback_ready()) {
+        enabled_at_=SteadyClock::now(); // handshake time does not consume command grace period
         return dm4310_ok;
+      }
     }
     std::this_thread::sleep_for(std::chrono::milliseconds(kPollMs));
   }
@@ -397,6 +503,7 @@ bool MotorNode::enable_motors()
   RCLCPP_WARN(get_logger(),
               "Enable failed: three joints did not report feedback within %d ms",
               kReadyTimeoutMs);
+  disable_motors();
   return false;
 }
 
@@ -414,6 +521,8 @@ bool MotorNode::disable_motors()
   std::scoped_lock lock(damiao_mutex_, htdw_mutex_, cubemars_mutex_, dm4310_mutex_);
   calibration_mode_ = false;
   startup_frames_sent_ = false;
+  last_command_.reset();
+  enabled_at_.reset();
   const bool damiao_ok = DamiaoMotor_Disable(&damiao_big_joint);
   if (!damiao_ok)
     RCLCPP_WARN(get_logger(), "Damiao: failed to send disable command");
@@ -426,7 +535,10 @@ bool MotorNode::disable_motors()
   const bool dm4310_ok = DamiaoMotor_Disable(&dm4310_joint);
   if (!dm4310_ok)
     RCLCPP_WARN(get_logger(), "DM4310: failed to send disable command");
-  return damiao_ok && htdw_ok && cubemars_ok && dm4310_ok;
+  const bool success=damiao_ok && htdw_ok && cubemars_ok && dm4310_ok;
+  stop_retry_pending_=!success;
+  next_stop_retry_=SteadyClock::now()+std::chrono::seconds(1);
+  return success;
 }
 
 /**
@@ -456,6 +568,8 @@ void MotorNode::set_calibration_mode(
 
   if (!enabled) {
     calibration_mode_ = false;
+    startup_frames_sent_ = false;
+    enabled_at_.reset();
     response.success = true;
     response.message = "calibration mode off: zero-torque keepalive stopped";
     return;
@@ -489,6 +603,10 @@ void MotorNode::set_calibration_mode(
   }
 
   calibration_mode_ = true;
+  startup_frames_sent_=false;
+  enabled_at_=SteadyClock::now();
+  last_command_.reset();
+  tx_failed_=false;
   response.success = true;
   response.message = "calibration mode on: big joint, small joint and wrist zero-torque keepalive enabled";
 }

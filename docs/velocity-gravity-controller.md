@@ -1,0 +1,103 @@
+# 时间轨迹 + 速度阻尼 + 重力前馈控制器
+
+本次直接修改本工程。没有更换电机、ID、标定端点、0.8皮带关系或原规划算法。
+
+## 控制公式与参数
+
+主控：`qdot_cmd = qdot_ref + P + I + D`，软件位置PID参考R1-upper的Common/PID.c。
+`P = position_gain * error`；`I = clamp(I + error * integral_gain * dt/0.010, ±integral_limit_deg_s)`。
+微分先行：`D_raw = -(q_measured - q_previous) * derivative_gain * 0.010/dt`。
+`D = alpha*D_raw + (1-alpha)*D_previous`；alpha为0时关闭滤波。
+先把P+I+D+速度前馈整体限幅，再执行接管渐入和指令速度变化率限制。
+新增integral_gain、derivative_gain默认都为0；integral_limit_deg_s默认5，derivative_filter_alpha默认0.2。
+这些新增参数启动时读取，修改后需重启。积分在运动与保持阶段都可用；接管渐入期间不累积。
+进入新状态、重新规划、故障、时钟回拨和更改位置P/MIT阻尼时清除PID历史。
+积分采用R1的幅值限幅，不含下游电机力矩饱和反馈；持续限幅时仍可能积到积分上限。
+本工程在关节度制中计算软件PID，R1在电机原生单位中计算，不能直接照抄R1增益。
+位置、速度分别使用deg、deg/s，position_gain单位s^-1。速度和变化率分别限幅。
+驱动将速度按标定导数换成大臂/腕部rad/s、小臂turn/s，MIT Kp=0。
+MIT意图：`tau_motor = motor_kd * (velocity_cmd - velocity_feedback) + gravity_ff`。
+`motor_kd`为电机协议原生单位，大臂/腕部为N*m/(rad/s)，高擎按旧H730实现使用turn/s相关增益。
+这些单位不能与旧computed_torque_kd互换。
+
+默认position_gain三轴均2.0，motor_kd为[1.0,1.0,0.2]；只是调试初值，没有实机调好。
+速度上限[60,60,90]deg/s，变化率上限[120,120,180]deg/s²。
+跟踪误差超限进入FAULT的判断已暂时注释；[30,30,45]deg参数保留但不触发该保护。接管0.5秒，速度和重力渐入。
+使用参考加速度仅保留规划和记录，不用于控制。
+
+重力质量/质心保留上一版，以gravity.*参数显式配置；腕部偏心仍为-0.003484m，
+其CAD坐标对应尚未确认，本次不擅自改变正负号。接管时缺少完整重力，需可靠机械支撑。
+删除了computedTorque、惯性矩阵、转子惯量缩放、科氏项、摩擦/运动前馈及原力矩积分。
+当前新增的是R1风格的位置PID速度积分，与原力矩积分不同。
+
+## 传动与协议
+
+大小臂速度关系继续使用标定和0.8系数。力矩转换改为同一雅可比的转置，
+包括大臂/腕部的带符号标定斜率，避免旧版假定严格1:1。
+HTDW扩展帧0x18000|ID、2^bits量化、大小端布局移植自本机
+`D:/ROBOCAN/2027R1_upper/BSP/Motor/HTDW_Protocol.c`。
+HTDW MIT位置±3.2768turn附近、速度±2turn/s、力矩±10N*m、Kp±400、Kd±100；
+MIT力矩字段不套纯力矩0x05/0x13命令的0.62缩放。尚需实机确认这台电驱兼容。
+AK仍按原协议±45.5rad/s、±5N*m；没有猜测修改为±18。
+驱动按反馈速度和MIT阻尼估算总力矩，约束速度误差使阻尼+前馈处于原6/3/3N*m预算。
+这只是软件估计，受协议量化、反馈延迟和电驱模型误差影响，不能替代硬件限流。
+
+## 保护和重使能
+
+逐轴用steady_clock记录有效运动反馈年龄，超过0.10秒停止整臂；不会把旧缓存冒充持续有效反馈。
+指令0.10秒超时、CAN写失败、已解析电驱故障码、非有限指令均触发停止。
+停止帧失败时约每秒重试，期间不接受正常控制。不会自动重新使能。
+正常控制不在周期保活定时器重发旧速度，保活定时器仅用于标定零力矩。
+显式使能序号加入状态和命令，重新使能捕获当前位置，避免恢复旧轨迹。
+命令带ROS时间戳并拒绝过期数据；远程运行需系统时钟同步。
+驱动标定、限幅等参数禁止运行时零散修改，编辑motor.yaml后重启。
+标定模式不发布控制反馈，退出后需重新enable和必要的reset_fault。
+DM4310独立位置接口保留；整臂失能仍停止它。
+
+## 构建（必须在Linux ROS2 Humble环境）
+
+ArmCommand/ArmState消息已改变，三个包和任何外部发布者必须一起重编译。
+仓库中的旧build/install目录不删除，也不使用，避免已有CMake绝对路径与旧消息ABI。
+在新终端中：
+
+```bash
+cd /你的路径/Arm_exp
+source /opt/ros/humble/setup.bash
+colcon --log-base log_velocity build --build-base build_velocity --install-base install_velocity \
+  --packages-select motor_pcan arm_controller arm_telemetry
+source install_velocity/setup.bash
+bash tests/run_control_checks.sh
+bash start.sh --check
+# 确认CAN、支撑和电驱协议后再启动；start.sh本身不调用enable
+SHOW_PLOT=false bash start.sh
+```
+
+启动脚本默认加载install_velocity；ARM_INSTALL_PREFIX可显式覆盖前缀。
+不要覆盖为旧install目录。run_motor_log.sh现使用launch加载源码motor.yaml，不再漏参数。
+若使用原来快速、大幅目标，速度/变化率限制可能造成较大跟踪误差，目前不会因该误差进入FAULT；首次应设较长duration、
+小幅目标，不要直接调用原有大幅运动。规划器本身没有改成限速重规划。
+示例：按实测当前位置设置小幅目标，duration至少几秒，确认单轴正反向后再做联动。
+
+运行时只调两类参数（其余控制配置需重启）：
+
+```bash
+ros2 param set /arm_controller_node velocity_controller.wrist.position_gain 2.0
+ros2 param set /arm_controller_node velocity_controller.wrist.motor_kd 0.2
+```
+
+不要把旧80/20或其他电机Kd=5/10照搬。
+
+## 新日志含义
+
+- joint_reference.csv：原规划位置/速度/加速度；格式保留。
+- velocity_command.csv：纠偏、限速后的关节速度、原生Kd、使能序号。
+- motor_control.csv：成功提交发送后的电机原生目标/反馈速度、Kd、重力前馈、估计总力矩、
+  已解码反馈力矩、各轴反馈年龄。不是精确硬件发送完成时间，也不是力矩传感器测量。
+- torque_command.csv：现在仅表示关节侧重力前馈，不是总控制力矩。
+- wrist_torque_breakdown.csv：兼容旧绘图，惯性/科氏字段全零，只记录重力，不可与旧控制律直接比较。
+- 运动图标题Kp代表position_gain，Kd代表原生motor_kd，不再是旧计算力矩增益。
+
+## 验证范围
+
+Windows离线编译控制核心和AK/HTDW C驱动，执行规划/保持/保护/传动功率/协议字节测试。
+不包含ROS2完整colcon构建、DDS集成或真实CAN电机测试；上述必须在Linux及实机验证。

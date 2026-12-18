@@ -13,7 +13,6 @@ namespace
 {
 constexpr double kDegreesToRadians = 3.14159265358979323846 / 180.0;
 constexpr double kRadiansToDegrees = 1.0 / kDegreesToRadians;
-constexpr double g = 9.81;
 constexpr double L1 = 0.320;
 constexpr double L2 = 0.240;
 constexpr double L3 = 0.122;
@@ -229,191 +228,18 @@ Trajectory planJointMove(const Reference& start, const Joints& end, double durat
     return trajectory;
 }
 
-// Computed-torque model:
-//   tau = M(q) * (qdd_ref + Kp*e + Kd*edot)
-//       + C(q, qdot) + G(q) + D*qdot + tau_motion.
-// 质量和质心/惯量来自 arm.xml 的 <inertial> 元素（真机需重新标定）。
-Joints computedTorque(const Joints& angles_deg, const Joints& velocity_deg_per_s,
-                      const Reference& reference, const Joints& kp, const Joints& kd,
-                      const Joints& motion_torque_feedforward_nm,
-                      const Joints& friction_compensation_nm, double small_friction_deadband_deg_s,
-                      double big_friction_deadband_deg_s, const SmallMotorInertia& small_motor_inertia,
-                      double wrist_friction_deadband_deg_s, WristTorqueBreakdown* wrist_breakdown)
+// No inertia, Coriolis, friction, or fitted matrix scaling in this controller.
+Joints gravityTorque(const Joints& angles_deg, const GravityModel& model)
 {
-    // PD 反馈与前馈先用度制计算，再将动力学输入统一转换为弧度制。
-    const Joints angles = angles_deg * kDegreesToRadians;
-    const Joints velocity = velocity_deg_per_s * kDegreesToRadians;
-    const Joints reference_acceleration = reference.acceleration * kDegreesToRadians;
-    const Joints feedback_acceleration = (
-        kp.cwiseProduct(reference.position - angles_deg) +
-        kd.cwiseProduct(reference.velocity - velocity_deg_per_s)) * kDegreesToRadians;
-    // 三段实测总质量，单位 kg。
-    constexpr double xml_m1 = 0.252;
-    constexpr double xml_m2 = 0.263;
-    constexpr double xml_m3 = 0.431;
-    constexpr double xml_lc1 =0.153859; //0.1287239561;
-    constexpr double xml_lc2 = 0.219637;//0.1188441713;
-    // 腕部质心在运动平面内的连杆方向和正向横向分量，单位 m。
-    constexpr double wrist_com_along = 0.070850;
-    constexpr double wrist_com_offset = -0.003484;
-    // 沿用原模型的质心和回转半径，按模型质量缩放绕质心惯量（kg·m²）。
-    constexpr double xml_i1 = 0.004573773;
-    constexpr double xml_i2 = 0.001013357;
-    constexpr double xml_i3 = 0.000696050;	
-    constexpr double xml_armature = 0.0;
-    constexpr double xml_damping = 0.0;
-
-    // 由各连杆的线速度、角速度雅可比和惯性参数构造质量矩阵。
-    const auto mass_matrix = [&](const Eigen::Vector3d& angles) {
-        const double q1 = angles(0);
-        const double q12 = angles(0) + angles(1);
-        const double q123 = q12 + angles(2);
-        const double wrist_com_dx = -wrist_com_along * std::sin(q123) -
-            wrist_com_offset * std::cos(q123);
-        const double wrist_com_dz = wrist_com_along * std::cos(q123) -
-            wrist_com_offset * std::sin(q123);
-
-        Eigen::Matrix3d jv1 = Eigen::Matrix3d::Zero();
-        jv1(0, 0) = -xml_lc1 * std::sin(q1);
-        jv1(1, 0) = xml_lc1 * std::cos(q1);
-
-        Eigen::Matrix3d jv2 = Eigen::Matrix3d::Zero();
-        jv2(0, 0) = -L1 * std::sin(q1) - xml_lc2 * std::sin(q12);
-        jv2(0, 1) = -xml_lc2 * std::sin(q12);
-        jv2(1, 0) = L1 * std::cos(q1) + xml_lc2 * std::cos(q12);
-        jv2(1, 1) = xml_lc2 * std::cos(q12);
-
-        Eigen::Matrix3d jv3 = Eigen::Matrix3d::Zero();
-        jv3(0, 0) = -L1 * std::sin(q1) - L2 * std::sin(q12) + wrist_com_dx;
-        jv3(0, 1) = -L2 * std::sin(q12) + wrist_com_dx;
-        jv3(0, 2) = wrist_com_dx;
-        jv3(1, 0) = L1 * std::cos(q1) + L2 * std::cos(q12) +
-            wrist_com_dz;
-        jv3(1, 1) = L2 * std::cos(q12) + wrist_com_dz;
-        jv3(1, 2) = wrist_com_dz;
-
-        const Eigen::Vector3d jw1(1.0, 0.0, 0.0);
-        const Eigen::Vector3d jw2(1.0, 1.0, 0.0);
-        const Eigen::Vector3d jw3(1.0, 1.0, 1.0);
-        Eigen::Matrix3d result =
-            xml_m1 * jv1.transpose() * jv1 + xml_i1 * jw1 * jw1.transpose() +
-            xml_m2 * jv2.transpose() * jv2 + xml_i2 * jw2 * jw2.transpose() +
-            xml_m3 * jv3.transpose() * jv3 + xml_i3 * jw3 * jw3.transpose();
-        result.diagonal().array() += xml_armature;
-        return result;
-    };
-
-    Eigen::Matrix3d mass = mass_matrix(angles);
-    // 达妙转子经减速器和角度标定折算到大臂关节轴的惯量，单位 kg·m²。
-    constexpr double big_motor_reflected_inertia = 0.02995;
-    mass(0, 0) += big_motor_reflected_inertia;
-
-    // 高擎输出轴速度与 qdot_small + ratio * qdot_big 成正比。
-    // 转子动能折算为常数惯量矩阵，因此只更新 M，无需修改 M 的位置导数。
-    const double rotor_to_joint = small_motor_inertia.reduction / small_motor_inertia.joint_rad_per_output_rad;
-    const double reflected = small_motor_inertia.rotor_kg_m2 * rotor_to_joint * rotor_to_joint;
-    const Eigen::Vector2d coupled_axes(small_motor_inertia.big_to_small_ratio, 1.0);
-    mass.topLeftCorner<2, 2>() += reflected * coupled_axes * coupled_axes.transpose();
-
-    // 腕关节电机转子惯量 (97.35 g·cm² = 9.735e-6 kg·m²) 经 10:1 减速比平方折算到腕关节输出轴，单位 kg·m²。
-    constexpr double wrist_rotor_kg_m2 = 97.35 * 1e-7;
-    constexpr double wrist_reduction = 10.0;
-    constexpr double wrist_reflected_inertia =
-        wrist_rotor_kg_m2 * wrist_reduction * wrist_reduction; // 9.735e-4 kg·m²
-    // 保留现有折算项，但按本轮实验只去除转子惯量对小臂/腕部交叉项的贡献。
-    const Eigen::Vector3d wrist_coupled_axes(1.0, 1.0, 1.0);
-    mass += wrist_reflected_inertia * (wrist_coupled_axes * wrist_coupled_axes.transpose());
-    // 惯性矩阵必须对称：M32 与 M23 同时去除 0.0009735 kg·m²。
-    mass(2, 1) -= wrist_reflected_inertia;
-    mass(1, 2) -= wrist_reflected_inertia;
-
-    // 临时拟合：保留 M(q) 的角度变化，仅缩放腕部相关元素。
-    // 基准姿态处的旧值依次约为 0.006503、0.010198、0.003838 kg·m²。
-    constexpr double wrist_m31_scale = 0.003427 / 0.006503;
-    constexpr double wrist_m32_scale = 0.006388 / 0.010198;
-    constexpr double wrist_m33_scale = 0.002521 / 0.003838;
-    mass(2, 0) *= wrist_m31_scale;
-    mass(0, 2) = mass(2, 0);
-    mass(2, 1) *= wrist_m32_scale;
-    mass(1, 2) = mass(2, 1);
-    mass(2, 2) *= wrist_m33_scale;
-
-    // Christoffel construction of the Coriolis/centrifugal vector.
-    constexpr double derivative_step = 1e-6;
-    Eigen::Matrix3d mass_derivative[3];
-    for (int coordinate = 0; coordinate < 3; ++coordinate)
-    {
-        Eigen::Vector3d plus = angles;
-        Eigen::Vector3d minus = angles;
-        plus(coordinate) += derivative_step;
-        minus(coordinate) -= derivative_step;
-        mass_derivative[coordinate] =
-            (mass_matrix(plus) - mass_matrix(minus)) / (2.0 * derivative_step);
-        // 拟合缩放了随角度变化的交叉惯量，其导数也必须同步缩放。
-        mass_derivative[coordinate](2, 0) *= wrist_m31_scale;
-        mass_derivative[coordinate](0, 2) *= wrist_m31_scale;
-        mass_derivative[coordinate](2, 1) *= wrist_m32_scale;
-        mass_derivative[coordinate](1, 2) *= wrist_m32_scale;
-    }
-    Eigen::Vector3d coriolis = Eigen::Vector3d::Zero();
-    for (int i = 0; i < 3; ++i)
-        for (int j = 0; j < 3; ++j)
-            for (int k = 0; k < 3; ++k)
-                coriolis(i) += 0.5 *
-                    (mass_derivative[k](i, j) + mass_derivative[j](i, k) -
-                     mass_derivative[i](j, k)) * velocity(j) * velocity(k);
-
-    const double q1 = angles(0);
-    const double q12 = angles(0) + angles(1);
-    const double q123 = q12 + angles(2);
-    const double wrist_gravity_arm = wrist_com_along * std::cos(q123) -
-        wrist_com_offset * std::sin(q123);
-    Eigen::Vector3d gravity;
-    gravity(0) = g * (
-        xml_m1 * xml_lc1 * std::cos(q1) +
-        xml_m2 * (L1 * std::cos(q1) + xml_lc2 * std::cos(q12)) +
-        xml_m3 * (L1 * std::cos(q1) + L2 * std::cos(q12) +
-                  wrist_gravity_arm));
-    gravity(1) = g * (
-        xml_m2 * xml_lc2 * std::cos(q12) +
-        xml_m3 * (L2 * std::cos(q12) + wrist_gravity_arm));
-    gravity(2) = g * xml_m3 * wrist_gravity_arm;
-
-    // 按参考速度方向逐渐加上运动补偿，静止参考的补偿为零。
-    constexpr double full_feedforward_speed_deg_s = 5.0;
-    const Joints motion_scale = (reference.velocity / full_feedforward_speed_deg_s)
-        .cwiseMax(-1.0).cwiseMin(1.0);
-    // 完整惯性矩阵同时作用于规划加速度前馈和三轴 PD 纠偏。
-    Eigen::Vector3d torque = mass * (reference_acceleration + feedback_acceleration) +
-        coriolis + gravity + xml_damping * velocity
-        + motion_torque_feedforward_nm.cwiseProduct(motion_scale);
-    // 各轴略过零速附近的反馈抖动，超过各自死区后按实测关节速度方向补偿。
-    const Joints friction_deadband(
-        big_friction_deadband_deg_s, small_friction_deadband_deg_s, wrist_friction_deadband_deg_s);
-    for (Eigen::Index i = 0; i < 3; ++i)
-    {
-        const double v = velocity_deg_per_s(i);
-        const double threshold = friction_deadband(i);
-        const double direction = (v > threshold) ? 1.0 : ((v < -threshold) ? -1.0 : 0.0);
-        torque(i) += direction * friction_compensation_nm(i);
-    }
-    if (wrist_breakdown)
-    {
-        const Joints u = reference_acceleration + feedback_acceleration;
-        wrist_breakdown->m31_u1 = mass(2, 0) * u(0);
-        wrist_breakdown->m32_u2 = mass(2, 1) * u(1);
-        wrist_breakdown->m33_u3 = mass(2, 2) * u(2);
-        wrist_breakdown->coriolis = coriolis(2);
-        wrist_breakdown->gravity = gravity(2);
-        wrist_breakdown->other_compensation = torque(2) -
-            (wrist_breakdown->m31_u1 + wrist_breakdown->m32_u2 + wrist_breakdown->m33_u3 +
-             wrist_breakdown->coriolis + wrist_breakdown->gravity);
-        wrist_breakdown->before_controller_limit = torque(2);
-    }
-    // 控制器统一限幅，驱动层再按各电机的力矩上限处理。
-    torque = torque.cwiseMax(-20.0).cwiseMin(20.0);
-    if (wrist_breakdown)
-        wrist_breakdown->after_controller_limit = torque(2);
-    return torque;
+    const Joints phi = Joints(angles_deg(0), angles_deg(0) + angles_deg(1),
+        angles_deg.sum()) * kDegreesToRadians;
+    const Joints arm = model.com_along_m.cwiseProduct(phi.array().cos().matrix()) -
+        model.com_offset_m.cwiseProduct(phi.array().sin().matrix());
+    const auto& m = model.mass_kg;
+    return model.acceleration * Joints(
+        m(0)*arm(0) + (m(1)+m(2))*L1*std::cos(phi(0)) +
+        m(1)*arm(1) + m(2)*L2*std::cos(phi(1)) + m(2)*arm(2),
+        m(1)*arm(1) + m(2)*L2*std::cos(phi(1)) + m(2)*arm(2),
+        m(2)*arm(2));
 }
 }

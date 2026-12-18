@@ -46,11 +46,11 @@ ArmController::ArmController()
     reset_fault_service_ = bind_service("~/reset_fault", Event::ResetFault);
     disable_client_ = create_client<Trigger>(kDisableService);
 
-    // 定时器检查反馈超时并处理驱动失能，力矩计算由反馈回调触发。
+    // 定时器检查反馈超时并处理驱动失能，速度和重力指令计算由反馈回调触发。
     const auto dt = std::chrono::duration<double>(get_parameter("control_dt").as_double());
     control_period_ = std::chrono::round<std::chrono::nanoseconds>(dt);
     feedback_watchdog_timer_ = create_wall_timer(control_period_, [this] { onFeedbackWatchdog(); });
-    // 运行时更新 PD 增益：ros2 param set 触发，校验后写入状态机。
+    // 运行时更新位置外环和MIT阻尼增益：ros2 param set 触发，校验后写入状态机。
     param_callback_ = add_on_set_parameters_callback(
         [this](const std::vector<rclcpp::Parameter>& params) { return onParameterChange(params); });
     RCLCPP_INFO(get_logger(), "FSM started in %s", modeName(fsm_.mode()));
@@ -81,121 +81,74 @@ Settings ArmController::readSettings()
     declare_parameter<double>("cartesian_target.approach_duration", 0.8);
     declare_parameter<double>("cartesian_target.target_duration", 0.5);
 
-    // 兼容旧配置：未指定单轴增益时使用原来的共用增益。
-    const double shared_kp = read("computed_torque_kp", 25.0);
-    const double shared_kd = read("computed_torque_kd", 10.0);
-    const BigJointStartupCompensation startup_defaults;
-    const SmallMotorInertia inertia_defaults;
-    const WristHoldIntegral integral_defaults;
-    const Settings settings{
-        readMotionTargets(),
-        read("control_dt", 0.01),
-        {read("computed_torque_gains.big.kp", shared_kp, false),
-         read("computed_torque_gains.small.kp", shared_kp, false),
-         read("computed_torque_gains.wrist.kp", shared_kp, false)},
-        {read("computed_torque_gains.big.kd", shared_kd, false),
-         read("computed_torque_gains.small.kd", shared_kd, false),
-         read("computed_torque_gains.wrist.kd", shared_kd, false)},
-        {{read("joint_limits.big.min_deg", 0.0),
-          read("joint_limits.small.min_deg", -145.0),
-          read("joint_limits.wrist.min_deg", -125.0)},
-         {read("joint_limits.big.max_deg", 135.0),
-          read("joint_limits.small.max_deg", 145.0),
-          read("joint_limits.wrist.max_deg", 125.0)}},
-        read("feedback_timeout", 0.10),
-        {read("motion_torque_feedforward.big_nm", 0.05),
-         read("motion_torque_feedforward.small_nm", 0.03),
-         read("motion_torque_feedforward.wrist_nm", 0.0)},
-        {read("friction_compensation.big_nm", 0.0),
-         read("friction_compensation.small_nm", 0.0),
-         read("friction_compensation.wrist_nm", 0.0)},
-        {read("big_joint_startup.torque_nm", startup_defaults.torque_nm),
-         read("big_joint_startup.max_duration_sec", startup_defaults.max_duration_sec),
-         read("big_joint_startup.ramp_duration_sec", startup_defaults.ramp_duration_sec),
-         read("big_joint_startup.movement_threshold_deg", startup_defaults.movement_threshold_deg)},
-        read("friction_compensation.small_deadband_deg_s", 0.0),
-        read("friction_compensation.big_deadband_deg_s", 0.0),
-        {read("small_motor_inertia.rotor_kg_m2", inertia_defaults.rotor_kg_m2),
-         read("small_motor_inertia.reduction", inertia_defaults.reduction),
-         read("small_motor_inertia.joint_rad_per_output_rad", inertia_defaults.joint_rad_per_output_rad),
-         read("small_motor_inertia.big_to_small_ratio", inertia_defaults.big_to_small_ratio)},
-        read("friction_compensation.wrist_deadband_deg_s", 0.0),
-        {read("wrist_hold_integral.ki_nm_per_deg_sec", integral_defaults.ki_nm_per_deg_sec),
-         read("wrist_hold_integral.max_torque_nm", integral_defaults.max_torque_nm),
-         read("wrist_hold_integral.error_deadband_deg", integral_defaults.error_deadband_deg),
-         read("wrist_hold_integral.settle_speed_deg_s", integral_defaults.settle_speed_deg_s),
-         read("wrist_hold_integral.tail_duration_sec", integral_defaults.tail_duration_sec)}};
-    if (settings.feedback_timeout <= 0.0)
-        throw std::invalid_argument("feedback_timeout must be positive");
-    if ((settings.joint_limits.minimum_deg.array() >= settings.joint_limits.maximum_deg.array()).any())
-        throw std::invalid_argument("joint_limits min_deg must be less than max_deg for each joint");
-    if (settings.dt < 1e-9)
-        throw std::invalid_argument("control_dt must be at least 1 ns");
-    if ((settings.motion_torque_feedforward_nm.array() < 0.0).any())
-        throw std::invalid_argument("motion torque feedforward magnitudes must be nonnegative");
-    if ((settings.friction_compensation_nm.array() < 0.0).any())
-        throw std::invalid_argument("friction compensation magnitudes must be nonnegative");
-    if (settings.small_friction_deadband_deg_s < 0.0)
-        throw std::invalid_argument("friction_compensation.small_deadband_deg_s must be nonnegative");
-    if (settings.big_friction_deadband_deg_s < 0.0)
-        throw std::invalid_argument("friction_compensation.big_deadband_deg_s must be nonnegative");
-    if (settings.wrist_friction_deadband_deg_s < 0.0)
-        throw std::invalid_argument("friction_compensation.wrist_deadband_deg_s must be nonnegative");
-    const auto& integral = settings.wrist_hold_integral;
-    if (integral.ki_nm_per_deg_sec < 0.0 || integral.max_torque_nm < 0.0 ||
-        integral.error_deadband_deg < 0.0 || integral.settle_speed_deg_s < 0.0 ||
-        integral.tail_duration_sec < 0.0)
-        throw std::invalid_argument("wrist_hold_integral parameters must be nonnegative");
-    const auto& inertia = settings.small_motor_inertia;
-    if (inertia.rotor_kg_m2 < 0.0 || inertia.reduction <= 0.0 || inertia.joint_rad_per_output_rad <= 0.0)
-        throw std::invalid_argument("small_motor_inertia requires nonnegative inertia and positive transmission ratios");
-    const auto& startup = settings.big_joint_startup;
-    if (startup.torque_nm < 0.0 || startup.movement_threshold_deg <= 0.0)
-        throw std::invalid_argument("big_joint_startup requires nonnegative torque and positive movement threshold");
-    if (startup.ramp_duration_sec <= 0.0 || startup.ramp_duration_sec > startup.max_duration_sec / 2.0)
-        throw std::invalid_argument("big_joint_startup ramp duration must be positive and fit twice in max duration");
+    Settings settings;
+    settings.targets = readMotionTargets();
+    settings.dt = read("control_dt", 0.005);
+    settings.feedback_timeout = read("feedback_timeout", 0.10);
+    settings.takeover_sec = read("takeover_sec", 0.5);
+    const std::array<const char*,3> names{"big", "small", "wrist"};
+    for (std::size_t i=0; i<3; ++i)
+    {
+        const auto prefix = std::string("velocity_controller.") + names[i];
+        settings.kp(i) = read((prefix+".position_gain").c_str(), 2.0, false);
+        settings.ki(i) = read((prefix+".integral_gain").c_str(), 0.0);
+        settings.integral_limit_deg_s(i) = read((prefix+".integral_limit_deg_s").c_str(), 5.0);
+        settings.position_kd(i) = read((prefix+".derivative_gain").c_str(), 0.0);
+        settings.derivative_filter_alpha(i) = read((prefix+".derivative_filter_alpha").c_str(), 0.2);
+        settings.kd(i) = read((prefix+".motor_kd").c_str(), i==2 ? 0.2 : 1.0, false);
+        settings.max_velocity_deg_s(i) = read((prefix+".max_velocity_deg_s").c_str(), i==2 ? 90.0 : 60.0);
+        settings.max_acceleration_deg_s2(i) = read((prefix+".max_acceleration_deg_s2").c_str(), i==2 ? 180.0 : 120.0);
+        settings.max_tracking_error_deg(i) = read((prefix+".max_tracking_error_deg").c_str(), i==2 ? 45.0 : 30.0);
+        const auto limit = std::string("joint_limits.")+names[i];
+        settings.joint_limits.minimum_deg(i)=read((limit+".min_deg").c_str(), i==0 ? 0.0 : i==1 ? -145.0 : -125.0);
+        settings.joint_limits.maximum_deg(i)=read((limit+".max_deg").c_str(), i==0 ? 135.0 : i==1 ? 145.0 : 125.0);
+        const auto gp = std::string("gravity.")+names[i];
+        settings.gravity.mass_kg(i)=read((gp+".mass_kg").c_str(), settings.gravity.mass_kg(i));
+        settings.gravity.com_along_m(i)=read((gp+".com_along_m").c_str(), settings.gravity.com_along_m(i));
+        settings.gravity.com_offset_m(i)=read((gp+".com_offset_m").c_str(), settings.gravity.com_offset_m(i));
+    }
+    settings.gravity.acceleration=read("gravity.acceleration",9.81);
+    if (settings.dt < 1e-6 || settings.feedback_timeout <= 0 || settings.takeover_sec <= 0 ||
+        (settings.kp.array()<0).any() || (settings.kd.array()<=0).any() ||
+        (settings.ki.array()<0).any() || (settings.integral_limit_deg_s.array()<=0).any() ||
+        (settings.position_kd.array()<0).any() ||
+        (settings.derivative_filter_alpha.array()<0).any() ||
+        (settings.derivative_filter_alpha.array()>1).any() ||
+        settings.kd(0)>5 || settings.kd(1)>100 || settings.kd(2)>5 ||
+        (settings.max_velocity_deg_s.array()<=0).any() ||
+        (settings.max_acceleration_deg_s2.array()<=0).any() ||
+        (settings.max_tracking_error_deg.array()<=0).any() ||
+        (settings.gravity.mass_kg.array()<0).any() || settings.gravity.acceleration<0 ||
+        (settings.joint_limits.minimum_deg.array()>=settings.joint_limits.maximum_deg.array()).any())
+        throw std::invalid_argument("invalid velocity controller, gravity, or joint limit configuration");
     return settings;
 }
 
 rcl_interfaces::msg::SetParametersResult ArmController::onParameterChange(
     const std::vector<rclcpp::Parameter>& params)
 {
-    constexpr std::array<const char*, 6> gain_names{
-        "computed_torque_gains.big.kp", "computed_torque_gains.small.kp", "computed_torque_gains.wrist.kp",
-        "computed_torque_gains.big.kd", "computed_torque_gains.small.kd", "computed_torque_gains.wrist.kd"};
     rcl_interfaces::msg::SetParametersResult result;
     result.successful = true;
-    std::array<double, gain_names.size()> gains{};
-    bool gains_changed = false;
-    for (std::size_t i = 0; i < gain_names.size(); ++i)
-    {
-        gains[i] = get_parameter(gain_names[i]).as_double();
-        for (const auto& param : params)
+    Joints kp=fsm_.kp(), kd=fsm_.kd();
+    const std::array<const char*,3> names{"big","small","wrist"};
+    for (const auto& param:params)
+        for (std::size_t i=0;i<3;++i)
         {
-            if (param.get_name() != gain_names[i])
-                continue;
-            if (param.get_type() != rclcpp::ParameterType::PARAMETER_DOUBLE ||
-                !std::isfinite(param.as_double()) || param.as_double() < 0.0)
+            const auto prefix=std::string("velocity_controller.")+names[i];
+            const bool is_kp=param.get_name()==prefix+".position_gain";
+            const bool is_kd=param.get_name()==prefix+".motor_kd";
+            if (!is_kp && !is_kd) continue;
+            if (param.get_type()!=rclcpp::ParameterType::PARAMETER_DOUBLE ||
+                !std::isfinite(param.as_double()) || param.as_double()<0 ||
+                (is_kd && (param.as_double()<=0 || param.as_double()>(i==1?100.0:5.0))))
             {
-                result.successful = false;
-                result.reason = param.get_name() + " must be a finite, nonnegative double";
+                result.successful=false;
+                result.reason="position_gain >= 0; motor_kd must be positive and within protocol range";
                 return result;
             }
-            gains[i] = param.as_double();
-            gains_changed = true;
+            (is_kp ? kp : kd)(i)=param.as_double();
         }
-    }
-    if (gains_changed)
-    {
-        const auto value = [this](const char* name) { return get_parameter(name).as_double(); };
-        fsm_.setTuning({gains[0], gains[1], gains[2]}, {gains[3], gains[4], gains[5]},
-            {value("motion_torque_feedforward.big_nm"), value("motion_torque_feedforward.small_nm"),
-             value("motion_torque_feedforward.wrist_nm")},
-            {value("friction_compensation.big_nm"), value("friction_compensation.small_nm"),
-             value("friction_compensation.wrist_nm")},
-            value("friction_compensation.small_deadband_deg_s"), value("friction_compensation.big_deadband_deg_s"),
-            value("friction_compensation.wrist_deadband_deg_s"));
-    }
+    fsm_.setTuning(kp,kd);
     return result;
 }
 
@@ -212,6 +165,16 @@ MotionTargets ArmController::readMotionTargets() const
 
 void ArmController::onRobotState(const motor_pcan::msg::ArmState& message)
 {
+    if (!enable_sequence_ || *enable_sequence_!=message.enable_sequence) {
+        // FAULT still requires reset_fault; successful re-enable only refreshes feedback.
+        if (fsm_.mode()!=Mode::Fault) {
+            if (isMotion(fsm_.mode()))
+                publishMotionEvent(fsm_.mode(), "interrupted", rclcpp::Clock(RCL_SYSTEM_TIME).now());
+            fsm_.restartFeedbackSession();
+        }
+        last_control_tick_.reset();
+        enable_sequence_=message.enable_sequence;
+    }
     const auto previous = fsm_.mode();
     // 保留驱动反馈的单位，位置用度，速度用度/秒。
     const Joints position(message.joint_angle[0], message.joint_angle[1], message.joint_angle[2]);
@@ -236,16 +199,24 @@ void ArmController::onRobotState(const motor_pcan::msg::ArmState& message)
     last_control_tick_ = control_tick;
     fsm_.receive(position, velocity, control_tick, received_at);
     const auto output = fsm_.step();
-    //falut 禁止下发
+    // FAULT suppresses output.
     reportTransition(previous);
     if (!output)
         return;
 
-    // 按大臂、小臂、腕部的顺序填入力矩命令。
+    // 按大臂、小臂、腕部的顺序填写速度、重力和原生阻尼。
     motor_pcan::msg::ArmCommand command;
     command.motor_name = {"big", "small", "wrist"};
+    command.enable_sequence = enable_sequence_.value_or(0);
+    command.control_mode = motor_pcan::msg::ArmCommand::VELOCITY_GRAVITY;
+    command.stamp = this->now();
     for (std::size_t i = 0; i < command.joint_torque.size(); ++i)
+    {
         command.joint_torque[i] = static_cast<float>(output->torque(i));
+        command.joint_angle[i] = static_cast<float>(output->reference.position(i));
+        command.joint_velocity[i] = static_cast<float>(output->velocity(i));
+        command.motor_kd[i] = static_cast<float>(output->damping(i));
+    }
     command_publisher_->publish(command);
 
     // 发完力矩后发布同一控制节拍使用的参考值，供采集节点对比。
@@ -258,19 +229,13 @@ void ArmController::onRobotState(const motor_pcan::msg::ArmState& message)
         reference.joint_acceleration[i] = output->reference.acceleration(i);
     }
     reference_publisher_->publish(reference);
-    const auto& breakdown = output->wrist_breakdown;
+    // Legacy topic retained for plot compatibility: inertial fields stay zero.
     arm_controller::msg::WristTorqueBreakdown diagnostic;
     diagnostic.stamp = message.stamp;
-    diagnostic.m31_u1 = breakdown.m31_u1;
-    diagnostic.m32_u2 = breakdown.m32_u2;
-    diagnostic.m33_u3 = breakdown.m33_u3;
-    diagnostic.coriolis = breakdown.coriolis;
-    diagnostic.gravity = breakdown.gravity;
-    diagnostic.other_compensation = breakdown.other_compensation;
-    diagnostic.before_controller_limit = breakdown.before_controller_limit;
-    diagnostic.after_controller_limit = breakdown.after_controller_limit;
-    diagnostic.fsm_compensation = breakdown.fsm_compensation;
-    diagnostic.controller_command = breakdown.controller_command;
+    diagnostic.gravity = output->torque(2);
+    diagnostic.before_controller_limit = output->torque(2);
+    diagnostic.after_controller_limit = output->torque(2);
+    diagnostic.controller_command = output->torque(2);
     wrist_breakdown_publisher_->publish(diagnostic);
 }
 

@@ -1,0 +1,92 @@
+#include "arm_controller/arm_fsm.hpp"
+#include "motor_pcan/motor/velocity_gravity.hpp"
+#include <cassert>
+#include <cmath>
+#include <iostream>
+#include <limits>
+using namespace arm_controller;
+int main() {
+    motor_control::Mapping map{135.0/2.397,-145.0/.511,-125.0/2.289,.8};
+    const std::array<double,3> qdot{12,-7,9},tau{2,1,.2};
+    const auto speed=map.velocity(qdot),force=map.torque(tau);
+    const double joint_power=(tau[0]*qdot[0]+tau[1]*qdot[1]+tau[2]*qdot[2])*motor_control::deg_to_rad;
+    const double motor_power=force[0]*speed[0]+force[1]*speed[1]*2*3.14159265358979323846+force[2]*speed[2];
+    assert(std::abs(joint_power-motor_power)<1e-12);
+    // Torque budget must include velocity damping, in both directions.
+    for (double requested:{-10.,0.,10.}) {
+        double bounded=motor_control::boundedVelocity(requested,.1,1.,.2,1.,10.);
+        assert(std::abs((bounded-.1)+.2)<=1.000001);
+    }
+    GravityModel gravity;
+    const Joints zero=gravityTorque(Joints::Zero(),gravity);
+    const double expected=9.81*(.252*.153859+(.263+.431)*.32+.263*.219637+.431*.24+.431*.070850);
+    assert(std::abs(zero(0)-expected)<1e-10);
+    assert(std::abs(gravityTorque(Joints(90,0,0),gravity)(2)-9.81*.431*.003484)<1e-10);
+    Settings settings;
+    settings.joint_limits={Joints(-180,-180,-180),Joints(180,180,180)};
+    settings.targets={Joints(5,0,0),2.0,Target{.30,-.18,-90,.20,.8,.5}};
+    ArmFsm fsm(settings);
+    const auto begin=Clock::now();
+    auto update=[&](double seconds,Joints q=Joints::Zero(),Joints v=Joints::Zero()) {
+        auto stamp=std::chrono::duration_cast<std::chrono::nanoseconds>(std::chrono::duration<double>(seconds));
+        fsm.receive(q,v,stamp,begin+stamp);
+        return fsm.step();
+    };
+    auto first=update(0);assert(first);assert(fsm.mode()==Mode::Hold);
+    assert(first->velocity.isZero());assert(first->torque.isZero());
+    auto hold=update(.5);assert(hold);assert((hold->torque-zero).norm()<1e-9);
+    auto correction=update(.505,Joints(-1,0,0));assert(correction);
+    assert(correction->velocity(0)>0 && correction->velocity(0)<=settings.max_acceleration_deg_s2(0)*.005+1e-9);
+    assert(fsm.request(Event::MoveJoint).success);
+    auto moving=update(.510);assert(moving);
+    moving=update(.610);assert(moving && moving->reference.position(0)>-1);
+    // Time sampling and terminal HOLD use the unchanged planner's endpoint.
+    auto finish=update(2.510,Joints(5,0,0));assert(finish && fsm.mode()==Mode::Hold);
+    assert((finish->reference.position-Joints(5,0,0)).norm()<1e-9);
+    // Large tracking error no longer faults; correction remains rate/speed limited.
+    auto error=update(2.515,Joints(-50,0,0));assert(error && fsm.mode()==Mode::Hold);
+    assert(error->velocity(0)>0 && error->velocity(0)<=settings.max_acceleration_deg_s2(0)*.005+1e-9);
+    fsm.checkFeedbackTimeout(begin+std::chrono::seconds(4));assert(fsm.mode()==Mode::Fault && !fsm.step());
+    assert(!update(4.0,Joints(-50,0,0))); // Restore feedback before resetting a timeout fault.
+    assert(fsm.request(Event::ResetFault).success); // node additionally gates disable acknowledgement
+    auto resumed=update(4.005,Joints(-50,0,0));assert(resumed && resumed->velocity.isZero() && resumed->torque.isZero());
+    fsm.restartFeedbackSession();
+    auto recaptured=update(4.01,Joints(10,0,0));assert(recaptured && recaptured->reference.position(0)==10);
+    update(4.02,Joints::Zero(),Joints(std::numeric_limits<double>::quiet_NaN(),0,0));
+    assert(fsm.mode()==Mode::Fault && !fsm.step());
+    const auto trajectory=planJointMove(Reference{Joints::Zero()},Joints(5,-3,2),1.0,.005);
+    assert(trajectory.size()==201 && (trajectory.back().position-Joints(5,-3,2)).norm()<1e-12);
+    // R1-style integral removes a persistent offset and is bounded.
+    Settings integral_settings=settings;
+    integral_settings.kp.setZero();
+    integral_settings.ki=Joints(.01,0,0);
+    integral_settings.integral_limit_deg_s=Joints(.1,.1,.1);
+    ArmFsm integral_fsm(integral_settings);
+    auto integral_update=[&](double seconds, const Joints& q) {
+        const auto stamp=std::chrono::duration_cast<std::chrono::nanoseconds>(std::chrono::duration<double>(seconds));
+        integral_fsm.receive(q,Joints::Zero(),stamp,begin+stamp);
+        return integral_fsm.step();
+    };
+    assert(integral_update(0,Joints::Zero()));
+    assert(integral_update(.5,Joints::Zero()));
+    auto integral_out=integral_update(.505,Joints(-1,0,0));
+    assert(integral_out && std::abs(integral_out->velocity(0)-.005)<1e-9);
+    for(int i=2;i<=100;++i) integral_out=integral_update(.5+i*.005,Joints(-1,0,0));
+    assert(std::abs(integral_out->velocity(0)-.1)<1e-9);
+    integral_fsm.setTuning(Joints::Zero(),Joints(2,1,.2)); // Tuning changes clear PID history.
+    integral_out=integral_update(1.005,Joints::Zero());
+    assert(integral_out && integral_out->velocity.isZero());
+    PositionPid pid;
+    assert(pid.update(0,0,0,0,0,10,1,100,0,.005)==0);
+    assert(std::abs(pid.update(0,1,0,0,0,10,1,100,0,.005)+20)<1e-9);
+    // A target jump alone does not kick the measurement derivative.
+    assert(pid.update(20,1,0,0,0,10,1,100,0,.005)==0);
+    pid.reset();
+    pid.update(0,0,0,0,0,10,1,100,.2,.005);
+    assert(std::abs(pid.update(0,1,0,0,0,10,1,100,.2,.005)+4)<1e-9);
+    pid.reset();
+    assert(std::abs(pid.update(1,0,0,0,.01,0,1,100,0,.005)-.005)<1e-9);
+    pid.reset();
+    assert(std::abs(pid.update(1,0,0,0,.01,0,1,100,0,.010)-.010)<1e-9);
+    std::cout<<"velocity controller, planner, gravity, safety and transmission tests passed\n";
+}

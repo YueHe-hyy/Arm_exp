@@ -19,7 +19,6 @@ public:
     void exit() override;
     std::optional<Transition> checkTransitions(Event event, const StateInput& input) const override;
     std::optional<Reference> run(const StateInput& input) const override;
-    bool inTrajectoryTail(const StateInput& input) const override;
 
 private:
     virtual Trajectory plan(const StateInput& input) const = 0;
