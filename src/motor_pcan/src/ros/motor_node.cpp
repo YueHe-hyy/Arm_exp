@@ -261,8 +261,9 @@ void MotorNode::command_callback(const ArmCommand &command)
     return;
   }
   for (std::size_t i=0;i<3;++i) {
-    if (!std::isfinite(command.joint_velocity[i]) || !std::isfinite(command.joint_torque[i]) ||
+    if (!std::isfinite(command.joint_velocity[i]) || !std::isfinite(command.reference_joint_velocity[i]) || !std::isfinite(command.joint_torque[i]) ||
         !std::isfinite(command.joint_angle[i]) || !std::isfinite(command.motor_kd[i]) ||
+        !std::isfinite(command.friction_scale) || command.friction_scale<0 || command.friction_scale>1 ||
         command.motor_kd[i]<=0 || command.motor_kd[i]>(i==1?100.0:5.0)) {
       RCLCPP_ERROR(get_logger(),"Invalid velocity/gravity command; disabling motors");
       disable_motors();
@@ -283,6 +284,7 @@ void MotorNode::command_callback(const ArmCommand &command)
     calibration.small.joint_deg_per_motor_unit,(wj[1]-wj[0])/(wm[1]-wm[0]),calibration.big_to_small_ratio};
   auto velocity=mapping.velocity({command.joint_velocity[0],command.joint_velocity[1],command.joint_velocity[2]});
   auto torque=mapping.torque({command.joint_torque[0],command.joint_torque[1],command.joint_torque[2]});
+  const auto reference_velocity=mapping.velocity({command.reference_joint_velocity[0],command.reference_joint_velocity[1],command.reference_joint_velocity[2]});
   bool success=true;
   {
     std::scoped_lock lock(damiao_mutex_,htdw_mutex_,cubemars_mutex_);
@@ -291,12 +293,21 @@ void MotorNode::command_callback(const ArmCommand &command)
     const std::array<double,3> limits{damiao_big_joint_torque_limit_,htdw_small_joint_torque_limit_,cubemars_wrist_joint_torque_limit_};
     const std::array<double,3> speed_limits{10.0,2.0,45.5};
     const std::array<double,3> measured{damiao_big_joint.rx_W,htdw_small_joint.state.velocity,cubemars_wrist_joint.state.velocity};
+    const auto tick=SteadyClock::now();
+    const double dt=last_command_ ? std::chrono::duration<double>(tick-*last_command_).count() : 0.0;
+    std::array<double,3> friction_torque{};
+    std::array<double,3> gravity{};
     for (std::size_t i=0;i<3;++i) {
       if (!std::isfinite(measured[i]) || std::abs(measured[i])>speed_limits[i]) {
         tx_failed_=true;
         return;
       }
-      torque[i]=std::clamp(torque[i],-limits[i],limits[i]);
+      gravity[i]=std::clamp(torque[i],-limits[i],limits[i]);
+      friction_torque[i]=friction_[i].update(reference_velocity[i],command.friction_scale,
+        command.friction_allowed,friction_settings_[i],dt);
+      torque[i]=std::clamp(gravity[i]+friction_torque[i],-limits[i],limits[i]);
+      // Record the contribution actually left after feedforward clipping.
+      friction_torque[i]=torque[i]-gravity[i];
       velocity[i]=motor_control::boundedVelocity(velocity[i],measured[i],command.motor_kd[i],torque[i],limits[i],speed_limits[i]);
     }
     damiao_big_joint.Pos=damiao_big_joint.rx_Pos;
@@ -316,7 +327,9 @@ void MotorNode::command_callback(const ArmCommand &command)
       diagnostic.enable_sequence=enable_sequence_;
       diagnostic.velocity_command_native=velocity;
       diagnostic.velocity_feedback_native=measured;
-      diagnostic.gravity_feedforward_nm=torque;
+      diagnostic.gravity_feedforward_nm=gravity;
+      diagnostic.friction_feedforward_nm=friction_torque;
+      diagnostic.total_feedforward_nm=torque;
       diagnostic.feedback_torque_nm={damiao_big_joint.rx_T,htdw_small_joint.state.torque,cubemars_wrist_joint.state.torque};
       for (std::size_t i=0;i<3;++i) {
         diagnostic.motor_kd[i]=command.motor_kd[i];
@@ -453,6 +466,7 @@ bool MotorNode::enable_motors()
     feedback_before_enable_ = feedback_counts();
     enabled_at_=SteadyClock::now();
     last_command_.reset();
+    for (auto& f:friction_) f.reset();
     tx_failed_=false;
     ++enable_sequence_;
 
@@ -523,6 +537,7 @@ bool MotorNode::disable_motors()
   startup_frames_sent_ = false;
   last_command_.reset();
   enabled_at_.reset();
+  for (auto& f:friction_) f.reset();
   const bool damiao_ok = DamiaoMotor_Disable(&damiao_big_joint);
   if (!damiao_ok)
     RCLCPP_WARN(get_logger(), "Damiao: failed to send disable command");
@@ -565,6 +580,7 @@ void MotorNode::set_calibration_mode(
     response.message = enabled ? "calibration mode already on" : "calibration mode already off";
     return;
   }
+  for (auto& f:friction_) f.reset();
 
   if (!enabled) {
     calibration_mode_ = false;

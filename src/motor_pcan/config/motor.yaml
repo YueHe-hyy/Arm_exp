@@ -6,6 +6,11 @@ motor_node:
     can_check_period_ms: 100
     feedback_timeout_sec: 0.10
     command_timeout_sec: 0.10
+    # Motor OUTPUT-shaft N*m; speed smoothing is turn/s for small, rad/s for wrist.
+    # Restart motor_node to change these values. Identification automatically bypasses them.
+    friction_compensation:
+      small: {enabled: true, coulomb_nm: 0.52, velocity_smoothing_native: 0.002, max_torque_nm: 0.52, slew_rate_nm_s: 5.2}
+      wrist: {enabled: true, coulomb_nm: 0.05, velocity_smoothing_native: 0.01, max_torque_nm: 0.05, slew_rate_nm_s: 0.5}
     joint_mapping:
       # 两个数组按相同顺序填写实际标定点。以下为示例值。
       big:

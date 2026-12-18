@@ -4,6 +4,7 @@
 #include "motor_pcan/msg/arm_command.hpp"
 #include "motor_pcan/msg/arm_state.hpp"
 #include "motor_pcan/msg/motor_control_state.hpp"
+#include "motor_pcan/motor/velocity_gravity.hpp"
 #include "motor_pcan/srv/dm4310_move.hpp"
 #include <rclcpp/rclcpp.hpp>
 #include <std_srvs/srv/set_bool.hpp>
@@ -104,6 +105,8 @@ private:
   rclcpp::TimerBase::SharedPtr control_watchdog_timer_{};
   bool calibration_mode_{false};
   bool startup_frames_sent_{false};
+  std::array<motor_control::FrictionSettings,3> friction_settings_{};
+  std::array<motor_control::FrictionFeedforward,3> friction_{};
   std::array<uint32_t, 3> feedback_before_enable_{};
   bool damiao_was_connected_{false};
   bool htdw_was_connected_{false};
@@ -240,6 +243,18 @@ inline MotorNode::MotorNode() : Node("motor_node") {
       [this] { check_can_status(); }, callback_group_);
   feedback_timeout_sec_=declare_parameter<double>("feedback_timeout_sec",0.1);
   command_timeout_sec_=declare_parameter<double>("command_timeout_sec",0.1);
+  const std::array<std::string,3> friction_axes{"big","small","wrist"};
+  const std::array<double,3> friction_limits{damiao_big_joint_torque_limit_,htdw_small_joint_torque_limit_,cubemars_wrist_joint_torque_limit_};
+  for (std::size_t i=0;i<3;++i) {
+    const auto prefix=std::string("friction_compensation.")+friction_axes[i];
+    auto& f=friction_settings_[i];
+    f.enabled=declare_parameter<bool>(prefix+".enabled",false);
+    f.coulomb_nm=declare_parameter<double>(prefix+".coulomb_nm",0.0);
+    f.velocity_smoothing_native=declare_parameter<double>(prefix+".velocity_smoothing_native",0.01);
+    f.max_torque_nm=declare_parameter<double>(prefix+".max_torque_nm",0.0);
+    f.slew_rate_nm_s=declare_parameter<double>(prefix+".slew_rate_nm_s",1.0);
+    f.validate(friction_limits[i]);
+  }
   if (!std::isfinite(feedback_timeout_sec_) || feedback_timeout_sec_<=0 ||
       !std::isfinite(command_timeout_sec_) || command_timeout_sec_<=0)
     throw std::invalid_argument("driver timeouts must be positive and finite");

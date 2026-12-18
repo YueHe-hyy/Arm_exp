@@ -218,12 +218,15 @@ void ArmController::onRobotState(const motor_pcan::msg::ArmState& message)
     command.enable_sequence = enable_sequence_.value_or(0);
     command.control_mode = motor_pcan::msg::ArmCommand::VELOCITY_GRAVITY;
     command.stamp = this->now();
+    command.friction_scale = static_cast<float>(output->friction_scale);
+    command.friction_allowed = fsm_.mode()!=Mode::FrictionCalibration;
     for (std::size_t i = 0; i < command.joint_torque.size(); ++i)
     {
         command.joint_torque[i] = static_cast<float>(output->torque(i));
         command.joint_angle[i] = static_cast<float>(output->reference.position(i));
         command.joint_velocity[i] = static_cast<float>(output->velocity(i));
         command.motor_kd[i] = static_cast<float>(output->damping(i));
+        command.reference_joint_velocity[i] = static_cast<float>(output->reference.velocity(i));
     }
     command_publisher_->publish(command);
 

@@ -8,3 +8,6 @@ float32[3] joint_angle    # reference position, deg (telemetry; motor Kp is zero
 float32[3] joint_velocity # corrected joint velocity command, deg/s
 float32[3] joint_torque  # joint-side gravity feedforward only, N*m
 float32[3] motor_kd      # native motor MIT damping units
+float32[3] reference_joint_velocity # uncorrected trajectory velocity, deg/s; friction direction only
+float32 friction_scale # controller takeover blend, 0..1
+bool friction_allowed # false during friction identification; clears driver compensation immediately

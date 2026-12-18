@@ -18,6 +18,41 @@ int main() {
         assert(std::abs((bounded-.1)+.2)<=1.000001);
     }
     GravityModel gravity;
+    // Physical motor direction includes belt coupling, even when only the big joint moves.
+    const auto coupled=map.velocity({10.,0.,0.});
+    assert(coupled[1]<0 && coupled[2]==0);
+    motor_control::FrictionSettings fs{true,.52,.002,.52,5.2};
+    fs.validate(3.0);
+    motor_control::FrictionFeedforward ff;
+    assert(ff.update(coupled[1],1,true,fs,0)==0); // first command never jumps
+    double previous=0;
+    for(int i=0;i<40;++i) {
+        const double v=ff.update(coupled[1],1,true,fs,.005);
+        assert(v<=0 && std::abs(v)<=.52 && std::abs(v-previous)<=.026+1e-12);
+        previous=v;
+    }
+    assert(std::abs(ff.torque_nm+.52)<1e-9);
+    for(int i=0;i<40;++i) ff.update(.02,1,true,fs,.005);
+    assert(ff.torque_nm>.519); // reversal follows the motor, not joint-coordinate sign
+    assert(ff.update(.02,1,false,fs,.005)==0); // identification bypass also clears history
+    for(int i=0;i<40;++i) ff.update(-.02,.5,true,fs,.005);
+    assert(std::abs(ff.torque_nm+.26)<1e-8); // takeover scale
+    for(int i=0;i<40;++i) ff.update(0,1,true,fs,.005);
+    assert(ff.torque_nm==0); // HOLD does not maintain a friction offset
+    motor_control::FrictionSettings wrist_fs{true,.05,.01,.05,.5};
+    wrist_fs.validate(3.0);
+    const auto wrist_speed=map.velocity({0.,0.,3.});
+    for(int i=0;i<40;++i) ff.update(wrist_speed[2],1,true,wrist_fs,.005);
+    assert(ff.torque_nm<-.049 && std::abs(ff.torque_nm)<=.05);
+    const double total_ff=-.28+ff.torque_nm;
+    const double bounded=motor_control::boundedVelocity(-10,.1,.2,total_ff,.3,45.5);
+    assert(std::abs(.2*(bounded-.1)+total_ff)<=.3+1e-12);
+    wrist_fs.enabled=false;
+    assert(ff.update(1,1,true,wrist_fs,.005)==0);
+    fs.velocity_smoothing_native=0;
+    bool invalid_friction=false;
+    try { fs.validate(3.0); } catch(const std::invalid_argument&) { invalid_friction=true; }
+    assert(invalid_friction);
     const Joints zero=gravityTorque(Joints::Zero(),gravity);
     const double expected=9.81*(.252*.153859+(.263+.431)*.32+.263*.219637+.431*.24+.431*.055048);
     assert(std::abs(zero(0)-expected)<1e-10);

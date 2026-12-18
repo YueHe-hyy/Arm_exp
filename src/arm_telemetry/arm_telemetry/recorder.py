@@ -73,7 +73,8 @@ class Recording:
             (directory / "motor_control.csv").open("x", newline="", encoding="utf-8"))
         self.motor_writer = csv.writer(self.motor_file)
         self.motor_fields = ("velocity_command_native", "velocity_feedback_native", "motor_kd",
-            "gravity_feedforward_nm", "modeled_total_torque_nm", "feedback_torque_nm", "feedback_age_sec")
+            "gravity_feedforward_nm", "modeled_total_torque_nm", "feedback_torque_nm", "feedback_age_sec",
+            "friction_feedforward_nm", "total_feedforward_nm")
         self.motor_writer.writerow((*TIME_COLUMNS, "stamp_sec", "stamp_nanosec", "enable_sequence",
             *(f"{j}_{field}" for field in self.motor_fields for j in JOINTS)))
         self.velocity_file = files.enter_context(

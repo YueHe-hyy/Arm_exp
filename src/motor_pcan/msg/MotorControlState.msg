@@ -8,3 +8,5 @@ float64[3] gravity_feedforward_nm
 float64[3] modeled_total_torque_nm
 float64[3] feedback_torque_nm
 float64[3] feedback_age_sec
+float64[3] friction_feedforward_nm
+float64[3] total_feedforward_nm # actual gravity+friction field after driver clipping

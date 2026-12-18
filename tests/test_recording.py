@@ -27,6 +27,8 @@ with tempfile.TemporaryDirectory() as folder:
         rec.on_command(msg)
         for field in rec.motor_fields:
             setattr(msg, field, [1., 2., 3.])
+        msg.friction_feedforward_nm = [0., .52, .05]
+        msg.total_feedforward_nm = [.1, .72, .35]
         rec.on_motor_control(msg)
         rec.flush()
     for name in ("velocity_command.csv", "motor_control.csv", "torque_command.csv"):
@@ -38,4 +40,9 @@ with tempfile.TemporaryDirectory() as folder:
         row=list(csv.DictReader(file))[0]
         assert row["enable_sequence"] == "3"
         assert float(row["wrist_commanded_velocity_deg_s"]) == 3.0
+    with (directory/"motor_control.csv").open(newline="", encoding="utf-8") as file:
+        row=list(csv.DictReader(file))[0]
+        assert float(row["small_friction_feedforward_nm"]) == .52
+        assert float(row["wrist_friction_feedforward_nm"]) == .05
+        assert float(row["small_total_feedforward_nm"]) == .72
 print("telemetry CSV schema and callbacks passed")

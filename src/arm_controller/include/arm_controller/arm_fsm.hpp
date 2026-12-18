@@ -92,6 +92,7 @@ struct ControlOutput
     Joints velocity; // corrected, limited velocity command in deg/s
     Joints damping; // motor-native MIT Kd
     Reference reference;
+    double friction_scale = 0.0; // share the gravity/velocity takeover blend
 };
 
 // 统一管理各状态、最新反馈、关节限位和力矩输出。

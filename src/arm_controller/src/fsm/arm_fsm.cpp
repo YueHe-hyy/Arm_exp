@@ -177,7 +177,7 @@ std::optional<ControlOutput> ArmFsm::step()
     }
     last_velocity_command_ = velocity;
     last_output_at_ = now;
-    return ControlOutput{gravity, velocity, settings_.kd, *reference};
+    return ControlOutput{gravity, velocity, settings_.kd, *reference, blend};
 }
 
 const char* modeName(Mode mode)
