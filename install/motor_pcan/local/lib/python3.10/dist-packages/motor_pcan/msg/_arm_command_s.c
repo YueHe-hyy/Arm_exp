@@ -21,6 +21,10 @@
 #include "rosidl_runtime_c/string.h"
 #include "rosidl_runtime_c/string_functions.h"
 
+ROSIDL_GENERATOR_C_IMPORT
+bool builtin_interfaces__msg__time__convert_from_py(PyObject * _pymsg, void * _ros_message);
+ROSIDL_GENERATOR_C_IMPORT
+PyObject * builtin_interfaces__msg__time__convert_to_py(void * raw_ros_message);
 
 ROSIDL_GENERATOR_C_EXPORT
 bool motor_pcan__msg__arm_command__convert_from_py(PyObject * _pymsg, void * _ros_message)
@@ -55,6 +59,35 @@ bool motor_pcan__msg__arm_command__convert_from_py(PyObject * _pymsg, void * _ro
     assert(strncmp("motor_pcan.msg._arm_command.ArmCommand", full_classname_dest, 38) == 0);
   }
   motor_pcan__msg__ArmCommand * ros_message = _ros_message;
+  {  // enable_sequence
+    PyObject * field = PyObject_GetAttrString(_pymsg, "enable_sequence");
+    if (!field) {
+      return false;
+    }
+    assert(PyLong_Check(field));
+    ros_message->enable_sequence = PyLong_AsUnsignedLongLong(field);
+    Py_DECREF(field);
+  }
+  {  // control_mode
+    PyObject * field = PyObject_GetAttrString(_pymsg, "control_mode");
+    if (!field) {
+      return false;
+    }
+    assert(PyLong_Check(field));
+    ros_message->control_mode = (uint8_t)PyLong_AsUnsignedLong(field);
+    Py_DECREF(field);
+  }
+  {  // stamp
+    PyObject * field = PyObject_GetAttrString(_pymsg, "stamp");
+    if (!field) {
+      return false;
+    }
+    if (!builtin_interfaces__msg__time__convert_from_py(field, &ros_message->stamp)) {
+      Py_DECREF(field);
+      return false;
+    }
+    Py_DECREF(field);
+  }
   {  // motor_name
     PyObject * field = PyObject_GetAttrString(_pymsg, "motor_name");
     if (!field) {
@@ -161,6 +194,30 @@ bool motor_pcan__msg__arm_command__convert_from_py(PyObject * _pymsg, void * _ro
     }
     Py_DECREF(field);
   }
+  {  // motor_kd
+    PyObject * field = PyObject_GetAttrString(_pymsg, "motor_kd");
+    if (!field) {
+      return false;
+    }
+    {
+      // TODO(dirk-thomas) use a better way to check the type before casting
+      assert(field->ob_type != NULL);
+      assert(field->ob_type->tp_name != NULL);
+      assert(strcmp(field->ob_type->tp_name, "numpy.ndarray") == 0);
+      PyArrayObject * seq_field = (PyArrayObject *)field;
+      Py_INCREF(seq_field);
+      assert(PyArray_NDIM(seq_field) == 1);
+      assert(PyArray_TYPE(seq_field) == NPY_FLOAT32);
+      Py_ssize_t size = 3;
+      float * dest = ros_message->motor_kd;
+      for (Py_ssize_t i = 0; i < size; ++i) {
+        float tmp = *(npy_float32 *)PyArray_GETPTR1(seq_field, i);
+        memcpy(&dest[i], &tmp, sizeof(float));
+      }
+      Py_DECREF(seq_field);
+    }
+    Py_DECREF(field);
+  }
 
   return true;
 }
@@ -183,6 +240,42 @@ PyObject * motor_pcan__msg__arm_command__convert_to_py(void * raw_ros_message)
     }
   }
   motor_pcan__msg__ArmCommand * ros_message = (motor_pcan__msg__ArmCommand *)raw_ros_message;
+  {  // enable_sequence
+    PyObject * field = NULL;
+    field = PyLong_FromUnsignedLongLong(ros_message->enable_sequence);
+    {
+      int rc = PyObject_SetAttrString(_pymessage, "enable_sequence", field);
+      Py_DECREF(field);
+      if (rc) {
+        return NULL;
+      }
+    }
+  }
+  {  // control_mode
+    PyObject * field = NULL;
+    field = PyLong_FromUnsignedLong(ros_message->control_mode);
+    {
+      int rc = PyObject_SetAttrString(_pymessage, "control_mode", field);
+      Py_DECREF(field);
+      if (rc) {
+        return NULL;
+      }
+    }
+  }
+  {  // stamp
+    PyObject * field = NULL;
+    field = builtin_interfaces__msg__time__convert_to_py(&ros_message->stamp);
+    if (!field) {
+      return NULL;
+    }
+    {
+      int rc = PyObject_SetAttrString(_pymessage, "stamp", field);
+      Py_DECREF(field);
+      if (rc) {
+        return NULL;
+      }
+    }
+  }
   {  // motor_name
     PyObject * field = NULL;
     size_t size = 3;
@@ -260,6 +353,24 @@ PyObject * motor_pcan__msg__arm_command__convert_to_py(void * raw_ros_message)
     assert(sizeof(npy_float32) == sizeof(float));
     npy_float32 * dst = (npy_float32 *)PyArray_GETPTR1(seq_field, 0);
     float * src = &(ros_message->joint_torque[0]);
+    memcpy(dst, src, 3 * sizeof(float));
+    Py_DECREF(field);
+  }
+  {  // motor_kd
+    PyObject * field = NULL;
+    field = PyObject_GetAttrString(_pymessage, "motor_kd");
+    if (!field) {
+      return NULL;
+    }
+    assert(field->ob_type != NULL);
+    assert(field->ob_type->tp_name != NULL);
+    assert(strcmp(field->ob_type->tp_name, "numpy.ndarray") == 0);
+    PyArrayObject * seq_field = (PyArrayObject *)field;
+    assert(PyArray_NDIM(seq_field) == 1);
+    assert(PyArray_TYPE(seq_field) == NPY_FLOAT32);
+    assert(sizeof(npy_float32) == sizeof(float));
+    npy_float32 * dst = (npy_float32 *)PyArray_GETPTR1(seq_field, 0);
+    float * src = &(ros_message->motor_kd[0]);
     memcpy(dst, src, 3 * sizeof(float));
     Py_DECREF(field);
   }

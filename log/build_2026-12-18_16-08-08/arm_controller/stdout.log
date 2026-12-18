@@ -1,0 +1,251 @@
+-- Found ament_cmake: 1.3.14 (/opt/ros/humble/share/ament_cmake/cmake)
+-- Found builtin_interfaces: 1.2.3 (/opt/ros/humble/share/builtin_interfaces/cmake)
+-- Found rosidl_generator_c: 3.1.9 (/opt/ros/humble/share/rosidl_generator_c/cmake)
+-- Found rosidl_adapter: 3.1.9 (/opt/ros/humble/share/rosidl_adapter/cmake)
+-- Found rosidl_generator_cpp: 3.1.9 (/opt/ros/humble/share/rosidl_generator_cpp/cmake)
+-- Using all available rosidl_typesupport_c: rosidl_typesupport_fastrtps_c;rosidl_typesupport_introspection_c
+-- Using all available rosidl_typesupport_cpp: rosidl_typesupport_fastrtps_cpp;rosidl_typesupport_introspection_cpp
+-- Found rosidl_default_generators: 1.2.1 (/opt/ros/humble/share/rosidl_default_generators/cmake)
+-- Found rclcpp: 16.0.21 (/opt/ros/humble/share/rclcpp/cmake)
+-- Found rmw_implementation_cmake: 6.1.4 (/opt/ros/humble/share/rmw_implementation_cmake/cmake)
+-- Found rmw_fastrtps_cpp: 6.2.10 (/opt/ros/humble/share/rmw_fastrtps_cpp/cmake)
+-- Using RMW implementation 'rmw_fastrtps_cpp' as default
+-- Found motor_pcan: 0.1.0 (/home/yuehe/RC/arm_main/install/motor_pcan/share/motor_pcan/cmake)
+-- Found std_srvs: 4.9.2 (/opt/ros/humble/share/std_srvs/cmake)
+-- Found ament_cmake_ros: 0.10.1 (/opt/ros/humble/share/ament_cmake_ros/cmake)
+-- Using all available rosidl_typesupport_c: rosidl_typesupport_fastrtps_c;rosidl_typesupport_introspection_c
+-- Using all available rosidl_typesupport_cpp: rosidl_typesupport_fastrtps_cpp;rosidl_typesupport_introspection_cpp
+-- Found python_cmake_module: 0.10.0 (/opt/ros/humble/share/python_cmake_module/cmake)
+-- Using PYTHON_EXECUTABLE: /usr/bin/python3
+-- Using PYTHON_INCLUDE_DIRS: /usr/include/python3.10
+-- Using PYTHON_LIBRARIES: /usr/lib/x86_64-linux-gnu/libpython3.10.so
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /home/yuehe/RC/arm_main/build/arm_controller
+[35m[1mConsolidate compiler generated dependencies of target arm_controller__rosidl_generator_c[0m
+[35m[1mConsolidate compiler generated dependencies of target arm_control_core[0m
+[  1%] Built target arm_controller__rs
+[  3%] Built target arm_controller__cpp
+[ 11%] Built target arm_controller__rosidl_generator_c
+[ 11%] Built target ament_cmake_python_copy_arm_controller
+[35m[1mConsolidate compiler generated dependencies of target arm_controller__rosidl_typesupport_fastrtps_cpp[0m
+[35m[1mConsolidate compiler generated dependencies of target arm_controller__rosidl_typesupport_cpp[0m
+[35m[1mConsolidate compiler generated dependencies of target arm_controller__rosidl_typesupport_introspection_cpp[0m
+[35m[1mConsolidate compiler generated dependencies of target arm_controller__rosidl_typesupport_fastrtps_c[0m
+[35m[1mConsolidate compiler generated dependencies of target arm_controller__rosidl_typesupport_c[0m
+[35m[1mConsolidate compiler generated dependencies of target arm_controller__rosidl_typesupport_introspection_c[0m
+[ 20%] Built target arm_controller__rosidl_typesupport_c
+[ 28%] Built target arm_controller__rosidl_typesupport_fastrtps_cpp
+[ 36%] Built target arm_controller__rosidl_typesupport_introspection_c
+[ 38%] [32mBuilding CXX object CMakeFiles/arm_control_core.dir/src/control/control_math.cpp.o[0m
+[ 46%] Built target arm_controller__rosidl_typesupport_fastrtps_c
+[ 48%] [32mBuilding CXX object CMakeFiles/arm_control_core.dir/src/fsm/states/wait_feedback/state.cpp.o[0m
+[ 56%] Built target arm_controller__rosidl_typesupport_introspection_cpp
+[ 65%] Built target arm_controller__rosidl_typesupport_cpp
+[ 66%] [32mBuilding CXX object CMakeFiles/arm_control_core.dir/src/fsm/arm_fsm.cpp.o[0m
+[ 68%] [32mBuilding CXX object CMakeFiles/arm_control_core.dir/src/fsm/states/hold/state.cpp.o[0m
+[ 70%] [32mBuilding CXX object CMakeFiles/arm_control_core.dir/src/fsm/states/moving_state.cpp.o[0m
+[ 71%] [32mBuilding CXX object CMakeFiles/arm_control_core.dir/src/fsm/states/moving_joint/state.cpp.o[0m
+[ 73%] [32mBuilding CXX object CMakeFiles/arm_control_core.dir/src/fsm/states/fault/state.cpp.o[0m
+[ 75%] [32mBuilding CXX object CMakeFiles/arm_control_core.dir/src/fsm/states/moving_cartesian/state.cpp.o[0m
+[ 75%] Built target arm_controller
+[ 76%] Built target arm_controller__py
+[35m[1mConsolidate compiler generated dependencies of target arm_controller__rosidl_generator_py[0m
+[ 83%] Built target arm_controller__rosidl_generator_py
+[35m[1mConsolidate compiler generated dependencies of target arm_controller__rosidl_typesupport_introspection_c__pyext[0m
+[35m[1mConsolidate compiler generated dependencies of target arm_controller__rosidl_typesupport_fastrtps_c__pyext[0m
+[35m[1mConsolidate compiler generated dependencies of target arm_controller__rosidl_typesupport_c__pyext[0m
+[ 86%] Built target arm_controller__rosidl_typesupport_introspection_c__pyext
+[ 90%] Built target arm_controller__rosidl_typesupport_fastrtps_c__pyext
+[ 93%] Built target arm_controller__rosidl_typesupport_c__pyext
+running egg_info
+writing arm_controller.egg-info/PKG-INFO
+writing dependency_links to arm_controller.egg-info/dependency_links.txt
+writing top-level names to arm_controller.egg-info/top_level.txt
+reading manifest file 'arm_controller.egg-info/SOURCES.txt'
+writing manifest file 'arm_controller.egg-info/SOURCES.txt'
+[ 93%] Built target ament_cmake_python_build_arm_controller_egg
+[ 95%] [32m[1mLinking CXX static library libarm_control_core.a[0m
+[ 95%] Built target arm_control_core
+[35m[1mConsolidate compiler generated dependencies of target arm_controller_node[0m
+[ 96%] [32mBuilding CXX object CMakeFiles/arm_controller_node.dir/src/main.cpp.o[0m
+[ 98%] [32mBuilding CXX object CMakeFiles/arm_controller_node.dir/src/ros/controller_node.cpp.o[0m
+[100%] [32m[1mLinking CXX executable arm_controller_node[0m
+[100%] Built target arm_controller_node
+-- Install configuration: ""
+-- Up-to-date: /home/yuehe/RC/arm_main/install/arm_controller/share/ament_index/resource_index/rosidl_interfaces/arm_controller
+-- Up-to-date: /home/yuehe/RC/arm_main/install/arm_controller/include/arm_controller/arm_controller
+-- Up-to-date: /home/yuehe/RC/arm_main/install/arm_controller/include/arm_controller/arm_controller/msg
+-- Up-to-date: /home/yuehe/RC/arm_main/install/arm_controller/include/arm_controller/arm_controller/msg/joint_reference.h
+-- Up-to-date: /home/yuehe/RC/arm_main/install/arm_controller/include/arm_controller/arm_controller/msg/detail
+-- Up-to-date: /home/yuehe/RC/arm_main/install/arm_controller/include/arm_controller/arm_controller/msg/detail/motion_event__functions.h
+-- Up-to-date: /home/yuehe/RC/arm_main/install/arm_controller/include/arm_controller/arm_controller/msg/detail/motion_event__functions.c
+-- Up-to-date: /home/yuehe/RC/arm_main/install/arm_controller/include/arm_controller/arm_controller/msg/detail/wrist_torque_breakdown__functions.c
+-- Up-to-date: /home/yuehe/RC/arm_main/install/arm_controller/include/arm_controller/arm_controller/msg/detail/joint_reference__functions.c
+-- Up-to-date: /home/yuehe/RC/arm_main/install/arm_controller/include/arm_controller/arm_controller/msg/detail/wrist_torque_breakdown__functions.h
+-- Up-to-date: /home/yuehe/RC/arm_main/install/arm_controller/include/arm_controller/arm_controller/msg/detail/joint_reference__type_support.h
+-- Up-to-date: /home/yuehe/RC/arm_main/install/arm_controller/include/arm_controller/arm_controller/msg/detail/wrist_torque_breakdown__type_support.h
+-- Up-to-date: /home/yuehe/RC/arm_main/install/arm_controller/include/arm_controller/arm_controller/msg/detail/joint_reference__functions.h
+-- Up-to-date: /home/yuehe/RC/arm_main/install/arm_controller/include/arm_controller/arm_controller/msg/detail/motion_event__struct.h
+-- Up-to-date: /home/yuehe/RC/arm_main/install/arm_controller/include/arm_controller/arm_controller/msg/detail/wrist_torque_breakdown__struct.h
+-- Up-to-date: /home/yuehe/RC/arm_main/install/arm_controller/include/arm_controller/arm_controller/msg/detail/motion_event__type_support.h
+-- Up-to-date: /home/yuehe/RC/arm_main/install/arm_controller/include/arm_controller/arm_controller/msg/detail/joint_reference__struct.h
+-- Up-to-date: /home/yuehe/RC/arm_main/install/arm_controller/include/arm_controller/arm_controller/msg/rosidl_generator_c__visibility_control.h
+-- Up-to-date: /home/yuehe/RC/arm_main/install/arm_controller/include/arm_controller/arm_controller/msg/wrist_torque_breakdown.h
+-- Up-to-date: /home/yuehe/RC/arm_main/install/arm_controller/include/arm_controller/arm_controller/msg/motion_event.h
+-- Up-to-date: /home/yuehe/RC/arm_main/install/arm_controller/share/arm_controller/environment/library_path.sh
+-- Installing: /home/yuehe/RC/arm_main/install/arm_controller/share/arm_controller/environment/library_path.dsv
+-- Up-to-date: /home/yuehe/RC/arm_main/install/arm_controller/lib/libarm_controller__rosidl_generator_c.so
+-- Up-to-date: /home/yuehe/RC/arm_main/install/arm_controller/include/arm_controller/arm_controller
+-- Up-to-date: /home/yuehe/RC/arm_main/install/arm_controller/include/arm_controller/arm_controller/msg
+-- Up-to-date: /home/yuehe/RC/arm_main/install/arm_controller/include/arm_controller/arm_controller/msg/rosidl_typesupport_fastrtps_c__visibility_control.h
+-- Up-to-date: /home/yuehe/RC/arm_main/install/arm_controller/include/arm_controller/arm_controller/msg/detail
+-- Up-to-date: /home/yuehe/RC/arm_main/install/arm_controller/include/arm_controller/arm_controller/msg/detail/motion_event__rosidl_typesupport_fastrtps_c.h
+-- Up-to-date: /home/yuehe/RC/arm_main/install/arm_controller/include/arm_controller/arm_controller/msg/detail/wrist_torque_breakdown__rosidl_typesupport_fastrtps_c.h
+-- Up-to-date: /home/yuehe/RC/arm_main/install/arm_controller/include/arm_controller/arm_controller/msg/detail/joint_reference__rosidl_typesupport_fastrtps_c.h
+-- Up-to-date: /home/yuehe/RC/arm_main/install/arm_controller/lib/libarm_controller__rosidl_typesupport_fastrtps_c.so
+-- Up-to-date: /home/yuehe/RC/arm_main/install/arm_controller/include/arm_controller/arm_controller
+-- Up-to-date: /home/yuehe/RC/arm_main/install/arm_controller/include/arm_controller/arm_controller/msg
+-- Up-to-date: /home/yuehe/RC/arm_main/install/arm_controller/include/arm_controller/arm_controller/msg/detail
+-- Up-to-date: /home/yuehe/RC/arm_main/install/arm_controller/include/arm_controller/arm_controller/msg/detail/motion_event__struct.hpp
+-- Up-to-date: /home/yuehe/RC/arm_main/install/arm_controller/include/arm_controller/arm_controller/msg/detail/joint_reference__traits.hpp
+-- Up-to-date: /home/yuehe/RC/arm_main/install/arm_controller/include/arm_controller/arm_controller/msg/detail/motion_event__builder.hpp
+-- Up-to-date: /home/yuehe/RC/arm_main/install/arm_controller/include/arm_controller/arm_controller/msg/detail/motion_event__traits.hpp
+-- Up-to-date: /home/yuehe/RC/arm_main/install/arm_controller/include/arm_controller/arm_controller/msg/detail/joint_reference__type_support.hpp
+-- Up-to-date: /home/yuehe/RC/arm_main/install/arm_controller/include/arm_controller/arm_controller/msg/detail/motion_event__type_support.hpp
+-- Up-to-date: /home/yuehe/RC/arm_main/install/arm_controller/include/arm_controller/arm_controller/msg/detail/joint_reference__builder.hpp
+-- Up-to-date: /home/yuehe/RC/arm_main/install/arm_controller/include/arm_controller/arm_controller/msg/detail/wrist_torque_breakdown__traits.hpp
+-- Up-to-date: /home/yuehe/RC/arm_main/install/arm_controller/include/arm_controller/arm_controller/msg/detail/wrist_torque_breakdown__struct.hpp
+-- Up-to-date: /home/yuehe/RC/arm_main/install/arm_controller/include/arm_controller/arm_controller/msg/detail/wrist_torque_breakdown__type_support.hpp
+-- Up-to-date: /home/yuehe/RC/arm_main/install/arm_controller/include/arm_controller/arm_controller/msg/detail/wrist_torque_breakdown__builder.hpp
+-- Up-to-date: /home/yuehe/RC/arm_main/install/arm_controller/include/arm_controller/arm_controller/msg/detail/joint_reference__struct.hpp
+-- Up-to-date: /home/yuehe/RC/arm_main/install/arm_controller/include/arm_controller/arm_controller/msg/rosidl_generator_cpp__visibility_control.hpp
+-- Up-to-date: /home/yuehe/RC/arm_main/install/arm_controller/include/arm_controller/arm_controller/msg/wrist_torque_breakdown.hpp
+-- Up-to-date: /home/yuehe/RC/arm_main/install/arm_controller/include/arm_controller/arm_controller/msg/motion_event.hpp
+-- Up-to-date: /home/yuehe/RC/arm_main/install/arm_controller/include/arm_controller/arm_controller/msg/joint_reference.hpp
+-- Up-to-date: /home/yuehe/RC/arm_main/install/arm_controller/include/arm_controller/arm_controller
+-- Up-to-date: /home/yuehe/RC/arm_main/install/arm_controller/include/arm_controller/arm_controller/msg
+-- Up-to-date: /home/yuehe/RC/arm_main/install/arm_controller/include/arm_controller/arm_controller/msg/detail
+-- Up-to-date: /home/yuehe/RC/arm_main/install/arm_controller/include/arm_controller/arm_controller/msg/detail/wrist_torque_breakdown__rosidl_typesupport_fastrtps_cpp.hpp
+-- Installing: /home/yuehe/RC/arm_main/install/arm_controller/include/arm_controller/arm_controller/msg/detail/dds_fastrtps
+-- Up-to-date: /home/yuehe/RC/arm_main/install/arm_controller/include/arm_controller/arm_controller/msg/detail/joint_reference__rosidl_typesupport_fastrtps_cpp.hpp
+-- Up-to-date: /home/yuehe/RC/arm_main/install/arm_controller/include/arm_controller/arm_controller/msg/detail/motion_event__rosidl_typesupport_fastrtps_cpp.hpp
+-- Up-to-date: /home/yuehe/RC/arm_main/install/arm_controller/include/arm_controller/arm_controller/msg/rosidl_typesupport_fastrtps_cpp__visibility_control.h
+-- Up-to-date: /home/yuehe/RC/arm_main/install/arm_controller/lib/libarm_controller__rosidl_typesupport_fastrtps_cpp.so
+-- Up-to-date: /home/yuehe/RC/arm_main/install/arm_controller/include/arm_controller/arm_controller
+-- Up-to-date: /home/yuehe/RC/arm_main/install/arm_controller/include/arm_controller/arm_controller/msg
+-- Up-to-date: /home/yuehe/RC/arm_main/install/arm_controller/include/arm_controller/arm_controller/msg/detail
+-- Up-to-date: /home/yuehe/RC/arm_main/install/arm_controller/include/arm_controller/arm_controller/msg/detail/joint_reference__type_support.c
+-- Up-to-date: /home/yuehe/RC/arm_main/install/arm_controller/include/arm_controller/arm_controller/msg/detail/joint_reference__rosidl_typesupport_introspection_c.h
+-- Up-to-date: /home/yuehe/RC/arm_main/install/arm_controller/include/arm_controller/arm_controller/msg/detail/motion_event__type_support.c
+-- Up-to-date: /home/yuehe/RC/arm_main/install/arm_controller/include/arm_controller/arm_controller/msg/detail/motion_event__rosidl_typesupport_introspection_c.h
+-- Up-to-date: /home/yuehe/RC/arm_main/install/arm_controller/include/arm_controller/arm_controller/msg/detail/wrist_torque_breakdown__type_support.c
+-- Up-to-date: /home/yuehe/RC/arm_main/install/arm_controller/include/arm_controller/arm_controller/msg/detail/wrist_torque_breakdown__rosidl_typesupport_introspection_c.h
+-- Up-to-date: /home/yuehe/RC/arm_main/install/arm_controller/include/arm_controller/arm_controller/msg/rosidl_typesupport_introspection_c__visibility_control.h
+-- Up-to-date: /home/yuehe/RC/arm_main/install/arm_controller/lib/libarm_controller__rosidl_typesupport_introspection_c.so
+-- Up-to-date: /home/yuehe/RC/arm_main/install/arm_controller/lib/libarm_controller__rosidl_typesupport_c.so
+-- Up-to-date: /home/yuehe/RC/arm_main/install/arm_controller/include/arm_controller/arm_controller
+-- Up-to-date: /home/yuehe/RC/arm_main/install/arm_controller/include/arm_controller/arm_controller/msg
+-- Up-to-date: /home/yuehe/RC/arm_main/install/arm_controller/include/arm_controller/arm_controller/msg/detail
+-- Up-to-date: /home/yuehe/RC/arm_main/install/arm_controller/include/arm_controller/arm_controller/msg/detail/wrist_torque_breakdown__rosidl_typesupport_introspection_cpp.hpp
+-- Up-to-date: /home/yuehe/RC/arm_main/install/arm_controller/include/arm_controller/arm_controller/msg/detail/wrist_torque_breakdown__type_support.cpp
+-- Up-to-date: /home/yuehe/RC/arm_main/install/arm_controller/include/arm_controller/arm_controller/msg/detail/joint_reference__type_support.cpp
+-- Up-to-date: /home/yuehe/RC/arm_main/install/arm_controller/include/arm_controller/arm_controller/msg/detail/motion_event__type_support.cpp
+-- Up-to-date: /home/yuehe/RC/arm_main/install/arm_controller/include/arm_controller/arm_controller/msg/detail/motion_event__rosidl_typesupport_introspection_cpp.hpp
+-- Up-to-date: /home/yuehe/RC/arm_main/install/arm_controller/include/arm_controller/arm_controller/msg/detail/joint_reference__rosidl_typesupport_introspection_cpp.hpp
+-- Up-to-date: /home/yuehe/RC/arm_main/install/arm_controller/lib/libarm_controller__rosidl_typesupport_introspection_cpp.so
+-- Up-to-date: /home/yuehe/RC/arm_main/install/arm_controller/lib/libarm_controller__rosidl_typesupport_cpp.so
+-- Up-to-date: /home/yuehe/RC/arm_main/install/arm_controller/share/arm_controller/environment/pythonpath.sh
+-- Installing: /home/yuehe/RC/arm_main/install/arm_controller/share/arm_controller/environment/pythonpath.dsv
+-- Up-to-date: /home/yuehe/RC/arm_main/install/arm_controller/local/lib/python3.10/dist-packages/arm_controller-0.1.0-py3.10.egg-info
+-- Installing: /home/yuehe/RC/arm_main/install/arm_controller/local/lib/python3.10/dist-packages/arm_controller-0.1.0-py3.10.egg-info/SOURCES.txt
+-- Installing: /home/yuehe/RC/arm_main/install/arm_controller/local/lib/python3.10/dist-packages/arm_controller-0.1.0-py3.10.egg-info/top_level.txt
+-- Installing: /home/yuehe/RC/arm_main/install/arm_controller/local/lib/python3.10/dist-packages/arm_controller-0.1.0-py3.10.egg-info/PKG-INFO
+-- Installing: /home/yuehe/RC/arm_main/install/arm_controller/local/lib/python3.10/dist-packages/arm_controller-0.1.0-py3.10.egg-info/dependency_links.txt
+-- Up-to-date: /home/yuehe/RC/arm_main/install/arm_controller/local/lib/python3.10/dist-packages/arm_controller
+-- Up-to-date: /home/yuehe/RC/arm_main/install/arm_controller/local/lib/python3.10/dist-packages/arm_controller/libarm_controller__rosidl_generator_py.so
+-- Installing: /home/yuehe/RC/arm_main/install/arm_controller/local/lib/python3.10/dist-packages/arm_controller/__init__.py
+-- Up-to-date: /home/yuehe/RC/arm_main/install/arm_controller/local/lib/python3.10/dist-packages/arm_controller/arm_controller_s__rosidl_typesupport_c.cpython-310-x86_64-linux-gnu.so
+-- Up-to-date: /home/yuehe/RC/arm_main/install/arm_controller/local/lib/python3.10/dist-packages/arm_controller/msg
+-- Up-to-date: /home/yuehe/RC/arm_main/install/arm_controller/local/lib/python3.10/dist-packages/arm_controller/msg/_motion_event_s.c
+-- Up-to-date: /home/yuehe/RC/arm_main/install/arm_controller/local/lib/python3.10/dist-packages/arm_controller/msg/_wrist_torque_breakdown.py
+-- Up-to-date: /home/yuehe/RC/arm_main/install/arm_controller/local/lib/python3.10/dist-packages/arm_controller/msg/__init__.py
+-- Up-to-date: /home/yuehe/RC/arm_main/install/arm_controller/local/lib/python3.10/dist-packages/arm_controller/msg/_motion_event.py
+-- Up-to-date: /home/yuehe/RC/arm_main/install/arm_controller/local/lib/python3.10/dist-packages/arm_controller/msg/_joint_reference.py
+-- Up-to-date: /home/yuehe/RC/arm_main/install/arm_controller/local/lib/python3.10/dist-packages/arm_controller/msg/_wrist_torque_breakdown_s.c
+-- Up-to-date: /home/yuehe/RC/arm_main/install/arm_controller/local/lib/python3.10/dist-packages/arm_controller/msg/_joint_reference_s.c
+-- Up-to-date: /home/yuehe/RC/arm_main/install/arm_controller/local/lib/python3.10/dist-packages/arm_controller/_arm_controller_s.ep.rosidl_typesupport_c.c
+-- Up-to-date: /home/yuehe/RC/arm_main/install/arm_controller/local/lib/python3.10/dist-packages/arm_controller/arm_controller_s__rosidl_typesupport_fastrtps_c.cpython-310-x86_64-linux-gnu.so
+-- Up-to-date: /home/yuehe/RC/arm_main/install/arm_controller/local/lib/python3.10/dist-packages/arm_controller/arm_controller_s__rosidl_typesupport_introspection_c.cpython-310-x86_64-linux-gnu.so
+-- Up-to-date: /home/yuehe/RC/arm_main/install/arm_controller/local/lib/python3.10/dist-packages/arm_controller/_arm_controller_s.ep.rosidl_typesupport_fastrtps_c.c
+-- Up-to-date: /home/yuehe/RC/arm_main/install/arm_controller/local/lib/python3.10/dist-packages/arm_controller/_arm_controller_s.ep.rosidl_typesupport_introspection_c.c
+Listing '/home/yuehe/RC/arm_main/install/arm_controller/local/lib/python3.10/dist-packages/arm_controller'...
+Compiling '/home/yuehe/RC/arm_main/install/arm_controller/local/lib/python3.10/dist-packages/arm_controller/__init__.py'...
+Listing '/home/yuehe/RC/arm_main/install/arm_controller/local/lib/python3.10/dist-packages/arm_controller/msg'...
+-- Up-to-date: /home/yuehe/RC/arm_main/install/arm_controller/local/lib/python3.10/dist-packages/arm_controller/arm_controller_s__rosidl_typesupport_fastrtps_c.cpython-310-x86_64-linux-gnu.so
+-- Up-to-date: /home/yuehe/RC/arm_main/install/arm_controller/local/lib/python3.10/dist-packages/arm_controller/arm_controller_s__rosidl_typesupport_introspection_c.cpython-310-x86_64-linux-gnu.so
+-- Up-to-date: /home/yuehe/RC/arm_main/install/arm_controller/local/lib/python3.10/dist-packages/arm_controller/arm_controller_s__rosidl_typesupport_c.cpython-310-x86_64-linux-gnu.so
+-- Up-to-date: /home/yuehe/RC/arm_main/install/arm_controller/lib/libarm_controller__rosidl_generator_py.so
+-- Up-to-date: /home/yuehe/RC/arm_main/install/arm_controller/share/arm_controller/rust
+-- Up-to-date: /home/yuehe/RC/arm_main/install/arm_controller/share/arm_controller/rust/build.rs
+-- Up-to-date: /home/yuehe/RC/arm_main/install/arm_controller/share/arm_controller/rust/Cargo.toml
+-- Up-to-date: /home/yuehe/RC/arm_main/install/arm_controller/share/arm_controller/rust/src
+-- Up-to-date: /home/yuehe/RC/arm_main/install/arm_controller/share/arm_controller/rust/src/lib.rs
+-- Up-to-date: /home/yuehe/RC/arm_main/install/arm_controller/share/arm_controller/rust/src/msg.rs
+-- Up-to-date: /home/yuehe/RC/arm_main/install/arm_controller/share/arm_controller/rust/src/msg
+-- Up-to-date: /home/yuehe/RC/arm_main/install/arm_controller/share/arm_controller/rust/src/msg/rmw.rs
+-- Up-to-date: /home/yuehe/RC/arm_main/install/arm_controller/share/arm_controller/msg/JointReference.idl
+-- Up-to-date: /home/yuehe/RC/arm_main/install/arm_controller/share/arm_controller/msg/WristTorqueBreakdown.idl
+-- Up-to-date: /home/yuehe/RC/arm_main/install/arm_controller/share/arm_controller/msg/MotionEvent.idl
+-- Up-to-date: /home/yuehe/RC/arm_main/install/arm_controller/share/arm_controller/msg/JointReference.msg
+-- Up-to-date: /home/yuehe/RC/arm_main/install/arm_controller/share/arm_controller/msg/WristTorqueBreakdown.msg
+-- Up-to-date: /home/yuehe/RC/arm_main/install/arm_controller/share/arm_controller/msg/MotionEvent.msg
+-- Installing: /home/yuehe/RC/arm_main/install/arm_controller/lib/arm_controller/arm_controller_node
+-- Set runtime path of "/home/yuehe/RC/arm_main/install/arm_controller/lib/arm_controller/arm_controller_node" to ""
+-- Up-to-date: /home/yuehe/RC/arm_main/install/arm_controller/share/arm_controller/config
+-- Installing: /home/yuehe/RC/arm_main/install/arm_controller/share/arm_controller/config/arm_controller.yaml
+-- Up-to-date: /home/yuehe/RC/arm_main/install/arm_controller/share/arm_controller/config/arm_targets.yaml
+-- Up-to-date: /home/yuehe/RC/arm_main/install/arm_controller/share/arm_controller/launch
+-- Up-to-date: /home/yuehe/RC/arm_main/install/arm_controller/share/arm_controller/launch/__pycache__
+-- Up-to-date: /home/yuehe/RC/arm_main/install/arm_controller/share/arm_controller/launch/__pycache__/arm_controller.launch.cpython-310.pyc
+-- Up-to-date: /home/yuehe/RC/arm_main/install/arm_controller/share/arm_controller/launch/arm_controller.launch.py
+-- Up-to-date: /home/yuehe/RC/arm_main/install/arm_controller/share/ament_index/resource_index/package_run_dependencies/arm_controller
+-- Up-to-date: /home/yuehe/RC/arm_main/install/arm_controller/share/ament_index/resource_index/parent_prefix_path/arm_controller
+-- Up-to-date: /home/yuehe/RC/arm_main/install/arm_controller/share/arm_controller/environment/ament_prefix_path.sh
+-- Installing: /home/yuehe/RC/arm_main/install/arm_controller/share/arm_controller/environment/ament_prefix_path.dsv
+-- Up-to-date: /home/yuehe/RC/arm_main/install/arm_controller/share/arm_controller/environment/path.sh
+-- Installing: /home/yuehe/RC/arm_main/install/arm_controller/share/arm_controller/environment/path.dsv
+-- Up-to-date: /home/yuehe/RC/arm_main/install/arm_controller/share/arm_controller/local_setup.bash
+-- Up-to-date: /home/yuehe/RC/arm_main/install/arm_controller/share/arm_controller/local_setup.sh
+-- Up-to-date: /home/yuehe/RC/arm_main/install/arm_controller/share/arm_controller/local_setup.zsh
+-- Installing: /home/yuehe/RC/arm_main/install/arm_controller/share/arm_controller/local_setup.dsv
+-- Installing: /home/yuehe/RC/arm_main/install/arm_controller/share/arm_controller/package.dsv
+-- Up-to-date: /home/yuehe/RC/arm_main/install/arm_controller/share/ament_index/resource_index/packages/arm_controller
+-- Up-to-date: /home/yuehe/RC/arm_main/install/arm_controller/share/arm_controller/cmake/export_arm_controller__rosidl_generator_cExport.cmake
+-- Up-to-date: /home/yuehe/RC/arm_main/install/arm_controller/share/arm_controller/cmake/export_arm_controller__rosidl_generator_cExport-noconfig.cmake
+-- Up-to-date: /home/yuehe/RC/arm_main/install/arm_controller/share/arm_controller/cmake/export_arm_controller__rosidl_typesupport_fastrtps_cExport.cmake
+-- Up-to-date: /home/yuehe/RC/arm_main/install/arm_controller/share/arm_controller/cmake/export_arm_controller__rosidl_typesupport_fastrtps_cExport-noconfig.cmake
+-- Up-to-date: /home/yuehe/RC/arm_main/install/arm_controller/share/arm_controller/cmake/export_arm_controller__rosidl_generator_cppExport.cmake
+-- Up-to-date: /home/yuehe/RC/arm_main/install/arm_controller/share/arm_controller/cmake/export_arm_controller__rosidl_typesupport_fastrtps_cppExport.cmake
+-- Up-to-date: /home/yuehe/RC/arm_main/install/arm_controller/share/arm_controller/cmake/export_arm_controller__rosidl_typesupport_fastrtps_cppExport-noconfig.cmake
+-- Up-to-date: /home/yuehe/RC/arm_main/install/arm_controller/share/arm_controller/cmake/arm_controller__rosidl_typesupport_introspection_cExport.cmake
+-- Up-to-date: /home/yuehe/RC/arm_main/install/arm_controller/share/arm_controller/cmake/arm_controller__rosidl_typesupport_introspection_cExport-noconfig.cmake
+-- Up-to-date: /home/yuehe/RC/arm_main/install/arm_controller/share/arm_controller/cmake/arm_controller__rosidl_typesupport_cExport.cmake
+-- Up-to-date: /home/yuehe/RC/arm_main/install/arm_controller/share/arm_controller/cmake/arm_controller__rosidl_typesupport_cExport-noconfig.cmake
+-- Up-to-date: /home/yuehe/RC/arm_main/install/arm_controller/share/arm_controller/cmake/arm_controller__rosidl_typesupport_introspection_cppExport.cmake
+-- Up-to-date: /home/yuehe/RC/arm_main/install/arm_controller/share/arm_controller/cmake/arm_controller__rosidl_typesupport_introspection_cppExport-noconfig.cmake
+-- Up-to-date: /home/yuehe/RC/arm_main/install/arm_controller/share/arm_controller/cmake/arm_controller__rosidl_typesupport_cppExport.cmake
+-- Up-to-date: /home/yuehe/RC/arm_main/install/arm_controller/share/arm_controller/cmake/arm_controller__rosidl_typesupport_cppExport-noconfig.cmake
+-- Up-to-date: /home/yuehe/RC/arm_main/install/arm_controller/share/arm_controller/cmake/export_arm_controller__rosidl_generator_pyExport.cmake
+-- Up-to-date: /home/yuehe/RC/arm_main/install/arm_controller/share/arm_controller/cmake/export_arm_controller__rosidl_generator_pyExport-noconfig.cmake
+-- Up-to-date: /home/yuehe/RC/arm_main/install/arm_controller/share/arm_controller/cmake/rosidl_cmake-extras.cmake
+-- Up-to-date: /home/yuehe/RC/arm_main/install/arm_controller/share/arm_controller/cmake/ament_cmake_export_dependencies-extras.cmake
+-- Up-to-date: /home/yuehe/RC/arm_main/install/arm_controller/share/arm_controller/cmake/ament_cmake_export_include_directories-extras.cmake
+-- Up-to-date: /home/yuehe/RC/arm_main/install/arm_controller/share/arm_controller/cmake/ament_cmake_export_libraries-extras.cmake
+-- Up-to-date: /home/yuehe/RC/arm_main/install/arm_controller/share/arm_controller/cmake/ament_cmake_export_targets-extras.cmake
+-- Up-to-date: /home/yuehe/RC/arm_main/install/arm_controller/share/arm_controller/cmake/rosidl_cmake_export_typesupport_targets-extras.cmake
+-- Up-to-date: /home/yuehe/RC/arm_main/install/arm_controller/share/arm_controller/cmake/rosidl_cmake_export_typesupport_libraries-extras.cmake
+-- Up-to-date: /home/yuehe/RC/arm_main/install/arm_controller/share/arm_controller/cmake/rosidl_cmake_aggregate_target-extras.cmake
+-- Up-to-date: /home/yuehe/RC/arm_main/install/arm_controller/share/arm_controller/cmake/arm_controllerConfig.cmake
+-- Up-to-date: /home/yuehe/RC/arm_main/install/arm_controller/share/arm_controller/cmake/arm_controllerConfig-version.cmake
+-- Up-to-date: /home/yuehe/RC/arm_main/install/arm_controller/share/arm_controller/package.xml

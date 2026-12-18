@@ -113,7 +113,7 @@ void assign_function__ArmState__joint_velocity(
   item = value;
 }
 
-static const ::rosidl_typesupport_introspection_cpp::MessageMember ArmState_message_member_array[3] = {
+static const ::rosidl_typesupport_introspection_cpp::MessageMember ArmState_message_member_array[4] = {
   {
     "stamp",  // name
     ::rosidl_typesupport_introspection_cpp::ROS_TYPE_MESSAGE,  // type
@@ -164,13 +164,30 @@ static const ::rosidl_typesupport_introspection_cpp::MessageMember ArmState_mess
     fetch_function__ArmState__joint_velocity,  // fetch(index, &value) function pointer
     assign_function__ArmState__joint_velocity,  // assign(index, value) function pointer
     nullptr  // resize(index) function pointer
+  },
+  {
+    "enable_sequence",  // name
+    ::rosidl_typesupport_introspection_cpp::ROS_TYPE_UINT64,  // type
+    0,  // upper bound of string
+    nullptr,  // members of sub message
+    false,  // is array
+    0,  // array size
+    false,  // is upper bound
+    offsetof(motor_pcan::msg::ArmState, enable_sequence),  // bytes offset in struct
+    nullptr,  // default value
+    nullptr,  // size() function pointer
+    nullptr,  // get_const(index) function pointer
+    nullptr,  // get(index) function pointer
+    nullptr,  // fetch(index, &value) function pointer
+    nullptr,  // assign(index, value) function pointer
+    nullptr  // resize(index) function pointer
   }
 };
 
 static const ::rosidl_typesupport_introspection_cpp::MessageMembers ArmState_message_members = {
   "motor_pcan::msg",  // message namespace
   "ArmState",  // message name
-  3,  // number of fields
+  4,  // number of fields
   sizeof(motor_pcan::msg::ArmState),
   ArmState_message_member_array,  // message members
   ArmState_init_function,  // function to initialize message memory (memory has to be allocated)

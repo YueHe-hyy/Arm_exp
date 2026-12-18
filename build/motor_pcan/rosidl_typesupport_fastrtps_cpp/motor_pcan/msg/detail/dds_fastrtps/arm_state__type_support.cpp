@@ -68,6 +68,8 @@ cdr_serialize(
   {
     cdr << ros_message.joint_velocity;
   }
+  // Member: enable_sequence
+  cdr << ros_message.enable_sequence;
   return true;
 }
 
@@ -90,6 +92,9 @@ cdr_deserialize(
   {
     cdr >> ros_message.joint_velocity;
   }
+
+  // Member: enable_sequence
+  cdr >> ros_message.enable_sequence;
 
   return true;
 }  // NOLINT(readability/fn_size)
@@ -124,6 +129,12 @@ get_serialized_size(
     size_t array_size = 3;
     size_t item_size = sizeof(ros_message.joint_velocity[0]);
     current_alignment += array_size * item_size +
+      eprosima::fastcdr::Cdr::alignment(current_alignment, item_size);
+  }
+  // Member: enable_sequence
+  {
+    size_t item_size = sizeof(ros_message.enable_sequence);
+    current_alignment += item_size +
       eprosima::fastcdr::Cdr::alignment(current_alignment, item_size);
   }
 
@@ -187,6 +198,15 @@ max_serialized_size_ArmState(
       eprosima::fastcdr::Cdr::alignment(current_alignment, sizeof(uint32_t));
   }
 
+  // Member: enable_sequence
+  {
+    size_t array_size = 1;
+
+    last_member_size = array_size * sizeof(uint64_t);
+    current_alignment += array_size * sizeof(uint64_t) +
+      eprosima::fastcdr::Cdr::alignment(current_alignment, sizeof(uint64_t));
+  }
+
   size_t ret_val = current_alignment - initial_alignment;
   if (is_plain) {
     // All members are plain, and type is not empty.
@@ -195,7 +215,7 @@ max_serialized_size_ArmState(
     using DataType = motor_pcan::msg::ArmState;
     is_plain =
       (
-      offsetof(DataType, joint_velocity) +
+      offsetof(DataType, enable_sequence) +
       last_member_size
       ) == ret_val;
   }

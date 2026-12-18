@@ -46,6 +46,7 @@ struct ArmState_
     {
       std::fill<typename std::array<float, 3>::iterator, float>(this->joint_angle.begin(), this->joint_angle.end(), 0.0f);
       std::fill<typename std::array<float, 3>::iterator, float>(this->joint_velocity.begin(), this->joint_velocity.end(), 0.0f);
+      this->enable_sequence = 0ull;
     }
   }
 
@@ -59,6 +60,7 @@ struct ArmState_
     {
       std::fill<typename std::array<float, 3>::iterator, float>(this->joint_angle.begin(), this->joint_angle.end(), 0.0f);
       std::fill<typename std::array<float, 3>::iterator, float>(this->joint_velocity.begin(), this->joint_velocity.end(), 0.0f);
+      this->enable_sequence = 0ull;
     }
   }
 
@@ -72,6 +74,9 @@ struct ArmState_
   using _joint_velocity_type =
     std::array<float, 3>;
   _joint_velocity_type joint_velocity;
+  using _enable_sequence_type =
+    uint64_t;
+  _enable_sequence_type enable_sequence;
 
   // setters for named parameter idiom
   Type & set__stamp(
@@ -90,6 +95,12 @@ struct ArmState_
     const std::array<float, 3> & _arg)
   {
     this->joint_velocity = _arg;
+    return *this;
+  }
+  Type & set__enable_sequence(
+    const uint64_t & _arg)
+  {
+    this->enable_sequence = _arg;
     return *this;
   }
 
@@ -142,6 +153,9 @@ struct ArmState_
       return false;
     }
     if (this->joint_velocity != other.joint_velocity) {
+      return false;
+    }
+    if (this->enable_sequence != other.enable_sequence) {
       return false;
     }
     return true;

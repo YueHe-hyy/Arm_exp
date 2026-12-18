@@ -31,6 +31,8 @@ typedef struct motor_pcan__msg__ArmState
   builtin_interfaces__msg__Time stamp;
   float joint_angle[3];
   float joint_velocity[3];
+  /// Increments on every explicit enable; controller must recapture HOLD.
+  uint64_t enable_sequence;
 } motor_pcan__msg__ArmState;
 
 // Struct for a sequence of motor_pcan__msg__ArmState.

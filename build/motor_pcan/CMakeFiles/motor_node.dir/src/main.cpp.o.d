@@ -174,6 +174,7 @@ CMakeFiles/motor_node.dir/src/main.cpp.o: \
  /usr/include/c++/12/utility /usr/include/c++/12/bits/stl_relops.h \
  /opt/ros/humble/include/rosidl_runtime_cpp/rosidl_runtime_cpp/message_initialization.hpp \
  /opt/ros/humble/include/rosidl_runtime_c/rosidl_runtime_c/message_initialization.h \
+ /opt/ros/humble/include/builtin_interfaces/builtin_interfaces/msg/detail/time__struct.hpp \
  /home/yuehe/RC/arm_main/build/motor_pcan/rosidl_generator_cpp/motor_pcan/msg/detail/arm_command__builder.hpp \
  /home/yuehe/RC/arm_main/build/motor_pcan/rosidl_generator_cpp/motor_pcan/msg/detail/arm_command__traits.hpp \
  /usr/include/c++/12/sstream /usr/include/c++/12/istream \
@@ -201,6 +202,7 @@ CMakeFiles/motor_node.dir/src/main.cpp.o: \
  /usr/include/libintl.h /usr/include/c++/12/bits/locale_facets_nonio.tcc \
  /usr/include/c++/12/bits/locale_conv.h \
  /usr/include/c++/12/bits/quoted_string.h \
+ /opt/ros/humble/include/builtin_interfaces/builtin_interfaces/msg/detail/time__traits.hpp \
  /home/yuehe/RC/arm_main/build/motor_pcan/rosidl_generator_cpp/motor_pcan/msg/detail/arm_command__type_support.hpp \
  /opt/ros/humble/include/rosidl_typesupport_interface/rosidl_typesupport_interface/macros.h \
  /home/yuehe/RC/arm_main/build/motor_pcan/rosidl_generator_cpp/motor_pcan/msg/rosidl_generator_cpp__visibility_control.hpp \
@@ -209,11 +211,14 @@ CMakeFiles/motor_node.dir/src/main.cpp.o: \
  /opt/ros/humble/include/rosidl_runtime_c/rosidl_runtime_c/visibility_control.h \
  /home/yuehe/RC/arm_main/build/motor_pcan/rosidl_generator_cpp/motor_pcan/msg/arm_state.hpp \
  /home/yuehe/RC/arm_main/build/motor_pcan/rosidl_generator_cpp/motor_pcan/msg/detail/arm_state__struct.hpp \
- /opt/ros/humble/include/builtin_interfaces/builtin_interfaces/msg/detail/time__struct.hpp \
  /home/yuehe/RC/arm_main/build/motor_pcan/rosidl_generator_cpp/motor_pcan/msg/detail/arm_state__builder.hpp \
  /home/yuehe/RC/arm_main/build/motor_pcan/rosidl_generator_cpp/motor_pcan/msg/detail/arm_state__traits.hpp \
- /opt/ros/humble/include/builtin_interfaces/builtin_interfaces/msg/detail/time__traits.hpp \
  /home/yuehe/RC/arm_main/build/motor_pcan/rosidl_generator_cpp/motor_pcan/msg/detail/arm_state__type_support.hpp \
+ /home/yuehe/RC/arm_main/build/motor_pcan/rosidl_generator_cpp/motor_pcan/msg/motor_control_state.hpp \
+ /home/yuehe/RC/arm_main/build/motor_pcan/rosidl_generator_cpp/motor_pcan/msg/detail/motor_control_state__struct.hpp \
+ /home/yuehe/RC/arm_main/build/motor_pcan/rosidl_generator_cpp/motor_pcan/msg/detail/motor_control_state__builder.hpp \
+ /home/yuehe/RC/arm_main/build/motor_pcan/rosidl_generator_cpp/motor_pcan/msg/detail/motor_control_state__traits.hpp \
+ /home/yuehe/RC/arm_main/build/motor_pcan/rosidl_generator_cpp/motor_pcan/msg/detail/motor_control_state__type_support.hpp \
  /home/yuehe/RC/arm_main/build/motor_pcan/rosidl_generator_cpp/motor_pcan/srv/dm4310_move.hpp \
  /home/yuehe/RC/arm_main/build/motor_pcan/rosidl_generator_cpp/motor_pcan/srv/detail/dm4310_move__struct.hpp \
  /home/yuehe/RC/arm_main/build/motor_pcan/rosidl_generator_cpp/motor_pcan/srv/detail/dm4310_move__builder.hpp \

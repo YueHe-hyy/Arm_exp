@@ -66,6 +66,11 @@ include CMakeFiles/motor_pcan__cpp.dir/compiler_depend.make
 # Include the progress variables for this target.
 include CMakeFiles/motor_pcan__cpp.dir/progress.make
 
+CMakeFiles/motor_pcan__cpp: rosidl_generator_cpp/motor_pcan/msg/motor_control_state.hpp
+CMakeFiles/motor_pcan__cpp: rosidl_generator_cpp/motor_pcan/msg/detail/motor_control_state__builder.hpp
+CMakeFiles/motor_pcan__cpp: rosidl_generator_cpp/motor_pcan/msg/detail/motor_control_state__struct.hpp
+CMakeFiles/motor_pcan__cpp: rosidl_generator_cpp/motor_pcan/msg/detail/motor_control_state__traits.hpp
+CMakeFiles/motor_pcan__cpp: rosidl_generator_cpp/motor_pcan/msg/detail/motor_control_state__type_support.hpp
 CMakeFiles/motor_pcan__cpp: rosidl_generator_cpp/motor_pcan/msg/mit_command.hpp
 CMakeFiles/motor_pcan__cpp: rosidl_generator_cpp/motor_pcan/msg/detail/mit_command__builder.hpp
 CMakeFiles/motor_pcan__cpp: rosidl_generator_cpp/motor_pcan/msg/detail/mit_command__struct.hpp
@@ -93,101 +98,117 @@ CMakeFiles/motor_pcan__cpp: rosidl_generator_cpp/motor_pcan/srv/detail/dm4310_mo
 CMakeFiles/motor_pcan__cpp: rosidl_generator_cpp/motor_pcan/srv/detail/dm4310_move__type_support.hpp
 CMakeFiles/motor_pcan__cpp: rosidl_generator_cpp/motor_pcan/msg/rosidl_generator_cpp__visibility_control.hpp
 
-rosidl_generator_cpp/motor_pcan/msg/mit_command.hpp: /opt/ros/humble/lib/rosidl_generator_cpp/rosidl_generator_cpp
-rosidl_generator_cpp/motor_pcan/msg/mit_command.hpp: /opt/ros/humble/local/lib/python3.10/dist-packages/rosidl_generator_cpp/__init__.py
-rosidl_generator_cpp/motor_pcan/msg/mit_command.hpp: /opt/ros/humble/share/rosidl_generator_cpp/resource/action__builder.hpp.em
-rosidl_generator_cpp/motor_pcan/msg/mit_command.hpp: /opt/ros/humble/share/rosidl_generator_cpp/resource/action__struct.hpp.em
-rosidl_generator_cpp/motor_pcan/msg/mit_command.hpp: /opt/ros/humble/share/rosidl_generator_cpp/resource/action__traits.hpp.em
-rosidl_generator_cpp/motor_pcan/msg/mit_command.hpp: /opt/ros/humble/share/rosidl_generator_cpp/resource/idl.hpp.em
-rosidl_generator_cpp/motor_pcan/msg/mit_command.hpp: /opt/ros/humble/share/rosidl_generator_cpp/resource/idl__builder.hpp.em
-rosidl_generator_cpp/motor_pcan/msg/mit_command.hpp: /opt/ros/humble/share/rosidl_generator_cpp/resource/idl__struct.hpp.em
-rosidl_generator_cpp/motor_pcan/msg/mit_command.hpp: /opt/ros/humble/share/rosidl_generator_cpp/resource/idl__traits.hpp.em
-rosidl_generator_cpp/motor_pcan/msg/mit_command.hpp: /opt/ros/humble/share/rosidl_generator_cpp/resource/msg__builder.hpp.em
-rosidl_generator_cpp/motor_pcan/msg/mit_command.hpp: /opt/ros/humble/share/rosidl_generator_cpp/resource/msg__struct.hpp.em
-rosidl_generator_cpp/motor_pcan/msg/mit_command.hpp: /opt/ros/humble/share/rosidl_generator_cpp/resource/msg__traits.hpp.em
-rosidl_generator_cpp/motor_pcan/msg/mit_command.hpp: /opt/ros/humble/share/rosidl_generator_cpp/resource/srv__builder.hpp.em
-rosidl_generator_cpp/motor_pcan/msg/mit_command.hpp: /opt/ros/humble/share/rosidl_generator_cpp/resource/srv__struct.hpp.em
-rosidl_generator_cpp/motor_pcan/msg/mit_command.hpp: /opt/ros/humble/share/rosidl_generator_cpp/resource/srv__traits.hpp.em
-rosidl_generator_cpp/motor_pcan/msg/mit_command.hpp: rosidl_adapter/motor_pcan/msg/MitCommand.idl
-rosidl_generator_cpp/motor_pcan/msg/mit_command.hpp: rosidl_adapter/motor_pcan/msg/MotorState.idl
-rosidl_generator_cpp/motor_pcan/msg/mit_command.hpp: rosidl_adapter/motor_pcan/msg/ArmCommand.idl
-rosidl_generator_cpp/motor_pcan/msg/mit_command.hpp: rosidl_adapter/motor_pcan/msg/ArmState.idl
-rosidl_generator_cpp/motor_pcan/msg/mit_command.hpp: rosidl_adapter/motor_pcan/srv/Dm4310Move.idl
-rosidl_generator_cpp/motor_pcan/msg/mit_command.hpp: /opt/ros/humble/share/builtin_interfaces/msg/Duration.idl
-rosidl_generator_cpp/motor_pcan/msg/mit_command.hpp: /opt/ros/humble/share/builtin_interfaces/msg/Time.idl
+rosidl_generator_cpp/motor_pcan/msg/motor_control_state.hpp: /opt/ros/humble/lib/rosidl_generator_cpp/rosidl_generator_cpp
+rosidl_generator_cpp/motor_pcan/msg/motor_control_state.hpp: /opt/ros/humble/local/lib/python3.10/dist-packages/rosidl_generator_cpp/__init__.py
+rosidl_generator_cpp/motor_pcan/msg/motor_control_state.hpp: /opt/ros/humble/share/rosidl_generator_cpp/resource/action__builder.hpp.em
+rosidl_generator_cpp/motor_pcan/msg/motor_control_state.hpp: /opt/ros/humble/share/rosidl_generator_cpp/resource/action__struct.hpp.em
+rosidl_generator_cpp/motor_pcan/msg/motor_control_state.hpp: /opt/ros/humble/share/rosidl_generator_cpp/resource/action__traits.hpp.em
+rosidl_generator_cpp/motor_pcan/msg/motor_control_state.hpp: /opt/ros/humble/share/rosidl_generator_cpp/resource/idl.hpp.em
+rosidl_generator_cpp/motor_pcan/msg/motor_control_state.hpp: /opt/ros/humble/share/rosidl_generator_cpp/resource/idl__builder.hpp.em
+rosidl_generator_cpp/motor_pcan/msg/motor_control_state.hpp: /opt/ros/humble/share/rosidl_generator_cpp/resource/idl__struct.hpp.em
+rosidl_generator_cpp/motor_pcan/msg/motor_control_state.hpp: /opt/ros/humble/share/rosidl_generator_cpp/resource/idl__traits.hpp.em
+rosidl_generator_cpp/motor_pcan/msg/motor_control_state.hpp: /opt/ros/humble/share/rosidl_generator_cpp/resource/msg__builder.hpp.em
+rosidl_generator_cpp/motor_pcan/msg/motor_control_state.hpp: /opt/ros/humble/share/rosidl_generator_cpp/resource/msg__struct.hpp.em
+rosidl_generator_cpp/motor_pcan/msg/motor_control_state.hpp: /opt/ros/humble/share/rosidl_generator_cpp/resource/msg__traits.hpp.em
+rosidl_generator_cpp/motor_pcan/msg/motor_control_state.hpp: /opt/ros/humble/share/rosidl_generator_cpp/resource/srv__builder.hpp.em
+rosidl_generator_cpp/motor_pcan/msg/motor_control_state.hpp: /opt/ros/humble/share/rosidl_generator_cpp/resource/srv__struct.hpp.em
+rosidl_generator_cpp/motor_pcan/msg/motor_control_state.hpp: /opt/ros/humble/share/rosidl_generator_cpp/resource/srv__traits.hpp.em
+rosidl_generator_cpp/motor_pcan/msg/motor_control_state.hpp: rosidl_adapter/motor_pcan/msg/MotorControlState.idl
+rosidl_generator_cpp/motor_pcan/msg/motor_control_state.hpp: rosidl_adapter/motor_pcan/msg/MitCommand.idl
+rosidl_generator_cpp/motor_pcan/msg/motor_control_state.hpp: rosidl_adapter/motor_pcan/msg/MotorState.idl
+rosidl_generator_cpp/motor_pcan/msg/motor_control_state.hpp: rosidl_adapter/motor_pcan/msg/ArmCommand.idl
+rosidl_generator_cpp/motor_pcan/msg/motor_control_state.hpp: rosidl_adapter/motor_pcan/msg/ArmState.idl
+rosidl_generator_cpp/motor_pcan/msg/motor_control_state.hpp: rosidl_adapter/motor_pcan/srv/Dm4310Move.idl
+rosidl_generator_cpp/motor_pcan/msg/motor_control_state.hpp: /opt/ros/humble/share/builtin_interfaces/msg/Duration.idl
+rosidl_generator_cpp/motor_pcan/msg/motor_control_state.hpp: /opt/ros/humble/share/builtin_interfaces/msg/Time.idl
 	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --blue --bold --progress-dir=/home/yuehe/RC/arm_main/build/motor_pcan/CMakeFiles --progress-num=$(CMAKE_PROGRESS_1) "Generating C++ code for ROS interfaces"
 	/usr/bin/python3 /opt/ros/humble/share/rosidl_generator_cpp/cmake/../../../lib/rosidl_generator_cpp/rosidl_generator_cpp --generator-arguments-file /home/yuehe/RC/arm_main/build/motor_pcan/rosidl_generator_cpp__arguments.json
 
-rosidl_generator_cpp/motor_pcan/msg/detail/mit_command__builder.hpp: rosidl_generator_cpp/motor_pcan/msg/mit_command.hpp
+rosidl_generator_cpp/motor_pcan/msg/detail/motor_control_state__builder.hpp: rosidl_generator_cpp/motor_pcan/msg/motor_control_state.hpp
+	@$(CMAKE_COMMAND) -E touch_nocreate rosidl_generator_cpp/motor_pcan/msg/detail/motor_control_state__builder.hpp
+
+rosidl_generator_cpp/motor_pcan/msg/detail/motor_control_state__struct.hpp: rosidl_generator_cpp/motor_pcan/msg/motor_control_state.hpp
+	@$(CMAKE_COMMAND) -E touch_nocreate rosidl_generator_cpp/motor_pcan/msg/detail/motor_control_state__struct.hpp
+
+rosidl_generator_cpp/motor_pcan/msg/detail/motor_control_state__traits.hpp: rosidl_generator_cpp/motor_pcan/msg/motor_control_state.hpp
+	@$(CMAKE_COMMAND) -E touch_nocreate rosidl_generator_cpp/motor_pcan/msg/detail/motor_control_state__traits.hpp
+
+rosidl_generator_cpp/motor_pcan/msg/detail/motor_control_state__type_support.hpp: rosidl_generator_cpp/motor_pcan/msg/motor_control_state.hpp
+	@$(CMAKE_COMMAND) -E touch_nocreate rosidl_generator_cpp/motor_pcan/msg/detail/motor_control_state__type_support.hpp
+
+rosidl_generator_cpp/motor_pcan/msg/mit_command.hpp: rosidl_generator_cpp/motor_pcan/msg/motor_control_state.hpp
+	@$(CMAKE_COMMAND) -E touch_nocreate rosidl_generator_cpp/motor_pcan/msg/mit_command.hpp
+
+rosidl_generator_cpp/motor_pcan/msg/detail/mit_command__builder.hpp: rosidl_generator_cpp/motor_pcan/msg/motor_control_state.hpp
 	@$(CMAKE_COMMAND) -E touch_nocreate rosidl_generator_cpp/motor_pcan/msg/detail/mit_command__builder.hpp
 
-rosidl_generator_cpp/motor_pcan/msg/detail/mit_command__struct.hpp: rosidl_generator_cpp/motor_pcan/msg/mit_command.hpp
+rosidl_generator_cpp/motor_pcan/msg/detail/mit_command__struct.hpp: rosidl_generator_cpp/motor_pcan/msg/motor_control_state.hpp
 	@$(CMAKE_COMMAND) -E touch_nocreate rosidl_generator_cpp/motor_pcan/msg/detail/mit_command__struct.hpp
 
-rosidl_generator_cpp/motor_pcan/msg/detail/mit_command__traits.hpp: rosidl_generator_cpp/motor_pcan/msg/mit_command.hpp
+rosidl_generator_cpp/motor_pcan/msg/detail/mit_command__traits.hpp: rosidl_generator_cpp/motor_pcan/msg/motor_control_state.hpp
 	@$(CMAKE_COMMAND) -E touch_nocreate rosidl_generator_cpp/motor_pcan/msg/detail/mit_command__traits.hpp
 
-rosidl_generator_cpp/motor_pcan/msg/detail/mit_command__type_support.hpp: rosidl_generator_cpp/motor_pcan/msg/mit_command.hpp
+rosidl_generator_cpp/motor_pcan/msg/detail/mit_command__type_support.hpp: rosidl_generator_cpp/motor_pcan/msg/motor_control_state.hpp
 	@$(CMAKE_COMMAND) -E touch_nocreate rosidl_generator_cpp/motor_pcan/msg/detail/mit_command__type_support.hpp
 
-rosidl_generator_cpp/motor_pcan/msg/motor_state.hpp: rosidl_generator_cpp/motor_pcan/msg/mit_command.hpp
+rosidl_generator_cpp/motor_pcan/msg/motor_state.hpp: rosidl_generator_cpp/motor_pcan/msg/motor_control_state.hpp
 	@$(CMAKE_COMMAND) -E touch_nocreate rosidl_generator_cpp/motor_pcan/msg/motor_state.hpp
 
-rosidl_generator_cpp/motor_pcan/msg/detail/motor_state__builder.hpp: rosidl_generator_cpp/motor_pcan/msg/mit_command.hpp
+rosidl_generator_cpp/motor_pcan/msg/detail/motor_state__builder.hpp: rosidl_generator_cpp/motor_pcan/msg/motor_control_state.hpp
 	@$(CMAKE_COMMAND) -E touch_nocreate rosidl_generator_cpp/motor_pcan/msg/detail/motor_state__builder.hpp
 
-rosidl_generator_cpp/motor_pcan/msg/detail/motor_state__struct.hpp: rosidl_generator_cpp/motor_pcan/msg/mit_command.hpp
+rosidl_generator_cpp/motor_pcan/msg/detail/motor_state__struct.hpp: rosidl_generator_cpp/motor_pcan/msg/motor_control_state.hpp
 	@$(CMAKE_COMMAND) -E touch_nocreate rosidl_generator_cpp/motor_pcan/msg/detail/motor_state__struct.hpp
 
-rosidl_generator_cpp/motor_pcan/msg/detail/motor_state__traits.hpp: rosidl_generator_cpp/motor_pcan/msg/mit_command.hpp
+rosidl_generator_cpp/motor_pcan/msg/detail/motor_state__traits.hpp: rosidl_generator_cpp/motor_pcan/msg/motor_control_state.hpp
 	@$(CMAKE_COMMAND) -E touch_nocreate rosidl_generator_cpp/motor_pcan/msg/detail/motor_state__traits.hpp
 
-rosidl_generator_cpp/motor_pcan/msg/detail/motor_state__type_support.hpp: rosidl_generator_cpp/motor_pcan/msg/mit_command.hpp
+rosidl_generator_cpp/motor_pcan/msg/detail/motor_state__type_support.hpp: rosidl_generator_cpp/motor_pcan/msg/motor_control_state.hpp
 	@$(CMAKE_COMMAND) -E touch_nocreate rosidl_generator_cpp/motor_pcan/msg/detail/motor_state__type_support.hpp
 
-rosidl_generator_cpp/motor_pcan/msg/arm_command.hpp: rosidl_generator_cpp/motor_pcan/msg/mit_command.hpp
+rosidl_generator_cpp/motor_pcan/msg/arm_command.hpp: rosidl_generator_cpp/motor_pcan/msg/motor_control_state.hpp
 	@$(CMAKE_COMMAND) -E touch_nocreate rosidl_generator_cpp/motor_pcan/msg/arm_command.hpp
 
-rosidl_generator_cpp/motor_pcan/msg/detail/arm_command__builder.hpp: rosidl_generator_cpp/motor_pcan/msg/mit_command.hpp
+rosidl_generator_cpp/motor_pcan/msg/detail/arm_command__builder.hpp: rosidl_generator_cpp/motor_pcan/msg/motor_control_state.hpp
 	@$(CMAKE_COMMAND) -E touch_nocreate rosidl_generator_cpp/motor_pcan/msg/detail/arm_command__builder.hpp
 
-rosidl_generator_cpp/motor_pcan/msg/detail/arm_command__struct.hpp: rosidl_generator_cpp/motor_pcan/msg/mit_command.hpp
+rosidl_generator_cpp/motor_pcan/msg/detail/arm_command__struct.hpp: rosidl_generator_cpp/motor_pcan/msg/motor_control_state.hpp
 	@$(CMAKE_COMMAND) -E touch_nocreate rosidl_generator_cpp/motor_pcan/msg/detail/arm_command__struct.hpp
 
-rosidl_generator_cpp/motor_pcan/msg/detail/arm_command__traits.hpp: rosidl_generator_cpp/motor_pcan/msg/mit_command.hpp
+rosidl_generator_cpp/motor_pcan/msg/detail/arm_command__traits.hpp: rosidl_generator_cpp/motor_pcan/msg/motor_control_state.hpp
 	@$(CMAKE_COMMAND) -E touch_nocreate rosidl_generator_cpp/motor_pcan/msg/detail/arm_command__traits.hpp
 
-rosidl_generator_cpp/motor_pcan/msg/detail/arm_command__type_support.hpp: rosidl_generator_cpp/motor_pcan/msg/mit_command.hpp
+rosidl_generator_cpp/motor_pcan/msg/detail/arm_command__type_support.hpp: rosidl_generator_cpp/motor_pcan/msg/motor_control_state.hpp
 	@$(CMAKE_COMMAND) -E touch_nocreate rosidl_generator_cpp/motor_pcan/msg/detail/arm_command__type_support.hpp
 
-rosidl_generator_cpp/motor_pcan/msg/arm_state.hpp: rosidl_generator_cpp/motor_pcan/msg/mit_command.hpp
+rosidl_generator_cpp/motor_pcan/msg/arm_state.hpp: rosidl_generator_cpp/motor_pcan/msg/motor_control_state.hpp
 	@$(CMAKE_COMMAND) -E touch_nocreate rosidl_generator_cpp/motor_pcan/msg/arm_state.hpp
 
-rosidl_generator_cpp/motor_pcan/msg/detail/arm_state__builder.hpp: rosidl_generator_cpp/motor_pcan/msg/mit_command.hpp
+rosidl_generator_cpp/motor_pcan/msg/detail/arm_state__builder.hpp: rosidl_generator_cpp/motor_pcan/msg/motor_control_state.hpp
 	@$(CMAKE_COMMAND) -E touch_nocreate rosidl_generator_cpp/motor_pcan/msg/detail/arm_state__builder.hpp
 
-rosidl_generator_cpp/motor_pcan/msg/detail/arm_state__struct.hpp: rosidl_generator_cpp/motor_pcan/msg/mit_command.hpp
+rosidl_generator_cpp/motor_pcan/msg/detail/arm_state__struct.hpp: rosidl_generator_cpp/motor_pcan/msg/motor_control_state.hpp
 	@$(CMAKE_COMMAND) -E touch_nocreate rosidl_generator_cpp/motor_pcan/msg/detail/arm_state__struct.hpp
 
-rosidl_generator_cpp/motor_pcan/msg/detail/arm_state__traits.hpp: rosidl_generator_cpp/motor_pcan/msg/mit_command.hpp
+rosidl_generator_cpp/motor_pcan/msg/detail/arm_state__traits.hpp: rosidl_generator_cpp/motor_pcan/msg/motor_control_state.hpp
 	@$(CMAKE_COMMAND) -E touch_nocreate rosidl_generator_cpp/motor_pcan/msg/detail/arm_state__traits.hpp
 
-rosidl_generator_cpp/motor_pcan/msg/detail/arm_state__type_support.hpp: rosidl_generator_cpp/motor_pcan/msg/mit_command.hpp
+rosidl_generator_cpp/motor_pcan/msg/detail/arm_state__type_support.hpp: rosidl_generator_cpp/motor_pcan/msg/motor_control_state.hpp
 	@$(CMAKE_COMMAND) -E touch_nocreate rosidl_generator_cpp/motor_pcan/msg/detail/arm_state__type_support.hpp
 
-rosidl_generator_cpp/motor_pcan/srv/dm4310_move.hpp: rosidl_generator_cpp/motor_pcan/msg/mit_command.hpp
+rosidl_generator_cpp/motor_pcan/srv/dm4310_move.hpp: rosidl_generator_cpp/motor_pcan/msg/motor_control_state.hpp
 	@$(CMAKE_COMMAND) -E touch_nocreate rosidl_generator_cpp/motor_pcan/srv/dm4310_move.hpp
 
-rosidl_generator_cpp/motor_pcan/srv/detail/dm4310_move__builder.hpp: rosidl_generator_cpp/motor_pcan/msg/mit_command.hpp
+rosidl_generator_cpp/motor_pcan/srv/detail/dm4310_move__builder.hpp: rosidl_generator_cpp/motor_pcan/msg/motor_control_state.hpp
 	@$(CMAKE_COMMAND) -E touch_nocreate rosidl_generator_cpp/motor_pcan/srv/detail/dm4310_move__builder.hpp
 
-rosidl_generator_cpp/motor_pcan/srv/detail/dm4310_move__struct.hpp: rosidl_generator_cpp/motor_pcan/msg/mit_command.hpp
+rosidl_generator_cpp/motor_pcan/srv/detail/dm4310_move__struct.hpp: rosidl_generator_cpp/motor_pcan/msg/motor_control_state.hpp
 	@$(CMAKE_COMMAND) -E touch_nocreate rosidl_generator_cpp/motor_pcan/srv/detail/dm4310_move__struct.hpp
 
-rosidl_generator_cpp/motor_pcan/srv/detail/dm4310_move__traits.hpp: rosidl_generator_cpp/motor_pcan/msg/mit_command.hpp
+rosidl_generator_cpp/motor_pcan/srv/detail/dm4310_move__traits.hpp: rosidl_generator_cpp/motor_pcan/msg/motor_control_state.hpp
 	@$(CMAKE_COMMAND) -E touch_nocreate rosidl_generator_cpp/motor_pcan/srv/detail/dm4310_move__traits.hpp
 
-rosidl_generator_cpp/motor_pcan/srv/detail/dm4310_move__type_support.hpp: rosidl_generator_cpp/motor_pcan/msg/mit_command.hpp
+rosidl_generator_cpp/motor_pcan/srv/detail/dm4310_move__type_support.hpp: rosidl_generator_cpp/motor_pcan/msg/motor_control_state.hpp
 	@$(CMAKE_COMMAND) -E touch_nocreate rosidl_generator_cpp/motor_pcan/srv/detail/dm4310_move__type_support.hpp
 
 motor_pcan__cpp: CMakeFiles/motor_pcan__cpp
@@ -205,11 +226,16 @@ motor_pcan__cpp: rosidl_generator_cpp/motor_pcan/msg/detail/mit_command__builder
 motor_pcan__cpp: rosidl_generator_cpp/motor_pcan/msg/detail/mit_command__struct.hpp
 motor_pcan__cpp: rosidl_generator_cpp/motor_pcan/msg/detail/mit_command__traits.hpp
 motor_pcan__cpp: rosidl_generator_cpp/motor_pcan/msg/detail/mit_command__type_support.hpp
+motor_pcan__cpp: rosidl_generator_cpp/motor_pcan/msg/detail/motor_control_state__builder.hpp
+motor_pcan__cpp: rosidl_generator_cpp/motor_pcan/msg/detail/motor_control_state__struct.hpp
+motor_pcan__cpp: rosidl_generator_cpp/motor_pcan/msg/detail/motor_control_state__traits.hpp
+motor_pcan__cpp: rosidl_generator_cpp/motor_pcan/msg/detail/motor_control_state__type_support.hpp
 motor_pcan__cpp: rosidl_generator_cpp/motor_pcan/msg/detail/motor_state__builder.hpp
 motor_pcan__cpp: rosidl_generator_cpp/motor_pcan/msg/detail/motor_state__struct.hpp
 motor_pcan__cpp: rosidl_generator_cpp/motor_pcan/msg/detail/motor_state__traits.hpp
 motor_pcan__cpp: rosidl_generator_cpp/motor_pcan/msg/detail/motor_state__type_support.hpp
 motor_pcan__cpp: rosidl_generator_cpp/motor_pcan/msg/mit_command.hpp
+motor_pcan__cpp: rosidl_generator_cpp/motor_pcan/msg/motor_control_state.hpp
 motor_pcan__cpp: rosidl_generator_cpp/motor_pcan/msg/motor_state.hpp
 motor_pcan__cpp: rosidl_generator_cpp/motor_pcan/srv/detail/dm4310_move__builder.hpp
 motor_pcan__cpp: rosidl_generator_cpp/motor_pcan/srv/detail/dm4310_move__struct.hpp

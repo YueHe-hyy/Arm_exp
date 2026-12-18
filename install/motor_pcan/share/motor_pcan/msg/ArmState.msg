@@ -2,3 +2,6 @@
 builtin_interfaces/Time stamp
 float32[3] joint_angle
 float32[3] joint_velocity
+
+# Increments on every explicit enable; controller must recapture HOLD.
+uint64 enable_sequence

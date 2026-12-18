@@ -12,7 +12,7 @@ motor_node:
         motor_endpoints_rad: [2.417 , 0.02]
         joint_endpoints_deg: [135.0, 0.0]
       small:
-        motor_endpoints_turn: [0.0095,-0.5015]
+        motor_endpoints_turn: [0.0151,-0.4959]
         joint_endpoints_deg: [-145.0, 0.0]
         # 以大臂第一个标定角为基准，扣除大臂带来的小臂编码器变化。
         big_to_small_compensation_ratio: 0.800

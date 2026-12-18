@@ -69,55 +69,76 @@ include CMakeFiles/motor_pcan__rosidl_typesupport_fastrtps_cpp.dir/progress.make
 # Include the compile flags for this target's objects.
 include CMakeFiles/motor_pcan__rosidl_typesupport_fastrtps_cpp.dir/flags.make
 
-rosidl_typesupport_fastrtps_cpp/motor_pcan/msg/detail/dds_fastrtps/mit_command__type_support.cpp: /opt/ros/humble/lib/rosidl_typesupport_fastrtps_cpp/rosidl_typesupport_fastrtps_cpp
-rosidl_typesupport_fastrtps_cpp/motor_pcan/msg/detail/dds_fastrtps/mit_command__type_support.cpp: /opt/ros/humble/local/lib/python3.10/dist-packages/rosidl_typesupport_fastrtps_cpp/__init__.py
-rosidl_typesupport_fastrtps_cpp/motor_pcan/msg/detail/dds_fastrtps/mit_command__type_support.cpp: /opt/ros/humble/share/rosidl_typesupport_fastrtps_cpp/resource/idl__rosidl_typesupport_fastrtps_cpp.hpp.em
-rosidl_typesupport_fastrtps_cpp/motor_pcan/msg/detail/dds_fastrtps/mit_command__type_support.cpp: /opt/ros/humble/share/rosidl_typesupport_fastrtps_cpp/resource/idl__type_support.cpp.em
-rosidl_typesupport_fastrtps_cpp/motor_pcan/msg/detail/dds_fastrtps/mit_command__type_support.cpp: /opt/ros/humble/share/rosidl_typesupport_fastrtps_cpp/resource/msg__rosidl_typesupport_fastrtps_cpp.hpp.em
-rosidl_typesupport_fastrtps_cpp/motor_pcan/msg/detail/dds_fastrtps/mit_command__type_support.cpp: /opt/ros/humble/share/rosidl_typesupport_fastrtps_cpp/resource/msg__type_support.cpp.em
-rosidl_typesupport_fastrtps_cpp/motor_pcan/msg/detail/dds_fastrtps/mit_command__type_support.cpp: /opt/ros/humble/share/rosidl_typesupport_fastrtps_cpp/resource/srv__rosidl_typesupport_fastrtps_cpp.hpp.em
-rosidl_typesupport_fastrtps_cpp/motor_pcan/msg/detail/dds_fastrtps/mit_command__type_support.cpp: /opt/ros/humble/share/rosidl_typesupport_fastrtps_cpp/resource/srv__type_support.cpp.em
-rosidl_typesupport_fastrtps_cpp/motor_pcan/msg/detail/dds_fastrtps/mit_command__type_support.cpp: rosidl_adapter/motor_pcan/msg/MitCommand.idl
-rosidl_typesupport_fastrtps_cpp/motor_pcan/msg/detail/dds_fastrtps/mit_command__type_support.cpp: rosidl_adapter/motor_pcan/msg/MotorState.idl
-rosidl_typesupport_fastrtps_cpp/motor_pcan/msg/detail/dds_fastrtps/mit_command__type_support.cpp: rosidl_adapter/motor_pcan/msg/ArmCommand.idl
-rosidl_typesupport_fastrtps_cpp/motor_pcan/msg/detail/dds_fastrtps/mit_command__type_support.cpp: rosidl_adapter/motor_pcan/msg/ArmState.idl
-rosidl_typesupport_fastrtps_cpp/motor_pcan/msg/detail/dds_fastrtps/mit_command__type_support.cpp: rosidl_adapter/motor_pcan/srv/Dm4310Move.idl
-rosidl_typesupport_fastrtps_cpp/motor_pcan/msg/detail/dds_fastrtps/mit_command__type_support.cpp: /opt/ros/humble/share/builtin_interfaces/msg/Duration.idl
-rosidl_typesupport_fastrtps_cpp/motor_pcan/msg/detail/dds_fastrtps/mit_command__type_support.cpp: /opt/ros/humble/share/builtin_interfaces/msg/Time.idl
+rosidl_typesupport_fastrtps_cpp/motor_pcan/msg/detail/dds_fastrtps/motor_control_state__type_support.cpp: /opt/ros/humble/lib/rosidl_typesupport_fastrtps_cpp/rosidl_typesupport_fastrtps_cpp
+rosidl_typesupport_fastrtps_cpp/motor_pcan/msg/detail/dds_fastrtps/motor_control_state__type_support.cpp: /opt/ros/humble/local/lib/python3.10/dist-packages/rosidl_typesupport_fastrtps_cpp/__init__.py
+rosidl_typesupport_fastrtps_cpp/motor_pcan/msg/detail/dds_fastrtps/motor_control_state__type_support.cpp: /opt/ros/humble/share/rosidl_typesupport_fastrtps_cpp/resource/idl__rosidl_typesupport_fastrtps_cpp.hpp.em
+rosidl_typesupport_fastrtps_cpp/motor_pcan/msg/detail/dds_fastrtps/motor_control_state__type_support.cpp: /opt/ros/humble/share/rosidl_typesupport_fastrtps_cpp/resource/idl__type_support.cpp.em
+rosidl_typesupport_fastrtps_cpp/motor_pcan/msg/detail/dds_fastrtps/motor_control_state__type_support.cpp: /opt/ros/humble/share/rosidl_typesupport_fastrtps_cpp/resource/msg__rosidl_typesupport_fastrtps_cpp.hpp.em
+rosidl_typesupport_fastrtps_cpp/motor_pcan/msg/detail/dds_fastrtps/motor_control_state__type_support.cpp: /opt/ros/humble/share/rosidl_typesupport_fastrtps_cpp/resource/msg__type_support.cpp.em
+rosidl_typesupport_fastrtps_cpp/motor_pcan/msg/detail/dds_fastrtps/motor_control_state__type_support.cpp: /opt/ros/humble/share/rosidl_typesupport_fastrtps_cpp/resource/srv__rosidl_typesupport_fastrtps_cpp.hpp.em
+rosidl_typesupport_fastrtps_cpp/motor_pcan/msg/detail/dds_fastrtps/motor_control_state__type_support.cpp: /opt/ros/humble/share/rosidl_typesupport_fastrtps_cpp/resource/srv__type_support.cpp.em
+rosidl_typesupport_fastrtps_cpp/motor_pcan/msg/detail/dds_fastrtps/motor_control_state__type_support.cpp: rosidl_adapter/motor_pcan/msg/MotorControlState.idl
+rosidl_typesupport_fastrtps_cpp/motor_pcan/msg/detail/dds_fastrtps/motor_control_state__type_support.cpp: rosidl_adapter/motor_pcan/msg/MitCommand.idl
+rosidl_typesupport_fastrtps_cpp/motor_pcan/msg/detail/dds_fastrtps/motor_control_state__type_support.cpp: rosidl_adapter/motor_pcan/msg/MotorState.idl
+rosidl_typesupport_fastrtps_cpp/motor_pcan/msg/detail/dds_fastrtps/motor_control_state__type_support.cpp: rosidl_adapter/motor_pcan/msg/ArmCommand.idl
+rosidl_typesupport_fastrtps_cpp/motor_pcan/msg/detail/dds_fastrtps/motor_control_state__type_support.cpp: rosidl_adapter/motor_pcan/msg/ArmState.idl
+rosidl_typesupport_fastrtps_cpp/motor_pcan/msg/detail/dds_fastrtps/motor_control_state__type_support.cpp: rosidl_adapter/motor_pcan/srv/Dm4310Move.idl
+rosidl_typesupport_fastrtps_cpp/motor_pcan/msg/detail/dds_fastrtps/motor_control_state__type_support.cpp: /opt/ros/humble/share/builtin_interfaces/msg/Duration.idl
+rosidl_typesupport_fastrtps_cpp/motor_pcan/msg/detail/dds_fastrtps/motor_control_state__type_support.cpp: /opt/ros/humble/share/builtin_interfaces/msg/Time.idl
 	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --blue --bold --progress-dir=/home/yuehe/RC/arm_main/build/motor_pcan/CMakeFiles --progress-num=$(CMAKE_PROGRESS_1) "Generating C++ type support for eProsima Fast-RTPS"
 	/usr/bin/python3 /opt/ros/humble/lib/rosidl_typesupport_fastrtps_cpp/rosidl_typesupport_fastrtps_cpp --generator-arguments-file /home/yuehe/RC/arm_main/build/motor_pcan/rosidl_typesupport_fastrtps_cpp__arguments.json
 
-rosidl_typesupport_fastrtps_cpp/motor_pcan/msg/detail/mit_command__rosidl_typesupport_fastrtps_cpp.hpp: rosidl_typesupport_fastrtps_cpp/motor_pcan/msg/detail/dds_fastrtps/mit_command__type_support.cpp
+rosidl_typesupport_fastrtps_cpp/motor_pcan/msg/detail/motor_control_state__rosidl_typesupport_fastrtps_cpp.hpp: rosidl_typesupport_fastrtps_cpp/motor_pcan/msg/detail/dds_fastrtps/motor_control_state__type_support.cpp
+	@$(CMAKE_COMMAND) -E touch_nocreate rosidl_typesupport_fastrtps_cpp/motor_pcan/msg/detail/motor_control_state__rosidl_typesupport_fastrtps_cpp.hpp
+
+rosidl_typesupport_fastrtps_cpp/motor_pcan/msg/detail/dds_fastrtps/mit_command__type_support.cpp: rosidl_typesupport_fastrtps_cpp/motor_pcan/msg/detail/dds_fastrtps/motor_control_state__type_support.cpp
+	@$(CMAKE_COMMAND) -E touch_nocreate rosidl_typesupport_fastrtps_cpp/motor_pcan/msg/detail/dds_fastrtps/mit_command__type_support.cpp
+
+rosidl_typesupport_fastrtps_cpp/motor_pcan/msg/detail/mit_command__rosidl_typesupport_fastrtps_cpp.hpp: rosidl_typesupport_fastrtps_cpp/motor_pcan/msg/detail/dds_fastrtps/motor_control_state__type_support.cpp
 	@$(CMAKE_COMMAND) -E touch_nocreate rosidl_typesupport_fastrtps_cpp/motor_pcan/msg/detail/mit_command__rosidl_typesupport_fastrtps_cpp.hpp
 
-rosidl_typesupport_fastrtps_cpp/motor_pcan/msg/detail/dds_fastrtps/motor_state__type_support.cpp: rosidl_typesupport_fastrtps_cpp/motor_pcan/msg/detail/dds_fastrtps/mit_command__type_support.cpp
+rosidl_typesupport_fastrtps_cpp/motor_pcan/msg/detail/dds_fastrtps/motor_state__type_support.cpp: rosidl_typesupport_fastrtps_cpp/motor_pcan/msg/detail/dds_fastrtps/motor_control_state__type_support.cpp
 	@$(CMAKE_COMMAND) -E touch_nocreate rosidl_typesupport_fastrtps_cpp/motor_pcan/msg/detail/dds_fastrtps/motor_state__type_support.cpp
 
-rosidl_typesupport_fastrtps_cpp/motor_pcan/msg/detail/motor_state__rosidl_typesupport_fastrtps_cpp.hpp: rosidl_typesupport_fastrtps_cpp/motor_pcan/msg/detail/dds_fastrtps/mit_command__type_support.cpp
+rosidl_typesupport_fastrtps_cpp/motor_pcan/msg/detail/motor_state__rosidl_typesupport_fastrtps_cpp.hpp: rosidl_typesupport_fastrtps_cpp/motor_pcan/msg/detail/dds_fastrtps/motor_control_state__type_support.cpp
 	@$(CMAKE_COMMAND) -E touch_nocreate rosidl_typesupport_fastrtps_cpp/motor_pcan/msg/detail/motor_state__rosidl_typesupport_fastrtps_cpp.hpp
 
-rosidl_typesupport_fastrtps_cpp/motor_pcan/msg/detail/dds_fastrtps/arm_command__type_support.cpp: rosidl_typesupport_fastrtps_cpp/motor_pcan/msg/detail/dds_fastrtps/mit_command__type_support.cpp
+rosidl_typesupport_fastrtps_cpp/motor_pcan/msg/detail/dds_fastrtps/arm_command__type_support.cpp: rosidl_typesupport_fastrtps_cpp/motor_pcan/msg/detail/dds_fastrtps/motor_control_state__type_support.cpp
 	@$(CMAKE_COMMAND) -E touch_nocreate rosidl_typesupport_fastrtps_cpp/motor_pcan/msg/detail/dds_fastrtps/arm_command__type_support.cpp
 
-rosidl_typesupport_fastrtps_cpp/motor_pcan/msg/detail/arm_command__rosidl_typesupport_fastrtps_cpp.hpp: rosidl_typesupport_fastrtps_cpp/motor_pcan/msg/detail/dds_fastrtps/mit_command__type_support.cpp
+rosidl_typesupport_fastrtps_cpp/motor_pcan/msg/detail/arm_command__rosidl_typesupport_fastrtps_cpp.hpp: rosidl_typesupport_fastrtps_cpp/motor_pcan/msg/detail/dds_fastrtps/motor_control_state__type_support.cpp
 	@$(CMAKE_COMMAND) -E touch_nocreate rosidl_typesupport_fastrtps_cpp/motor_pcan/msg/detail/arm_command__rosidl_typesupport_fastrtps_cpp.hpp
 
-rosidl_typesupport_fastrtps_cpp/motor_pcan/msg/detail/dds_fastrtps/arm_state__type_support.cpp: rosidl_typesupport_fastrtps_cpp/motor_pcan/msg/detail/dds_fastrtps/mit_command__type_support.cpp
+rosidl_typesupport_fastrtps_cpp/motor_pcan/msg/detail/dds_fastrtps/arm_state__type_support.cpp: rosidl_typesupport_fastrtps_cpp/motor_pcan/msg/detail/dds_fastrtps/motor_control_state__type_support.cpp
 	@$(CMAKE_COMMAND) -E touch_nocreate rosidl_typesupport_fastrtps_cpp/motor_pcan/msg/detail/dds_fastrtps/arm_state__type_support.cpp
 
-rosidl_typesupport_fastrtps_cpp/motor_pcan/msg/detail/arm_state__rosidl_typesupport_fastrtps_cpp.hpp: rosidl_typesupport_fastrtps_cpp/motor_pcan/msg/detail/dds_fastrtps/mit_command__type_support.cpp
+rosidl_typesupport_fastrtps_cpp/motor_pcan/msg/detail/arm_state__rosidl_typesupport_fastrtps_cpp.hpp: rosidl_typesupport_fastrtps_cpp/motor_pcan/msg/detail/dds_fastrtps/motor_control_state__type_support.cpp
 	@$(CMAKE_COMMAND) -E touch_nocreate rosidl_typesupport_fastrtps_cpp/motor_pcan/msg/detail/arm_state__rosidl_typesupport_fastrtps_cpp.hpp
 
-rosidl_typesupport_fastrtps_cpp/motor_pcan/srv/detail/dds_fastrtps/dm4310_move__type_support.cpp: rosidl_typesupport_fastrtps_cpp/motor_pcan/msg/detail/dds_fastrtps/mit_command__type_support.cpp
+rosidl_typesupport_fastrtps_cpp/motor_pcan/srv/detail/dds_fastrtps/dm4310_move__type_support.cpp: rosidl_typesupport_fastrtps_cpp/motor_pcan/msg/detail/dds_fastrtps/motor_control_state__type_support.cpp
 	@$(CMAKE_COMMAND) -E touch_nocreate rosidl_typesupport_fastrtps_cpp/motor_pcan/srv/detail/dds_fastrtps/dm4310_move__type_support.cpp
 
-rosidl_typesupport_fastrtps_cpp/motor_pcan/srv/detail/dm4310_move__rosidl_typesupport_fastrtps_cpp.hpp: rosidl_typesupport_fastrtps_cpp/motor_pcan/msg/detail/dds_fastrtps/mit_command__type_support.cpp
+rosidl_typesupport_fastrtps_cpp/motor_pcan/srv/detail/dm4310_move__rosidl_typesupport_fastrtps_cpp.hpp: rosidl_typesupport_fastrtps_cpp/motor_pcan/msg/detail/dds_fastrtps/motor_control_state__type_support.cpp
 	@$(CMAKE_COMMAND) -E touch_nocreate rosidl_typesupport_fastrtps_cpp/motor_pcan/srv/detail/dm4310_move__rosidl_typesupport_fastrtps_cpp.hpp
+
+CMakeFiles/motor_pcan__rosidl_typesupport_fastrtps_cpp.dir/rosidl_typesupport_fastrtps_cpp/motor_pcan/msg/detail/dds_fastrtps/motor_control_state__type_support.cpp.o: CMakeFiles/motor_pcan__rosidl_typesupport_fastrtps_cpp.dir/flags.make
+CMakeFiles/motor_pcan__rosidl_typesupport_fastrtps_cpp.dir/rosidl_typesupport_fastrtps_cpp/motor_pcan/msg/detail/dds_fastrtps/motor_control_state__type_support.cpp.o: rosidl_typesupport_fastrtps_cpp/motor_pcan/msg/detail/dds_fastrtps/motor_control_state__type_support.cpp
+CMakeFiles/motor_pcan__rosidl_typesupport_fastrtps_cpp.dir/rosidl_typesupport_fastrtps_cpp/motor_pcan/msg/detail/dds_fastrtps/motor_control_state__type_support.cpp.o: CMakeFiles/motor_pcan__rosidl_typesupport_fastrtps_cpp.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/yuehe/RC/arm_main/build/motor_pcan/CMakeFiles --progress-num=$(CMAKE_PROGRESS_2) "Building CXX object CMakeFiles/motor_pcan__rosidl_typesupport_fastrtps_cpp.dir/rosidl_typesupport_fastrtps_cpp/motor_pcan/msg/detail/dds_fastrtps/motor_control_state__type_support.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/motor_pcan__rosidl_typesupport_fastrtps_cpp.dir/rosidl_typesupport_fastrtps_cpp/motor_pcan/msg/detail/dds_fastrtps/motor_control_state__type_support.cpp.o -MF CMakeFiles/motor_pcan__rosidl_typesupport_fastrtps_cpp.dir/rosidl_typesupport_fastrtps_cpp/motor_pcan/msg/detail/dds_fastrtps/motor_control_state__type_support.cpp.o.d -o CMakeFiles/motor_pcan__rosidl_typesupport_fastrtps_cpp.dir/rosidl_typesupport_fastrtps_cpp/motor_pcan/msg/detail/dds_fastrtps/motor_control_state__type_support.cpp.o -c /home/yuehe/RC/arm_main/build/motor_pcan/rosidl_typesupport_fastrtps_cpp/motor_pcan/msg/detail/dds_fastrtps/motor_control_state__type_support.cpp
+
+CMakeFiles/motor_pcan__rosidl_typesupport_fastrtps_cpp.dir/rosidl_typesupport_fastrtps_cpp/motor_pcan/msg/detail/dds_fastrtps/motor_control_state__type_support.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Preprocessing CXX source to CMakeFiles/motor_pcan__rosidl_typesupport_fastrtps_cpp.dir/rosidl_typesupport_fastrtps_cpp/motor_pcan/msg/detail/dds_fastrtps/motor_control_state__type_support.cpp.i"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/yuehe/RC/arm_main/build/motor_pcan/rosidl_typesupport_fastrtps_cpp/motor_pcan/msg/detail/dds_fastrtps/motor_control_state__type_support.cpp > CMakeFiles/motor_pcan__rosidl_typesupport_fastrtps_cpp.dir/rosidl_typesupport_fastrtps_cpp/motor_pcan/msg/detail/dds_fastrtps/motor_control_state__type_support.cpp.i
+
+CMakeFiles/motor_pcan__rosidl_typesupport_fastrtps_cpp.dir/rosidl_typesupport_fastrtps_cpp/motor_pcan/msg/detail/dds_fastrtps/motor_control_state__type_support.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Compiling CXX source to assembly CMakeFiles/motor_pcan__rosidl_typesupport_fastrtps_cpp.dir/rosidl_typesupport_fastrtps_cpp/motor_pcan/msg/detail/dds_fastrtps/motor_control_state__type_support.cpp.s"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/yuehe/RC/arm_main/build/motor_pcan/rosidl_typesupport_fastrtps_cpp/motor_pcan/msg/detail/dds_fastrtps/motor_control_state__type_support.cpp -o CMakeFiles/motor_pcan__rosidl_typesupport_fastrtps_cpp.dir/rosidl_typesupport_fastrtps_cpp/motor_pcan/msg/detail/dds_fastrtps/motor_control_state__type_support.cpp.s
 
 CMakeFiles/motor_pcan__rosidl_typesupport_fastrtps_cpp.dir/rosidl_typesupport_fastrtps_cpp/motor_pcan/msg/detail/dds_fastrtps/mit_command__type_support.cpp.o: CMakeFiles/motor_pcan__rosidl_typesupport_fastrtps_cpp.dir/flags.make
 CMakeFiles/motor_pcan__rosidl_typesupport_fastrtps_cpp.dir/rosidl_typesupport_fastrtps_cpp/motor_pcan/msg/detail/dds_fastrtps/mit_command__type_support.cpp.o: rosidl_typesupport_fastrtps_cpp/motor_pcan/msg/detail/dds_fastrtps/mit_command__type_support.cpp
 CMakeFiles/motor_pcan__rosidl_typesupport_fastrtps_cpp.dir/rosidl_typesupport_fastrtps_cpp/motor_pcan/msg/detail/dds_fastrtps/mit_command__type_support.cpp.o: CMakeFiles/motor_pcan__rosidl_typesupport_fastrtps_cpp.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/yuehe/RC/arm_main/build/motor_pcan/CMakeFiles --progress-num=$(CMAKE_PROGRESS_2) "Building CXX object CMakeFiles/motor_pcan__rosidl_typesupport_fastrtps_cpp.dir/rosidl_typesupport_fastrtps_cpp/motor_pcan/msg/detail/dds_fastrtps/mit_command__type_support.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/yuehe/RC/arm_main/build/motor_pcan/CMakeFiles --progress-num=$(CMAKE_PROGRESS_3) "Building CXX object CMakeFiles/motor_pcan__rosidl_typesupport_fastrtps_cpp.dir/rosidl_typesupport_fastrtps_cpp/motor_pcan/msg/detail/dds_fastrtps/mit_command__type_support.cpp.o"
 	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/motor_pcan__rosidl_typesupport_fastrtps_cpp.dir/rosidl_typesupport_fastrtps_cpp/motor_pcan/msg/detail/dds_fastrtps/mit_command__type_support.cpp.o -MF CMakeFiles/motor_pcan__rosidl_typesupport_fastrtps_cpp.dir/rosidl_typesupport_fastrtps_cpp/motor_pcan/msg/detail/dds_fastrtps/mit_command__type_support.cpp.o.d -o CMakeFiles/motor_pcan__rosidl_typesupport_fastrtps_cpp.dir/rosidl_typesupport_fastrtps_cpp/motor_pcan/msg/detail/dds_fastrtps/mit_command__type_support.cpp.o -c /home/yuehe/RC/arm_main/build/motor_pcan/rosidl_typesupport_fastrtps_cpp/motor_pcan/msg/detail/dds_fastrtps/mit_command__type_support.cpp
 
 CMakeFiles/motor_pcan__rosidl_typesupport_fastrtps_cpp.dir/rosidl_typesupport_fastrtps_cpp/motor_pcan/msg/detail/dds_fastrtps/mit_command__type_support.cpp.i: cmake_force
@@ -131,7 +152,7 @@ CMakeFiles/motor_pcan__rosidl_typesupport_fastrtps_cpp.dir/rosidl_typesupport_fa
 CMakeFiles/motor_pcan__rosidl_typesupport_fastrtps_cpp.dir/rosidl_typesupport_fastrtps_cpp/motor_pcan/msg/detail/dds_fastrtps/motor_state__type_support.cpp.o: CMakeFiles/motor_pcan__rosidl_typesupport_fastrtps_cpp.dir/flags.make
 CMakeFiles/motor_pcan__rosidl_typesupport_fastrtps_cpp.dir/rosidl_typesupport_fastrtps_cpp/motor_pcan/msg/detail/dds_fastrtps/motor_state__type_support.cpp.o: rosidl_typesupport_fastrtps_cpp/motor_pcan/msg/detail/dds_fastrtps/motor_state__type_support.cpp
 CMakeFiles/motor_pcan__rosidl_typesupport_fastrtps_cpp.dir/rosidl_typesupport_fastrtps_cpp/motor_pcan/msg/detail/dds_fastrtps/motor_state__type_support.cpp.o: CMakeFiles/motor_pcan__rosidl_typesupport_fastrtps_cpp.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/yuehe/RC/arm_main/build/motor_pcan/CMakeFiles --progress-num=$(CMAKE_PROGRESS_3) "Building CXX object CMakeFiles/motor_pcan__rosidl_typesupport_fastrtps_cpp.dir/rosidl_typesupport_fastrtps_cpp/motor_pcan/msg/detail/dds_fastrtps/motor_state__type_support.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/yuehe/RC/arm_main/build/motor_pcan/CMakeFiles --progress-num=$(CMAKE_PROGRESS_4) "Building CXX object CMakeFiles/motor_pcan__rosidl_typesupport_fastrtps_cpp.dir/rosidl_typesupport_fastrtps_cpp/motor_pcan/msg/detail/dds_fastrtps/motor_state__type_support.cpp.o"
 	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/motor_pcan__rosidl_typesupport_fastrtps_cpp.dir/rosidl_typesupport_fastrtps_cpp/motor_pcan/msg/detail/dds_fastrtps/motor_state__type_support.cpp.o -MF CMakeFiles/motor_pcan__rosidl_typesupport_fastrtps_cpp.dir/rosidl_typesupport_fastrtps_cpp/motor_pcan/msg/detail/dds_fastrtps/motor_state__type_support.cpp.o.d -o CMakeFiles/motor_pcan__rosidl_typesupport_fastrtps_cpp.dir/rosidl_typesupport_fastrtps_cpp/motor_pcan/msg/detail/dds_fastrtps/motor_state__type_support.cpp.o -c /home/yuehe/RC/arm_main/build/motor_pcan/rosidl_typesupport_fastrtps_cpp/motor_pcan/msg/detail/dds_fastrtps/motor_state__type_support.cpp
 
 CMakeFiles/motor_pcan__rosidl_typesupport_fastrtps_cpp.dir/rosidl_typesupport_fastrtps_cpp/motor_pcan/msg/detail/dds_fastrtps/motor_state__type_support.cpp.i: cmake_force
@@ -145,7 +166,7 @@ CMakeFiles/motor_pcan__rosidl_typesupport_fastrtps_cpp.dir/rosidl_typesupport_fa
 CMakeFiles/motor_pcan__rosidl_typesupport_fastrtps_cpp.dir/rosidl_typesupport_fastrtps_cpp/motor_pcan/msg/detail/dds_fastrtps/arm_command__type_support.cpp.o: CMakeFiles/motor_pcan__rosidl_typesupport_fastrtps_cpp.dir/flags.make
 CMakeFiles/motor_pcan__rosidl_typesupport_fastrtps_cpp.dir/rosidl_typesupport_fastrtps_cpp/motor_pcan/msg/detail/dds_fastrtps/arm_command__type_support.cpp.o: rosidl_typesupport_fastrtps_cpp/motor_pcan/msg/detail/dds_fastrtps/arm_command__type_support.cpp
 CMakeFiles/motor_pcan__rosidl_typesupport_fastrtps_cpp.dir/rosidl_typesupport_fastrtps_cpp/motor_pcan/msg/detail/dds_fastrtps/arm_command__type_support.cpp.o: CMakeFiles/motor_pcan__rosidl_typesupport_fastrtps_cpp.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/yuehe/RC/arm_main/build/motor_pcan/CMakeFiles --progress-num=$(CMAKE_PROGRESS_4) "Building CXX object CMakeFiles/motor_pcan__rosidl_typesupport_fastrtps_cpp.dir/rosidl_typesupport_fastrtps_cpp/motor_pcan/msg/detail/dds_fastrtps/arm_command__type_support.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/yuehe/RC/arm_main/build/motor_pcan/CMakeFiles --progress-num=$(CMAKE_PROGRESS_5) "Building CXX object CMakeFiles/motor_pcan__rosidl_typesupport_fastrtps_cpp.dir/rosidl_typesupport_fastrtps_cpp/motor_pcan/msg/detail/dds_fastrtps/arm_command__type_support.cpp.o"
 	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/motor_pcan__rosidl_typesupport_fastrtps_cpp.dir/rosidl_typesupport_fastrtps_cpp/motor_pcan/msg/detail/dds_fastrtps/arm_command__type_support.cpp.o -MF CMakeFiles/motor_pcan__rosidl_typesupport_fastrtps_cpp.dir/rosidl_typesupport_fastrtps_cpp/motor_pcan/msg/detail/dds_fastrtps/arm_command__type_support.cpp.o.d -o CMakeFiles/motor_pcan__rosidl_typesupport_fastrtps_cpp.dir/rosidl_typesupport_fastrtps_cpp/motor_pcan/msg/detail/dds_fastrtps/arm_command__type_support.cpp.o -c /home/yuehe/RC/arm_main/build/motor_pcan/rosidl_typesupport_fastrtps_cpp/motor_pcan/msg/detail/dds_fastrtps/arm_command__type_support.cpp
 
 CMakeFiles/motor_pcan__rosidl_typesupport_fastrtps_cpp.dir/rosidl_typesupport_fastrtps_cpp/motor_pcan/msg/detail/dds_fastrtps/arm_command__type_support.cpp.i: cmake_force
@@ -159,7 +180,7 @@ CMakeFiles/motor_pcan__rosidl_typesupport_fastrtps_cpp.dir/rosidl_typesupport_fa
 CMakeFiles/motor_pcan__rosidl_typesupport_fastrtps_cpp.dir/rosidl_typesupport_fastrtps_cpp/motor_pcan/msg/detail/dds_fastrtps/arm_state__type_support.cpp.o: CMakeFiles/motor_pcan__rosidl_typesupport_fastrtps_cpp.dir/flags.make
 CMakeFiles/motor_pcan__rosidl_typesupport_fastrtps_cpp.dir/rosidl_typesupport_fastrtps_cpp/motor_pcan/msg/detail/dds_fastrtps/arm_state__type_support.cpp.o: rosidl_typesupport_fastrtps_cpp/motor_pcan/msg/detail/dds_fastrtps/arm_state__type_support.cpp
 CMakeFiles/motor_pcan__rosidl_typesupport_fastrtps_cpp.dir/rosidl_typesupport_fastrtps_cpp/motor_pcan/msg/detail/dds_fastrtps/arm_state__type_support.cpp.o: CMakeFiles/motor_pcan__rosidl_typesupport_fastrtps_cpp.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/yuehe/RC/arm_main/build/motor_pcan/CMakeFiles --progress-num=$(CMAKE_PROGRESS_5) "Building CXX object CMakeFiles/motor_pcan__rosidl_typesupport_fastrtps_cpp.dir/rosidl_typesupport_fastrtps_cpp/motor_pcan/msg/detail/dds_fastrtps/arm_state__type_support.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/yuehe/RC/arm_main/build/motor_pcan/CMakeFiles --progress-num=$(CMAKE_PROGRESS_6) "Building CXX object CMakeFiles/motor_pcan__rosidl_typesupport_fastrtps_cpp.dir/rosidl_typesupport_fastrtps_cpp/motor_pcan/msg/detail/dds_fastrtps/arm_state__type_support.cpp.o"
 	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/motor_pcan__rosidl_typesupport_fastrtps_cpp.dir/rosidl_typesupport_fastrtps_cpp/motor_pcan/msg/detail/dds_fastrtps/arm_state__type_support.cpp.o -MF CMakeFiles/motor_pcan__rosidl_typesupport_fastrtps_cpp.dir/rosidl_typesupport_fastrtps_cpp/motor_pcan/msg/detail/dds_fastrtps/arm_state__type_support.cpp.o.d -o CMakeFiles/motor_pcan__rosidl_typesupport_fastrtps_cpp.dir/rosidl_typesupport_fastrtps_cpp/motor_pcan/msg/detail/dds_fastrtps/arm_state__type_support.cpp.o -c /home/yuehe/RC/arm_main/build/motor_pcan/rosidl_typesupport_fastrtps_cpp/motor_pcan/msg/detail/dds_fastrtps/arm_state__type_support.cpp
 
 CMakeFiles/motor_pcan__rosidl_typesupport_fastrtps_cpp.dir/rosidl_typesupport_fastrtps_cpp/motor_pcan/msg/detail/dds_fastrtps/arm_state__type_support.cpp.i: cmake_force
@@ -173,7 +194,7 @@ CMakeFiles/motor_pcan__rosidl_typesupport_fastrtps_cpp.dir/rosidl_typesupport_fa
 CMakeFiles/motor_pcan__rosidl_typesupport_fastrtps_cpp.dir/rosidl_typesupport_fastrtps_cpp/motor_pcan/srv/detail/dds_fastrtps/dm4310_move__type_support.cpp.o: CMakeFiles/motor_pcan__rosidl_typesupport_fastrtps_cpp.dir/flags.make
 CMakeFiles/motor_pcan__rosidl_typesupport_fastrtps_cpp.dir/rosidl_typesupport_fastrtps_cpp/motor_pcan/srv/detail/dds_fastrtps/dm4310_move__type_support.cpp.o: rosidl_typesupport_fastrtps_cpp/motor_pcan/srv/detail/dds_fastrtps/dm4310_move__type_support.cpp
 CMakeFiles/motor_pcan__rosidl_typesupport_fastrtps_cpp.dir/rosidl_typesupport_fastrtps_cpp/motor_pcan/srv/detail/dds_fastrtps/dm4310_move__type_support.cpp.o: CMakeFiles/motor_pcan__rosidl_typesupport_fastrtps_cpp.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/yuehe/RC/arm_main/build/motor_pcan/CMakeFiles --progress-num=$(CMAKE_PROGRESS_6) "Building CXX object CMakeFiles/motor_pcan__rosidl_typesupport_fastrtps_cpp.dir/rosidl_typesupport_fastrtps_cpp/motor_pcan/srv/detail/dds_fastrtps/dm4310_move__type_support.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/yuehe/RC/arm_main/build/motor_pcan/CMakeFiles --progress-num=$(CMAKE_PROGRESS_7) "Building CXX object CMakeFiles/motor_pcan__rosidl_typesupport_fastrtps_cpp.dir/rosidl_typesupport_fastrtps_cpp/motor_pcan/srv/detail/dds_fastrtps/dm4310_move__type_support.cpp.o"
 	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/motor_pcan__rosidl_typesupport_fastrtps_cpp.dir/rosidl_typesupport_fastrtps_cpp/motor_pcan/srv/detail/dds_fastrtps/dm4310_move__type_support.cpp.o -MF CMakeFiles/motor_pcan__rosidl_typesupport_fastrtps_cpp.dir/rosidl_typesupport_fastrtps_cpp/motor_pcan/srv/detail/dds_fastrtps/dm4310_move__type_support.cpp.o.d -o CMakeFiles/motor_pcan__rosidl_typesupport_fastrtps_cpp.dir/rosidl_typesupport_fastrtps_cpp/motor_pcan/srv/detail/dds_fastrtps/dm4310_move__type_support.cpp.o -c /home/yuehe/RC/arm_main/build/motor_pcan/rosidl_typesupport_fastrtps_cpp/motor_pcan/srv/detail/dds_fastrtps/dm4310_move__type_support.cpp
 
 CMakeFiles/motor_pcan__rosidl_typesupport_fastrtps_cpp.dir/rosidl_typesupport_fastrtps_cpp/motor_pcan/srv/detail/dds_fastrtps/dm4310_move__type_support.cpp.i: cmake_force
@@ -186,6 +207,7 @@ CMakeFiles/motor_pcan__rosidl_typesupport_fastrtps_cpp.dir/rosidl_typesupport_fa
 
 # Object files for target motor_pcan__rosidl_typesupport_fastrtps_cpp
 motor_pcan__rosidl_typesupport_fastrtps_cpp_OBJECTS = \
+"CMakeFiles/motor_pcan__rosidl_typesupport_fastrtps_cpp.dir/rosidl_typesupport_fastrtps_cpp/motor_pcan/msg/detail/dds_fastrtps/motor_control_state__type_support.cpp.o" \
 "CMakeFiles/motor_pcan__rosidl_typesupport_fastrtps_cpp.dir/rosidl_typesupport_fastrtps_cpp/motor_pcan/msg/detail/dds_fastrtps/mit_command__type_support.cpp.o" \
 "CMakeFiles/motor_pcan__rosidl_typesupport_fastrtps_cpp.dir/rosidl_typesupport_fastrtps_cpp/motor_pcan/msg/detail/dds_fastrtps/motor_state__type_support.cpp.o" \
 "CMakeFiles/motor_pcan__rosidl_typesupport_fastrtps_cpp.dir/rosidl_typesupport_fastrtps_cpp/motor_pcan/msg/detail/dds_fastrtps/arm_command__type_support.cpp.o" \
@@ -195,6 +217,7 @@ motor_pcan__rosidl_typesupport_fastrtps_cpp_OBJECTS = \
 # External object files for target motor_pcan__rosidl_typesupport_fastrtps_cpp
 motor_pcan__rosidl_typesupport_fastrtps_cpp_EXTERNAL_OBJECTS =
 
+libmotor_pcan__rosidl_typesupport_fastrtps_cpp.so: CMakeFiles/motor_pcan__rosidl_typesupport_fastrtps_cpp.dir/rosidl_typesupport_fastrtps_cpp/motor_pcan/msg/detail/dds_fastrtps/motor_control_state__type_support.cpp.o
 libmotor_pcan__rosidl_typesupport_fastrtps_cpp.so: CMakeFiles/motor_pcan__rosidl_typesupport_fastrtps_cpp.dir/rosidl_typesupport_fastrtps_cpp/motor_pcan/msg/detail/dds_fastrtps/mit_command__type_support.cpp.o
 libmotor_pcan__rosidl_typesupport_fastrtps_cpp.so: CMakeFiles/motor_pcan__rosidl_typesupport_fastrtps_cpp.dir/rosidl_typesupport_fastrtps_cpp/motor_pcan/msg/detail/dds_fastrtps/motor_state__type_support.cpp.o
 libmotor_pcan__rosidl_typesupport_fastrtps_cpp.so: CMakeFiles/motor_pcan__rosidl_typesupport_fastrtps_cpp.dir/rosidl_typesupport_fastrtps_cpp/motor_pcan/msg/detail/dds_fastrtps/arm_command__type_support.cpp.o
@@ -208,7 +231,7 @@ libmotor_pcan__rosidl_typesupport_fastrtps_cpp.so: /opt/ros/humble/lib/librmw.so
 libmotor_pcan__rosidl_typesupport_fastrtps_cpp.so: /opt/ros/humble/lib/librosidl_runtime_c.so
 libmotor_pcan__rosidl_typesupport_fastrtps_cpp.so: /opt/ros/humble/lib/librcutils.so
 libmotor_pcan__rosidl_typesupport_fastrtps_cpp.so: CMakeFiles/motor_pcan__rosidl_typesupport_fastrtps_cpp.dir/link.txt
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --bold --progress-dir=/home/yuehe/RC/arm_main/build/motor_pcan/CMakeFiles --progress-num=$(CMAKE_PROGRESS_7) "Linking CXX shared library libmotor_pcan__rosidl_typesupport_fastrtps_cpp.so"
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --bold --progress-dir=/home/yuehe/RC/arm_main/build/motor_pcan/CMakeFiles --progress-num=$(CMAKE_PROGRESS_8) "Linking CXX shared library libmotor_pcan__rosidl_typesupport_fastrtps_cpp.so"
 	$(CMAKE_COMMAND) -E cmake_link_script CMakeFiles/motor_pcan__rosidl_typesupport_fastrtps_cpp.dir/link.txt --verbose=$(VERBOSE)
 
 # Rule to build all files generated by this target.
@@ -224,8 +247,10 @@ CMakeFiles/motor_pcan__rosidl_typesupport_fastrtps_cpp.dir/depend: rosidl_typesu
 CMakeFiles/motor_pcan__rosidl_typesupport_fastrtps_cpp.dir/depend: rosidl_typesupport_fastrtps_cpp/motor_pcan/msg/detail/dds_fastrtps/arm_command__type_support.cpp
 CMakeFiles/motor_pcan__rosidl_typesupport_fastrtps_cpp.dir/depend: rosidl_typesupport_fastrtps_cpp/motor_pcan/msg/detail/dds_fastrtps/arm_state__type_support.cpp
 CMakeFiles/motor_pcan__rosidl_typesupport_fastrtps_cpp.dir/depend: rosidl_typesupport_fastrtps_cpp/motor_pcan/msg/detail/dds_fastrtps/mit_command__type_support.cpp
+CMakeFiles/motor_pcan__rosidl_typesupport_fastrtps_cpp.dir/depend: rosidl_typesupport_fastrtps_cpp/motor_pcan/msg/detail/dds_fastrtps/motor_control_state__type_support.cpp
 CMakeFiles/motor_pcan__rosidl_typesupport_fastrtps_cpp.dir/depend: rosidl_typesupport_fastrtps_cpp/motor_pcan/msg/detail/dds_fastrtps/motor_state__type_support.cpp
 CMakeFiles/motor_pcan__rosidl_typesupport_fastrtps_cpp.dir/depend: rosidl_typesupport_fastrtps_cpp/motor_pcan/msg/detail/mit_command__rosidl_typesupport_fastrtps_cpp.hpp
+CMakeFiles/motor_pcan__rosidl_typesupport_fastrtps_cpp.dir/depend: rosidl_typesupport_fastrtps_cpp/motor_pcan/msg/detail/motor_control_state__rosidl_typesupport_fastrtps_cpp.hpp
 CMakeFiles/motor_pcan__rosidl_typesupport_fastrtps_cpp.dir/depend: rosidl_typesupport_fastrtps_cpp/motor_pcan/msg/detail/motor_state__rosidl_typesupport_fastrtps_cpp.hpp
 CMakeFiles/motor_pcan__rosidl_typesupport_fastrtps_cpp.dir/depend: rosidl_typesupport_fastrtps_cpp/motor_pcan/srv/detail/dds_fastrtps/dm4310_move__type_support.cpp
 CMakeFiles/motor_pcan__rosidl_typesupport_fastrtps_cpp.dir/depend: rosidl_typesupport_fastrtps_cpp/motor_pcan/srv/detail/dm4310_move__rosidl_typesupport_fastrtps_cpp.hpp

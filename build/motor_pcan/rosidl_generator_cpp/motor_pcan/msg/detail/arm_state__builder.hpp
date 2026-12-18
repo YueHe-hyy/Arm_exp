@@ -21,16 +21,32 @@ namespace msg
 namespace builder
 {
 
+class Init_ArmState_enable_sequence
+{
+public:
+  explicit Init_ArmState_enable_sequence(::motor_pcan::msg::ArmState & msg)
+  : msg_(msg)
+  {}
+  ::motor_pcan::msg::ArmState enable_sequence(::motor_pcan::msg::ArmState::_enable_sequence_type arg)
+  {
+    msg_.enable_sequence = std::move(arg);
+    return std::move(msg_);
+  }
+
+private:
+  ::motor_pcan::msg::ArmState msg_;
+};
+
 class Init_ArmState_joint_velocity
 {
 public:
   explicit Init_ArmState_joint_velocity(::motor_pcan::msg::ArmState & msg)
   : msg_(msg)
   {}
-  ::motor_pcan::msg::ArmState joint_velocity(::motor_pcan::msg::ArmState::_joint_velocity_type arg)
+  Init_ArmState_enable_sequence joint_velocity(::motor_pcan::msg::ArmState::_joint_velocity_type arg)
   {
     msg_.joint_velocity = std::move(arg);
-    return std::move(msg_);
+    return Init_ArmState_enable_sequence(msg_);
   }
 
 private:

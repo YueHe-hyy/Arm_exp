@@ -12,6 +12,8 @@
 
 
 // Include directives for member types
+// Member `stamp`
+#include "builtin_interfaces/msg/detail/time__functions.h"
 // Member `motor_name`
 #include "rosidl_runtime_c/string_functions.h"
 
@@ -19,6 +21,13 @@ bool
 motor_pcan__msg__ArmCommand__init(motor_pcan__msg__ArmCommand * msg)
 {
   if (!msg) {
+    return false;
+  }
+  // enable_sequence
+  // control_mode
+  // stamp
+  if (!builtin_interfaces__msg__Time__init(&msg->stamp)) {
+    motor_pcan__msg__ArmCommand__fini(msg);
     return false;
   }
   // motor_name
@@ -31,6 +40,7 @@ motor_pcan__msg__ArmCommand__init(motor_pcan__msg__ArmCommand * msg)
   // joint_angle
   // joint_velocity
   // joint_torque
+  // motor_kd
   return true;
 }
 
@@ -40,6 +50,10 @@ motor_pcan__msg__ArmCommand__fini(motor_pcan__msg__ArmCommand * msg)
   if (!msg) {
     return;
   }
+  // enable_sequence
+  // control_mode
+  // stamp
+  builtin_interfaces__msg__Time__fini(&msg->stamp);
   // motor_name
   for (size_t i = 0; i < 3; ++i) {
     rosidl_runtime_c__String__fini(&msg->motor_name[i]);
@@ -47,12 +61,27 @@ motor_pcan__msg__ArmCommand__fini(motor_pcan__msg__ArmCommand * msg)
   // joint_angle
   // joint_velocity
   // joint_torque
+  // motor_kd
 }
 
 bool
 motor_pcan__msg__ArmCommand__are_equal(const motor_pcan__msg__ArmCommand * lhs, const motor_pcan__msg__ArmCommand * rhs)
 {
   if (!lhs || !rhs) {
+    return false;
+  }
+  // enable_sequence
+  if (lhs->enable_sequence != rhs->enable_sequence) {
+    return false;
+  }
+  // control_mode
+  if (lhs->control_mode != rhs->control_mode) {
+    return false;
+  }
+  // stamp
+  if (!builtin_interfaces__msg__Time__are_equal(
+      &(lhs->stamp), &(rhs->stamp)))
+  {
     return false;
   }
   // motor_name
@@ -81,6 +110,12 @@ motor_pcan__msg__ArmCommand__are_equal(const motor_pcan__msg__ArmCommand * lhs, 
       return false;
     }
   }
+  // motor_kd
+  for (size_t i = 0; i < 3; ++i) {
+    if (lhs->motor_kd[i] != rhs->motor_kd[i]) {
+      return false;
+    }
+  }
   return true;
 }
 
@@ -90,6 +125,16 @@ motor_pcan__msg__ArmCommand__copy(
   motor_pcan__msg__ArmCommand * output)
 {
   if (!input || !output) {
+    return false;
+  }
+  // enable_sequence
+  output->enable_sequence = input->enable_sequence;
+  // control_mode
+  output->control_mode = input->control_mode;
+  // stamp
+  if (!builtin_interfaces__msg__Time__copy(
+      &(input->stamp), &(output->stamp)))
+  {
     return false;
   }
   // motor_name
@@ -111,6 +156,10 @@ motor_pcan__msg__ArmCommand__copy(
   // joint_torque
   for (size_t i = 0; i < 3; ++i) {
     output->joint_torque[i] = input->joint_torque[i];
+  }
+  // motor_kd
+  for (size_t i = 0; i < 3; ++i) {
+    output->motor_kd[i] = input->motor_kd[i];
   }
   return true;
 }

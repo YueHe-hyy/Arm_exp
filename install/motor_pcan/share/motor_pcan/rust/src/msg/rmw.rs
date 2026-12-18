@@ -4,6 +4,118 @@ use serde::{Deserialize, Serialize};
 
 #[link(name = "motor_pcan__rosidl_typesupport_c")]
 extern "C" {
+    fn rosidl_typesupport_c__get_message_type_support_handle__motor_pcan__msg__MotorControlState() -> *const std::ffi::c_void;
+}
+
+#[link(name = "motor_pcan__rosidl_generator_c")]
+extern "C" {
+    fn motor_pcan__msg__MotorControlState__init(msg: *mut MotorControlState) -> bool;
+    fn motor_pcan__msg__MotorControlState__Sequence__init(seq: *mut rosidl_runtime_rs::Sequence<MotorControlState>, size: usize) -> bool;
+    fn motor_pcan__msg__MotorControlState__Sequence__fini(seq: *mut rosidl_runtime_rs::Sequence<MotorControlState>);
+    fn motor_pcan__msg__MotorControlState__Sequence__copy(in_seq: &rosidl_runtime_rs::Sequence<MotorControlState>, out_seq: *mut rosidl_runtime_rs::Sequence<MotorControlState>) -> bool;
+}
+
+// Corresponds to motor_pcan__msg__MotorControlState
+#[cfg_attr(feature = "serde", derive(Deserialize, Serialize))]
+
+
+// This struct is not documented.
+#[allow(missing_docs)]
+
+#[repr(C)]
+#[derive(Clone, Debug, PartialEq, PartialOrd)]
+pub struct MotorControlState {
+
+    // This member is not documented.
+    #[allow(missing_docs)]
+    pub stamp: builtin_interfaces::msg::rmw::Time,
+
+
+    // This member is not documented.
+    #[allow(missing_docs)]
+    pub enable_sequence: u64,
+
+    /// Axis order: big rad/s, small turn/s, wrist rad/s.
+    pub velocity_command_native: [f64; 3],
+
+
+    // This member is not documented.
+    #[allow(missing_docs)]
+    pub velocity_feedback_native: [f64; 3],
+
+
+    // This member is not documented.
+    #[allow(missing_docs)]
+    pub motor_kd: [f64; 3],
+
+
+    // This member is not documented.
+    #[allow(missing_docs)]
+    pub gravity_feedforward_nm: [f64; 3],
+
+
+    // This member is not documented.
+    #[allow(missing_docs)]
+    pub modeled_total_torque_nm: [f64; 3],
+
+
+    // This member is not documented.
+    #[allow(missing_docs)]
+    pub feedback_torque_nm: [f64; 3],
+
+
+    // This member is not documented.
+    #[allow(missing_docs)]
+    pub feedback_age_sec: [f64; 3],
+
+}
+
+
+
+impl Default for MotorControlState {
+  fn default() -> Self {
+    unsafe {
+      let mut msg = std::mem::zeroed();
+      if !motor_pcan__msg__MotorControlState__init(&mut msg as *mut _) {
+        panic!("Call to motor_pcan__msg__MotorControlState__init() failed");
+      }
+      msg
+    }
+  }
+}
+
+impl rosidl_runtime_rs::SequenceAlloc for MotorControlState {
+  fn sequence_init(seq: &mut rosidl_runtime_rs::Sequence<Self>, size: usize) -> bool {
+    // SAFETY: This is safe since the pointer is guaranteed to be valid/initialized.
+    unsafe { motor_pcan__msg__MotorControlState__Sequence__init(seq as *mut _, size) }
+  }
+  fn sequence_fini(seq: &mut rosidl_runtime_rs::Sequence<Self>) {
+    // SAFETY: This is safe since the pointer is guaranteed to be valid/initialized.
+    unsafe { motor_pcan__msg__MotorControlState__Sequence__fini(seq as *mut _) }
+  }
+  fn sequence_copy(in_seq: &rosidl_runtime_rs::Sequence<Self>, out_seq: &mut rosidl_runtime_rs::Sequence<Self>) -> bool {
+    // SAFETY: This is safe since the pointer is guaranteed to be valid/initialized.
+    unsafe { motor_pcan__msg__MotorControlState__Sequence__copy(in_seq, out_seq as *mut _) }
+  }
+}
+
+impl rosidl_runtime_rs::Message for MotorControlState {
+  type RmwMsg = Self;
+  fn into_rmw_message(msg_cow: std::borrow::Cow<'_, Self>) -> std::borrow::Cow<'_, Self::RmwMsg> { msg_cow }
+  fn from_rmw_message(msg: Self::RmwMsg) -> Self { msg }
+}
+
+impl rosidl_runtime_rs::RmwMessage for MotorControlState where Self: Sized {
+  const TYPE_NAME: &'static str = "motor_pcan/msg/MotorControlState";
+  fn get_type_support() -> *const std::ffi::c_void {
+    // SAFETY: No preconditions for this function.
+    unsafe { rosidl_typesupport_c__get_message_type_support_handle__motor_pcan__msg__MotorControlState() }
+  }
+}
+
+
+#[link(name = "motor_pcan__rosidl_typesupport_c")]
+extern "C" {
     fn rosidl_typesupport_c__get_message_type_support_handle__motor_pcan__msg__MitCommand() -> *const std::ffi::c_void;
 }
 
@@ -248,7 +360,7 @@ extern "C" {
 // Corresponds to motor_pcan__msg__ArmCommand
 #[cfg_attr(feature = "serde", derive(Deserialize, Serialize))]
 
-/// 三自由度顺序与各控制数组下标一致。
+/// ABI changed: rebuild motor_pcan, arm_controller and arm_telemetry together.
 
 #[repr(C)]
 #[derive(Clone, Debug, PartialEq, PartialOrd)]
@@ -256,25 +368,44 @@ pub struct ArmCommand {
 
     // This member is not documented.
     #[allow(missing_docs)]
+    pub enable_sequence: u64,
+
+
+    // This member is not documented.
+    #[allow(missing_docs)]
+    pub control_mode: u8,
+
+
+    // This member is not documented.
+    #[allow(missing_docs)]
+    pub stamp: builtin_interfaces::msg::rmw::Time,
+
+
+    // This member is not documented.
+    #[allow(missing_docs)]
     pub motor_name: [rosidl_runtime_rs::String; 3],
 
-
-    // This member is not documented.
-    #[allow(missing_docs)]
+    /// reference position, deg (telemetry; motor Kp is zero)
     pub joint_angle: [f32; 3],
 
-
-    // This member is not documented.
-    #[allow(missing_docs)]
+    /// corrected joint velocity command, deg/s
     pub joint_velocity: [f32; 3],
 
-
-    // This member is not documented.
-    #[allow(missing_docs)]
+    /// joint-side gravity feedforward only, N*m
     pub joint_torque: [f32; 3],
+
+    /// native motor MIT damping units
+    pub motor_kd: [f32; 3],
 
 }
 
+impl ArmCommand {
+
+    // This constant is not documented.
+    #[allow(missing_docs)]
+    pub const VELOCITY_GRAVITY: u8 = 1;
+
+}
 
 
 impl Default for ArmCommand {
@@ -354,6 +485,9 @@ pub struct ArmState {
     // This member is not documented.
     #[allow(missing_docs)]
     pub joint_velocity: [f32; 3],
+
+    /// Increments on every explicit enable; controller must recapture HOLD.
+    pub enable_sequence: u64,
 
 }
 

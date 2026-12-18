@@ -66,6 +66,7 @@ include CMakeFiles/motor_pcan.dir/compiler_depend.make
 # Include the progress variables for this target.
 include CMakeFiles/motor_pcan.dir/progress.make
 
+CMakeFiles/motor_pcan: /home/yuehe/RC/arm_main/src/motor_pcan/msg/MotorControlState.msg
 CMakeFiles/motor_pcan: /home/yuehe/RC/arm_main/src/motor_pcan/msg/MitCommand.msg
 CMakeFiles/motor_pcan: /home/yuehe/RC/arm_main/src/motor_pcan/msg/MotorState.msg
 CMakeFiles/motor_pcan: /home/yuehe/RC/arm_main/src/motor_pcan/msg/ArmCommand.msg

@@ -189,7 +189,96 @@ void assign_function__ArmCommand__joint_torque(
   item = value;
 }
 
-static const ::rosidl_typesupport_introspection_cpp::MessageMember ArmCommand_message_member_array[4] = {
+size_t size_function__ArmCommand__motor_kd(const void * untyped_member)
+{
+  (void)untyped_member;
+  return 3;
+}
+
+const void * get_const_function__ArmCommand__motor_kd(const void * untyped_member, size_t index)
+{
+  const auto & member =
+    *reinterpret_cast<const std::array<float, 3> *>(untyped_member);
+  return &member[index];
+}
+
+void * get_function__ArmCommand__motor_kd(void * untyped_member, size_t index)
+{
+  auto & member =
+    *reinterpret_cast<std::array<float, 3> *>(untyped_member);
+  return &member[index];
+}
+
+void fetch_function__ArmCommand__motor_kd(
+  const void * untyped_member, size_t index, void * untyped_value)
+{
+  const auto & item = *reinterpret_cast<const float *>(
+    get_const_function__ArmCommand__motor_kd(untyped_member, index));
+  auto & value = *reinterpret_cast<float *>(untyped_value);
+  value = item;
+}
+
+void assign_function__ArmCommand__motor_kd(
+  void * untyped_member, size_t index, const void * untyped_value)
+{
+  auto & item = *reinterpret_cast<float *>(
+    get_function__ArmCommand__motor_kd(untyped_member, index));
+  const auto & value = *reinterpret_cast<const float *>(untyped_value);
+  item = value;
+}
+
+static const ::rosidl_typesupport_introspection_cpp::MessageMember ArmCommand_message_member_array[8] = {
+  {
+    "enable_sequence",  // name
+    ::rosidl_typesupport_introspection_cpp::ROS_TYPE_UINT64,  // type
+    0,  // upper bound of string
+    nullptr,  // members of sub message
+    false,  // is array
+    0,  // array size
+    false,  // is upper bound
+    offsetof(motor_pcan::msg::ArmCommand, enable_sequence),  // bytes offset in struct
+    nullptr,  // default value
+    nullptr,  // size() function pointer
+    nullptr,  // get_const(index) function pointer
+    nullptr,  // get(index) function pointer
+    nullptr,  // fetch(index, &value) function pointer
+    nullptr,  // assign(index, value) function pointer
+    nullptr  // resize(index) function pointer
+  },
+  {
+    "control_mode",  // name
+    ::rosidl_typesupport_introspection_cpp::ROS_TYPE_UINT8,  // type
+    0,  // upper bound of string
+    nullptr,  // members of sub message
+    false,  // is array
+    0,  // array size
+    false,  // is upper bound
+    offsetof(motor_pcan::msg::ArmCommand, control_mode),  // bytes offset in struct
+    nullptr,  // default value
+    nullptr,  // size() function pointer
+    nullptr,  // get_const(index) function pointer
+    nullptr,  // get(index) function pointer
+    nullptr,  // fetch(index, &value) function pointer
+    nullptr,  // assign(index, value) function pointer
+    nullptr  // resize(index) function pointer
+  },
+  {
+    "stamp",  // name
+    ::rosidl_typesupport_introspection_cpp::ROS_TYPE_MESSAGE,  // type
+    0,  // upper bound of string
+    ::rosidl_typesupport_introspection_cpp::get_message_type_support_handle<builtin_interfaces::msg::Time>(),  // members of sub message
+    false,  // is array
+    0,  // array size
+    false,  // is upper bound
+    offsetof(motor_pcan::msg::ArmCommand, stamp),  // bytes offset in struct
+    nullptr,  // default value
+    nullptr,  // size() function pointer
+    nullptr,  // get_const(index) function pointer
+    nullptr,  // get(index) function pointer
+    nullptr,  // fetch(index, &value) function pointer
+    nullptr,  // assign(index, value) function pointer
+    nullptr  // resize(index) function pointer
+  },
   {
     "motor_name",  // name
     ::rosidl_typesupport_introspection_cpp::ROS_TYPE_STRING,  // type
@@ -257,13 +346,30 @@ static const ::rosidl_typesupport_introspection_cpp::MessageMember ArmCommand_me
     fetch_function__ArmCommand__joint_torque,  // fetch(index, &value) function pointer
     assign_function__ArmCommand__joint_torque,  // assign(index, value) function pointer
     nullptr  // resize(index) function pointer
+  },
+  {
+    "motor_kd",  // name
+    ::rosidl_typesupport_introspection_cpp::ROS_TYPE_FLOAT,  // type
+    0,  // upper bound of string
+    nullptr,  // members of sub message
+    true,  // is array
+    3,  // array size
+    false,  // is upper bound
+    offsetof(motor_pcan::msg::ArmCommand, motor_kd),  // bytes offset in struct
+    nullptr,  // default value
+    size_function__ArmCommand__motor_kd,  // size() function pointer
+    get_const_function__ArmCommand__motor_kd,  // get_const(index) function pointer
+    get_function__ArmCommand__motor_kd,  // get(index) function pointer
+    fetch_function__ArmCommand__motor_kd,  // fetch(index, &value) function pointer
+    assign_function__ArmCommand__motor_kd,  // assign(index, value) function pointer
+    nullptr  // resize(index) function pointer
   }
 };
 
 static const ::rosidl_typesupport_introspection_cpp::MessageMembers ArmCommand_message_members = {
   "motor_pcan::msg",  // message namespace
   "ArmCommand",  // message name
-  4,  // number of fields
+  8,  // number of fields
   sizeof(motor_pcan::msg::ArmCommand),
   ArmCommand_message_member_array,  // message members
   ArmCommand_init_function,  // function to initialize message memory (memory has to be allocated)

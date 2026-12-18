@@ -69,105 +69,135 @@ include CMakeFiles/motor_pcan__rosidl_generator_c.dir/progress.make
 # Include the compile flags for this target's objects.
 include CMakeFiles/motor_pcan__rosidl_generator_c.dir/flags.make
 
-rosidl_generator_c/motor_pcan/msg/mit_command.h: /opt/ros/humble/lib/rosidl_generator_c/rosidl_generator_c
-rosidl_generator_c/motor_pcan/msg/mit_command.h: /opt/ros/humble/local/lib/python3.10/dist-packages/rosidl_generator_c/__init__.py
-rosidl_generator_c/motor_pcan/msg/mit_command.h: /opt/ros/humble/share/rosidl_generator_c/resource/action__type_support.h.em
-rosidl_generator_c/motor_pcan/msg/mit_command.h: /opt/ros/humble/share/rosidl_generator_c/resource/idl.h.em
-rosidl_generator_c/motor_pcan/msg/mit_command.h: /opt/ros/humble/share/rosidl_generator_c/resource/idl__functions.c.em
-rosidl_generator_c/motor_pcan/msg/mit_command.h: /opt/ros/humble/share/rosidl_generator_c/resource/idl__functions.h.em
-rosidl_generator_c/motor_pcan/msg/mit_command.h: /opt/ros/humble/share/rosidl_generator_c/resource/idl__struct.h.em
-rosidl_generator_c/motor_pcan/msg/mit_command.h: /opt/ros/humble/share/rosidl_generator_c/resource/idl__type_support.h.em
-rosidl_generator_c/motor_pcan/msg/mit_command.h: /opt/ros/humble/share/rosidl_generator_c/resource/msg__functions.c.em
-rosidl_generator_c/motor_pcan/msg/mit_command.h: /opt/ros/humble/share/rosidl_generator_c/resource/msg__functions.h.em
-rosidl_generator_c/motor_pcan/msg/mit_command.h: /opt/ros/humble/share/rosidl_generator_c/resource/msg__struct.h.em
-rosidl_generator_c/motor_pcan/msg/mit_command.h: /opt/ros/humble/share/rosidl_generator_c/resource/msg__type_support.h.em
-rosidl_generator_c/motor_pcan/msg/mit_command.h: /opt/ros/humble/share/rosidl_generator_c/resource/srv__type_support.h.em
-rosidl_generator_c/motor_pcan/msg/mit_command.h: rosidl_adapter/motor_pcan/msg/MitCommand.idl
-rosidl_generator_c/motor_pcan/msg/mit_command.h: rosidl_adapter/motor_pcan/msg/MotorState.idl
-rosidl_generator_c/motor_pcan/msg/mit_command.h: rosidl_adapter/motor_pcan/msg/ArmCommand.idl
-rosidl_generator_c/motor_pcan/msg/mit_command.h: rosidl_adapter/motor_pcan/msg/ArmState.idl
-rosidl_generator_c/motor_pcan/msg/mit_command.h: rosidl_adapter/motor_pcan/srv/Dm4310Move.idl
-rosidl_generator_c/motor_pcan/msg/mit_command.h: /opt/ros/humble/share/builtin_interfaces/msg/Duration.idl
-rosidl_generator_c/motor_pcan/msg/mit_command.h: /opt/ros/humble/share/builtin_interfaces/msg/Time.idl
+rosidl_generator_c/motor_pcan/msg/motor_control_state.h: /opt/ros/humble/lib/rosidl_generator_c/rosidl_generator_c
+rosidl_generator_c/motor_pcan/msg/motor_control_state.h: /opt/ros/humble/local/lib/python3.10/dist-packages/rosidl_generator_c/__init__.py
+rosidl_generator_c/motor_pcan/msg/motor_control_state.h: /opt/ros/humble/share/rosidl_generator_c/resource/action__type_support.h.em
+rosidl_generator_c/motor_pcan/msg/motor_control_state.h: /opt/ros/humble/share/rosidl_generator_c/resource/idl.h.em
+rosidl_generator_c/motor_pcan/msg/motor_control_state.h: /opt/ros/humble/share/rosidl_generator_c/resource/idl__functions.c.em
+rosidl_generator_c/motor_pcan/msg/motor_control_state.h: /opt/ros/humble/share/rosidl_generator_c/resource/idl__functions.h.em
+rosidl_generator_c/motor_pcan/msg/motor_control_state.h: /opt/ros/humble/share/rosidl_generator_c/resource/idl__struct.h.em
+rosidl_generator_c/motor_pcan/msg/motor_control_state.h: /opt/ros/humble/share/rosidl_generator_c/resource/idl__type_support.h.em
+rosidl_generator_c/motor_pcan/msg/motor_control_state.h: /opt/ros/humble/share/rosidl_generator_c/resource/msg__functions.c.em
+rosidl_generator_c/motor_pcan/msg/motor_control_state.h: /opt/ros/humble/share/rosidl_generator_c/resource/msg__functions.h.em
+rosidl_generator_c/motor_pcan/msg/motor_control_state.h: /opt/ros/humble/share/rosidl_generator_c/resource/msg__struct.h.em
+rosidl_generator_c/motor_pcan/msg/motor_control_state.h: /opt/ros/humble/share/rosidl_generator_c/resource/msg__type_support.h.em
+rosidl_generator_c/motor_pcan/msg/motor_control_state.h: /opt/ros/humble/share/rosidl_generator_c/resource/srv__type_support.h.em
+rosidl_generator_c/motor_pcan/msg/motor_control_state.h: rosidl_adapter/motor_pcan/msg/MotorControlState.idl
+rosidl_generator_c/motor_pcan/msg/motor_control_state.h: rosidl_adapter/motor_pcan/msg/MitCommand.idl
+rosidl_generator_c/motor_pcan/msg/motor_control_state.h: rosidl_adapter/motor_pcan/msg/MotorState.idl
+rosidl_generator_c/motor_pcan/msg/motor_control_state.h: rosidl_adapter/motor_pcan/msg/ArmCommand.idl
+rosidl_generator_c/motor_pcan/msg/motor_control_state.h: rosidl_adapter/motor_pcan/msg/ArmState.idl
+rosidl_generator_c/motor_pcan/msg/motor_control_state.h: rosidl_adapter/motor_pcan/srv/Dm4310Move.idl
+rosidl_generator_c/motor_pcan/msg/motor_control_state.h: /opt/ros/humble/share/builtin_interfaces/msg/Duration.idl
+rosidl_generator_c/motor_pcan/msg/motor_control_state.h: /opt/ros/humble/share/builtin_interfaces/msg/Time.idl
 	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --blue --bold --progress-dir=/home/yuehe/RC/arm_main/build/motor_pcan/CMakeFiles --progress-num=$(CMAKE_PROGRESS_1) "Generating C code for ROS interfaces"
 	/usr/bin/python3 /opt/ros/humble/share/rosidl_generator_c/cmake/../../../lib/rosidl_generator_c/rosidl_generator_c --generator-arguments-file /home/yuehe/RC/arm_main/build/motor_pcan/rosidl_generator_c__arguments.json
 
-rosidl_generator_c/motor_pcan/msg/detail/mit_command__functions.h: rosidl_generator_c/motor_pcan/msg/mit_command.h
+rosidl_generator_c/motor_pcan/msg/detail/motor_control_state__functions.h: rosidl_generator_c/motor_pcan/msg/motor_control_state.h
+	@$(CMAKE_COMMAND) -E touch_nocreate rosidl_generator_c/motor_pcan/msg/detail/motor_control_state__functions.h
+
+rosidl_generator_c/motor_pcan/msg/detail/motor_control_state__struct.h: rosidl_generator_c/motor_pcan/msg/motor_control_state.h
+	@$(CMAKE_COMMAND) -E touch_nocreate rosidl_generator_c/motor_pcan/msg/detail/motor_control_state__struct.h
+
+rosidl_generator_c/motor_pcan/msg/detail/motor_control_state__type_support.h: rosidl_generator_c/motor_pcan/msg/motor_control_state.h
+	@$(CMAKE_COMMAND) -E touch_nocreate rosidl_generator_c/motor_pcan/msg/detail/motor_control_state__type_support.h
+
+rosidl_generator_c/motor_pcan/msg/mit_command.h: rosidl_generator_c/motor_pcan/msg/motor_control_state.h
+	@$(CMAKE_COMMAND) -E touch_nocreate rosidl_generator_c/motor_pcan/msg/mit_command.h
+
+rosidl_generator_c/motor_pcan/msg/detail/mit_command__functions.h: rosidl_generator_c/motor_pcan/msg/motor_control_state.h
 	@$(CMAKE_COMMAND) -E touch_nocreate rosidl_generator_c/motor_pcan/msg/detail/mit_command__functions.h
 
-rosidl_generator_c/motor_pcan/msg/detail/mit_command__struct.h: rosidl_generator_c/motor_pcan/msg/mit_command.h
+rosidl_generator_c/motor_pcan/msg/detail/mit_command__struct.h: rosidl_generator_c/motor_pcan/msg/motor_control_state.h
 	@$(CMAKE_COMMAND) -E touch_nocreate rosidl_generator_c/motor_pcan/msg/detail/mit_command__struct.h
 
-rosidl_generator_c/motor_pcan/msg/detail/mit_command__type_support.h: rosidl_generator_c/motor_pcan/msg/mit_command.h
+rosidl_generator_c/motor_pcan/msg/detail/mit_command__type_support.h: rosidl_generator_c/motor_pcan/msg/motor_control_state.h
 	@$(CMAKE_COMMAND) -E touch_nocreate rosidl_generator_c/motor_pcan/msg/detail/mit_command__type_support.h
 
-rosidl_generator_c/motor_pcan/msg/motor_state.h: rosidl_generator_c/motor_pcan/msg/mit_command.h
+rosidl_generator_c/motor_pcan/msg/motor_state.h: rosidl_generator_c/motor_pcan/msg/motor_control_state.h
 	@$(CMAKE_COMMAND) -E touch_nocreate rosidl_generator_c/motor_pcan/msg/motor_state.h
 
-rosidl_generator_c/motor_pcan/msg/detail/motor_state__functions.h: rosidl_generator_c/motor_pcan/msg/mit_command.h
+rosidl_generator_c/motor_pcan/msg/detail/motor_state__functions.h: rosidl_generator_c/motor_pcan/msg/motor_control_state.h
 	@$(CMAKE_COMMAND) -E touch_nocreate rosidl_generator_c/motor_pcan/msg/detail/motor_state__functions.h
 
-rosidl_generator_c/motor_pcan/msg/detail/motor_state__struct.h: rosidl_generator_c/motor_pcan/msg/mit_command.h
+rosidl_generator_c/motor_pcan/msg/detail/motor_state__struct.h: rosidl_generator_c/motor_pcan/msg/motor_control_state.h
 	@$(CMAKE_COMMAND) -E touch_nocreate rosidl_generator_c/motor_pcan/msg/detail/motor_state__struct.h
 
-rosidl_generator_c/motor_pcan/msg/detail/motor_state__type_support.h: rosidl_generator_c/motor_pcan/msg/mit_command.h
+rosidl_generator_c/motor_pcan/msg/detail/motor_state__type_support.h: rosidl_generator_c/motor_pcan/msg/motor_control_state.h
 	@$(CMAKE_COMMAND) -E touch_nocreate rosidl_generator_c/motor_pcan/msg/detail/motor_state__type_support.h
 
-rosidl_generator_c/motor_pcan/msg/arm_command.h: rosidl_generator_c/motor_pcan/msg/mit_command.h
+rosidl_generator_c/motor_pcan/msg/arm_command.h: rosidl_generator_c/motor_pcan/msg/motor_control_state.h
 	@$(CMAKE_COMMAND) -E touch_nocreate rosidl_generator_c/motor_pcan/msg/arm_command.h
 
-rosidl_generator_c/motor_pcan/msg/detail/arm_command__functions.h: rosidl_generator_c/motor_pcan/msg/mit_command.h
+rosidl_generator_c/motor_pcan/msg/detail/arm_command__functions.h: rosidl_generator_c/motor_pcan/msg/motor_control_state.h
 	@$(CMAKE_COMMAND) -E touch_nocreate rosidl_generator_c/motor_pcan/msg/detail/arm_command__functions.h
 
-rosidl_generator_c/motor_pcan/msg/detail/arm_command__struct.h: rosidl_generator_c/motor_pcan/msg/mit_command.h
+rosidl_generator_c/motor_pcan/msg/detail/arm_command__struct.h: rosidl_generator_c/motor_pcan/msg/motor_control_state.h
 	@$(CMAKE_COMMAND) -E touch_nocreate rosidl_generator_c/motor_pcan/msg/detail/arm_command__struct.h
 
-rosidl_generator_c/motor_pcan/msg/detail/arm_command__type_support.h: rosidl_generator_c/motor_pcan/msg/mit_command.h
+rosidl_generator_c/motor_pcan/msg/detail/arm_command__type_support.h: rosidl_generator_c/motor_pcan/msg/motor_control_state.h
 	@$(CMAKE_COMMAND) -E touch_nocreate rosidl_generator_c/motor_pcan/msg/detail/arm_command__type_support.h
 
-rosidl_generator_c/motor_pcan/msg/arm_state.h: rosidl_generator_c/motor_pcan/msg/mit_command.h
+rosidl_generator_c/motor_pcan/msg/arm_state.h: rosidl_generator_c/motor_pcan/msg/motor_control_state.h
 	@$(CMAKE_COMMAND) -E touch_nocreate rosidl_generator_c/motor_pcan/msg/arm_state.h
 
-rosidl_generator_c/motor_pcan/msg/detail/arm_state__functions.h: rosidl_generator_c/motor_pcan/msg/mit_command.h
+rosidl_generator_c/motor_pcan/msg/detail/arm_state__functions.h: rosidl_generator_c/motor_pcan/msg/motor_control_state.h
 	@$(CMAKE_COMMAND) -E touch_nocreate rosidl_generator_c/motor_pcan/msg/detail/arm_state__functions.h
 
-rosidl_generator_c/motor_pcan/msg/detail/arm_state__struct.h: rosidl_generator_c/motor_pcan/msg/mit_command.h
+rosidl_generator_c/motor_pcan/msg/detail/arm_state__struct.h: rosidl_generator_c/motor_pcan/msg/motor_control_state.h
 	@$(CMAKE_COMMAND) -E touch_nocreate rosidl_generator_c/motor_pcan/msg/detail/arm_state__struct.h
 
-rosidl_generator_c/motor_pcan/msg/detail/arm_state__type_support.h: rosidl_generator_c/motor_pcan/msg/mit_command.h
+rosidl_generator_c/motor_pcan/msg/detail/arm_state__type_support.h: rosidl_generator_c/motor_pcan/msg/motor_control_state.h
 	@$(CMAKE_COMMAND) -E touch_nocreate rosidl_generator_c/motor_pcan/msg/detail/arm_state__type_support.h
 
-rosidl_generator_c/motor_pcan/srv/dm4310_move.h: rosidl_generator_c/motor_pcan/msg/mit_command.h
+rosidl_generator_c/motor_pcan/srv/dm4310_move.h: rosidl_generator_c/motor_pcan/msg/motor_control_state.h
 	@$(CMAKE_COMMAND) -E touch_nocreate rosidl_generator_c/motor_pcan/srv/dm4310_move.h
 
-rosidl_generator_c/motor_pcan/srv/detail/dm4310_move__functions.h: rosidl_generator_c/motor_pcan/msg/mit_command.h
+rosidl_generator_c/motor_pcan/srv/detail/dm4310_move__functions.h: rosidl_generator_c/motor_pcan/msg/motor_control_state.h
 	@$(CMAKE_COMMAND) -E touch_nocreate rosidl_generator_c/motor_pcan/srv/detail/dm4310_move__functions.h
 
-rosidl_generator_c/motor_pcan/srv/detail/dm4310_move__struct.h: rosidl_generator_c/motor_pcan/msg/mit_command.h
+rosidl_generator_c/motor_pcan/srv/detail/dm4310_move__struct.h: rosidl_generator_c/motor_pcan/msg/motor_control_state.h
 	@$(CMAKE_COMMAND) -E touch_nocreate rosidl_generator_c/motor_pcan/srv/detail/dm4310_move__struct.h
 
-rosidl_generator_c/motor_pcan/srv/detail/dm4310_move__type_support.h: rosidl_generator_c/motor_pcan/msg/mit_command.h
+rosidl_generator_c/motor_pcan/srv/detail/dm4310_move__type_support.h: rosidl_generator_c/motor_pcan/msg/motor_control_state.h
 	@$(CMAKE_COMMAND) -E touch_nocreate rosidl_generator_c/motor_pcan/srv/detail/dm4310_move__type_support.h
 
-rosidl_generator_c/motor_pcan/msg/detail/mit_command__functions.c: rosidl_generator_c/motor_pcan/msg/mit_command.h
+rosidl_generator_c/motor_pcan/msg/detail/motor_control_state__functions.c: rosidl_generator_c/motor_pcan/msg/motor_control_state.h
+	@$(CMAKE_COMMAND) -E touch_nocreate rosidl_generator_c/motor_pcan/msg/detail/motor_control_state__functions.c
+
+rosidl_generator_c/motor_pcan/msg/detail/mit_command__functions.c: rosidl_generator_c/motor_pcan/msg/motor_control_state.h
 	@$(CMAKE_COMMAND) -E touch_nocreate rosidl_generator_c/motor_pcan/msg/detail/mit_command__functions.c
 
-rosidl_generator_c/motor_pcan/msg/detail/motor_state__functions.c: rosidl_generator_c/motor_pcan/msg/mit_command.h
+rosidl_generator_c/motor_pcan/msg/detail/motor_state__functions.c: rosidl_generator_c/motor_pcan/msg/motor_control_state.h
 	@$(CMAKE_COMMAND) -E touch_nocreate rosidl_generator_c/motor_pcan/msg/detail/motor_state__functions.c
 
-rosidl_generator_c/motor_pcan/msg/detail/arm_command__functions.c: rosidl_generator_c/motor_pcan/msg/mit_command.h
+rosidl_generator_c/motor_pcan/msg/detail/arm_command__functions.c: rosidl_generator_c/motor_pcan/msg/motor_control_state.h
 	@$(CMAKE_COMMAND) -E touch_nocreate rosidl_generator_c/motor_pcan/msg/detail/arm_command__functions.c
 
-rosidl_generator_c/motor_pcan/msg/detail/arm_state__functions.c: rosidl_generator_c/motor_pcan/msg/mit_command.h
+rosidl_generator_c/motor_pcan/msg/detail/arm_state__functions.c: rosidl_generator_c/motor_pcan/msg/motor_control_state.h
 	@$(CMAKE_COMMAND) -E touch_nocreate rosidl_generator_c/motor_pcan/msg/detail/arm_state__functions.c
 
-rosidl_generator_c/motor_pcan/srv/detail/dm4310_move__functions.c: rosidl_generator_c/motor_pcan/msg/mit_command.h
+rosidl_generator_c/motor_pcan/srv/detail/dm4310_move__functions.c: rosidl_generator_c/motor_pcan/msg/motor_control_state.h
 	@$(CMAKE_COMMAND) -E touch_nocreate rosidl_generator_c/motor_pcan/srv/detail/dm4310_move__functions.c
+
+CMakeFiles/motor_pcan__rosidl_generator_c.dir/rosidl_generator_c/motor_pcan/msg/detail/motor_control_state__functions.c.o: CMakeFiles/motor_pcan__rosidl_generator_c.dir/flags.make
+CMakeFiles/motor_pcan__rosidl_generator_c.dir/rosidl_generator_c/motor_pcan/msg/detail/motor_control_state__functions.c.o: rosidl_generator_c/motor_pcan/msg/detail/motor_control_state__functions.c
+CMakeFiles/motor_pcan__rosidl_generator_c.dir/rosidl_generator_c/motor_pcan/msg/detail/motor_control_state__functions.c.o: CMakeFiles/motor_pcan__rosidl_generator_c.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/yuehe/RC/arm_main/build/motor_pcan/CMakeFiles --progress-num=$(CMAKE_PROGRESS_2) "Building C object CMakeFiles/motor_pcan__rosidl_generator_c.dir/rosidl_generator_c/motor_pcan/msg/detail/motor_control_state__functions.c.o"
+	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT CMakeFiles/motor_pcan__rosidl_generator_c.dir/rosidl_generator_c/motor_pcan/msg/detail/motor_control_state__functions.c.o -MF CMakeFiles/motor_pcan__rosidl_generator_c.dir/rosidl_generator_c/motor_pcan/msg/detail/motor_control_state__functions.c.o.d -o CMakeFiles/motor_pcan__rosidl_generator_c.dir/rosidl_generator_c/motor_pcan/msg/detail/motor_control_state__functions.c.o -c /home/yuehe/RC/arm_main/build/motor_pcan/rosidl_generator_c/motor_pcan/msg/detail/motor_control_state__functions.c
+
+CMakeFiles/motor_pcan__rosidl_generator_c.dir/rosidl_generator_c/motor_pcan/msg/detail/motor_control_state__functions.c.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Preprocessing C source to CMakeFiles/motor_pcan__rosidl_generator_c.dir/rosidl_generator_c/motor_pcan/msg/detail/motor_control_state__functions.c.i"
+	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E /home/yuehe/RC/arm_main/build/motor_pcan/rosidl_generator_c/motor_pcan/msg/detail/motor_control_state__functions.c > CMakeFiles/motor_pcan__rosidl_generator_c.dir/rosidl_generator_c/motor_pcan/msg/detail/motor_control_state__functions.c.i
+
+CMakeFiles/motor_pcan__rosidl_generator_c.dir/rosidl_generator_c/motor_pcan/msg/detail/motor_control_state__functions.c.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Compiling C source to assembly CMakeFiles/motor_pcan__rosidl_generator_c.dir/rosidl_generator_c/motor_pcan/msg/detail/motor_control_state__functions.c.s"
+	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S /home/yuehe/RC/arm_main/build/motor_pcan/rosidl_generator_c/motor_pcan/msg/detail/motor_control_state__functions.c -o CMakeFiles/motor_pcan__rosidl_generator_c.dir/rosidl_generator_c/motor_pcan/msg/detail/motor_control_state__functions.c.s
 
 CMakeFiles/motor_pcan__rosidl_generator_c.dir/rosidl_generator_c/motor_pcan/msg/detail/mit_command__functions.c.o: CMakeFiles/motor_pcan__rosidl_generator_c.dir/flags.make
 CMakeFiles/motor_pcan__rosidl_generator_c.dir/rosidl_generator_c/motor_pcan/msg/detail/mit_command__functions.c.o: rosidl_generator_c/motor_pcan/msg/detail/mit_command__functions.c
 CMakeFiles/motor_pcan__rosidl_generator_c.dir/rosidl_generator_c/motor_pcan/msg/detail/mit_command__functions.c.o: CMakeFiles/motor_pcan__rosidl_generator_c.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/yuehe/RC/arm_main/build/motor_pcan/CMakeFiles --progress-num=$(CMAKE_PROGRESS_2) "Building C object CMakeFiles/motor_pcan__rosidl_generator_c.dir/rosidl_generator_c/motor_pcan/msg/detail/mit_command__functions.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/yuehe/RC/arm_main/build/motor_pcan/CMakeFiles --progress-num=$(CMAKE_PROGRESS_3) "Building C object CMakeFiles/motor_pcan__rosidl_generator_c.dir/rosidl_generator_c/motor_pcan/msg/detail/mit_command__functions.c.o"
 	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT CMakeFiles/motor_pcan__rosidl_generator_c.dir/rosidl_generator_c/motor_pcan/msg/detail/mit_command__functions.c.o -MF CMakeFiles/motor_pcan__rosidl_generator_c.dir/rosidl_generator_c/motor_pcan/msg/detail/mit_command__functions.c.o.d -o CMakeFiles/motor_pcan__rosidl_generator_c.dir/rosidl_generator_c/motor_pcan/msg/detail/mit_command__functions.c.o -c /home/yuehe/RC/arm_main/build/motor_pcan/rosidl_generator_c/motor_pcan/msg/detail/mit_command__functions.c
 
 CMakeFiles/motor_pcan__rosidl_generator_c.dir/rosidl_generator_c/motor_pcan/msg/detail/mit_command__functions.c.i: cmake_force
@@ -181,7 +211,7 @@ CMakeFiles/motor_pcan__rosidl_generator_c.dir/rosidl_generator_c/motor_pcan/msg/
 CMakeFiles/motor_pcan__rosidl_generator_c.dir/rosidl_generator_c/motor_pcan/msg/detail/motor_state__functions.c.o: CMakeFiles/motor_pcan__rosidl_generator_c.dir/flags.make
 CMakeFiles/motor_pcan__rosidl_generator_c.dir/rosidl_generator_c/motor_pcan/msg/detail/motor_state__functions.c.o: rosidl_generator_c/motor_pcan/msg/detail/motor_state__functions.c
 CMakeFiles/motor_pcan__rosidl_generator_c.dir/rosidl_generator_c/motor_pcan/msg/detail/motor_state__functions.c.o: CMakeFiles/motor_pcan__rosidl_generator_c.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/yuehe/RC/arm_main/build/motor_pcan/CMakeFiles --progress-num=$(CMAKE_PROGRESS_3) "Building C object CMakeFiles/motor_pcan__rosidl_generator_c.dir/rosidl_generator_c/motor_pcan/msg/detail/motor_state__functions.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/yuehe/RC/arm_main/build/motor_pcan/CMakeFiles --progress-num=$(CMAKE_PROGRESS_4) "Building C object CMakeFiles/motor_pcan__rosidl_generator_c.dir/rosidl_generator_c/motor_pcan/msg/detail/motor_state__functions.c.o"
 	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT CMakeFiles/motor_pcan__rosidl_generator_c.dir/rosidl_generator_c/motor_pcan/msg/detail/motor_state__functions.c.o -MF CMakeFiles/motor_pcan__rosidl_generator_c.dir/rosidl_generator_c/motor_pcan/msg/detail/motor_state__functions.c.o.d -o CMakeFiles/motor_pcan__rosidl_generator_c.dir/rosidl_generator_c/motor_pcan/msg/detail/motor_state__functions.c.o -c /home/yuehe/RC/arm_main/build/motor_pcan/rosidl_generator_c/motor_pcan/msg/detail/motor_state__functions.c
 
 CMakeFiles/motor_pcan__rosidl_generator_c.dir/rosidl_generator_c/motor_pcan/msg/detail/motor_state__functions.c.i: cmake_force
@@ -195,7 +225,7 @@ CMakeFiles/motor_pcan__rosidl_generator_c.dir/rosidl_generator_c/motor_pcan/msg/
 CMakeFiles/motor_pcan__rosidl_generator_c.dir/rosidl_generator_c/motor_pcan/msg/detail/arm_command__functions.c.o: CMakeFiles/motor_pcan__rosidl_generator_c.dir/flags.make
 CMakeFiles/motor_pcan__rosidl_generator_c.dir/rosidl_generator_c/motor_pcan/msg/detail/arm_command__functions.c.o: rosidl_generator_c/motor_pcan/msg/detail/arm_command__functions.c
 CMakeFiles/motor_pcan__rosidl_generator_c.dir/rosidl_generator_c/motor_pcan/msg/detail/arm_command__functions.c.o: CMakeFiles/motor_pcan__rosidl_generator_c.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/yuehe/RC/arm_main/build/motor_pcan/CMakeFiles --progress-num=$(CMAKE_PROGRESS_4) "Building C object CMakeFiles/motor_pcan__rosidl_generator_c.dir/rosidl_generator_c/motor_pcan/msg/detail/arm_command__functions.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/yuehe/RC/arm_main/build/motor_pcan/CMakeFiles --progress-num=$(CMAKE_PROGRESS_5) "Building C object CMakeFiles/motor_pcan__rosidl_generator_c.dir/rosidl_generator_c/motor_pcan/msg/detail/arm_command__functions.c.o"
 	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT CMakeFiles/motor_pcan__rosidl_generator_c.dir/rosidl_generator_c/motor_pcan/msg/detail/arm_command__functions.c.o -MF CMakeFiles/motor_pcan__rosidl_generator_c.dir/rosidl_generator_c/motor_pcan/msg/detail/arm_command__functions.c.o.d -o CMakeFiles/motor_pcan__rosidl_generator_c.dir/rosidl_generator_c/motor_pcan/msg/detail/arm_command__functions.c.o -c /home/yuehe/RC/arm_main/build/motor_pcan/rosidl_generator_c/motor_pcan/msg/detail/arm_command__functions.c
 
 CMakeFiles/motor_pcan__rosidl_generator_c.dir/rosidl_generator_c/motor_pcan/msg/detail/arm_command__functions.c.i: cmake_force
@@ -209,7 +239,7 @@ CMakeFiles/motor_pcan__rosidl_generator_c.dir/rosidl_generator_c/motor_pcan/msg/
 CMakeFiles/motor_pcan__rosidl_generator_c.dir/rosidl_generator_c/motor_pcan/msg/detail/arm_state__functions.c.o: CMakeFiles/motor_pcan__rosidl_generator_c.dir/flags.make
 CMakeFiles/motor_pcan__rosidl_generator_c.dir/rosidl_generator_c/motor_pcan/msg/detail/arm_state__functions.c.o: rosidl_generator_c/motor_pcan/msg/detail/arm_state__functions.c
 CMakeFiles/motor_pcan__rosidl_generator_c.dir/rosidl_generator_c/motor_pcan/msg/detail/arm_state__functions.c.o: CMakeFiles/motor_pcan__rosidl_generator_c.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/yuehe/RC/arm_main/build/motor_pcan/CMakeFiles --progress-num=$(CMAKE_PROGRESS_5) "Building C object CMakeFiles/motor_pcan__rosidl_generator_c.dir/rosidl_generator_c/motor_pcan/msg/detail/arm_state__functions.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/yuehe/RC/arm_main/build/motor_pcan/CMakeFiles --progress-num=$(CMAKE_PROGRESS_6) "Building C object CMakeFiles/motor_pcan__rosidl_generator_c.dir/rosidl_generator_c/motor_pcan/msg/detail/arm_state__functions.c.o"
 	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT CMakeFiles/motor_pcan__rosidl_generator_c.dir/rosidl_generator_c/motor_pcan/msg/detail/arm_state__functions.c.o -MF CMakeFiles/motor_pcan__rosidl_generator_c.dir/rosidl_generator_c/motor_pcan/msg/detail/arm_state__functions.c.o.d -o CMakeFiles/motor_pcan__rosidl_generator_c.dir/rosidl_generator_c/motor_pcan/msg/detail/arm_state__functions.c.o -c /home/yuehe/RC/arm_main/build/motor_pcan/rosidl_generator_c/motor_pcan/msg/detail/arm_state__functions.c
 
 CMakeFiles/motor_pcan__rosidl_generator_c.dir/rosidl_generator_c/motor_pcan/msg/detail/arm_state__functions.c.i: cmake_force
@@ -223,7 +253,7 @@ CMakeFiles/motor_pcan__rosidl_generator_c.dir/rosidl_generator_c/motor_pcan/msg/
 CMakeFiles/motor_pcan__rosidl_generator_c.dir/rosidl_generator_c/motor_pcan/srv/detail/dm4310_move__functions.c.o: CMakeFiles/motor_pcan__rosidl_generator_c.dir/flags.make
 CMakeFiles/motor_pcan__rosidl_generator_c.dir/rosidl_generator_c/motor_pcan/srv/detail/dm4310_move__functions.c.o: rosidl_generator_c/motor_pcan/srv/detail/dm4310_move__functions.c
 CMakeFiles/motor_pcan__rosidl_generator_c.dir/rosidl_generator_c/motor_pcan/srv/detail/dm4310_move__functions.c.o: CMakeFiles/motor_pcan__rosidl_generator_c.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/yuehe/RC/arm_main/build/motor_pcan/CMakeFiles --progress-num=$(CMAKE_PROGRESS_6) "Building C object CMakeFiles/motor_pcan__rosidl_generator_c.dir/rosidl_generator_c/motor_pcan/srv/detail/dm4310_move__functions.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/yuehe/RC/arm_main/build/motor_pcan/CMakeFiles --progress-num=$(CMAKE_PROGRESS_7) "Building C object CMakeFiles/motor_pcan__rosidl_generator_c.dir/rosidl_generator_c/motor_pcan/srv/detail/dm4310_move__functions.c.o"
 	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT CMakeFiles/motor_pcan__rosidl_generator_c.dir/rosidl_generator_c/motor_pcan/srv/detail/dm4310_move__functions.c.o -MF CMakeFiles/motor_pcan__rosidl_generator_c.dir/rosidl_generator_c/motor_pcan/srv/detail/dm4310_move__functions.c.o.d -o CMakeFiles/motor_pcan__rosidl_generator_c.dir/rosidl_generator_c/motor_pcan/srv/detail/dm4310_move__functions.c.o -c /home/yuehe/RC/arm_main/build/motor_pcan/rosidl_generator_c/motor_pcan/srv/detail/dm4310_move__functions.c
 
 CMakeFiles/motor_pcan__rosidl_generator_c.dir/rosidl_generator_c/motor_pcan/srv/detail/dm4310_move__functions.c.i: cmake_force
@@ -236,6 +266,7 @@ CMakeFiles/motor_pcan__rosidl_generator_c.dir/rosidl_generator_c/motor_pcan/srv/
 
 # Object files for target motor_pcan__rosidl_generator_c
 motor_pcan__rosidl_generator_c_OBJECTS = \
+"CMakeFiles/motor_pcan__rosidl_generator_c.dir/rosidl_generator_c/motor_pcan/msg/detail/motor_control_state__functions.c.o" \
 "CMakeFiles/motor_pcan__rosidl_generator_c.dir/rosidl_generator_c/motor_pcan/msg/detail/mit_command__functions.c.o" \
 "CMakeFiles/motor_pcan__rosidl_generator_c.dir/rosidl_generator_c/motor_pcan/msg/detail/motor_state__functions.c.o" \
 "CMakeFiles/motor_pcan__rosidl_generator_c.dir/rosidl_generator_c/motor_pcan/msg/detail/arm_command__functions.c.o" \
@@ -245,6 +276,7 @@ motor_pcan__rosidl_generator_c_OBJECTS = \
 # External object files for target motor_pcan__rosidl_generator_c
 motor_pcan__rosidl_generator_c_EXTERNAL_OBJECTS =
 
+libmotor_pcan__rosidl_generator_c.so: CMakeFiles/motor_pcan__rosidl_generator_c.dir/rosidl_generator_c/motor_pcan/msg/detail/motor_control_state__functions.c.o
 libmotor_pcan__rosidl_generator_c.so: CMakeFiles/motor_pcan__rosidl_generator_c.dir/rosidl_generator_c/motor_pcan/msg/detail/mit_command__functions.c.o
 libmotor_pcan__rosidl_generator_c.so: CMakeFiles/motor_pcan__rosidl_generator_c.dir/rosidl_generator_c/motor_pcan/msg/detail/motor_state__functions.c.o
 libmotor_pcan__rosidl_generator_c.so: CMakeFiles/motor_pcan__rosidl_generator_c.dir/rosidl_generator_c/motor_pcan/msg/detail/arm_command__functions.c.o
@@ -255,7 +287,7 @@ libmotor_pcan__rosidl_generator_c.so: /opt/ros/humble/lib/libbuiltin_interfaces_
 libmotor_pcan__rosidl_generator_c.so: /opt/ros/humble/lib/librosidl_runtime_c.so
 libmotor_pcan__rosidl_generator_c.so: /opt/ros/humble/lib/librcutils.so
 libmotor_pcan__rosidl_generator_c.so: CMakeFiles/motor_pcan__rosidl_generator_c.dir/link.txt
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --bold --progress-dir=/home/yuehe/RC/arm_main/build/motor_pcan/CMakeFiles --progress-num=$(CMAKE_PROGRESS_7) "Linking C shared library libmotor_pcan__rosidl_generator_c.so"
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --bold --progress-dir=/home/yuehe/RC/arm_main/build/motor_pcan/CMakeFiles --progress-num=$(CMAKE_PROGRESS_8) "Linking C shared library libmotor_pcan__rosidl_generator_c.so"
 	$(CMAKE_COMMAND) -E cmake_link_script CMakeFiles/motor_pcan__rosidl_generator_c.dir/link.txt --verbose=$(VERBOSE)
 
 # Rule to build all files generated by this target.
@@ -280,11 +312,16 @@ CMakeFiles/motor_pcan__rosidl_generator_c.dir/depend: rosidl_generator_c/motor_p
 CMakeFiles/motor_pcan__rosidl_generator_c.dir/depend: rosidl_generator_c/motor_pcan/msg/detail/mit_command__functions.h
 CMakeFiles/motor_pcan__rosidl_generator_c.dir/depend: rosidl_generator_c/motor_pcan/msg/detail/mit_command__struct.h
 CMakeFiles/motor_pcan__rosidl_generator_c.dir/depend: rosidl_generator_c/motor_pcan/msg/detail/mit_command__type_support.h
+CMakeFiles/motor_pcan__rosidl_generator_c.dir/depend: rosidl_generator_c/motor_pcan/msg/detail/motor_control_state__functions.c
+CMakeFiles/motor_pcan__rosidl_generator_c.dir/depend: rosidl_generator_c/motor_pcan/msg/detail/motor_control_state__functions.h
+CMakeFiles/motor_pcan__rosidl_generator_c.dir/depend: rosidl_generator_c/motor_pcan/msg/detail/motor_control_state__struct.h
+CMakeFiles/motor_pcan__rosidl_generator_c.dir/depend: rosidl_generator_c/motor_pcan/msg/detail/motor_control_state__type_support.h
 CMakeFiles/motor_pcan__rosidl_generator_c.dir/depend: rosidl_generator_c/motor_pcan/msg/detail/motor_state__functions.c
 CMakeFiles/motor_pcan__rosidl_generator_c.dir/depend: rosidl_generator_c/motor_pcan/msg/detail/motor_state__functions.h
 CMakeFiles/motor_pcan__rosidl_generator_c.dir/depend: rosidl_generator_c/motor_pcan/msg/detail/motor_state__struct.h
 CMakeFiles/motor_pcan__rosidl_generator_c.dir/depend: rosidl_generator_c/motor_pcan/msg/detail/motor_state__type_support.h
 CMakeFiles/motor_pcan__rosidl_generator_c.dir/depend: rosidl_generator_c/motor_pcan/msg/mit_command.h
+CMakeFiles/motor_pcan__rosidl_generator_c.dir/depend: rosidl_generator_c/motor_pcan/msg/motor_control_state.h
 CMakeFiles/motor_pcan__rosidl_generator_c.dir/depend: rosidl_generator_c/motor_pcan/msg/motor_state.h
 CMakeFiles/motor_pcan__rosidl_generator_c.dir/depend: rosidl_generator_c/motor_pcan/srv/detail/dm4310_move__functions.c
 CMakeFiles/motor_pcan__rosidl_generator_c.dir/depend: rosidl_generator_c/motor_pcan/srv/detail/dm4310_move__functions.h

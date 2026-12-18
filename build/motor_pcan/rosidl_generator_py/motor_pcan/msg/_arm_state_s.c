@@ -116,6 +116,15 @@ bool motor_pcan__msg__arm_state__convert_from_py(PyObject * _pymsg, void * _ros_
     }
     Py_DECREF(field);
   }
+  {  // enable_sequence
+    PyObject * field = PyObject_GetAttrString(_pymsg, "enable_sequence");
+    if (!field) {
+      return false;
+    }
+    assert(PyLong_Check(field));
+    ros_message->enable_sequence = PyLong_AsUnsignedLongLong(field);
+    Py_DECREF(field);
+  }
 
   return true;
 }
@@ -187,6 +196,17 @@ PyObject * motor_pcan__msg__arm_state__convert_to_py(void * raw_ros_message)
     float * src = &(ros_message->joint_velocity[0]);
     memcpy(dst, src, 3 * sizeof(float));
     Py_DECREF(field);
+  }
+  {  // enable_sequence
+    PyObject * field = NULL;
+    field = PyLong_FromUnsignedLongLong(ros_message->enable_sequence);
+    {
+      int rc = PyObject_SetAttrString(_pymessage, "enable_sequence", field);
+      Py_DECREF(field);
+      if (rc) {
+        return NULL;
+      }
+    }
   }
 
   // ownership of _pymessage is transferred to the caller

@@ -3,6 +3,7 @@
   "output_dir": "/home/yuehe/RC/arm_main/build/motor_pcan/rosidl_generator_c/motor_pcan",
   "template_dir": "/opt/ros/humble/share/rosidl_generator_c/cmake/../resource",
   "idl_tuples": [
+    "/home/yuehe/RC/arm_main/build/motor_pcan/rosidl_adapter/motor_pcan:msg/MotorControlState.idl",
     "/home/yuehe/RC/arm_main/build/motor_pcan/rosidl_adapter/motor_pcan:msg/MitCommand.idl",
     "/home/yuehe/RC/arm_main/build/motor_pcan/rosidl_adapter/motor_pcan:msg/MotorState.idl",
     "/home/yuehe/RC/arm_main/build/motor_pcan/rosidl_adapter/motor_pcan:msg/ArmCommand.idl",
@@ -27,6 +28,7 @@
     "/opt/ros/humble/share/rosidl_generator_c/cmake/../resource/msg__struct.h.em",
     "/opt/ros/humble/share/rosidl_generator_c/cmake/../resource/msg__type_support.h.em",
     "/opt/ros/humble/share/rosidl_generator_c/cmake/../resource/srv__type_support.h.em",
+    "/home/yuehe/RC/arm_main/build/motor_pcan/rosidl_adapter/motor_pcan/msg/MotorControlState.idl",
     "/home/yuehe/RC/arm_main/build/motor_pcan/rosidl_adapter/motor_pcan/msg/MitCommand.idl",
     "/home/yuehe/RC/arm_main/build/motor_pcan/rosidl_adapter/motor_pcan/msg/MotorState.idl",
     "/home/yuehe/RC/arm_main/build/motor_pcan/rosidl_adapter/motor_pcan/msg/ArmCommand.idl",

@@ -4,6 +4,8 @@ msg/ArmState.idl
 msg/ArmState.msg
 msg/MitCommand.idl
 msg/MitCommand.msg
+msg/MotorControlState.idl
+msg/MotorControlState.msg
 msg/MotorState.idl
 msg/MotorState.msg
 srv/Dm4310Move.idl

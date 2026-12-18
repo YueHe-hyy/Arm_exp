@@ -68,18 +68,21 @@ class ArmState(metaclass=Metaclass_ArmState):
         '_stamp',
         '_joint_angle',
         '_joint_velocity',
+        '_enable_sequence',
     ]
 
     _fields_and_field_types = {
         'stamp': 'builtin_interfaces/Time',
         'joint_angle': 'float[3]',
         'joint_velocity': 'float[3]',
+        'enable_sequence': 'uint64',
     }
 
     SLOT_TYPES = (
         rosidl_parser.definition.NamespacedType(['builtin_interfaces', 'msg'], 'Time'),  # noqa: E501
         rosidl_parser.definition.Array(rosidl_parser.definition.BasicType('float'), 3),  # noqa: E501
         rosidl_parser.definition.Array(rosidl_parser.definition.BasicType('float'), 3),  # noqa: E501
+        rosidl_parser.definition.BasicType('uint64'),  # noqa: E501
     )
 
     def __init__(self, **kwargs):
@@ -96,6 +99,7 @@ class ArmState(metaclass=Metaclass_ArmState):
             self.joint_velocity = numpy.zeros(3, dtype=numpy.float32)
         else:
             self.joint_velocity = kwargs.get('joint_velocity')
+        self.enable_sequence = kwargs.get('enable_sequence', int())
 
     def __repr__(self):
         typename = self.__class__.__module__.split('.')
@@ -131,6 +135,8 @@ class ArmState(metaclass=Metaclass_ArmState):
         if any(self.joint_angle != other.joint_angle):
             return False
         if any(self.joint_velocity != other.joint_velocity):
+            return False
+        if self.enable_sequence != other.enable_sequence:
             return False
         return True
 
@@ -214,3 +220,18 @@ class ArmState(metaclass=Metaclass_ArmState):
                  all(not (val < -3.402823466e+38 or val > 3.402823466e+38) or math.isinf(val) for val in value)), \
                 "The 'joint_velocity' field must be a set or sequence with length 3 and each value of type 'float' and each float in [-340282346600000016151267322115014000640.000000, 340282346600000016151267322115014000640.000000]"
         self._joint_velocity = numpy.array(value, dtype=numpy.float32)
+
+    @builtins.property
+    def enable_sequence(self):
+        """Message field 'enable_sequence'."""
+        return self._enable_sequence
+
+    @enable_sequence.setter
+    def enable_sequence(self, value):
+        if __debug__:
+            assert \
+                isinstance(value, int), \
+                "The 'enable_sequence' field must be of type 'int'"
+            assert value >= 0 and value < 18446744073709551616, \
+                "The 'enable_sequence' field must be an unsigned integer in [0, 18446744073709551615]"
+        self._enable_sequence = value

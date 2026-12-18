@@ -28,6 +28,7 @@ motor_pcan__msg__ArmState__init(motor_pcan__msg__ArmState * msg)
   }
   // joint_angle
   // joint_velocity
+  // enable_sequence
   return true;
 }
 
@@ -41,6 +42,7 @@ motor_pcan__msg__ArmState__fini(motor_pcan__msg__ArmState * msg)
   builtin_interfaces__msg__Time__fini(&msg->stamp);
   // joint_angle
   // joint_velocity
+  // enable_sequence
 }
 
 bool
@@ -67,6 +69,10 @@ motor_pcan__msg__ArmState__are_equal(const motor_pcan__msg__ArmState * lhs, cons
       return false;
     }
   }
+  // enable_sequence
+  if (lhs->enable_sequence != rhs->enable_sequence) {
+    return false;
+  }
   return true;
 }
 
@@ -92,6 +98,8 @@ motor_pcan__msg__ArmState__copy(
   for (size_t i = 0; i < 3; ++i) {
     output->joint_velocity[i] = input->joint_velocity[i];
   }
+  // enable_sequence
+  output->enable_sequence = input->enable_sequence;
   return true;
 }
 

@@ -15,6 +15,10 @@ module motor_pcan {
       float__3 joint_angle;
 
       float__3 joint_velocity;
+
+      @verbatim (language="comment", text=
+        "Increments on every explicit enable; controller must recapture HOLD.")
+      uint64 enable_sequence;
     };
   };
 };

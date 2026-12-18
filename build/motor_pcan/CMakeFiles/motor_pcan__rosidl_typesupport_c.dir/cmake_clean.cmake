@@ -5,6 +5,8 @@ file(REMOVE_RECURSE
   "CMakeFiles/motor_pcan__rosidl_typesupport_c.dir/rosidl_typesupport_c/motor_pcan/msg/arm_state__type_support.cpp.o.d"
   "CMakeFiles/motor_pcan__rosidl_typesupport_c.dir/rosidl_typesupport_c/motor_pcan/msg/mit_command__type_support.cpp.o"
   "CMakeFiles/motor_pcan__rosidl_typesupport_c.dir/rosidl_typesupport_c/motor_pcan/msg/mit_command__type_support.cpp.o.d"
+  "CMakeFiles/motor_pcan__rosidl_typesupport_c.dir/rosidl_typesupport_c/motor_pcan/msg/motor_control_state__type_support.cpp.o"
+  "CMakeFiles/motor_pcan__rosidl_typesupport_c.dir/rosidl_typesupport_c/motor_pcan/msg/motor_control_state__type_support.cpp.o.d"
   "CMakeFiles/motor_pcan__rosidl_typesupport_c.dir/rosidl_typesupport_c/motor_pcan/msg/motor_state__type_support.cpp.o"
   "CMakeFiles/motor_pcan__rosidl_typesupport_c.dir/rosidl_typesupport_c/motor_pcan/msg/motor_state__type_support.cpp.o.d"
   "CMakeFiles/motor_pcan__rosidl_typesupport_c.dir/rosidl_typesupport_c/motor_pcan/srv/dm4310_move__type_support.cpp.o"
@@ -14,6 +16,7 @@ file(REMOVE_RECURSE
   "rosidl_typesupport_c/motor_pcan/msg/arm_command__type_support.cpp"
   "rosidl_typesupport_c/motor_pcan/msg/arm_state__type_support.cpp"
   "rosidl_typesupport_c/motor_pcan/msg/mit_command__type_support.cpp"
+  "rosidl_typesupport_c/motor_pcan/msg/motor_control_state__type_support.cpp"
   "rosidl_typesupport_c/motor_pcan/msg/motor_state__type_support.cpp"
   "rosidl_typesupport_c/motor_pcan/srv/dm4310_move__type_support.cpp"
 )

@@ -127,7 +127,7 @@ void motor_pcan__msg__ArmState__rosidl_typesupport_introspection_c__assign_funct
   *item = *value;
 }
 
-static rosidl_typesupport_introspection_c__MessageMember motor_pcan__msg__ArmState__rosidl_typesupport_introspection_c__ArmState_message_member_array[3] = {
+static rosidl_typesupport_introspection_c__MessageMember motor_pcan__msg__ArmState__rosidl_typesupport_introspection_c__ArmState_message_member_array[4] = {
   {
     "stamp",  // name
     rosidl_typesupport_introspection_c__ROS_TYPE_MESSAGE,  // type
@@ -178,13 +178,30 @@ static rosidl_typesupport_introspection_c__MessageMember motor_pcan__msg__ArmSta
     motor_pcan__msg__ArmState__rosidl_typesupport_introspection_c__fetch_function__ArmState__joint_velocity,  // fetch(index, &value) function pointer
     motor_pcan__msg__ArmState__rosidl_typesupport_introspection_c__assign_function__ArmState__joint_velocity,  // assign(index, value) function pointer
     NULL  // resize(index) function pointer
+  },
+  {
+    "enable_sequence",  // name
+    rosidl_typesupport_introspection_c__ROS_TYPE_UINT64,  // type
+    0,  // upper bound of string
+    NULL,  // members of sub message
+    false,  // is array
+    0,  // array size
+    false,  // is upper bound
+    offsetof(motor_pcan__msg__ArmState, enable_sequence),  // bytes offset in struct
+    NULL,  // default value
+    NULL,  // size() function pointer
+    NULL,  // get_const(index) function pointer
+    NULL,  // get(index) function pointer
+    NULL,  // fetch(index, &value) function pointer
+    NULL,  // assign(index, value) function pointer
+    NULL  // resize(index) function pointer
   }
 };
 
 static const rosidl_typesupport_introspection_c__MessageMembers motor_pcan__msg__ArmState__rosidl_typesupport_introspection_c__ArmState_message_members = {
   "motor_pcan__msg",  // message namespace
   "ArmState",  // message name
-  3,  // number of fields
+  4,  // number of fields
   sizeof(motor_pcan__msg__ArmState),
   motor_pcan__msg__ArmState__rosidl_typesupport_introspection_c__ArmState_message_member_array,  // message members
   motor_pcan__msg__ArmState__rosidl_typesupport_introspection_c__ArmState_init_function,  // function to initialize message memory (memory has to be allocated)

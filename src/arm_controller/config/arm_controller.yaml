@@ -7,21 +7,21 @@ arm_controller_node:
     # Initial commissioning values, NOT identified or hardware-validated tuning.
     velocity_controller:
       # R1-style discrete software PID, 10 ms base. Restart to change I/D settings.
-      big.integral_gain: 0.0
+      big.integral_gain: 0.01
       big.integral_limit_deg_s: 5.0
       big.derivative_gain: 0.0
       big.derivative_filter_alpha: 0.2
-      small.integral_gain: 0.0
+      small.integral_gain: 0.01
       small.integral_limit_deg_s: 5.0
       small.derivative_gain: 0.0
       small.derivative_filter_alpha: 0.2
-      wrist.integral_gain: 0.0
+      wrist.integral_gain: 0.01
       wrist.integral_limit_deg_s: 5.0
       wrist.derivative_gain: 0.0
       wrist.derivative_filter_alpha: 0.2
       # max_tracking_error_deg is retained but its FAULT check is temporarily commented out.
-      big: {position_gain: 2.0, motor_kd: 1.0, max_velocity_deg_s: 60.0, max_acceleration_deg_s2: 120.0, max_tracking_error_deg: 30.0}
-      small: {position_gain: 2.0, motor_kd: 1.0, max_velocity_deg_s: 60.0, max_acceleration_deg_s2: 120.0, max_tracking_error_deg: 30.0}
+      big: {position_gain: 10.0, motor_kd: 5.0, max_velocity_deg_s: 200.0, max_acceleration_deg_s2: 1000.0, max_tracking_error_deg: 30.0}
+      small: {position_gain: 12.0, motor_kd: 5.0, max_velocity_deg_s: 200.0, max_acceleration_deg_s2: 1000.0, max_tracking_error_deg: 30.0}
       wrist: {position_gain: 2.0, motor_kd: 0.2, max_velocity_deg_s: 90.0, max_acceleration_deg_s2: 180.0, max_tracking_error_deg: 45.0}
     # Preserve the old gravity model. Offset signs/physical COM need verification.
     gravity:

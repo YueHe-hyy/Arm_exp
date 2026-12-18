@@ -370,6 +370,10 @@ if("x${CMAKE_INSTALL_COMPONENT}x" STREQUAL "xUnspecifiedx" OR NOT CMAKE_INSTALL_
 endif()
 
 if("x${CMAKE_INSTALL_COMPONENT}x" STREQUAL "xUnspecifiedx" OR NOT CMAKE_INSTALL_COMPONENT)
+  file(INSTALL DESTINATION "${CMAKE_INSTALL_PREFIX}/share/motor_pcan/msg" TYPE FILE FILES "/home/yuehe/RC/arm_main/build/motor_pcan/rosidl_adapter/motor_pcan/msg/MotorControlState.idl")
+endif()
+
+if("x${CMAKE_INSTALL_COMPONENT}x" STREQUAL "xUnspecifiedx" OR NOT CMAKE_INSTALL_COMPONENT)
   file(INSTALL DESTINATION "${CMAKE_INSTALL_PREFIX}/share/motor_pcan/msg" TYPE FILE FILES "/home/yuehe/RC/arm_main/build/motor_pcan/rosidl_adapter/motor_pcan/msg/MitCommand.idl")
 endif()
 
@@ -387,6 +391,10 @@ endif()
 
 if("x${CMAKE_INSTALL_COMPONENT}x" STREQUAL "xUnspecifiedx" OR NOT CMAKE_INSTALL_COMPONENT)
   file(INSTALL DESTINATION "${CMAKE_INSTALL_PREFIX}/share/motor_pcan/srv" TYPE FILE FILES "/home/yuehe/RC/arm_main/build/motor_pcan/rosidl_adapter/motor_pcan/srv/Dm4310Move.idl")
+endif()
+
+if("x${CMAKE_INSTALL_COMPONENT}x" STREQUAL "xUnspecifiedx" OR NOT CMAKE_INSTALL_COMPONENT)
+  file(INSTALL DESTINATION "${CMAKE_INSTALL_PREFIX}/share/motor_pcan/msg" TYPE FILE FILES "/home/yuehe/RC/arm_main/src/motor_pcan/msg/MotorControlState.msg")
 endif()
 
 if("x${CMAKE_INSTALL_COMPONENT}x" STREQUAL "xUnspecifiedx" OR NOT CMAKE_INSTALL_COMPONENT)

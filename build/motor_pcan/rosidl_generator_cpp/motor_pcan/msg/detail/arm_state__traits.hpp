@@ -69,6 +69,13 @@ inline void to_flow_style_yaml(
       }
       out << "]";
     }
+    out << ", ";
+  }
+
+  // member: enable_sequence
+  {
+    out << "enable_sequence: ";
+    rosidl_generator_traits::value_to_yaml(msg.enable_sequence, out);
   }
   out << "}";
 }  // NOLINT(readability/fn_size)
@@ -124,6 +131,16 @@ inline void to_block_style_yaml(
         out << "\n";
       }
     }
+  }
+
+  // member: enable_sequence
+  {
+    if (indentation > 0) {
+      out << std::string(indentation, ' ');
+    }
+    out << "enable_sequence: ";
+    rosidl_generator_traits::value_to_yaml(msg.enable_sequence, out);
+    out << "\n";
   }
 }  // NOLINT(readability/fn_size)
 

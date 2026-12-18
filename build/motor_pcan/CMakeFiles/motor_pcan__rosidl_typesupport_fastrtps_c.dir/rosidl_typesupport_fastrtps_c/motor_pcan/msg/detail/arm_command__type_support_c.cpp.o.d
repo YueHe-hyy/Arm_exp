@@ -184,8 +184,11 @@ CMakeFiles/motor_pcan__rosidl_typesupport_fastrtps_c.dir/rosidl_typesupport_fast
  /usr/include/c++/12/bits/istream.tcc /usr/include/malloc.h \
  /usr/include/c++/12/array /usr/include/c++/12/compare \
  /home/yuehe/RC/arm_main/build/motor_pcan/rosidl_generator_c/motor_pcan/msg/detail/arm_command__struct.h \
+ /opt/ros/humble/include/builtin_interfaces/builtin_interfaces/msg/detail/time__struct.h \
  /opt/ros/humble/include/rosidl_runtime_c/rosidl_runtime_c/string.h \
  /home/yuehe/RC/arm_main/build/motor_pcan/rosidl_generator_c/motor_pcan/msg/detail/arm_command__functions.h \
  /usr/include/c++/12/stdlib.h \
  /home/yuehe/RC/arm_main/build/motor_pcan/rosidl_generator_c/motor_pcan/msg/rosidl_generator_c__visibility_control.h \
+ /opt/ros/humble/include/builtin_interfaces/builtin_interfaces/msg/detail/time__functions.h \
+ /opt/ros/humble/include/builtin_interfaces/builtin_interfaces/msg/rosidl_generator_c__visibility_control.h \
  /opt/ros/humble/include/rosidl_runtime_c/rosidl_runtime_c/string_functions.h

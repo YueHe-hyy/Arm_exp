@@ -14,6 +14,10 @@
 #include "motor_pcan/msg/detail/arm_command__struct.hpp"
 #include "rosidl_runtime_cpp/traits.hpp"
 
+// Include directives for member types
+// Member 'stamp'
+#include "builtin_interfaces/msg/detail/time__traits.hpp"
+
 namespace motor_pcan
 {
 
@@ -25,6 +29,27 @@ inline void to_flow_style_yaml(
   std::ostream & out)
 {
   out << "{";
+  // member: enable_sequence
+  {
+    out << "enable_sequence: ";
+    rosidl_generator_traits::value_to_yaml(msg.enable_sequence, out);
+    out << ", ";
+  }
+
+  // member: control_mode
+  {
+    out << "control_mode: ";
+    rosidl_generator_traits::value_to_yaml(msg.control_mode, out);
+    out << ", ";
+  }
+
+  // member: stamp
+  {
+    out << "stamp: ";
+    to_flow_style_yaml(msg.stamp, out);
+    out << ", ";
+  }
+
   // member: motor_name
   {
     if (msg.motor_name.size() == 0) {
@@ -94,6 +119,24 @@ inline void to_flow_style_yaml(
       }
       out << "]";
     }
+    out << ", ";
+  }
+
+  // member: motor_kd
+  {
+    if (msg.motor_kd.size() == 0) {
+      out << "motor_kd: []";
+    } else {
+      out << "motor_kd: [";
+      size_t pending_items = msg.motor_kd.size();
+      for (auto item : msg.motor_kd) {
+        rosidl_generator_traits::value_to_yaml(item, out);
+        if (--pending_items > 0) {
+          out << ", ";
+        }
+      }
+      out << "]";
+    }
   }
   out << "}";
 }  // NOLINT(readability/fn_size)
@@ -102,6 +145,35 @@ inline void to_block_style_yaml(
   const ArmCommand & msg,
   std::ostream & out, size_t indentation = 0)
 {
+  // member: enable_sequence
+  {
+    if (indentation > 0) {
+      out << std::string(indentation, ' ');
+    }
+    out << "enable_sequence: ";
+    rosidl_generator_traits::value_to_yaml(msg.enable_sequence, out);
+    out << "\n";
+  }
+
+  // member: control_mode
+  {
+    if (indentation > 0) {
+      out << std::string(indentation, ' ');
+    }
+    out << "control_mode: ";
+    rosidl_generator_traits::value_to_yaml(msg.control_mode, out);
+    out << "\n";
+  }
+
+  // member: stamp
+  {
+    if (indentation > 0) {
+      out << std::string(indentation, ' ');
+    }
+    out << "stamp:\n";
+    to_block_style_yaml(msg.stamp, out, indentation + 2);
+  }
+
   // member: motor_name
   {
     if (indentation > 0) {
@@ -172,6 +244,26 @@ inline void to_block_style_yaml(
     } else {
       out << "joint_torque:\n";
       for (auto item : msg.joint_torque) {
+        if (indentation > 0) {
+          out << std::string(indentation, ' ');
+        }
+        out << "- ";
+        rosidl_generator_traits::value_to_yaml(item, out);
+        out << "\n";
+      }
+    }
+  }
+
+  // member: motor_kd
+  {
+    if (indentation > 0) {
+      out << std::string(indentation, ' ');
+    }
+    if (msg.motor_kd.size() == 0) {
+      out << "motor_kd: []\n";
+    } else {
+      out << "motor_kd:\n";
+      for (auto item : msg.motor_kd) {
         if (indentation > 0) {
           out << std::string(indentation, ' ');
         }

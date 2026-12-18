@@ -201,13 +201,16 @@ CMakeFiles/motor_pcan__rosidl_typesupport_introspection_c__pyext.dir/rosidl_gene
  /opt/ros/humble/include/rosidl_typesupport_interface/rosidl_typesupport_interface/macros.h \
  /opt/ros/humble/include/rosidl_runtime_c/rosidl_runtime_c/service_type_support_struct.h \
  /opt/ros/humble/include/rosidl_runtime_c/rosidl_runtime_c/action_type_support_struct.h \
- /home/yuehe/RC/arm_main/build/motor_pcan/rosidl_generator_c/motor_pcan/msg/detail/mit_command__type_support.h \
+ /home/yuehe/RC/arm_main/build/motor_pcan/rosidl_generator_c/motor_pcan/msg/detail/motor_control_state__type_support.h \
  /home/yuehe/RC/arm_main/build/motor_pcan/rosidl_generator_c/motor_pcan/msg/rosidl_generator_c__visibility_control.h \
+ /home/yuehe/RC/arm_main/build/motor_pcan/rosidl_generator_c/motor_pcan/msg/detail/motor_control_state__struct.h \
+ /opt/ros/humble/include/builtin_interfaces/builtin_interfaces/msg/detail/time__struct.h \
+ /home/yuehe/RC/arm_main/build/motor_pcan/rosidl_generator_c/motor_pcan/msg/detail/motor_control_state__functions.h \
+ /home/yuehe/RC/arm_main/build/motor_pcan/rosidl_generator_c/motor_pcan/msg/detail/mit_command__type_support.h \
  /home/yuehe/RC/arm_main/build/motor_pcan/rosidl_generator_c/motor_pcan/msg/detail/mit_command__struct.h \
  /home/yuehe/RC/arm_main/build/motor_pcan/rosidl_generator_c/motor_pcan/msg/detail/mit_command__functions.h \
  /home/yuehe/RC/arm_main/build/motor_pcan/rosidl_generator_c/motor_pcan/msg/detail/motor_state__type_support.h \
  /home/yuehe/RC/arm_main/build/motor_pcan/rosidl_generator_c/motor_pcan/msg/detail/motor_state__struct.h \
- /opt/ros/humble/include/builtin_interfaces/builtin_interfaces/msg/detail/time__struct.h \
  /home/yuehe/RC/arm_main/build/motor_pcan/rosidl_generator_c/motor_pcan/msg/detail/motor_state__functions.h \
  /home/yuehe/RC/arm_main/build/motor_pcan/rosidl_generator_c/motor_pcan/msg/detail/arm_command__type_support.h \
  /home/yuehe/RC/arm_main/build/motor_pcan/rosidl_generator_c/motor_pcan/msg/detail/arm_command__struct.h \

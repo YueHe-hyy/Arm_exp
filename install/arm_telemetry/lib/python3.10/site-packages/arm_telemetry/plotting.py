@@ -32,7 +32,7 @@ class ArmPlot:
             self.figure, self.axes = pyplot.subplots(
                 4, 1, sharex=True, figsize=(10, 8), constrained_layout=True)
         self.figure.suptitle("Arm joint feedback and controller references")
-        labels = ("Angle (deg)", "Velocity (deg/s)", "Planned acceleration (deg/s²)", "Command (N·m)")
+        labels = ("Angle (deg)", "Velocity (deg/s)", "Planned acceleration (deg/s²)", "Gravity FF (N·m)")
         for axis, label in zip(self.axes, labels):
             axis.set_ylabel(label)
             axis.grid(alpha=0.25)

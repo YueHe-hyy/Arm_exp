@@ -16,6 +16,30 @@
 
 
 // forward declaration of message dependencies and their conversion functions
+namespace builtin_interfaces
+{
+namespace msg
+{
+namespace typesupport_fastrtps_cpp
+{
+bool cdr_serialize(
+  const builtin_interfaces::msg::Time &,
+  eprosima::fastcdr::Cdr &);
+bool cdr_deserialize(
+  eprosima::fastcdr::Cdr &,
+  builtin_interfaces::msg::Time &);
+size_t get_serialized_size(
+  const builtin_interfaces::msg::Time &,
+  size_t current_alignment);
+size_t
+max_serialized_size_Time(
+  bool & full_bounded,
+  bool & is_plain,
+  size_t current_alignment);
+}  // namespace typesupport_fastrtps_cpp
+}  // namespace msg
+}  // namespace builtin_interfaces
+
 
 namespace motor_pcan
 {
@@ -32,6 +56,14 @@ cdr_serialize(
   const motor_pcan::msg::ArmCommand & ros_message,
   eprosima::fastcdr::Cdr & cdr)
 {
+  // Member: enable_sequence
+  cdr << ros_message.enable_sequence;
+  // Member: control_mode
+  cdr << ros_message.control_mode;
+  // Member: stamp
+  builtin_interfaces::msg::typesupport_fastrtps_cpp::cdr_serialize(
+    ros_message.stamp,
+    cdr);
   // Member: motor_name
   {
     cdr << ros_message.motor_name;
@@ -48,6 +80,10 @@ cdr_serialize(
   {
     cdr << ros_message.joint_torque;
   }
+  // Member: motor_kd
+  {
+    cdr << ros_message.motor_kd;
+  }
   return true;
 }
 
@@ -57,6 +93,16 @@ cdr_deserialize(
   eprosima::fastcdr::Cdr & cdr,
   motor_pcan::msg::ArmCommand & ros_message)
 {
+  // Member: enable_sequence
+  cdr >> ros_message.enable_sequence;
+
+  // Member: control_mode
+  cdr >> ros_message.control_mode;
+
+  // Member: stamp
+  builtin_interfaces::msg::typesupport_fastrtps_cpp::cdr_deserialize(
+    cdr, ros_message.stamp);
+
   // Member: motor_name
   {
     cdr >> ros_message.motor_name;
@@ -77,6 +123,11 @@ cdr_deserialize(
     cdr >> ros_message.joint_torque;
   }
 
+  // Member: motor_kd
+  {
+    cdr >> ros_message.motor_kd;
+  }
+
   return true;
 }  // NOLINT(readability/fn_size)
 
@@ -93,6 +144,23 @@ get_serialized_size(
   (void)padding;
   (void)wchar_size;
 
+  // Member: enable_sequence
+  {
+    size_t item_size = sizeof(ros_message.enable_sequence);
+    current_alignment += item_size +
+      eprosima::fastcdr::Cdr::alignment(current_alignment, item_size);
+  }
+  // Member: control_mode
+  {
+    size_t item_size = sizeof(ros_message.control_mode);
+    current_alignment += item_size +
+      eprosima::fastcdr::Cdr::alignment(current_alignment, item_size);
+  }
+  // Member: stamp
+
+  current_alignment +=
+    builtin_interfaces::msg::typesupport_fastrtps_cpp::get_serialized_size(
+    ros_message.stamp, current_alignment);
   // Member: motor_name
   {
     size_t array_size = 3;
@@ -123,6 +191,13 @@ get_serialized_size(
     current_alignment += array_size * item_size +
       eprosima::fastcdr::Cdr::alignment(current_alignment, item_size);
   }
+  // Member: motor_kd
+  {
+    size_t array_size = 3;
+    size_t item_size = sizeof(ros_message.motor_kd[0]);
+    current_alignment += array_size * item_size +
+      eprosima::fastcdr::Cdr::alignment(current_alignment, item_size);
+  }
 
   return current_alignment - initial_alignment;
 }
@@ -146,6 +221,42 @@ max_serialized_size_ArmCommand(
   full_bounded = true;
   is_plain = true;
 
+
+  // Member: enable_sequence
+  {
+    size_t array_size = 1;
+
+    last_member_size = array_size * sizeof(uint64_t);
+    current_alignment += array_size * sizeof(uint64_t) +
+      eprosima::fastcdr::Cdr::alignment(current_alignment, sizeof(uint64_t));
+  }
+
+  // Member: control_mode
+  {
+    size_t array_size = 1;
+
+    last_member_size = array_size * sizeof(uint8_t);
+    current_alignment += array_size * sizeof(uint8_t);
+  }
+
+  // Member: stamp
+  {
+    size_t array_size = 1;
+
+
+    last_member_size = 0;
+    for (size_t index = 0; index < array_size; ++index) {
+      bool inner_full_bounded;
+      bool inner_is_plain;
+      size_t inner_size =
+        builtin_interfaces::msg::typesupport_fastrtps_cpp::max_serialized_size_Time(
+        inner_full_bounded, inner_is_plain, current_alignment);
+      last_member_size += inner_size;
+      current_alignment += inner_size;
+      full_bounded &= inner_full_bounded;
+      is_plain &= inner_is_plain;
+    }
+  }
 
   // Member: motor_name
   {
@@ -187,6 +298,15 @@ max_serialized_size_ArmCommand(
       eprosima::fastcdr::Cdr::alignment(current_alignment, sizeof(uint32_t));
   }
 
+  // Member: motor_kd
+  {
+    size_t array_size = 3;
+
+    last_member_size = array_size * sizeof(uint32_t);
+    current_alignment += array_size * sizeof(uint32_t) +
+      eprosima::fastcdr::Cdr::alignment(current_alignment, sizeof(uint32_t));
+  }
+
   size_t ret_val = current_alignment - initial_alignment;
   if (is_plain) {
     // All members are plain, and type is not empty.
@@ -195,7 +315,7 @@ max_serialized_size_ArmCommand(
     using DataType = motor_pcan::msg::ArmCommand;
     is_plain =
       (
-      offsetof(DataType, joint_torque) +
+      offsetof(DataType, motor_kd) +
       last_member_size
       ) == ret_val;
   }

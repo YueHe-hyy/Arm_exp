@@ -208,6 +208,7 @@ CMakeFiles/motor_pcan__rosidl_generator_py.dir/rosidl_generator_py/motor_pcan/ms
  /usr/include/python3.10/numpy/__multiarray_api.h \
  /opt/ros/humble/include/rosidl_runtime_c/rosidl_runtime_c/visibility_control.h \
  /home/yuehe/RC/arm_main/build/motor_pcan/rosidl_generator_c/motor_pcan/msg/detail/arm_command__struct.h \
+ /opt/ros/humble/include/builtin_interfaces/builtin_interfaces/msg/detail/time__struct.h \
  /opt/ros/humble/include/rosidl_runtime_c/rosidl_runtime_c/string.h \
  /opt/ros/humble/include/rosidl_runtime_c/rosidl_runtime_c/primitives_sequence.h \
  /home/yuehe/RC/arm_main/build/motor_pcan/rosidl_generator_c/motor_pcan/msg/detail/arm_command__functions.h \

@@ -92,6 +92,11 @@ static bool _ArmState__cdr_serialize(
     cdr.serializeArray(array_ptr, size);
   }
 
+  // Field name: enable_sequence
+  {
+    cdr << ros_message->enable_sequence;
+  }
+
   return true;
 }
 
@@ -132,6 +137,11 @@ static bool _ArmState__cdr_deserialize(
     cdr.deserializeArray(array_ptr, size);
   }
 
+  // Field name: enable_sequence
+  {
+    cdr >> ros_message->enable_sequence;
+  }
+
   return true;
 }  // NOLINT(readability/fn_size)
 
@@ -169,6 +179,12 @@ size_t get_serialized_size_motor_pcan__msg__ArmState(
     (void)array_ptr;
     size_t item_size = sizeof(array_ptr[0]);
     current_alignment += array_size * item_size +
+      eprosima::fastcdr::Cdr::alignment(current_alignment, item_size);
+  }
+  // field.name enable_sequence
+  {
+    size_t item_size = sizeof(ros_message->enable_sequence);
+    current_alignment += item_size +
       eprosima::fastcdr::Cdr::alignment(current_alignment, item_size);
   }
 
@@ -235,6 +251,14 @@ size_t max_serialized_size_motor_pcan__msg__ArmState(
     current_alignment += array_size * sizeof(uint32_t) +
       eprosima::fastcdr::Cdr::alignment(current_alignment, sizeof(uint32_t));
   }
+  // member: enable_sequence
+  {
+    size_t array_size = 1;
+
+    last_member_size = array_size * sizeof(uint64_t);
+    current_alignment += array_size * sizeof(uint64_t) +
+      eprosima::fastcdr::Cdr::alignment(current_alignment, sizeof(uint64_t));
+  }
 
   size_t ret_val = current_alignment - initial_alignment;
   if (is_plain) {
@@ -244,7 +268,7 @@ size_t max_serialized_size_motor_pcan__msg__ArmState(
     using DataType = motor_pcan__msg__ArmState;
     is_plain =
       (
-      offsetof(DataType, joint_velocity) +
+      offsetof(DataType, enable_sequence) +
       last_member_size
       ) == ret_val;
   }

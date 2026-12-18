@@ -9,6 +9,8 @@ file(REMOVE_RECURSE
   "../rosidl_generator_py/motor_pcan/msg/_arm_state_s.c"
   "../rosidl_generator_py/motor_pcan/msg/_mit_command.py"
   "../rosidl_generator_py/motor_pcan/msg/_mit_command_s.c"
+  "../rosidl_generator_py/motor_pcan/msg/_motor_control_state.py"
+  "../rosidl_generator_py/motor_pcan/msg/_motor_control_state_s.c"
   "../rosidl_generator_py/motor_pcan/msg/_motor_state.py"
   "../rosidl_generator_py/motor_pcan/msg/_motor_state_s.c"
   "../rosidl_generator_py/motor_pcan/srv/__init__.py"

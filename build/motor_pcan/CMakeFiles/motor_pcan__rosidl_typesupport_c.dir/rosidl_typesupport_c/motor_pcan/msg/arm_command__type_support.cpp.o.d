@@ -25,6 +25,7 @@ CMakeFiles/motor_pcan__rosidl_typesupport_c.dir/rosidl_typesupport_c/motor_pcan/
  /usr/include/x86_64-linux-gnu/bits/wchar.h \
  /usr/include/x86_64-linux-gnu/bits/stdint-intn.h \
  /usr/include/x86_64-linux-gnu/bits/stdint-uintn.h \
+ /opt/ros/humble/include/builtin_interfaces/builtin_interfaces/msg/detail/time__struct.h \
  /opt/ros/humble/include/rosidl_runtime_c/rosidl_runtime_c/string.h \
  /opt/ros/humble/include/rosidl_runtime_c/rosidl_runtime_c/primitives_sequence.h \
  /home/yuehe/RC/arm_main/build/motor_pcan/rosidl_generator_c/motor_pcan/msg/detail/arm_command__type_support.h \

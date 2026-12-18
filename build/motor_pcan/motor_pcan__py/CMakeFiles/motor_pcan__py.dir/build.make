@@ -69,6 +69,7 @@ include motor_pcan__py/CMakeFiles/motor_pcan__py.dir/progress.make
 motor_pcan__py/CMakeFiles/motor_pcan__py: rosidl_generator_py/motor_pcan/_motor_pcan_s.ep.rosidl_typesupport_fastrtps_c.c
 motor_pcan__py/CMakeFiles/motor_pcan__py: rosidl_generator_py/motor_pcan/_motor_pcan_s.ep.rosidl_typesupport_introspection_c.c
 motor_pcan__py/CMakeFiles/motor_pcan__py: rosidl_generator_py/motor_pcan/_motor_pcan_s.ep.rosidl_typesupport_c.c
+motor_pcan__py/CMakeFiles/motor_pcan__py: rosidl_generator_py/motor_pcan/msg/_motor_control_state.py
 motor_pcan__py/CMakeFiles/motor_pcan__py: rosidl_generator_py/motor_pcan/msg/_mit_command.py
 motor_pcan__py/CMakeFiles/motor_pcan__py: rosidl_generator_py/motor_pcan/msg/_motor_state.py
 motor_pcan__py/CMakeFiles/motor_pcan__py: rosidl_generator_py/motor_pcan/msg/_arm_command.py
@@ -76,6 +77,7 @@ motor_pcan__py/CMakeFiles/motor_pcan__py: rosidl_generator_py/motor_pcan/msg/_ar
 motor_pcan__py/CMakeFiles/motor_pcan__py: rosidl_generator_py/motor_pcan/srv/_dm4310_move.py
 motor_pcan__py/CMakeFiles/motor_pcan__py: rosidl_generator_py/motor_pcan/msg/__init__.py
 motor_pcan__py/CMakeFiles/motor_pcan__py: rosidl_generator_py/motor_pcan/srv/__init__.py
+motor_pcan__py/CMakeFiles/motor_pcan__py: rosidl_generator_py/motor_pcan/msg/_motor_control_state_s.c
 motor_pcan__py/CMakeFiles/motor_pcan__py: rosidl_generator_py/motor_pcan/msg/_mit_command_s.c
 motor_pcan__py/CMakeFiles/motor_pcan__py: rosidl_generator_py/motor_pcan/msg/_motor_state_s.c
 motor_pcan__py/CMakeFiles/motor_pcan__py: rosidl_generator_py/motor_pcan/msg/_arm_command_s.c
@@ -95,6 +97,7 @@ rosidl_generator_py/motor_pcan/_motor_pcan_s.ep.rosidl_typesupport_fastrtps_c.c:
 rosidl_generator_py/motor_pcan/_motor_pcan_s.ep.rosidl_typesupport_fastrtps_c.c: /opt/ros/humble/share/rosidl_generator_py/resource/_msg.py.em
 rosidl_generator_py/motor_pcan/_motor_pcan_s.ep.rosidl_typesupport_fastrtps_c.c: /opt/ros/humble/share/rosidl_generator_py/resource/_srv_pkg_typesupport_entry_point.c.em
 rosidl_generator_py/motor_pcan/_motor_pcan_s.ep.rosidl_typesupport_fastrtps_c.c: /opt/ros/humble/share/rosidl_generator_py/resource/_srv.py.em
+rosidl_generator_py/motor_pcan/_motor_pcan_s.ep.rosidl_typesupport_fastrtps_c.c: rosidl_adapter/motor_pcan/msg/MotorControlState.idl
 rosidl_generator_py/motor_pcan/_motor_pcan_s.ep.rosidl_typesupport_fastrtps_c.c: rosidl_adapter/motor_pcan/msg/MitCommand.idl
 rosidl_generator_py/motor_pcan/_motor_pcan_s.ep.rosidl_typesupport_fastrtps_c.c: rosidl_adapter/motor_pcan/msg/MotorState.idl
 rosidl_generator_py/motor_pcan/_motor_pcan_s.ep.rosidl_typesupport_fastrtps_c.c: rosidl_adapter/motor_pcan/msg/ArmCommand.idl
@@ -110,6 +113,9 @@ rosidl_generator_py/motor_pcan/_motor_pcan_s.ep.rosidl_typesupport_introspection
 
 rosidl_generator_py/motor_pcan/_motor_pcan_s.ep.rosidl_typesupport_c.c: rosidl_generator_py/motor_pcan/_motor_pcan_s.ep.rosidl_typesupport_fastrtps_c.c
 	@$(CMAKE_COMMAND) -E touch_nocreate rosidl_generator_py/motor_pcan/_motor_pcan_s.ep.rosidl_typesupport_c.c
+
+rosidl_generator_py/motor_pcan/msg/_motor_control_state.py: rosidl_generator_py/motor_pcan/_motor_pcan_s.ep.rosidl_typesupport_fastrtps_c.c
+	@$(CMAKE_COMMAND) -E touch_nocreate rosidl_generator_py/motor_pcan/msg/_motor_control_state.py
 
 rosidl_generator_py/motor_pcan/msg/_mit_command.py: rosidl_generator_py/motor_pcan/_motor_pcan_s.ep.rosidl_typesupport_fastrtps_c.c
 	@$(CMAKE_COMMAND) -E touch_nocreate rosidl_generator_py/motor_pcan/msg/_mit_command.py
@@ -131,6 +137,9 @@ rosidl_generator_py/motor_pcan/msg/__init__.py: rosidl_generator_py/motor_pcan/_
 
 rosidl_generator_py/motor_pcan/srv/__init__.py: rosidl_generator_py/motor_pcan/_motor_pcan_s.ep.rosidl_typesupport_fastrtps_c.c
 	@$(CMAKE_COMMAND) -E touch_nocreate rosidl_generator_py/motor_pcan/srv/__init__.py
+
+rosidl_generator_py/motor_pcan/msg/_motor_control_state_s.c: rosidl_generator_py/motor_pcan/_motor_pcan_s.ep.rosidl_typesupport_fastrtps_c.c
+	@$(CMAKE_COMMAND) -E touch_nocreate rosidl_generator_py/motor_pcan/msg/_motor_control_state_s.c
 
 rosidl_generator_py/motor_pcan/msg/_mit_command_s.c: rosidl_generator_py/motor_pcan/_motor_pcan_s.ep.rosidl_typesupport_fastrtps_c.c
 	@$(CMAKE_COMMAND) -E touch_nocreate rosidl_generator_py/motor_pcan/msg/_mit_command_s.c
@@ -158,6 +167,8 @@ motor_pcan__py: rosidl_generator_py/motor_pcan/msg/_arm_state.py
 motor_pcan__py: rosidl_generator_py/motor_pcan/msg/_arm_state_s.c
 motor_pcan__py: rosidl_generator_py/motor_pcan/msg/_mit_command.py
 motor_pcan__py: rosidl_generator_py/motor_pcan/msg/_mit_command_s.c
+motor_pcan__py: rosidl_generator_py/motor_pcan/msg/_motor_control_state.py
+motor_pcan__py: rosidl_generator_py/motor_pcan/msg/_motor_control_state_s.c
 motor_pcan__py: rosidl_generator_py/motor_pcan/msg/_motor_state.py
 motor_pcan__py: rosidl_generator_py/motor_pcan/msg/_motor_state_s.c
 motor_pcan__py: rosidl_generator_py/motor_pcan/srv/__init__.py

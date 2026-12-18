@@ -69,55 +69,76 @@ include CMakeFiles/motor_pcan__rosidl_typesupport_introspection_c.dir/progress.m
 # Include the compile flags for this target's objects.
 include CMakeFiles/motor_pcan__rosidl_typesupport_introspection_c.dir/flags.make
 
-rosidl_typesupport_introspection_c/motor_pcan/msg/detail/mit_command__rosidl_typesupport_introspection_c.h: /opt/ros/humble/lib/rosidl_typesupport_introspection_c/rosidl_typesupport_introspection_c
-rosidl_typesupport_introspection_c/motor_pcan/msg/detail/mit_command__rosidl_typesupport_introspection_c.h: /opt/ros/humble/local/lib/python3.10/dist-packages/rosidl_typesupport_introspection_c/__init__.py
-rosidl_typesupport_introspection_c/motor_pcan/msg/detail/mit_command__rosidl_typesupport_introspection_c.h: /opt/ros/humble/share/rosidl_typesupport_introspection_c/resource/idl__rosidl_typesupport_introspection_c.h.em
-rosidl_typesupport_introspection_c/motor_pcan/msg/detail/mit_command__rosidl_typesupport_introspection_c.h: /opt/ros/humble/share/rosidl_typesupport_introspection_c/resource/idl__type_support.c.em
-rosidl_typesupport_introspection_c/motor_pcan/msg/detail/mit_command__rosidl_typesupport_introspection_c.h: /opt/ros/humble/share/rosidl_typesupport_introspection_c/resource/msg__rosidl_typesupport_introspection_c.h.em
-rosidl_typesupport_introspection_c/motor_pcan/msg/detail/mit_command__rosidl_typesupport_introspection_c.h: /opt/ros/humble/share/rosidl_typesupport_introspection_c/resource/msg__type_support.c.em
-rosidl_typesupport_introspection_c/motor_pcan/msg/detail/mit_command__rosidl_typesupport_introspection_c.h: /opt/ros/humble/share/rosidl_typesupport_introspection_c/resource/srv__rosidl_typesupport_introspection_c.h.em
-rosidl_typesupport_introspection_c/motor_pcan/msg/detail/mit_command__rosidl_typesupport_introspection_c.h: /opt/ros/humble/share/rosidl_typesupport_introspection_c/resource/srv__type_support.c.em
-rosidl_typesupport_introspection_c/motor_pcan/msg/detail/mit_command__rosidl_typesupport_introspection_c.h: rosidl_adapter/motor_pcan/msg/MitCommand.idl
-rosidl_typesupport_introspection_c/motor_pcan/msg/detail/mit_command__rosidl_typesupport_introspection_c.h: rosidl_adapter/motor_pcan/msg/MotorState.idl
-rosidl_typesupport_introspection_c/motor_pcan/msg/detail/mit_command__rosidl_typesupport_introspection_c.h: rosidl_adapter/motor_pcan/msg/ArmCommand.idl
-rosidl_typesupport_introspection_c/motor_pcan/msg/detail/mit_command__rosidl_typesupport_introspection_c.h: rosidl_adapter/motor_pcan/msg/ArmState.idl
-rosidl_typesupport_introspection_c/motor_pcan/msg/detail/mit_command__rosidl_typesupport_introspection_c.h: rosidl_adapter/motor_pcan/srv/Dm4310Move.idl
-rosidl_typesupport_introspection_c/motor_pcan/msg/detail/mit_command__rosidl_typesupport_introspection_c.h: /opt/ros/humble/share/builtin_interfaces/msg/Duration.idl
-rosidl_typesupport_introspection_c/motor_pcan/msg/detail/mit_command__rosidl_typesupport_introspection_c.h: /opt/ros/humble/share/builtin_interfaces/msg/Time.idl
+rosidl_typesupport_introspection_c/motor_pcan/msg/detail/motor_control_state__rosidl_typesupport_introspection_c.h: /opt/ros/humble/lib/rosidl_typesupport_introspection_c/rosidl_typesupport_introspection_c
+rosidl_typesupport_introspection_c/motor_pcan/msg/detail/motor_control_state__rosidl_typesupport_introspection_c.h: /opt/ros/humble/local/lib/python3.10/dist-packages/rosidl_typesupport_introspection_c/__init__.py
+rosidl_typesupport_introspection_c/motor_pcan/msg/detail/motor_control_state__rosidl_typesupport_introspection_c.h: /opt/ros/humble/share/rosidl_typesupport_introspection_c/resource/idl__rosidl_typesupport_introspection_c.h.em
+rosidl_typesupport_introspection_c/motor_pcan/msg/detail/motor_control_state__rosidl_typesupport_introspection_c.h: /opt/ros/humble/share/rosidl_typesupport_introspection_c/resource/idl__type_support.c.em
+rosidl_typesupport_introspection_c/motor_pcan/msg/detail/motor_control_state__rosidl_typesupport_introspection_c.h: /opt/ros/humble/share/rosidl_typesupport_introspection_c/resource/msg__rosidl_typesupport_introspection_c.h.em
+rosidl_typesupport_introspection_c/motor_pcan/msg/detail/motor_control_state__rosidl_typesupport_introspection_c.h: /opt/ros/humble/share/rosidl_typesupport_introspection_c/resource/msg__type_support.c.em
+rosidl_typesupport_introspection_c/motor_pcan/msg/detail/motor_control_state__rosidl_typesupport_introspection_c.h: /opt/ros/humble/share/rosidl_typesupport_introspection_c/resource/srv__rosidl_typesupport_introspection_c.h.em
+rosidl_typesupport_introspection_c/motor_pcan/msg/detail/motor_control_state__rosidl_typesupport_introspection_c.h: /opt/ros/humble/share/rosidl_typesupport_introspection_c/resource/srv__type_support.c.em
+rosidl_typesupport_introspection_c/motor_pcan/msg/detail/motor_control_state__rosidl_typesupport_introspection_c.h: rosidl_adapter/motor_pcan/msg/MotorControlState.idl
+rosidl_typesupport_introspection_c/motor_pcan/msg/detail/motor_control_state__rosidl_typesupport_introspection_c.h: rosidl_adapter/motor_pcan/msg/MitCommand.idl
+rosidl_typesupport_introspection_c/motor_pcan/msg/detail/motor_control_state__rosidl_typesupport_introspection_c.h: rosidl_adapter/motor_pcan/msg/MotorState.idl
+rosidl_typesupport_introspection_c/motor_pcan/msg/detail/motor_control_state__rosidl_typesupport_introspection_c.h: rosidl_adapter/motor_pcan/msg/ArmCommand.idl
+rosidl_typesupport_introspection_c/motor_pcan/msg/detail/motor_control_state__rosidl_typesupport_introspection_c.h: rosidl_adapter/motor_pcan/msg/ArmState.idl
+rosidl_typesupport_introspection_c/motor_pcan/msg/detail/motor_control_state__rosidl_typesupport_introspection_c.h: rosidl_adapter/motor_pcan/srv/Dm4310Move.idl
+rosidl_typesupport_introspection_c/motor_pcan/msg/detail/motor_control_state__rosidl_typesupport_introspection_c.h: /opt/ros/humble/share/builtin_interfaces/msg/Duration.idl
+rosidl_typesupport_introspection_c/motor_pcan/msg/detail/motor_control_state__rosidl_typesupport_introspection_c.h: /opt/ros/humble/share/builtin_interfaces/msg/Time.idl
 	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --blue --bold --progress-dir=/home/yuehe/RC/arm_main/build/motor_pcan/CMakeFiles --progress-num=$(CMAKE_PROGRESS_1) "Generating C introspection for ROS interfaces"
 	/usr/bin/python3 /opt/ros/humble/lib/rosidl_typesupport_introspection_c/rosidl_typesupport_introspection_c --generator-arguments-file /home/yuehe/RC/arm_main/build/motor_pcan/rosidl_typesupport_introspection_c__arguments.json
 
-rosidl_typesupport_introspection_c/motor_pcan/msg/detail/motor_state__rosidl_typesupport_introspection_c.h: rosidl_typesupport_introspection_c/motor_pcan/msg/detail/mit_command__rosidl_typesupport_introspection_c.h
+rosidl_typesupport_introspection_c/motor_pcan/msg/detail/mit_command__rosidl_typesupport_introspection_c.h: rosidl_typesupport_introspection_c/motor_pcan/msg/detail/motor_control_state__rosidl_typesupport_introspection_c.h
+	@$(CMAKE_COMMAND) -E touch_nocreate rosidl_typesupport_introspection_c/motor_pcan/msg/detail/mit_command__rosidl_typesupport_introspection_c.h
+
+rosidl_typesupport_introspection_c/motor_pcan/msg/detail/motor_state__rosidl_typesupport_introspection_c.h: rosidl_typesupport_introspection_c/motor_pcan/msg/detail/motor_control_state__rosidl_typesupport_introspection_c.h
 	@$(CMAKE_COMMAND) -E touch_nocreate rosidl_typesupport_introspection_c/motor_pcan/msg/detail/motor_state__rosidl_typesupport_introspection_c.h
 
-rosidl_typesupport_introspection_c/motor_pcan/msg/detail/arm_command__rosidl_typesupport_introspection_c.h: rosidl_typesupport_introspection_c/motor_pcan/msg/detail/mit_command__rosidl_typesupport_introspection_c.h
+rosidl_typesupport_introspection_c/motor_pcan/msg/detail/arm_command__rosidl_typesupport_introspection_c.h: rosidl_typesupport_introspection_c/motor_pcan/msg/detail/motor_control_state__rosidl_typesupport_introspection_c.h
 	@$(CMAKE_COMMAND) -E touch_nocreate rosidl_typesupport_introspection_c/motor_pcan/msg/detail/arm_command__rosidl_typesupport_introspection_c.h
 
-rosidl_typesupport_introspection_c/motor_pcan/msg/detail/arm_state__rosidl_typesupport_introspection_c.h: rosidl_typesupport_introspection_c/motor_pcan/msg/detail/mit_command__rosidl_typesupport_introspection_c.h
+rosidl_typesupport_introspection_c/motor_pcan/msg/detail/arm_state__rosidl_typesupport_introspection_c.h: rosidl_typesupport_introspection_c/motor_pcan/msg/detail/motor_control_state__rosidl_typesupport_introspection_c.h
 	@$(CMAKE_COMMAND) -E touch_nocreate rosidl_typesupport_introspection_c/motor_pcan/msg/detail/arm_state__rosidl_typesupport_introspection_c.h
 
-rosidl_typesupport_introspection_c/motor_pcan/srv/detail/dm4310_move__rosidl_typesupport_introspection_c.h: rosidl_typesupport_introspection_c/motor_pcan/msg/detail/mit_command__rosidl_typesupport_introspection_c.h
+rosidl_typesupport_introspection_c/motor_pcan/srv/detail/dm4310_move__rosidl_typesupport_introspection_c.h: rosidl_typesupport_introspection_c/motor_pcan/msg/detail/motor_control_state__rosidl_typesupport_introspection_c.h
 	@$(CMAKE_COMMAND) -E touch_nocreate rosidl_typesupport_introspection_c/motor_pcan/srv/detail/dm4310_move__rosidl_typesupport_introspection_c.h
 
-rosidl_typesupport_introspection_c/motor_pcan/msg/detail/mit_command__type_support.c: rosidl_typesupport_introspection_c/motor_pcan/msg/detail/mit_command__rosidl_typesupport_introspection_c.h
+rosidl_typesupport_introspection_c/motor_pcan/msg/detail/motor_control_state__type_support.c: rosidl_typesupport_introspection_c/motor_pcan/msg/detail/motor_control_state__rosidl_typesupport_introspection_c.h
+	@$(CMAKE_COMMAND) -E touch_nocreate rosidl_typesupport_introspection_c/motor_pcan/msg/detail/motor_control_state__type_support.c
+
+rosidl_typesupport_introspection_c/motor_pcan/msg/detail/mit_command__type_support.c: rosidl_typesupport_introspection_c/motor_pcan/msg/detail/motor_control_state__rosidl_typesupport_introspection_c.h
 	@$(CMAKE_COMMAND) -E touch_nocreate rosidl_typesupport_introspection_c/motor_pcan/msg/detail/mit_command__type_support.c
 
-rosidl_typesupport_introspection_c/motor_pcan/msg/detail/motor_state__type_support.c: rosidl_typesupport_introspection_c/motor_pcan/msg/detail/mit_command__rosidl_typesupport_introspection_c.h
+rosidl_typesupport_introspection_c/motor_pcan/msg/detail/motor_state__type_support.c: rosidl_typesupport_introspection_c/motor_pcan/msg/detail/motor_control_state__rosidl_typesupport_introspection_c.h
 	@$(CMAKE_COMMAND) -E touch_nocreate rosidl_typesupport_introspection_c/motor_pcan/msg/detail/motor_state__type_support.c
 
-rosidl_typesupport_introspection_c/motor_pcan/msg/detail/arm_command__type_support.c: rosidl_typesupport_introspection_c/motor_pcan/msg/detail/mit_command__rosidl_typesupport_introspection_c.h
+rosidl_typesupport_introspection_c/motor_pcan/msg/detail/arm_command__type_support.c: rosidl_typesupport_introspection_c/motor_pcan/msg/detail/motor_control_state__rosidl_typesupport_introspection_c.h
 	@$(CMAKE_COMMAND) -E touch_nocreate rosidl_typesupport_introspection_c/motor_pcan/msg/detail/arm_command__type_support.c
 
-rosidl_typesupport_introspection_c/motor_pcan/msg/detail/arm_state__type_support.c: rosidl_typesupport_introspection_c/motor_pcan/msg/detail/mit_command__rosidl_typesupport_introspection_c.h
+rosidl_typesupport_introspection_c/motor_pcan/msg/detail/arm_state__type_support.c: rosidl_typesupport_introspection_c/motor_pcan/msg/detail/motor_control_state__rosidl_typesupport_introspection_c.h
 	@$(CMAKE_COMMAND) -E touch_nocreate rosidl_typesupport_introspection_c/motor_pcan/msg/detail/arm_state__type_support.c
 
-rosidl_typesupport_introspection_c/motor_pcan/srv/detail/dm4310_move__type_support.c: rosidl_typesupport_introspection_c/motor_pcan/msg/detail/mit_command__rosidl_typesupport_introspection_c.h
+rosidl_typesupport_introspection_c/motor_pcan/srv/detail/dm4310_move__type_support.c: rosidl_typesupport_introspection_c/motor_pcan/msg/detail/motor_control_state__rosidl_typesupport_introspection_c.h
 	@$(CMAKE_COMMAND) -E touch_nocreate rosidl_typesupport_introspection_c/motor_pcan/srv/detail/dm4310_move__type_support.c
+
+CMakeFiles/motor_pcan__rosidl_typesupport_introspection_c.dir/rosidl_typesupport_introspection_c/motor_pcan/msg/detail/motor_control_state__type_support.c.o: CMakeFiles/motor_pcan__rosidl_typesupport_introspection_c.dir/flags.make
+CMakeFiles/motor_pcan__rosidl_typesupport_introspection_c.dir/rosidl_typesupport_introspection_c/motor_pcan/msg/detail/motor_control_state__type_support.c.o: rosidl_typesupport_introspection_c/motor_pcan/msg/detail/motor_control_state__type_support.c
+CMakeFiles/motor_pcan__rosidl_typesupport_introspection_c.dir/rosidl_typesupport_introspection_c/motor_pcan/msg/detail/motor_control_state__type_support.c.o: CMakeFiles/motor_pcan__rosidl_typesupport_introspection_c.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/yuehe/RC/arm_main/build/motor_pcan/CMakeFiles --progress-num=$(CMAKE_PROGRESS_2) "Building C object CMakeFiles/motor_pcan__rosidl_typesupport_introspection_c.dir/rosidl_typesupport_introspection_c/motor_pcan/msg/detail/motor_control_state__type_support.c.o"
+	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT CMakeFiles/motor_pcan__rosidl_typesupport_introspection_c.dir/rosidl_typesupport_introspection_c/motor_pcan/msg/detail/motor_control_state__type_support.c.o -MF CMakeFiles/motor_pcan__rosidl_typesupport_introspection_c.dir/rosidl_typesupport_introspection_c/motor_pcan/msg/detail/motor_control_state__type_support.c.o.d -o CMakeFiles/motor_pcan__rosidl_typesupport_introspection_c.dir/rosidl_typesupport_introspection_c/motor_pcan/msg/detail/motor_control_state__type_support.c.o -c /home/yuehe/RC/arm_main/build/motor_pcan/rosidl_typesupport_introspection_c/motor_pcan/msg/detail/motor_control_state__type_support.c
+
+CMakeFiles/motor_pcan__rosidl_typesupport_introspection_c.dir/rosidl_typesupport_introspection_c/motor_pcan/msg/detail/motor_control_state__type_support.c.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Preprocessing C source to CMakeFiles/motor_pcan__rosidl_typesupport_introspection_c.dir/rosidl_typesupport_introspection_c/motor_pcan/msg/detail/motor_control_state__type_support.c.i"
+	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E /home/yuehe/RC/arm_main/build/motor_pcan/rosidl_typesupport_introspection_c/motor_pcan/msg/detail/motor_control_state__type_support.c > CMakeFiles/motor_pcan__rosidl_typesupport_introspection_c.dir/rosidl_typesupport_introspection_c/motor_pcan/msg/detail/motor_control_state__type_support.c.i
+
+CMakeFiles/motor_pcan__rosidl_typesupport_introspection_c.dir/rosidl_typesupport_introspection_c/motor_pcan/msg/detail/motor_control_state__type_support.c.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Compiling C source to assembly CMakeFiles/motor_pcan__rosidl_typesupport_introspection_c.dir/rosidl_typesupport_introspection_c/motor_pcan/msg/detail/motor_control_state__type_support.c.s"
+	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S /home/yuehe/RC/arm_main/build/motor_pcan/rosidl_typesupport_introspection_c/motor_pcan/msg/detail/motor_control_state__type_support.c -o CMakeFiles/motor_pcan__rosidl_typesupport_introspection_c.dir/rosidl_typesupport_introspection_c/motor_pcan/msg/detail/motor_control_state__type_support.c.s
 
 CMakeFiles/motor_pcan__rosidl_typesupport_introspection_c.dir/rosidl_typesupport_introspection_c/motor_pcan/msg/detail/mit_command__type_support.c.o: CMakeFiles/motor_pcan__rosidl_typesupport_introspection_c.dir/flags.make
 CMakeFiles/motor_pcan__rosidl_typesupport_introspection_c.dir/rosidl_typesupport_introspection_c/motor_pcan/msg/detail/mit_command__type_support.c.o: rosidl_typesupport_introspection_c/motor_pcan/msg/detail/mit_command__type_support.c
 CMakeFiles/motor_pcan__rosidl_typesupport_introspection_c.dir/rosidl_typesupport_introspection_c/motor_pcan/msg/detail/mit_command__type_support.c.o: CMakeFiles/motor_pcan__rosidl_typesupport_introspection_c.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/yuehe/RC/arm_main/build/motor_pcan/CMakeFiles --progress-num=$(CMAKE_PROGRESS_2) "Building C object CMakeFiles/motor_pcan__rosidl_typesupport_introspection_c.dir/rosidl_typesupport_introspection_c/motor_pcan/msg/detail/mit_command__type_support.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/yuehe/RC/arm_main/build/motor_pcan/CMakeFiles --progress-num=$(CMAKE_PROGRESS_3) "Building C object CMakeFiles/motor_pcan__rosidl_typesupport_introspection_c.dir/rosidl_typesupport_introspection_c/motor_pcan/msg/detail/mit_command__type_support.c.o"
 	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT CMakeFiles/motor_pcan__rosidl_typesupport_introspection_c.dir/rosidl_typesupport_introspection_c/motor_pcan/msg/detail/mit_command__type_support.c.o -MF CMakeFiles/motor_pcan__rosidl_typesupport_introspection_c.dir/rosidl_typesupport_introspection_c/motor_pcan/msg/detail/mit_command__type_support.c.o.d -o CMakeFiles/motor_pcan__rosidl_typesupport_introspection_c.dir/rosidl_typesupport_introspection_c/motor_pcan/msg/detail/mit_command__type_support.c.o -c /home/yuehe/RC/arm_main/build/motor_pcan/rosidl_typesupport_introspection_c/motor_pcan/msg/detail/mit_command__type_support.c
 
 CMakeFiles/motor_pcan__rosidl_typesupport_introspection_c.dir/rosidl_typesupport_introspection_c/motor_pcan/msg/detail/mit_command__type_support.c.i: cmake_force
@@ -131,7 +152,7 @@ CMakeFiles/motor_pcan__rosidl_typesupport_introspection_c.dir/rosidl_typesupport
 CMakeFiles/motor_pcan__rosidl_typesupport_introspection_c.dir/rosidl_typesupport_introspection_c/motor_pcan/msg/detail/motor_state__type_support.c.o: CMakeFiles/motor_pcan__rosidl_typesupport_introspection_c.dir/flags.make
 CMakeFiles/motor_pcan__rosidl_typesupport_introspection_c.dir/rosidl_typesupport_introspection_c/motor_pcan/msg/detail/motor_state__type_support.c.o: rosidl_typesupport_introspection_c/motor_pcan/msg/detail/motor_state__type_support.c
 CMakeFiles/motor_pcan__rosidl_typesupport_introspection_c.dir/rosidl_typesupport_introspection_c/motor_pcan/msg/detail/motor_state__type_support.c.o: CMakeFiles/motor_pcan__rosidl_typesupport_introspection_c.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/yuehe/RC/arm_main/build/motor_pcan/CMakeFiles --progress-num=$(CMAKE_PROGRESS_3) "Building C object CMakeFiles/motor_pcan__rosidl_typesupport_introspection_c.dir/rosidl_typesupport_introspection_c/motor_pcan/msg/detail/motor_state__type_support.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/yuehe/RC/arm_main/build/motor_pcan/CMakeFiles --progress-num=$(CMAKE_PROGRESS_4) "Building C object CMakeFiles/motor_pcan__rosidl_typesupport_introspection_c.dir/rosidl_typesupport_introspection_c/motor_pcan/msg/detail/motor_state__type_support.c.o"
 	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT CMakeFiles/motor_pcan__rosidl_typesupport_introspection_c.dir/rosidl_typesupport_introspection_c/motor_pcan/msg/detail/motor_state__type_support.c.o -MF CMakeFiles/motor_pcan__rosidl_typesupport_introspection_c.dir/rosidl_typesupport_introspection_c/motor_pcan/msg/detail/motor_state__type_support.c.o.d -o CMakeFiles/motor_pcan__rosidl_typesupport_introspection_c.dir/rosidl_typesupport_introspection_c/motor_pcan/msg/detail/motor_state__type_support.c.o -c /home/yuehe/RC/arm_main/build/motor_pcan/rosidl_typesupport_introspection_c/motor_pcan/msg/detail/motor_state__type_support.c
 
 CMakeFiles/motor_pcan__rosidl_typesupport_introspection_c.dir/rosidl_typesupport_introspection_c/motor_pcan/msg/detail/motor_state__type_support.c.i: cmake_force
@@ -145,7 +166,7 @@ CMakeFiles/motor_pcan__rosidl_typesupport_introspection_c.dir/rosidl_typesupport
 CMakeFiles/motor_pcan__rosidl_typesupport_introspection_c.dir/rosidl_typesupport_introspection_c/motor_pcan/msg/detail/arm_command__type_support.c.o: CMakeFiles/motor_pcan__rosidl_typesupport_introspection_c.dir/flags.make
 CMakeFiles/motor_pcan__rosidl_typesupport_introspection_c.dir/rosidl_typesupport_introspection_c/motor_pcan/msg/detail/arm_command__type_support.c.o: rosidl_typesupport_introspection_c/motor_pcan/msg/detail/arm_command__type_support.c
 CMakeFiles/motor_pcan__rosidl_typesupport_introspection_c.dir/rosidl_typesupport_introspection_c/motor_pcan/msg/detail/arm_command__type_support.c.o: CMakeFiles/motor_pcan__rosidl_typesupport_introspection_c.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/yuehe/RC/arm_main/build/motor_pcan/CMakeFiles --progress-num=$(CMAKE_PROGRESS_4) "Building C object CMakeFiles/motor_pcan__rosidl_typesupport_introspection_c.dir/rosidl_typesupport_introspection_c/motor_pcan/msg/detail/arm_command__type_support.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/yuehe/RC/arm_main/build/motor_pcan/CMakeFiles --progress-num=$(CMAKE_PROGRESS_5) "Building C object CMakeFiles/motor_pcan__rosidl_typesupport_introspection_c.dir/rosidl_typesupport_introspection_c/motor_pcan/msg/detail/arm_command__type_support.c.o"
 	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT CMakeFiles/motor_pcan__rosidl_typesupport_introspection_c.dir/rosidl_typesupport_introspection_c/motor_pcan/msg/detail/arm_command__type_support.c.o -MF CMakeFiles/motor_pcan__rosidl_typesupport_introspection_c.dir/rosidl_typesupport_introspection_c/motor_pcan/msg/detail/arm_command__type_support.c.o.d -o CMakeFiles/motor_pcan__rosidl_typesupport_introspection_c.dir/rosidl_typesupport_introspection_c/motor_pcan/msg/detail/arm_command__type_support.c.o -c /home/yuehe/RC/arm_main/build/motor_pcan/rosidl_typesupport_introspection_c/motor_pcan/msg/detail/arm_command__type_support.c
 
 CMakeFiles/motor_pcan__rosidl_typesupport_introspection_c.dir/rosidl_typesupport_introspection_c/motor_pcan/msg/detail/arm_command__type_support.c.i: cmake_force
@@ -159,7 +180,7 @@ CMakeFiles/motor_pcan__rosidl_typesupport_introspection_c.dir/rosidl_typesupport
 CMakeFiles/motor_pcan__rosidl_typesupport_introspection_c.dir/rosidl_typesupport_introspection_c/motor_pcan/msg/detail/arm_state__type_support.c.o: CMakeFiles/motor_pcan__rosidl_typesupport_introspection_c.dir/flags.make
 CMakeFiles/motor_pcan__rosidl_typesupport_introspection_c.dir/rosidl_typesupport_introspection_c/motor_pcan/msg/detail/arm_state__type_support.c.o: rosidl_typesupport_introspection_c/motor_pcan/msg/detail/arm_state__type_support.c
 CMakeFiles/motor_pcan__rosidl_typesupport_introspection_c.dir/rosidl_typesupport_introspection_c/motor_pcan/msg/detail/arm_state__type_support.c.o: CMakeFiles/motor_pcan__rosidl_typesupport_introspection_c.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/yuehe/RC/arm_main/build/motor_pcan/CMakeFiles --progress-num=$(CMAKE_PROGRESS_5) "Building C object CMakeFiles/motor_pcan__rosidl_typesupport_introspection_c.dir/rosidl_typesupport_introspection_c/motor_pcan/msg/detail/arm_state__type_support.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/yuehe/RC/arm_main/build/motor_pcan/CMakeFiles --progress-num=$(CMAKE_PROGRESS_6) "Building C object CMakeFiles/motor_pcan__rosidl_typesupport_introspection_c.dir/rosidl_typesupport_introspection_c/motor_pcan/msg/detail/arm_state__type_support.c.o"
 	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT CMakeFiles/motor_pcan__rosidl_typesupport_introspection_c.dir/rosidl_typesupport_introspection_c/motor_pcan/msg/detail/arm_state__type_support.c.o -MF CMakeFiles/motor_pcan__rosidl_typesupport_introspection_c.dir/rosidl_typesupport_introspection_c/motor_pcan/msg/detail/arm_state__type_support.c.o.d -o CMakeFiles/motor_pcan__rosidl_typesupport_introspection_c.dir/rosidl_typesupport_introspection_c/motor_pcan/msg/detail/arm_state__type_support.c.o -c /home/yuehe/RC/arm_main/build/motor_pcan/rosidl_typesupport_introspection_c/motor_pcan/msg/detail/arm_state__type_support.c
 
 CMakeFiles/motor_pcan__rosidl_typesupport_introspection_c.dir/rosidl_typesupport_introspection_c/motor_pcan/msg/detail/arm_state__type_support.c.i: cmake_force
@@ -173,7 +194,7 @@ CMakeFiles/motor_pcan__rosidl_typesupport_introspection_c.dir/rosidl_typesupport
 CMakeFiles/motor_pcan__rosidl_typesupport_introspection_c.dir/rosidl_typesupport_introspection_c/motor_pcan/srv/detail/dm4310_move__type_support.c.o: CMakeFiles/motor_pcan__rosidl_typesupport_introspection_c.dir/flags.make
 CMakeFiles/motor_pcan__rosidl_typesupport_introspection_c.dir/rosidl_typesupport_introspection_c/motor_pcan/srv/detail/dm4310_move__type_support.c.o: rosidl_typesupport_introspection_c/motor_pcan/srv/detail/dm4310_move__type_support.c
 CMakeFiles/motor_pcan__rosidl_typesupport_introspection_c.dir/rosidl_typesupport_introspection_c/motor_pcan/srv/detail/dm4310_move__type_support.c.o: CMakeFiles/motor_pcan__rosidl_typesupport_introspection_c.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/yuehe/RC/arm_main/build/motor_pcan/CMakeFiles --progress-num=$(CMAKE_PROGRESS_6) "Building C object CMakeFiles/motor_pcan__rosidl_typesupport_introspection_c.dir/rosidl_typesupport_introspection_c/motor_pcan/srv/detail/dm4310_move__type_support.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/yuehe/RC/arm_main/build/motor_pcan/CMakeFiles --progress-num=$(CMAKE_PROGRESS_7) "Building C object CMakeFiles/motor_pcan__rosidl_typesupport_introspection_c.dir/rosidl_typesupport_introspection_c/motor_pcan/srv/detail/dm4310_move__type_support.c.o"
 	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT CMakeFiles/motor_pcan__rosidl_typesupport_introspection_c.dir/rosidl_typesupport_introspection_c/motor_pcan/srv/detail/dm4310_move__type_support.c.o -MF CMakeFiles/motor_pcan__rosidl_typesupport_introspection_c.dir/rosidl_typesupport_introspection_c/motor_pcan/srv/detail/dm4310_move__type_support.c.o.d -o CMakeFiles/motor_pcan__rosidl_typesupport_introspection_c.dir/rosidl_typesupport_introspection_c/motor_pcan/srv/detail/dm4310_move__type_support.c.o -c /home/yuehe/RC/arm_main/build/motor_pcan/rosidl_typesupport_introspection_c/motor_pcan/srv/detail/dm4310_move__type_support.c
 
 CMakeFiles/motor_pcan__rosidl_typesupport_introspection_c.dir/rosidl_typesupport_introspection_c/motor_pcan/srv/detail/dm4310_move__type_support.c.i: cmake_force
@@ -186,6 +207,7 @@ CMakeFiles/motor_pcan__rosidl_typesupport_introspection_c.dir/rosidl_typesupport
 
 # Object files for target motor_pcan__rosidl_typesupport_introspection_c
 motor_pcan__rosidl_typesupport_introspection_c_OBJECTS = \
+"CMakeFiles/motor_pcan__rosidl_typesupport_introspection_c.dir/rosidl_typesupport_introspection_c/motor_pcan/msg/detail/motor_control_state__type_support.c.o" \
 "CMakeFiles/motor_pcan__rosidl_typesupport_introspection_c.dir/rosidl_typesupport_introspection_c/motor_pcan/msg/detail/mit_command__type_support.c.o" \
 "CMakeFiles/motor_pcan__rosidl_typesupport_introspection_c.dir/rosidl_typesupport_introspection_c/motor_pcan/msg/detail/motor_state__type_support.c.o" \
 "CMakeFiles/motor_pcan__rosidl_typesupport_introspection_c.dir/rosidl_typesupport_introspection_c/motor_pcan/msg/detail/arm_command__type_support.c.o" \
@@ -195,6 +217,7 @@ motor_pcan__rosidl_typesupport_introspection_c_OBJECTS = \
 # External object files for target motor_pcan__rosidl_typesupport_introspection_c
 motor_pcan__rosidl_typesupport_introspection_c_EXTERNAL_OBJECTS =
 
+libmotor_pcan__rosidl_typesupport_introspection_c.so: CMakeFiles/motor_pcan__rosidl_typesupport_introspection_c.dir/rosidl_typesupport_introspection_c/motor_pcan/msg/detail/motor_control_state__type_support.c.o
 libmotor_pcan__rosidl_typesupport_introspection_c.so: CMakeFiles/motor_pcan__rosidl_typesupport_introspection_c.dir/rosidl_typesupport_introspection_c/motor_pcan/msg/detail/mit_command__type_support.c.o
 libmotor_pcan__rosidl_typesupport_introspection_c.so: CMakeFiles/motor_pcan__rosidl_typesupport_introspection_c.dir/rosidl_typesupport_introspection_c/motor_pcan/msg/detail/motor_state__type_support.c.o
 libmotor_pcan__rosidl_typesupport_introspection_c.so: CMakeFiles/motor_pcan__rosidl_typesupport_introspection_c.dir/rosidl_typesupport_introspection_c/motor_pcan/msg/detail/arm_command__type_support.c.o
@@ -208,7 +231,7 @@ libmotor_pcan__rosidl_typesupport_introspection_c.so: /opt/ros/humble/lib/libbui
 libmotor_pcan__rosidl_typesupport_introspection_c.so: /opt/ros/humble/lib/librosidl_runtime_c.so
 libmotor_pcan__rosidl_typesupport_introspection_c.so: /opt/ros/humble/lib/librcutils.so
 libmotor_pcan__rosidl_typesupport_introspection_c.so: CMakeFiles/motor_pcan__rosidl_typesupport_introspection_c.dir/link.txt
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --bold --progress-dir=/home/yuehe/RC/arm_main/build/motor_pcan/CMakeFiles --progress-num=$(CMAKE_PROGRESS_7) "Linking C shared library libmotor_pcan__rosidl_typesupport_introspection_c.so"
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --bold --progress-dir=/home/yuehe/RC/arm_main/build/motor_pcan/CMakeFiles --progress-num=$(CMAKE_PROGRESS_8) "Linking C shared library libmotor_pcan__rosidl_typesupport_introspection_c.so"
 	$(CMAKE_COMMAND) -E cmake_link_script CMakeFiles/motor_pcan__rosidl_typesupport_introspection_c.dir/link.txt --verbose=$(VERBOSE)
 
 # Rule to build all files generated by this target.
@@ -225,6 +248,8 @@ CMakeFiles/motor_pcan__rosidl_typesupport_introspection_c.dir/depend: rosidl_typ
 CMakeFiles/motor_pcan__rosidl_typesupport_introspection_c.dir/depend: rosidl_typesupport_introspection_c/motor_pcan/msg/detail/arm_state__type_support.c
 CMakeFiles/motor_pcan__rosidl_typesupport_introspection_c.dir/depend: rosidl_typesupport_introspection_c/motor_pcan/msg/detail/mit_command__rosidl_typesupport_introspection_c.h
 CMakeFiles/motor_pcan__rosidl_typesupport_introspection_c.dir/depend: rosidl_typesupport_introspection_c/motor_pcan/msg/detail/mit_command__type_support.c
+CMakeFiles/motor_pcan__rosidl_typesupport_introspection_c.dir/depend: rosidl_typesupport_introspection_c/motor_pcan/msg/detail/motor_control_state__rosidl_typesupport_introspection_c.h
+CMakeFiles/motor_pcan__rosidl_typesupport_introspection_c.dir/depend: rosidl_typesupport_introspection_c/motor_pcan/msg/detail/motor_control_state__type_support.c
 CMakeFiles/motor_pcan__rosidl_typesupport_introspection_c.dir/depend: rosidl_typesupport_introspection_c/motor_pcan/msg/detail/motor_state__rosidl_typesupport_introspection_c.h
 CMakeFiles/motor_pcan__rosidl_typesupport_introspection_c.dir/depend: rosidl_typesupport_introspection_c/motor_pcan/msg/detail/motor_state__type_support.c
 CMakeFiles/motor_pcan__rosidl_typesupport_introspection_c.dir/depend: rosidl_typesupport_introspection_c/motor_pcan/srv/detail/dm4310_move__rosidl_typesupport_introspection_c.h

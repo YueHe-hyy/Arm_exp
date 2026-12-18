@@ -85,6 +85,7 @@ rosidl_generator_rs/motor_pcan/rust/src/lib.rs: /opt/ros/humble/share/rosidl_gen
 rosidl_generator_rs/motor_pcan/rust/src/lib.rs: /opt/ros/humble/share/rosidl_generator_rs/resource/templates/msg_rmw.rs.em
 rosidl_generator_rs/motor_pcan/rust/src/lib.rs: /opt/ros/humble/share/rosidl_generator_rs/resource/templates/srv_idiomatic.rs.em
 rosidl_generator_rs/motor_pcan/rust/src/lib.rs: /opt/ros/humble/share/rosidl_generator_rs/resource/templates/srv_rmw.rs.em
+rosidl_generator_rs/motor_pcan/rust/src/lib.rs: rosidl_adapter/motor_pcan/msg/MotorControlState.idl
 rosidl_generator_rs/motor_pcan/rust/src/lib.rs: rosidl_adapter/motor_pcan/msg/MitCommand.idl
 rosidl_generator_rs/motor_pcan/rust/src/lib.rs: rosidl_adapter/motor_pcan/msg/MotorState.idl
 rosidl_generator_rs/motor_pcan/rust/src/lib.rs: rosidl_adapter/motor_pcan/msg/ArmCommand.idl

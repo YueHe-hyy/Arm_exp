@@ -4,22 +4,21 @@ motor_node:
     can_interface: can0
     state_publish_period_ms: 5
     can_check_period_ms: 100
+    feedback_timeout_sec: 0.10
+    command_timeout_sec: 0.10
     joint_mapping:
       # 两个数组按相同顺序填写实际标定点。以下为示例值。
       big:
         motor_endpoints_rad: [2.417 , 0.02]
         joint_endpoints_deg: [135.0, 0.0]
-        work_range_deg: [0.0, 135.0]
       small:
         motor_endpoints_turn: [0.0095,-0.5015]
         joint_endpoints_deg: [-145.0, 0.0]
         # 以大臂第一个标定角为基准，扣除大臂带来的小臂编码器变化。
         big_to_small_compensation_ratio: 0.800
-        work_range_deg: [-145.0, 10.0]
       wrist:
         motor_endpoints_rad: [0.035, 2.324]
         joint_endpoints_deg: [125.0, 0.0]
-        work_range_deg: [-125.0, 125.0]
     # torque_limit 为电机输出轴的双向力矩限幅（N·m）。
     damiao_big_joint:
       motor_id: 1
