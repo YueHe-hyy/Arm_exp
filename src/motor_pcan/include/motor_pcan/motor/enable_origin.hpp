@@ -1,49 +1,45 @@
 #pragma once
 #include <array>
+#include <atomic>
 #include <cmath>
 #include <mutex>
 #include <optional>
 
 namespace motor_control {
+// Shared calibration switch for the single motor_node in this process.
+inline std::atomic_bool enable_origin_capture_enabled{false};
 // Capture once per normal enable handshake; a new enable session re-arms it.
 // Internal lock allows each CAN axis callback to capture under its own axis lock.
 class EnableOrigin {
 public:
     inline static constexpr std::array<double,3> home_deg{135.0,-145.0,125.0};
-    void begin(double since=0.0) {
+    void begin() {
         std::lock_guard<std::mutex> lock(mutex_);
         raw_={};
-        committed_=false;
-        since_=since;
-        armed_=true;
+        enable_origin_capture_enabled=true;
     }
     void cancel() {
         std::lock_guard<std::mutex> lock(mutex_);
-        armed_=false;
-        committed_=false;
+        enable_origin_capture_enabled=false;
         raw_={};
     }
-    bool capture(std::size_t axis,double raw,double received_at=0.0) {
+    bool capture(std::size_t axis,double raw) {
         std::lock_guard<std::mutex> lock(mutex_);
-        if (!armed_ || axis>=3 || raw_[axis] ||
-            received_at<since_) return false;
+        if (!enable_origin_capture_enabled || axis>=3 || raw_[axis]) return false;
         raw_[axis]=raw;
         if (raw_[0] && raw_[1] && raw_[2]) {
-            committed_=true;
-            armed_=false;
+            enable_origin_capture_enabled=false;
         }
         return true;
     }
     std::optional<std::array<double,3>> snapshot() const {
         std::lock_guard<std::mutex> lock(mutex_);
-        if (!committed_) return std::nullopt;
+        if (!raw_[0] || !raw_[1] || !raw_[2]) return std::nullopt;
         return std::array<double,3>{*raw_[0],*raw_[1],*raw_[2]};
     }
 private:
     mutable std::mutex mutex_;
     std::array<std::optional<double>,3> raw_{};
-    bool armed_=false, committed_=false;
-    double since_=0.0;
 };
 inline std::array<double,3> jointPositionFromOrigin(const std::array<double,3>& raw,
     const std::array<double,3>& origin,const std::array<double,3>& slope,double coupling) {

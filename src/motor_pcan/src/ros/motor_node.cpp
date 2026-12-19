@@ -209,7 +209,6 @@ void MotorNode::receive_frames() {
     CanFrame frame;
     uint32_t status{};
     const auto result = transport_->read(frame, status);
-    const double received_at=std::chrono::duration<double>(SteadyClock::now().time_since_epoch()).count();
     if (result == PcanTransport::ReadResult::empty) {
       continue;
     }
@@ -234,7 +233,7 @@ void MotorNode::receive_frames() {
         Process_Damiao_Motor_Frame(id, frame.data, frame.length, &damiao_big_joint);
         if (damiao_big_joint.rx_count!=before) {
           last_feedback_[0]=SteadyClock::now();
-          capture_enable_origin(0,damiao_big_joint.rx_Pos,received_at);
+          capture_enable_origin(0,damiao_big_joint.rx_Pos);
         }
         Process_Damiao_Motor_Frame(id, frame.data, frame.length, &dm4310_joint);
       } else if (id == (static_cast<uint32_t>(htdw_small_joint.id) << 8U)) {
@@ -243,13 +242,13 @@ void MotorNode::receive_frames() {
         if (HTDWMotor_ProcessFrame(&htdw_small_joint, id, false, frame.data, frame.length) &&
             htdw_small_joint.state_rx_count!=before) {
           last_feedback_[1]=SteadyClock::now();
-          capture_enable_origin(1,htdw_small_joint.state.position,received_at);
+          capture_enable_origin(1,htdw_small_joint.state.position);
         }
       } else if (id == cubemars_wrist_joint.id) {
         std::lock_guard<std::mutex> lock(cubemars_mutex_);
         if (AKMotor_ProcessFrame(&cubemars_wrist_joint, id, false, frame.data, frame.length)) {
           last_feedback_[2]=SteadyClock::now();
-          capture_enable_origin(2,cubemars_wrist_joint.state.position,received_at);
+          capture_enable_origin(2,cubemars_wrist_joint.state.position);
         }
       } else if (id == motor_control::DjiPositionAxis::feedback_id) {
         std::lock_guard<std::mutex> lock(dji_mutex_);
@@ -447,9 +446,9 @@ bool MotorNode::startup_feedback_ready() const
          counts[2] != feedback_before_enable_[2];
 }
 
-void MotorNode::capture_enable_origin(std::size_t axis,double raw,double received_at)
+void MotorNode::capture_enable_origin(std::size_t axis,double raw)
 {
-  if (enable_origin_.capture(axis,raw,received_at))
+  if (enable_origin_.capture(axis,raw))
     RCLCPP_INFO(get_logger(),"Enable origin captured: axis=%zu raw=%+.9f -> joint=%+.2f deg",
       axis,raw,motor_control::EnableOrigin::home_deg[axis]);
 }
@@ -483,7 +482,7 @@ bool MotorNode::enable_motors()
     // Every explicit enable starts a new calibration session at the known pose.
     startup_frames_sent_=false;
     feedback_before_enable_ = feedback_counts();
-    enable_origin_.begin(std::chrono::duration<double>(SteadyClock::now().time_since_epoch()).count());
+    enable_origin_.begin();
     enabled_at_=SteadyClock::now();
     last_command_.reset();
     for (auto& f:friction_) f.reset();

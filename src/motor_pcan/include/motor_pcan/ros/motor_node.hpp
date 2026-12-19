@@ -45,7 +45,7 @@ private:
   // Caller holds all three motor mutexes.
   std::array<uint32_t, 3> feedback_counts() const;
   bool startup_feedback_ready() const;
-  void capture_enable_origin(std::size_t axis,double raw,double received_at);
+  void capture_enable_origin(std::size_t axis,double raw);
   bool feedback_fresh() const; // caller holds all three axis mutexes
   void control_watchdog();
   bool disable_motors();

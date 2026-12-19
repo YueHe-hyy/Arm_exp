@@ -8,12 +8,14 @@ int main() {
     assert(!origin.capture(0,99)); // Feedback before enable is not a calibration.
     assert(!origin.snapshot());
     origin.begin();
+    assert(motor_control::enable_origin_capture_enabled);
     assert(!origin.capture(3,0));
     assert(origin.capture(2,-1.2)); // Axis arrival order is independent.
     assert(origin.capture(1,.0041));
     assert(!origin.capture(1,.0140)); // First sample wins; never follow later feedback.
     assert(!origin.snapshot());
     assert(origin.capture(0,2.4119));
+    assert(!motor_control::enable_origin_capture_enabled);
     const auto reference=*origin.snapshot();
     assert(reference[1]==.0041 && reference[2]==-1.2);
     const std::array<double,3> slopes{135/2.397,-145/.511,-125/2.289};
@@ -29,13 +31,12 @@ int main() {
     assert(std::abs(moved[2])<1e-10);
     origin.cancel();
     assert(!origin.snapshot());
-    origin.begin(10);
-    assert(!origin.capture(0,99,9.9)); // Received before the new session, even if parsed later.
-    assert(origin.capture(0,raw[0],10) && origin.capture(1,raw[1],10) && origin.capture(2,raw[2],10));
+    origin.begin();
+    assert(origin.capture(0,raw[0]) && origin.capture(1,raw[1]) && origin.capture(2,raw[2]));
     assert(*origin.snapshot()==raw); // A new enable takes new origins at the known home pose.
-    origin.begin(20); // Calling enable again also recalibrates without an intervening disable.
+    origin.begin(); // Calling enable again also recalibrates without an intervening disable.
     assert(!origin.snapshot());
-    assert(origin.capture(0,7,20) && origin.capture(1,8,20) && origin.capture(2,9,20));
+    assert(origin.capture(0,7) && origin.capture(1,8) && origin.capture(2,9));
     assert((*origin.snapshot())[0]==7);
     motor_control::EnableOrigin failed;
     failed.begin();
