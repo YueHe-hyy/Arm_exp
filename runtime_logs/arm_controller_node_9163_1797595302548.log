@@ -1,0 +1,12 @@
+[INFO] [1797595302.554414365] [arm_controller_node]: FSM started in WAIT_FEEDBACK
+[INFO] [1797595312.652256100] [arm_controller_node]: WAIT_FEEDBACK -> HOLD
+[INFO] [1797595414.407098384] [arm_controller_node]: HOLD -> MOVING_JOINT
+[INFO] [1797595415.406897458] [arm_controller_node]: MOVING_JOINT -> HOLD
+[INFO] [1797595442.120591504] [arm_controller_node]: HOLD -> MOVING_JOINT
+[INFO] [1797595443.116522596] [arm_controller_node]: MOVING_JOINT -> HOLD
+[INFO] [1797595459.612758078] [arm_controller_node]: HOLD -> MOVING_JOINT
+[INFO] [1797595460.614078297] [arm_controller_node]: MOVING_JOINT -> HOLD
+[INFO] [1797595517.299978681] [arm_controller_node]: HOLD -> MOVING_JOINT
+[INFO] [1797595518.300852644] [arm_controller_node]: MOVING_JOINT -> HOLD
+[ERROR] [1797595524.601389793] [arm_controller_node]: HOLD -> FAULT: joint feedback timed out
+[INFO] [1797595534.914182783] [rclcpp]: signal_handler(SIGINT/SIGTERM)

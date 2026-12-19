@@ -159,16 +159,17 @@ static uint16_t HTDW_EncodeMIT(float value, float min, float max, unsigned int b
 }
 bool HTDWMotor_TransmitVelocityGravity(HTDWMotor *motor, float position_turn,
     float velocity_turn_s, float damping, float torque_nm) {
+  const float torque_scale = htdw_torque_scale[motor->model];
   if (!isfinite(position_turn) || !isfinite(velocity_turn_s) || !isfinite(damping) ||
-      !isfinite(torque_nm) || damping<0.0f || damping>100.0f) return false;
+      !isfinite(torque_nm) || torque_scale<=0.0f || damping<0.0f || damping>100.0f) return false;
   const uint16_t p=HTDW_EncodeMIT(position_turn,-3.2768f,3.2767f,16U);
   const uint16_t v=HTDW_EncodeMIT(velocity_turn_s,-2.0f,2.0f,12U);
-  const uint16_t t=HTDW_EncodeMIT(torque_nm,-10.0f,10.0f,12U);
-  const uint16_t kp=HTDW_EncodeMIT(0.0f,-400.0f,400.0f,12U);
-  const uint16_t kd=HTDW_EncodeMIT(damping,-100.0f,100.0f,12U);
+  // can_h730: MIT torque and PID gains are adjusted by the configured motor model.
+  const uint16_t t=HTDW_EncodeMIT(torque_nm/torque_scale,-10.0f,10.0f,12U);
+  const uint16_t kp=HTDW_EncodeMIT(0.0f/torque_scale,-400.0f,400.0f,12U);
+  const uint16_t kd=HTDW_EncodeMIT(damping/torque_scale,-100.0f,100.0f,12U);
   const uint8_t data[8]={(uint8_t)p,(uint8_t)(p>>8U),(uint8_t)v,
     (uint8_t)((v>>8U)|((t&0xFU)<<4U)),(uint8_t)(t>>4U),(uint8_t)kp,
     (uint8_t)((kp>>8U)|((kd&0xFU)<<4U)),(uint8_t)(kd>>4U)};
-  // No 0.62 pure-torque-command scaling here: MIT has its own N*m field.
-  return motor->send(motor->send_context,0x18000U|motor->id,data,sizeof(data));
+  return motor->send(motor->send_context,0x10000U|motor->id,data,sizeof(data));
 }
