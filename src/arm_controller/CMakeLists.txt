@@ -38,6 +38,7 @@ add_library(arm_control_core STATIC
   src/fsm/states/moving_joint/state.cpp
   src/fsm/states/moving_cartesian/state.cpp
   src/fsm/states/fault/state.cpp
+  src/fsm/states/friction_calibration/state.cpp
 )
 target_compile_features(arm_control_core PUBLIC cxx_std_17)
 target_include_directories(arm_control_core PUBLIC include)

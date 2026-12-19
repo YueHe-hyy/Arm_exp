@@ -10,7 +10,7 @@ namespace arm_controller
 {
 ArmFsm::ArmFsm(Settings settings)
     : settings_(std::move(settings)),
-      states_{makeWaitFeedback(), makeHold(), makeMovingJoint(), makeMovingCartesian(), makeFault()}
+      states_{makeWaitFeedback(), makeHold(), makeMovingJoint(), makeMovingCartesian(), makeFault(), makeFrictionCalibration()}
 {
     // 启动时进入 WaitFeedback，等待驱动发布第一帧状态。
     current().enter({mode_}, makeStateInput());
@@ -109,7 +109,7 @@ RequestResult ArmFsm::request(Event event, const MotionTargets* targets)
     const auto target = current().checkTransitions(event, data);
     if (!target)
         return {false, std::string("request not allowed in ") + modeName(mode_)};
-    const bool motion_request = event == Event::MoveJoint || event == Event::MoveCartesian;
+    const bool motion_request = event == Event::MoveJoint || event == Event::MoveCartesian || event == Event::CalibrateFriction;
     if (motion_request && (mode_ == Mode::MovingJoint || mode_ == Mode::MovingCartesian))
         data.motion_start = current().run(data);
     // 仅把本次请求读到的目标交给规划器，现有轨迹不受参数修改影响。
@@ -135,7 +135,7 @@ std::optional<ControlOutput> ArmFsm::step()
 {
     // 进入运动后的第一帧反馈定义轨迹零点。
     if (!trajectory_start_stamp_ &&
-        (mode_ == Mode::MovingJoint || mode_ == Mode::MovingCartesian))
+        (mode_ == Mode::MovingJoint || mode_ == Mode::MovingCartesian || mode_ == Mode::FrictionCalibration))
         trajectory_start_stamp_ = feedback_stamp_;
     const auto data = makeStateInput();
     if (const auto target = current().checkTransitions(Event::Tick, data))
@@ -161,9 +161,10 @@ std::optional<ControlOutput> ArmFsm::step()
     for (Eigen::Index i = 0; i < 3; ++i)
     {
         const double change = settings_.max_acceleration_deg_s2(i) * dt;
+        if (blend<1.0 || mode_ == Mode::FrictionCalibration) position_pid_[i].integral = 0.0;
         if (blend<1.0) position_pid_[i].reset();
         const double requested=position_pid_[i].update(reference->position(i),data.joint_position(i),
-            reference->velocity(i),settings_.kp(i),blend<1.0 ? 0.0 : settings_.ki(i),
+            reference->velocity(i),settings_.kp(i),(blend<1.0 || mode_ == Mode::FrictionCalibration) ? 0.0 : settings_.ki(i),
             settings_.position_kd(i),settings_.integral_limit_deg_s(i),
             settings_.max_velocity_deg_s(i),settings_.derivative_filter_alpha(i),dt);
         velocity(i)=std::clamp(blend*requested,last_velocity_command_(i)-change,last_velocity_command_(i)+change);
@@ -188,6 +189,7 @@ const char* modeName(Mode mode)
         case Mode::MovingJoint: return "MOVING_JOINT";
         case Mode::MovingCartesian: return "MOVING_CARTESIAN";
         case Mode::Fault: return "FAULT";
+        case Mode::FrictionCalibration: return "FRICTION_CALIBRATION";
         case Mode::Count: break;
     }
     return "UNKNOWN";

@@ -14,14 +14,18 @@ namespace arm_controller
 using Clock = std::chrono::steady_clock;
 using TimePoint = Clock::time_point;
 // Mode 表示当前状态，Event 表示一次控制节拍或服务请求。
-enum class Mode { WaitFeedback, Hold, MovingJoint, MovingCartesian, Fault, Count };
-enum class Event { Tick, MoveJoint, MoveCartesian, Idle, ResetFault };
+enum class Mode { WaitFeedback, Hold, MovingJoint, MovingCartesian, Fault, FrictionCalibration, Count };
+enum class Event { Tick, MoveJoint, MoveCartesian, Idle, ResetFault, CalibrateFriction };
 
 struct MotionTargets
 {
     Joints joint_position;
     double joint_duration;
     Target cartesian;
+    int calibration_axis = 2;
+    double calibration_end_deg = 30.0;
+    double calibration_speed_deg_s = 3.0;
+    double calibration_ramp_sec = 1.0;
 };
 
 struct Settings

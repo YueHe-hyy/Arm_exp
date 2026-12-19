@@ -16,6 +16,7 @@ class HoldState final : public State
     {
         switch (event)
         {
+            case Event::CalibrateFriction: return Transition{Mode::FrictionCalibration};
             case Event::MoveJoint: return Transition{Mode::MovingJoint};
             case Event::MoveCartesian: return Transition{Mode::MovingCartesian};
             // 保持期间调用 idle 会重新捕获反馈位置。

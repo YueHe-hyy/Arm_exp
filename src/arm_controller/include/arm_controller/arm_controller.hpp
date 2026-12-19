@@ -45,6 +45,7 @@ private:
     rclcpp::Publisher<arm_controller::msg::WristTorqueBreakdown>::SharedPtr wrist_breakdown_publisher_;
     rclcpp::Service<Trigger>::SharedPtr move_cartesian_service_;
     rclcpp::Service<Trigger>::SharedPtr move_joint_service_;
+    rclcpp::Service<Trigger>::SharedPtr calibration_service_;
     rclcpp::Service<Trigger>::SharedPtr idle_service_;
     rclcpp::Service<Trigger>::SharedPtr reset_fault_service_;
     rclcpp::Client<Trigger>::SharedPtr disable_client_;

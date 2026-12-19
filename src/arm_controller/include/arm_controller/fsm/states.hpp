@@ -10,6 +10,7 @@ std::unique_ptr<State> makeHold();
 std::unique_ptr<State> makeMovingJoint();
 std::unique_ptr<State> makeMovingCartesian();
 std::unique_ptr<State> makeFault();
+std::unique_ptr<State> makeFrictionCalibration();
 
 // 两种运动状态共用轨迹执行逻辑，子类提供各自的规划方法。
 class MovingState : public State

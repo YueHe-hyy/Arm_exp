@@ -89,4 +89,51 @@ int main() {
     pid.reset();
     assert(std::abs(pid.update(1,0,0,0,.01,0,1,100,0,.010)-.010)<1e-9);
     std::cout<<"velocity controller, planner, gravity, safety and transmission tests passed\n";
+    for(double speed : {3.,6.,10.}) for(double end : {30.,-30.}) {
+        const auto sweep=planFrictionSweep(Joints::Zero(),2,end,speed,1.,.005);
+        assert(std::abs(sweep.back().position(2)-end)<1e-9);
+        assert(sweep.front().velocity.isZero() && sweep.back().velocity.isZero(1e-9));
+        assert(sweep.front().acceleration.isZero() && sweep.back().acceleration.isZero(1e-9));
+        int flat=0;
+        for(const auto& p:sweep) {
+            assert(p.position(0)==0 && p.position(1)==0);
+            assert(p.position(2)>=std::min(0.,end)-1e-9 && p.position(2)<=std::max(0.,end)+1e-9);
+            assert(std::abs(p.velocity(2))<=speed+1e-9);
+            assert(std::abs(p.acceleration(2))<=1.5*speed+1e-9);
+            if(std::abs(std::abs(p.velocity(2))-speed)<1e-9 && std::abs(p.acceleration(2))<1e-9)++flat;
+        }
+        assert(flat>=200);
+        // Independent central difference checks for the advertised velocity and acceleration.
+        for(std::size_t i=1;i+1<sweep.size()-1;++i) {
+            assert(std::abs((sweep[i+1].position(2)-sweep[i-1].position(2))/.01-sweep[i].velocity(2))<.002);
+            // Ramp joins are C1 in velocity; a stencil across the jerk change has O(dt) error.
+            assert(std::abs((sweep[i+1].velocity(2)-sweep[i-1].velocity(2))/.01-sweep[i].acceleration(2))<.008*speed+.001);
+        }
+    }
+    bool rejected=false;
+    try { planFrictionSweep(Joints::Zero(),2,1,10,1,.005); }
+    catch(const std::invalid_argument&) { rejected=true; }
+    assert(rejected);
+    ArmFsm calibration(settings);
+    auto tick=[&](double t, const Joints& q=Joints::Zero()) {
+        auto stamp=std::chrono::duration_cast<std::chrono::nanoseconds>(std::chrono::duration<double>(t));
+        calibration.receive(q,Joints::Zero(),stamp,begin+stamp);
+        return calibration.step();
+    };
+    assert(tick(0)); assert(tick(.5));
+    assert(calibration.request(Event::CalibrateFriction).success);
+    assert(calibration.mode()==Mode::FrictionCalibration);
+    assert(tick(.505));
+    auto sweep_middle=tick(2.505);
+    assert(sweep_middle && std::abs(sweep_middle->reference.velocity(2)-3)<1e-9);
+    assert(sweep_middle->reference.position(0)==0 && sweep_middle->reference.position(1)==0);
+    assert(!calibration.request(Event::CalibrateFriction).success);
+    assert(calibration.request(Event::Idle).success && calibration.mode()==Mode::Hold);
+    MotionTargets invalid=settings.targets; invalid.calibration_end_deg=300;
+    assert(!calibration.request(Event::CalibrateFriction,&invalid).success && calibration.mode()==Mode::Hold);
+    assert(calibration.request(Event::CalibrateFriction).success);
+    assert(tick(3));
+    assert(tick(14,Joints(0,0,30)) && calibration.mode()==Mode::Hold);
+    assert(calibration.request(Event::MoveJoint).success);
+    std::cout<<"friction calibration profile, bounds, interruption and endpoint checks passed\n";
 }

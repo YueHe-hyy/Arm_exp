@@ -16,7 +16,7 @@ constexpr char kDisableService[] = "/motor_node/disable";
 
 bool isMotion(Mode mode)
 {
-    return mode == Mode::MovingJoint || mode == Mode::MovingCartesian;
+    return mode == Mode::MovingJoint || mode == Mode::MovingCartesian || mode == Mode::FrictionCalibration;
 }
 }
 
@@ -41,6 +41,7 @@ ArmController::ArmController()
             });
     };
     move_joint_service_ = bind_service("~/move_joint", Event::MoveJoint);
+    calibration_service_ = bind_service("~/calibrate_friction", Event::CalibrateFriction);
     move_cartesian_service_ = bind_service("~/move_cartesian", Event::MoveCartesian);
     idle_service_ = bind_service("~/idle", Event::Idle);
     reset_fault_service_ = bind_service("~/reset_fault", Event::ResetFault);
@@ -74,6 +75,10 @@ Settings ArmController::readSettings()
     declare_parameter<double>("joint_target.small_deg", -120.0);
     declare_parameter<double>("joint_target.wrist_deg", 0.0);
     declare_parameter<double>("joint_target.duration", 1.0);
+    declare_parameter<int>("friction_calibration.axis", 2);
+    declare_parameter<double>("friction_calibration.end_deg", 30.0);
+    declare_parameter<double>("friction_calibration.speed_deg_s", 3.0);
+    declare_parameter<double>("friction_calibration.ramp_sec", 1.0);
     declare_parameter<double>("cartesian_target.x", 0.30);
     declare_parameter<double>("cartesian_target.z", -0.186);
     declare_parameter<double>("cartesian_target.yaw_deg", -90.0);
@@ -160,7 +165,10 @@ MotionTargets ArmController::readMotionTargets() const
             value("joint_target.duration"),
             {value("cartesian_target.x"), value("cartesian_target.z"),
              value("cartesian_target.yaw_deg"), value("cartesian_target.approach_height"),
-             value("cartesian_target.approach_duration"), value("cartesian_target.target_duration")}};
+             value("cartesian_target.approach_duration"), value("cartesian_target.target_duration")},
+            static_cast<int>(get_parameter("friction_calibration.axis").as_int()),
+            value("friction_calibration.end_deg"), value("friction_calibration.speed_deg_s"),
+            value("friction_calibration.ramp_sec")};
 }
 
 void ArmController::onRobotState(const motor_pcan::msg::ArmState& message)
@@ -249,7 +257,7 @@ void ArmController::onRequest(Event event, Trigger::Response& response)
         response.message = "waiting for motor disable service acknowledgement";
         return;
     }
-    const auto targets = (event == Event::MoveJoint || event == Event::MoveCartesian)
+    const auto targets = (event == Event::MoveJoint || event == Event::MoveCartesian || event == Event::CalibrateFriction)
         ? std::optional<MotionTargets>(readMotionTargets()) : std::nullopt;
     const auto result = fsm_.request(event, targets ? &*targets : nullptr);
     response.success = result.success;
@@ -270,7 +278,7 @@ void ArmController::onFeedbackWatchdog()
 void ArmController::reportTransition(Mode previous, std::optional<Event> accepted_request)
 {
     const auto current = fsm_.mode();
-    const bool new_motion = accepted_request == Event::MoveJoint || accepted_request == Event::MoveCartesian;
+    const bool new_motion = accepted_request == Event::MoveJoint || accepted_request == Event::MoveCartesian || accepted_request == Event::CalibrateFriction;
     if (new_motion || (isMotion(previous) && previous != current))
     {
         const auto stamp = rclcpp::Clock(RCL_SYSTEM_TIME).now();

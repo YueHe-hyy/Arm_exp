@@ -194,6 +194,48 @@ Trajectory planTarget(const Reference& start_deg, const Target& target, double c
     return trajectory;
 }
 
+Trajectory planFrictionSweep(const Joints& start, int axis, double end_deg,
+    double speed, double ramp, double dt)
+{
+    if (!start.allFinite() || axis<0 || axis>2 || !std::isfinite(end_deg) ||
+        !std::isfinite(speed) || speed<=0 || !std::isfinite(ramp) || ramp<=0 ||
+        !std::isfinite(dt) || dt<=0)
+        throw std::invalid_argument("invalid friction calibration profile");
+    const double distance=std::abs(end_deg-start(axis));
+    const double cruise=distance/speed-ramp;
+    if (cruise<1.0)
+        throw std::invalid_argument("calibration requires at least 1 second of constant speed; increase travel or reduce speed/ramp");
+    const double duration=2*ramp+cruise;
+    const int count=sampleCount(duration,dt);
+    const double direction=end_deg>start(axis)?1.0:-1.0;
+    // Cubic smoothstep velocity: zero acceleration at both ends of each ramp.
+    const auto ramp_position=[&](double t) {
+        const double u=t/ramp;
+        return speed*ramp*(u*u*u-0.5*u*u*u*u);
+    };
+    Trajectory result;
+    result.reserve(count);
+    for(int i=0;i<count;++i) {
+        const double t=std::min(i*dt,duration);
+        double p,v,a;
+        if(t<ramp) {
+            const double u=t/ramp;
+            p=ramp_position(t); v=speed*(3*u*u-2*u*u*u); a=speed/ramp*(6*u-6*u*u);
+        } else if(t<=ramp+cruise) {
+            p=0.5*speed*ramp+speed*(t-ramp); v=speed; a=0;
+        } else {
+            const double remaining=duration-t,u=remaining/ramp;
+            p=distance-ramp_position(remaining); v=speed*(3*u*u-2*u*u*u); a=-speed/ramp*(6*u-6*u*u);
+        }
+        Reference point{start};
+        point.position(axis)+=direction*p;
+        point.velocity(axis)=direction*v;
+        point.acceleration(axis)=direction*a;
+        result.push_back(point);
+    }
+    return result;
+}
+
 // 在度制关节空间规划从给定参考点到静止目标的五次轨迹。
 Trajectory planJointMove(const Reference& start, const Joints& end, double duration, double control_dt)
 {

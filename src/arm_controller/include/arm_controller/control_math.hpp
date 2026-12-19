@@ -46,6 +46,8 @@ void validateTrajectoryJointLimits(const Trajectory& trajectory, const JointLimi
 // 规划器接收并返回度制关节量。
 Trajectory planTarget(const Reference& start, const Target& target, double dt);
 Trajectory planJointMove(const Reference& start, const Joints& end, double duration, double dt);
+Trajectory planFrictionSweep(const Joints& start, int axis, double end_deg,
+    double speed_deg_s, double ramp_sec, double dt);
 
 // Gravity only. Joint angles in degrees; masses/COM in SI units.
 struct GravityModel

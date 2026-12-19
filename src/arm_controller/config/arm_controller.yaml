@@ -3,6 +3,11 @@ arm_controller_node:
     control_dt: 0.005
     feedback_timeout: 0.10
     takeover_sec: 0.5
+    friction_calibration:
+      axis: 2  # 0=big, 1=small, 2=wrist; one sweep per service call
+      end_deg: 30.0
+      speed_deg_s: 3.0
+      ramp_sec: 1.0
     # New units: position_gain is s^-1. motor_kd is native MIT damping.
     # Initial commissioning values, NOT identified or hardware-validated tuning.
     velocity_controller:
