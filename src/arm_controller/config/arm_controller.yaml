@@ -13,15 +13,15 @@ arm_controller_node:
     velocity_controller:
       # R1-style discrete software PID, 10 ms base. Restart to change I/D settings.
       big.integral_gain: 0.01
-      big.integral_limit_deg_s: 5.0
+      big.integral_limit_deg_s: 10.0
       big.derivative_gain: 0.0
       big.derivative_filter_alpha: 0.2
       small.integral_gain: 0.01
-      small.integral_limit_deg_s: 5.0
+      small.integral_limit_deg_s: 10.0
       small.derivative_gain: 0.0
       small.derivative_filter_alpha: 0.2
       wrist.integral_gain: 0.01
-      wrist.integral_limit_deg_s: 5.0
+      wrist.integral_limit_deg_s: 10.0
       wrist.derivative_gain: 0.0
       wrist.derivative_filter_alpha: 0.2
       # max_tracking_error_deg is retained but its FAULT check is temporarily commented out.
