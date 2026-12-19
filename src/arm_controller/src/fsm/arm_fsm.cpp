@@ -173,7 +173,7 @@ std::optional<ControlOutput> ArmFsm::step()
         const double requested=position_pid_[i].update(reference->position(i),data.joint_position(i),
             reference->velocity(i),settings_.kp(i),(blend<1.0 || mode_ == Mode::FrictionCalibration) ? 0.0 : settings_.ki(i),
             settings_.position_kd(i),settings_.integral_limit_deg_s(i),
-            settings_.max_velocity_deg_s(i),settings_.derivative_filter_alpha(i),dt);
+            settings_.max_velocity_deg_s(i),settings_.derivative_filter_alpha(i),dt,settings_.integral_separation_deg(i));
         velocity(i)=std::clamp(blend*requested,last_velocity_command_(i)-change,last_velocity_command_(i)+change);
     }
     const Joints gravity = blend * gravityTorque(data.joint_position, settings_.gravity);

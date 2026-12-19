@@ -37,6 +37,7 @@ struct Settings
     Joints position_kd{0.0, 0.0, 0.0}; // software derivative, distinct from MIT Kd
     Joints derivative_filter_alpha{0.2, 0.2, 0.2};
     Joints integral_limit_deg_s{5.0, 5.0, 5.0};
+    Joints integral_separation_deg{10.0, 10.0, 10.0};
     Joints kd{1.0, 1.0, 0.2}; // motor-native MIT velocity gains, not old computed-torque Kd
     JointLimits joint_limits;
     double feedback_timeout = 0.10;

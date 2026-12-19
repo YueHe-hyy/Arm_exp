@@ -225,4 +225,41 @@ int main() {
     assert(recovered && integral_of(*recovered).norm()<1e-8);
     std::cout<<"PID continuity across HOLD, motion and replans; calibration/fault resets passed\n";
     }
+    {
+        PositionPid separated;
+        auto run=[&](double error,double dt=.01) {
+            return separated.update(error,0,3,2,.1,0,10,1000,0,dt,10);
+        };
+        assert(std::abs(run(5)-13.5)<1e-12); // P=10, I=.5, FF=3
+        assert(std::abs(run(12)-27)<1e-12 && std::abs(separated.integral-.5)<1e-12);
+        assert(std::abs(run(-12)+21)<1e-12 && std::abs(separated.integral-.5)<1e-12);
+        assert(std::abs(run(12,0)-27)<1e-12); // No hidden I on a zero-dt tick.
+        assert(std::abs(run(10)-24.5)<1e-12); // Boundary included, resume from .5.
+        assert(std::abs(run(-10)+16.5)<1e-12 && std::abs(separated.integral-.5)<1e-12);
+        for(int i=0;i<100;++i) run(10);
+        assert(separated.integral==10);
+        assert(std::abs(run(10.001)-(3+2*10.001))<1e-12 && separated.integral==10);
+        assert(std::abs(run(-1)-(3-2+9.9))<1e-12); // Stored I survives, then unwinds.
+        separated.update(1,0,0,0,0,0,10,1000,0,.01,10);
+        assert(separated.integral==0); // Calibration/Ki=0 still clears I.
+
+        Settings band_settings=settings;
+        band_settings.kp.setZero();
+        band_settings.ki.setConstant(.1);
+        band_settings.takeover_sec=.005;
+        band_settings.integral_separation_deg=Joints(.5,10,10);
+        ArmFsm band_fsm(band_settings);
+        auto band_tick=[&](double t,const Joints& q) {
+            const auto stamp=std::chrono::duration_cast<std::chrono::nanoseconds>(std::chrono::duration<double>(t));
+            band_fsm.receive(q,Joints::Zero(),stamp,begin+stamp);
+            return band_fsm.step();
+        };
+        assert(band_tick(0,Joints::Zero()));
+        assert(band_tick(.005,Joints::Zero()));
+        auto outside=band_tick(.01,Joints(-1,-1,-11));
+        assert(outside && (outside->velocity-Joints(0,.05,0)).norm()<1e-10);
+        auto boundary=band_tick(.015,Joints(-1,-1,-10));
+        assert(boundary && (boundary->velocity-Joints(0,.1,.5)).norm()<1e-10);
+        std::cout<<"Integral separation: both signs, boundary, frozen memory, limits and independent FSM axes passed\n";
+    }
 }

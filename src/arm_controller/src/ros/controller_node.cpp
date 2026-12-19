@@ -98,6 +98,7 @@ Settings ArmController::readSettings()
         settings.kp(i) = read((prefix+".position_gain").c_str(), 2.0, false);
         settings.ki(i) = read((prefix+".integral_gain").c_str(), 0.0);
         settings.integral_limit_deg_s(i) = read((prefix+".integral_limit_deg_s").c_str(), 5.0);
+        settings.integral_separation_deg(i) = read((prefix+".integral_separation_deg").c_str(), 10.0);
         settings.position_kd(i) = read((prefix+".derivative_gain").c_str(), 0.0);
         settings.derivative_filter_alpha(i) = read((prefix+".derivative_filter_alpha").c_str(), 0.2);
         settings.kd(i) = read((prefix+".motor_kd").c_str(), i==2 ? 0.2 : 1.0, false);
@@ -116,6 +117,7 @@ Settings ArmController::readSettings()
     if (settings.dt < 1e-6 || settings.feedback_timeout <= 0 || settings.takeover_sec <= 0 ||
         (settings.kp.array()<0).any() || (settings.kd.array()<=0).any() ||
         (settings.ki.array()<0).any() || (settings.integral_limit_deg_s.array()<=0).any() ||
+        (settings.integral_separation_deg.array()<=0).any() ||
         (settings.position_kd.array()<0).any() ||
         (settings.derivative_filter_alpha.array()<0).any() ||
         (settings.derivative_filter_alpha.array()>1).any() ||
