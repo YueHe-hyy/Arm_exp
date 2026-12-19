@@ -1,5 +1,6 @@
-/build_velocity/
-/install_velocity/
-/log_velocity/
+# Colcon build, install, and log outputs (including alternate base names).
+/build*/
+/install*/
+/log*/
 /tests/__pycache__/
 /telemetry_logs/2026-12-19_10-31-14_thtddknu/motor_control.csv
