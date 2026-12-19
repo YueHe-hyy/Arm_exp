@@ -12,8 +12,6 @@ namespace
 constexpr double kDegToRad = 3.14159265358979323846 / 180.0;
 
 struct JointCalibration {
-  double motor_reference;
-  double joint_reference_deg;
   double joint_deg_per_motor_unit;
 };
 
@@ -36,8 +34,8 @@ BigSmallCalibration readBigSmallCalibration(const rclcpp::Node &node)
   const auto &small_motor = parameters[2].as_double_array();
   const auto &small_joint = parameters[3].as_double_array();
   return {
-      {big_motor[0], big_joint[0], (big_joint[1] - big_joint[0]) / (big_motor[1] - big_motor[0])},
-      {small_motor[0], small_joint[0], (small_joint[1] - small_joint[0]) / (small_motor[1] - small_motor[0])},
+      {(big_joint[1] - big_joint[0]) / (big_motor[1] - big_motor[0])},
+      {(small_joint[1] - small_joint[0]) / (small_motor[1] - small_motor[0])},
       parameters[4].as_double()};
 }
 
@@ -211,6 +209,7 @@ void MotorNode::receive_frames() {
     CanFrame frame;
     uint32_t status{};
     const auto result = transport_->read(frame, status);
+    const double received_at=std::chrono::duration<double>(SteadyClock::now().time_since_epoch()).count();
     if (result == PcanTransport::ReadResult::empty) {
       continue;
     }
@@ -233,16 +232,25 @@ void MotorNode::receive_frames() {
         std::scoped_lock lock(damiao_mutex_, dm4310_mutex_);
         const auto before=damiao_big_joint.rx_count;
         Process_Damiao_Motor_Frame(id, frame.data, frame.length, &damiao_big_joint);
-        if (damiao_big_joint.rx_count!=before) last_feedback_[0]=SteadyClock::now();
+        if (damiao_big_joint.rx_count!=before) {
+          last_feedback_[0]=SteadyClock::now();
+          capture_enable_origin(0,damiao_big_joint.rx_Pos,received_at);
+        }
         Process_Damiao_Motor_Frame(id, frame.data, frame.length, &dm4310_joint);
       } else if (id == (static_cast<uint32_t>(htdw_small_joint.id) << 8U)) {
         std::lock_guard<std::mutex> lock(htdw_mutex_);
-        if (HTDWMotor_ProcessFrame(&htdw_small_joint, id, false, frame.data, frame.length))
+        const auto before=htdw_small_joint.state_rx_count;
+        if (HTDWMotor_ProcessFrame(&htdw_small_joint, id, false, frame.data, frame.length) &&
+            htdw_small_joint.state_rx_count!=before) {
           last_feedback_[1]=SteadyClock::now();
+          capture_enable_origin(1,htdw_small_joint.state.position,received_at);
+        }
       } else if (id == cubemars_wrist_joint.id) {
         std::lock_guard<std::mutex> lock(cubemars_mutex_);
-        if (AKMotor_ProcessFrame(&cubemars_wrist_joint, id, false, frame.data, frame.length))
+        if (AKMotor_ProcessFrame(&cubemars_wrist_joint, id, false, frame.data, frame.length)) {
           last_feedback_[2]=SteadyClock::now();
+          capture_enable_origin(2,cubemars_wrist_joint.state.position,received_at);
+        }
       } else if (id == motor_control::DjiPositionAxis::feedback_id) {
         std::lock_guard<std::mutex> lock(dji_mutex_);
         if (dji_axis_)
@@ -405,21 +413,22 @@ void MotorNode::publish_arm_state() {
     if (calibration_mode_ || !startup_feedback_ready() || !feedback_fresh())
       return;
     state.enable_sequence=enable_sequence_;
+    const auto origin=enable_origin_.snapshot();
+    if (!origin) return;
     const auto &big = calibration.big;
     const auto &small = calibration.small;
-    const double big_angle_delta = big.joint_deg_per_motor_unit *
-        (damiao_big_joint.rx_Pos - big.motor_reference);
     const double big_velocity = damiao_big_joint.rx_W * big.joint_deg_per_motor_unit;
-    const double small_motor_angle = small.joint_reference_deg + small.joint_deg_per_motor_unit *
-        (htdw_small_joint.state.position - small.motor_reference);
     const double small_motor_velocity = htdw_small_joint.state.velocity * small.joint_deg_per_motor_unit;
 
-    state.joint_angle[0] = big.joint_reference_deg + big_angle_delta;
+    const auto angles=motor_control::jointPositionFromOrigin(
+      {damiao_big_joint.rx_Pos,htdw_small_joint.state.position,cubemars_wrist_joint.state.position},
+      *origin,{big.joint_deg_per_motor_unit,small.joint_deg_per_motor_unit,wrist_slope},calibration.big_to_small_ratio);
+    state.joint_angle[0] = angles[0];
     state.joint_velocity[0] = big_velocity;
     // 位置扣除相对标定点的联动量，速度扣除同一联动项的时间导数。
-    state.joint_angle[1] = small_motor_angle - calibration.big_to_small_ratio * big_angle_delta;
+    state.joint_angle[1] = angles[1];
     state.joint_velocity[1] = small_motor_velocity - calibration.big_to_small_ratio * big_velocity;
-    state.joint_angle[2] = wrist_joint[0] + wrist_slope *(cubemars_wrist_joint.state.position - wrist_motor[0]);
+    state.joint_angle[2] = angles[2];
     state.joint_velocity[2] = cubemars_wrist_joint.state.velocity * wrist_slope;
   }
   arm_state_publisher_->publish(state);
@@ -434,10 +443,17 @@ std::array<uint32_t, 3> MotorNode::feedback_counts() const
 bool MotorNode::startup_feedback_ready() const
 {
   const auto counts = feedback_counts();
-  return startup_frames_sent_ &&
+  return startup_frames_sent_ && enable_origin_.snapshot().has_value() &&
          counts[0] != feedback_before_enable_[0] &&
          counts[1] != feedback_before_enable_[1] &&
          counts[2] != feedback_before_enable_[2];
+}
+
+void MotorNode::capture_enable_origin(std::size_t axis,double raw,double received_at)
+{
+  if (enable_origin_.capture(axis,raw,received_at))
+    RCLCPP_INFO(get_logger(),"Enable origin captured: axis=%zu raw=%+.9f -> joint=%+.2f deg",
+      axis,raw,motor_control::EnableOrigin::home_deg[axis]);
 }
 
 bool MotorNode::enable_motors()
@@ -466,10 +482,10 @@ bool MotorNode::enable_motors()
       return false;
     }
 
-    if (startup_feedback_ready())
-      return dm4310_ok;
-
+    // Every explicit enable starts a new calibration session at the known pose.
+    startup_frames_sent_=false;
     feedback_before_enable_ = feedback_counts();
+    enable_origin_.begin(std::chrono::duration<double>(SteadyClock::now().time_since_epoch()).count());
     enabled_at_=SteadyClock::now();
     last_command_.reset();
     for (auto& f:friction_) f.reset();
@@ -544,6 +560,7 @@ bool MotorNode::disable_motors()
   last_command_.reset();
   enabled_at_.reset();
   for (auto& f:friction_) f.reset();
+  enable_origin_.cancel(); // A new enable session must capture fresh origins.
   const bool damiao_ok = DamiaoMotor_Disable(&damiao_big_joint);
   if (!damiao_ok)
     RCLCPP_WARN(get_logger(), "Damiao: failed to send disable command");
@@ -724,6 +741,14 @@ void MotorNode::log_raw_feedback()
 {
   std::scoped_lock lock(damiao_mutex_, htdw_mutex_, cubemars_mutex_, dm4310_mutex_);
 
+  const auto origin=enable_origin_.snapshot();
+  if (!origin) {
+    RCLCPP_INFO(get_logger(),"Awaiting enable origin: big raw_pos=%+.6f rad (frames=%u), small raw_pos=%+.6f turn (frames=%u), wrist raw_pos=%+.6f rad (frames=%u); joint angles not calibrated",
+      damiao_big_joint.rx_Pos,damiao_big_joint.rx_count,htdw_small_joint.state.position,htdw_small_joint.state_rx_count,
+      cubemars_wrist_joint.state.position,cubemars_wrist_joint.state_rx_count);
+    return;
+  }
+
   const auto calibration = readBigSmallCalibration(*this);
   const auto wrist_motor = get_parameter("joint_mapping.wrist.motor_endpoints_rad").as_double_array();
   const auto wrist_joint = get_parameter("joint_mapping.wrist.joint_endpoints_deg").as_double_array();
@@ -731,17 +756,15 @@ void MotorNode::log_raw_feedback()
 
   const auto &big = calibration.big;
   const auto &small = calibration.small;
-  const double big_angle_delta = big.joint_deg_per_motor_unit *
-      (damiao_big_joint.rx_Pos - big.motor_reference);
-  const double big_angle = big.joint_reference_deg + big_angle_delta;
+  const auto angles=motor_control::jointPositionFromOrigin(
+      {damiao_big_joint.rx_Pos,htdw_small_joint.state.position,cubemars_wrist_joint.state.position},
+      *origin,{big.joint_deg_per_motor_unit,small.joint_deg_per_motor_unit,wrist_slope},calibration.big_to_small_ratio);
+  const double big_angle=angles[0];
   const double big_velocity = damiao_big_joint.rx_W * big.joint_deg_per_motor_unit;
-  const double small_angle = small.joint_reference_deg + small.joint_deg_per_motor_unit *
-      (htdw_small_joint.state.position - small.motor_reference)
-      - calibration.big_to_small_ratio * big_angle_delta;
+  const double small_angle=angles[1];
   const double small_velocity = htdw_small_joint.state.velocity * small.joint_deg_per_motor_unit
       - calibration.big_to_small_ratio * big_velocity;
-  const double wrist_angle = wrist_joint[0] + wrist_slope *
-      (cubemars_wrist_joint.state.position - wrist_motor[0]);
+  const double wrist_angle=angles[2];
   const double wrist_velocity = cubemars_wrist_joint.state.velocity * wrist_slope;
 
   if (damiao_big_joint.rx_count != 0U) {

@@ -12,7 +12,9 @@ motor_node:
       small: {enabled: true, coulomb_nm: 0.52, velocity_smoothing_native: 0.002, max_torque_nm: 0.52, slew_rate_nm_s: 5.2}
       wrist: {enabled: true, coulomb_nm: 0.05, velocity_smoothing_native: 0.01, max_torque_nm: 0.05, slew_rate_nm_s: 0.5}
     joint_mapping:
-      # 两个数组按相同顺序填写实际标定点。以下为示例值。
+      # Endpoints define FIXED slopes only. At each explicit enable, each
+      # motor's first fresh feedback is latched as 135/-145/125 deg respectively.
+      # Start each new enable session in that physical pose; no homing motion.
       big:
         motor_endpoints_rad: [2.417 , 0.02]
         joint_endpoints_deg: [135.0, 0.0]

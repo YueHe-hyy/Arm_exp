@@ -5,6 +5,7 @@
 #include "motor_pcan/msg/arm_state.hpp"
 #include "motor_pcan/msg/motor_control_state.hpp"
 #include "motor_pcan/motor/velocity_gravity.hpp"
+#include "motor_pcan/motor/enable_origin.hpp"
 #include "motor_pcan/srv/dm4310_move.hpp"
 #include "motor_pcan/srv/dji_move.hpp"
 #include "motor_pcan/motor/dji_position.hpp"
@@ -44,6 +45,7 @@ private:
   // Caller holds all three motor mutexes.
   std::array<uint32_t, 3> feedback_counts() const;
   bool startup_feedback_ready() const;
+  void capture_enable_origin(std::size_t axis,double raw,double received_at);
   bool feedback_fresh() const; // caller holds all three axis mutexes
   void control_watchdog();
   bool disable_motors();
@@ -121,6 +123,7 @@ private:
   std::array<motor_control::FrictionSettings,3> friction_settings_{};
   std::array<motor_control::FrictionFeedforward,3> friction_{};
   std::array<uint32_t, 3> feedback_before_enable_{};
+  motor_control::EnableOrigin enable_origin_;
   bool damiao_was_connected_{false};
   bool htdw_was_connected_{false};
   bool cubemars_was_connected_{false};
