@@ -3,7 +3,7 @@ motor_node:
     # 单路 SocketCAN 接口，三台电机共用一个总线。
     can_interface: can0
     state_publish_period_ms: 5
-    can_check_period_ms: 100
+    can_check_period_ms: 100  # Shared CAN status + feedback/command watchdog check.
     feedback_timeout_sec: 0.10
     command_timeout_sec: 0.10
     # Both auxiliary motors use this same 5ms/200Hz callback in src/ros/timer.cpp.

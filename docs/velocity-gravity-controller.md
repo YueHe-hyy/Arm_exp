@@ -19,6 +19,7 @@
 积分采用R1的幅值限幅，不含下游电机力矩饱和反馈；持续限幅时仍可能积到积分上限。
 本工程在关节度制中计算软件PID，R1在电机原生单位中计算，不能直接照抄R1增益。
 驱动和控制器看门狗均每100ms检查一次（10Hz），与5ms控制/辅助电机周期独立。反馈/指令超时阈值仍为100ms，故障通常在失联约100～200ms后检出，另受系统调度延迟影响。
+驱动的看门狗检查已直接合入check_can_status()，由can_check_timer_统一调度，周期使用can_check_period_ms=100。已删除独立control_watchdog函数及定时器；控制器节点的反馈看门狗仍独立运行。
 位置、速度分别使用deg、deg/s，position_gain单位s^-1。速度和变化率分别限幅。
 驱动将速度按标定导数换成大臂/腕部rad/s、小臂turn/s，MIT Kp=0。
 MIT意图：`tau_motor = motor_kd * (velocity_cmd - velocity_feedback) + gravity_ff`。

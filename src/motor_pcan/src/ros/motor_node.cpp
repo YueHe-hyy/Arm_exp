@@ -64,6 +64,32 @@ const char *DamiaoStateName(DamiaoMotorState state) {
  */
 void MotorNode::check_can_status() 
 {
+  // One callback: feedback/command watchdog, then CAN connection status.
+
+  bool stop=false;
+  {
+    std::scoped_lock lock(damiao_mutex_,htdw_mutex_,cubemars_mutex_);
+    const auto now=SteadyClock::now();
+    if (stop_retry_pending_ && now>=next_stop_retry_) stop=true;
+    const bool active=startup_frames_sent_ || calibration_mode_;
+    if (active && tx_failed_.exchange(false)) stop=true;
+    if (active && !feedback_fresh() && enabled_at_ &&
+        now-*enabled_at_>std::chrono::duration<double>(feedback_timeout_sec_)) stop=true;
+    if (startup_frames_sent_ && !calibration_mode_ && enabled_at_) {
+      const auto since=last_command_.value_or(*enabled_at_);
+      if (now-since>std::chrono::duration<double>(command_timeout_sec_)) stop=true;
+    }
+    if (active && (std::abs(damiao_big_joint.rx_W)>10.0 ||
+        std::abs(htdw_small_joint.state.velocity)>2.0 ||
+        std::abs(cubemars_wrist_joint.state.velocity)>45.5)) stop=true;
+    if (active && (damiao_big_joint.connected>=DAMIAO_STATE_OVERVOLTAGE ||
+        htdw_small_joint.state.fault!=0 || cubemars_wrist_joint.state.fault!=0)) stop=true;
+  }
+  if (stop) {
+    RCLCPP_ERROR_THROTTLE(get_logger(),*get_clock(),1000,"Driver safety stop: feedback/command timeout, drive fault, or CAN send failure");
+    disable_motors();
+  }
+
   bool damiao_connected;
   DamiaoMotorState damiao_state;
   bool htdw_connected;
@@ -361,32 +387,7 @@ bool MotorNode::feedback_fresh() const
   return true;
 }
 
-void MotorNode::control_watchdog()
-{
-  bool stop=false;
-  {
-    std::scoped_lock lock(damiao_mutex_,htdw_mutex_,cubemars_mutex_);
-    const auto now=SteadyClock::now();
-    if (stop_retry_pending_ && now>=next_stop_retry_) stop=true;
-    const bool active=startup_frames_sent_ || calibration_mode_;
-    if (active && tx_failed_.exchange(false)) stop=true;
-    if (active && !feedback_fresh() && enabled_at_ &&
-        now-*enabled_at_>std::chrono::duration<double>(feedback_timeout_sec_)) stop=true;
-    if (startup_frames_sent_ && !calibration_mode_ && enabled_at_) {
-      const auto since=last_command_.value_or(*enabled_at_);
-      if (now-since>std::chrono::duration<double>(command_timeout_sec_)) stop=true;
-    }
-    if (active && (std::abs(damiao_big_joint.rx_W)>10.0 ||
-        std::abs(htdw_small_joint.state.velocity)>2.0 ||
-        std::abs(cubemars_wrist_joint.state.velocity)>45.5)) stop=true;
-    if (active && (damiao_big_joint.connected>=DAMIAO_STATE_OVERVOLTAGE ||
-        htdw_small_joint.state.fault!=0 || cubemars_wrist_joint.state.fault!=0)) stop=true;
-  }
-  if (stop) {
-    RCLCPP_ERROR_THROTTLE(get_logger(),*get_clock(),1000,"Driver safety stop: feedback/command timeout, drive fault, or CAN send failure");
-    disable_motors();
-  }
-}
+
 
 /**
  * @brief 发布机械臂三个自由度的角度和角速度。

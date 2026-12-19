@@ -47,7 +47,6 @@ private:
   bool startup_feedback_ready() const;
   void capture_enable_origin(std::size_t axis,double raw);
   bool feedback_fresh() const; // caller holds all three axis mutexes
-  void control_watchdog();
   bool disable_motors();
   void command_callback(const ArmCommand &command);
   void receive_frames();
@@ -115,7 +114,6 @@ private:
   rclcpp::node_interfaces::OnSetParametersCallbackHandle::SharedPtr parameter_guard_{};
   double feedback_timeout_sec_{0.1};
   double command_timeout_sec_{0.1};
-  rclcpp::TimerBase::SharedPtr control_watchdog_timer_{};
   bool calibration_mode_{false};
   bool startup_frames_sent_{false};
   std::array<motor_control::FrictionSettings,3> friction_settings_{};
@@ -285,7 +283,6 @@ inline MotorNode::MotorNode() : Node("motor_node") {
       htdw_small_joint_torque_limit_<=0 || htdw_small_joint_torque_limit_>10 ||
       cubemars_wrist_joint_torque_limit_<=0 || cubemars_wrist_joint_torque_limit_>5)
     throw std::invalid_argument("invalid transmission ratio or motor torque limit");
-  control_watchdog_timer_=create_wall_timer(std::chrono::milliseconds(100),[this]{control_watchdog();});
   initialize_auxiliary_timer();
   parameter_guard_=add_on_set_parameters_callback([](const std::vector<rclcpp::Parameter>& params) {
     rcl_interfaces::msg::SetParametersResult result;
