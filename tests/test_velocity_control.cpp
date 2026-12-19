@@ -12,11 +12,6 @@ int main() {
     const double joint_power=(tau[0]*qdot[0]+tau[1]*qdot[1]+tau[2]*qdot[2])*motor_control::deg_to_rad;
     const double motor_power=force[0]*speed[0]+force[1]*speed[1]*2*3.14159265358979323846+force[2]*speed[2];
     assert(std::abs(joint_power-motor_power)<1e-12);
-    // Torque budget must include velocity damping, in both directions.
-    for (double requested:{-10.,0.,10.}) {
-        double bounded=motor_control::boundedVelocity(requested,.1,1.,.2,1.,10.);
-        assert(std::abs((bounded-.1)+.2)<=1.000001);
-    }
     GravityModel gravity;
     // Physical motor direction includes belt coupling, even when only the big joint moves.
     const auto coupled=map.velocity({10.,0.,0.});
@@ -44,9 +39,6 @@ int main() {
     const auto wrist_speed=map.velocity({0.,0.,3.});
     for(int i=0;i<40;++i) ff.update(wrist_speed[2],1,true,wrist_fs,.005);
     assert(ff.torque_nm<-.049 && std::abs(ff.torque_nm)<=.05);
-    const double total_ff=-.28+ff.torque_nm;
-    const double bounded=motor_control::boundedVelocity(-10,.1,.2,total_ff,.3,45.5);
-    assert(std::abs(.2*(bounded-.1)+total_ff)<=.3+1e-12);
     wrist_fs.enabled=false;
     assert(ff.update(1,1,true,wrist_fs,.005)==0);
     fs.velocity_smoothing_native=0;

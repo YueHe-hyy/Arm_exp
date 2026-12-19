@@ -308,7 +308,8 @@ void MotorNode::command_callback(const ArmCommand &command)
       torque[i]=std::clamp(gravity[i]+friction_torque[i],-limits[i],limits[i]);
       // Record the contribution actually left after feedforward clipping.
       friction_torque[i]=torque[i]-gravity[i];
-      velocity[i]=motor_control::boundedVelocity(velocity[i],measured[i],command.motor_kd[i],torque[i],limits[i],speed_limits[i]);
+      // Only clamp feedforward torque above; damping torque is not software-limited.
+      velocity[i]=std::clamp(velocity[i],-speed_limits[i],speed_limits[i]);
     }
     damiao_big_joint.Pos=damiao_big_joint.rx_Pos;
     damiao_big_joint.W=static_cast<float>(velocity[0]);

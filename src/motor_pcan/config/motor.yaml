@@ -24,7 +24,7 @@ motor_node:
       wrist:
         motor_endpoints_rad: [0.035, 2.324]
         joint_endpoints_deg: [125.0, 0.0]
-    # torque_limit 为电机输出轴的双向力矩限幅（N·m）。
+    # torque_limit 仅限制电机输出轴侧的重力+摩擦前馈（N·m），不限制速度阻尼力矩。
     damiao_big_joint:
       motor_id: 1
       feedback_id: 17

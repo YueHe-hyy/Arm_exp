@@ -50,10 +50,4 @@ struct Mapping {
             tau[2]*wrist_deg_per_rad*deg_to_rad};
     }
 };
-inline double boundedVelocity(double desired, double measured, double kd,
-    double feedforward, double torque_limit, double speed_limit) {
-    // Bound modeled TOTAL motor torque, not just the feedforward field.
-    const double total=std::clamp(kd*(desired-measured)+feedforward,-torque_limit,torque_limit);
-    return std::clamp(measured+(total-feedforward)/kd,-speed_limit,speed_limit);
-}
 }

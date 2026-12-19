@@ -13,7 +13,8 @@ tau_ff = clamp(tau_gravity_motor + tau_f, -motor_limit, motor_limit)
 tau_motor = Kd * (v_cmd_motor - v_feedback_motor) + tau_ff
 ```
 
-驱动继续通过 boundedVelocity 约束包含阻尼与前馈的模型总力矩。
+驱动仅限制重力与摩擦前馈之和；速度指令只受电机速度上限约束，不再为了限制估算总力矩而压低速度。
+配置 torque_limit 表示前馈限幅：大臂±6、小臂±3、腕部±3 N·m。叠加电机内部速度阻尼后，总力矩可以超过这些值，仍受电机自身限制。
 摩擦方向来自未加 PID 纠偏的轨迹参考速度，避免静止时编码器噪声或位置误差使方向反复切换。
 小臂参考电机速度为 (qd2 + 0.788*qd1) / small_deg_per_turn；腕部为 qd3 / wrist_deg_per_rad。
 因此只动大臂时，小臂电机如需联动也有对应摩擦补偿。保持状态参考速度为零时，补偿按变化率退出，稳态为零。
@@ -46,7 +47,7 @@ MotorControlState 和 motor_control.csv 新增：
 - *_total_feedforward_nm：实际写入力矩前馈字段的重力与摩擦之和。
 
 *_gravity_feedforward_nm 继续只记录重力；*_modeled_total_torque_nm 包含阻尼、重力和摩擦。
-接近总力矩限制时，实际摩擦贡献可能小于配置值。
+接近前馈力矩限制时，实际摩擦贡献可能小于配置值。
 
 ## 构建与验证
 
@@ -61,4 +62,4 @@ bash tests/run_control_checks.sh
 
 在新的质心配置基础上比较普通运动正反向 3、6、10°/s 的跟踪误差、换向、到位误差和新增力矩字段。独立 calibrate_friction 模式用于无摩擦前馈的再辨识，不用于评价开启补偿后的效果。
 
-本次已在 Windows 运行控制核心及传动检查，覆盖联动方向、补偿幅值、接管、换向变化率、静止退出、标定旁路、配置校验及总力矩限制；CSV 记录检查通过。完整 ROS2 构建与真机验证仍需在 Linux 上执行。
+本次已在 Windows 运行控制核心及传动检查，覆盖联动方向、补偿幅值、接管、换向变化率、静止退出、标定旁路及配置校验；CSV 记录检查通过。完整 ROS2 构建与真机验证仍需在 Linux 上执行。
