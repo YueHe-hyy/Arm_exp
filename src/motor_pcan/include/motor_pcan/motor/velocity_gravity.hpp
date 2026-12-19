@@ -12,10 +12,10 @@ struct FrictionSettings {
     double max_torque_nm = 0.0;
     double slew_rate_nm_s = 1.0;
     void validate(double motor_limit) const {
-        if (!std::isfinite(coulomb_nm) || coulomb_nm<0 ||
-            !std::isfinite(velocity_smoothing_native) || velocity_smoothing_native<=0 ||
-            !std::isfinite(max_torque_nm) || max_torque_nm<0 || max_torque_nm>motor_limit ||
-            coulomb_nm>max_torque_nm || !std::isfinite(slew_rate_nm_s) || slew_rate_nm_s<=0)
+        if (coulomb_nm<0 ||
+            velocity_smoothing_native<=0 ||
+            max_torque_nm<0 || max_torque_nm>motor_limit ||
+            coulomb_nm>max_torque_nm || slew_rate_nm_s<=0)
             throw std::invalid_argument("invalid motor-side friction configuration");
     }
 };

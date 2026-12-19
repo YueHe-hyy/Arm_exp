@@ -270,22 +270,20 @@ inline MotorNode::MotorNode() : Node("motor_node") {
     f.slew_rate_nm_s=declare_parameter<double>(prefix+".slew_rate_nm_s",1.0);
     f.validate(friction_limits[i]);
   }
-  if (!std::isfinite(feedback_timeout_sec_) || feedback_timeout_sec_<=0 ||
-      !std::isfinite(command_timeout_sec_) || command_timeout_sec_<=0)
-    throw std::invalid_argument("driver timeouts must be positive and finite");
+  if (feedback_timeout_sec_<=0 ||
+      command_timeout_sec_<=0)
+    throw std::invalid_argument("driver timeouts must be positive");
   // Validate mappings once; parameters are frozen after construction to avoid partial calibration changes.
   for (const auto& axis : {"big", "small", "wrist"}) {
     const auto prefix=std::string("joint_mapping.")+axis;
     const auto motor=get_parameter(prefix+(std::string(axis)=="small"?".motor_endpoints_turn":".motor_endpoints_rad")).as_double_array();
     const auto joint=get_parameter(prefix+".joint_endpoints_deg").as_double_array();
-    if (motor.size()!=2 || joint.size()!=2 || !std::isfinite(motor[0]) || !std::isfinite(motor[1]) ||
-        !std::isfinite(joint[0]) || !std::isfinite(joint[1]) || motor[0]==motor[1] || joint[0]==joint[1])
+    if (motor.size()!=2 || joint.size()!=2 || motor[0]==motor[1] || joint[0]==joint[1])
       throw std::invalid_argument("invalid joint calibration endpoints");
   }
-  if (!std::isfinite(get_parameter("joint_mapping.small.big_to_small_compensation_ratio").as_double()) ||
-      !std::isfinite(damiao_big_joint_torque_limit_) || damiao_big_joint_torque_limit_<=0 || damiao_big_joint_torque_limit_>28 ||
-      !std::isfinite(htdw_small_joint_torque_limit_) || htdw_small_joint_torque_limit_<=0 || htdw_small_joint_torque_limit_>10 ||
-      !std::isfinite(cubemars_wrist_joint_torque_limit_) || cubemars_wrist_joint_torque_limit_<=0 || cubemars_wrist_joint_torque_limit_>5)
+  if (damiao_big_joint_torque_limit_<=0 || damiao_big_joint_torque_limit_>28 ||
+      htdw_small_joint_torque_limit_<=0 || htdw_small_joint_torque_limit_>10 ||
+      cubemars_wrist_joint_torque_limit_<=0 || cubemars_wrist_joint_torque_limit_>5)
     throw std::invalid_argument("invalid transmission ratio or motor torque limit");
   control_watchdog_timer_=create_wall_timer(std::chrono::milliseconds(5),[this]{control_watchdog();});
   initialize_auxiliary_timer();

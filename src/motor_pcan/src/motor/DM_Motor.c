@@ -661,9 +661,6 @@ static uint8_t DamiaoMotor_PackMITCommand(const DamiaoMotor* motor, float pos, f
     uint16_t kd_tmp;
     uint16_t tor_tmp;
 
-    if (!isfinite(pos) || !isfinite(vel) || !isfinite(tor) || !isfinite(kp) || !isfinite(kd))
-        return 0;
-
     pos = LIMIT_MIN_MAX(pos, motor->limit.p_min, motor->limit.p_max);
     vel = LIMIT_MIN_MAX(vel, motor->limit.v_min, motor->limit.v_max);
     tor = LIMIT_MIN_MAX(tor, motor->limit.t_min, motor->limit.t_max);

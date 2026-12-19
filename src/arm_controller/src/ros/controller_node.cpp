@@ -66,8 +66,6 @@ Settings ArmController::readSettings()
         auto desc = descriptor;
         desc.read_only = read_only;
         const double value = declare_parameter<double>(name, default_value, desc);
-        if (!std::isfinite(value))
-            throw std::invalid_argument(std::string(name) + " must be finite");
         return value;
     };
     // 目标参数允许在运行时通过 ros2 param load 更新。
@@ -146,7 +144,7 @@ rcl_interfaces::msg::SetParametersResult ArmController::onParameterChange(
             const bool is_kd=param.get_name()==prefix+".motor_kd";
             if (!is_kp && !is_kd) continue;
             if (param.get_type()!=rclcpp::ParameterType::PARAMETER_DOUBLE ||
-                !std::isfinite(param.as_double()) || param.as_double()<0 ||
+                param.as_double()<0 ||
                 (is_kd && (param.as_double()<=0 || param.as_double()>(i==1?100.0:5.0))))
             {
                 result.successful=false;

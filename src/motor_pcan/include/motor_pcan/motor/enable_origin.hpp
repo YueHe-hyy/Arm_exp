@@ -25,8 +25,8 @@ public:
     }
     bool capture(std::size_t axis,double raw,double received_at=0.0) {
         std::lock_guard<std::mutex> lock(mutex_);
-        if (!armed_ || axis>=3 || !std::isfinite(raw) || raw_[axis] ||
-            !std::isfinite(received_at) || received_at<since_) return false;
+        if (!armed_ || axis>=3 || raw_[axis] ||
+            received_at<since_) return false;
         raw_[axis]=raw;
         if (raw_[0] && raw_[1] && raw_[2]) {
             committed_=true;

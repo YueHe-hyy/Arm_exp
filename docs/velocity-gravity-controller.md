@@ -109,3 +109,5 @@ ros2 param set /arm_controller_node velocity_controller.wrist.motor_kd 0.2
 
 Windows离线编译控制核心和AK/HTDW C驱动，执行规划/保持/保护/传动功率/协议字节测试。
 不包含ROS2完整colcon构建、DDS集成或真实CAN电机测试；上述必须在Linux及实机验证。
+
+按用户要求，工程源码已移除NaN/正负无穷的专用判断（isfinite/isinf/isnan及Eigen allFinite），包括反馈、规划、参数、协议与日志窗口检查。数值范围限幅、除数正值要求、反馈超时和电驱故障检查仍保留；非法浮点输入不再保证被拦截或安全归零。IK最优代价的infinity初值只是搜索哨兵，保留不变。

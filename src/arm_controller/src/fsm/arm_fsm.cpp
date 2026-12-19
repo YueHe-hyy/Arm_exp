@@ -72,12 +72,6 @@ void ArmFsm::fault(const std::string& reason)
 void ArmFsm::receive(const Joints& position, const Joints& velocity,
                      std::chrono::nanoseconds stamp, TimePoint received_at)
 {
-    if (!position.allFinite() || !velocity.allFinite())
-    {
-        feedback_within_limits_ = false;
-        fault("non-finite joint feedback");
-        return;
-    }
     joint_position_ = position;
     joint_velocity_ = velocity;
     // 反馈时钟回拨时，以新时间戳重新建立轨迹时间基准。
@@ -177,11 +171,6 @@ std::optional<ControlOutput> ArmFsm::step()
         velocity(i)=std::clamp(blend*requested,last_velocity_command_(i)-change,last_velocity_command_(i)+change);
     }
     const Joints gravity = blend * gravityTorque(data.joint_position, settings_.gravity);
-    if (!gravity.allFinite() || !velocity.allFinite())
-    {
-        fault("non-finite velocity/gravity output");
-        return std::nullopt;
-    }
     last_velocity_command_ = velocity;
     last_output_at_ = now;
     return ControlOutput{gravity, velocity, settings_.kd, *reference, blend};

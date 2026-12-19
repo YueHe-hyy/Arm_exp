@@ -79,7 +79,7 @@ int main() {
     auto resumed=update(4.005,Joints(-50,0,0));assert(resumed && resumed->velocity.isZero() && resumed->torque.isZero());
     fsm.restartFeedbackSession();
     auto recaptured=update(4.01,Joints(10,0,0));assert(recaptured && recaptured->reference.position(0)==10);
-    update(4.02,Joints::Zero(),Joints(std::numeric_limits<double>::quiet_NaN(),0,0));
+    update(4.02,Joints(182,0,0),Joints::Zero());
     assert(fsm.mode()==Mode::Fault && !fsm.step());
     const auto trajectory=planJointMove(Reference{Joints::Zero()},Joints(5,-3,2),1.0,.005);
     assert(trajectory.size()==201 && (trajectory.back().position-Joints(5,-3,2)).norm()<1e-12);

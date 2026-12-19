@@ -16,7 +16,7 @@ int main(void){
  assert(fabsf(decode(v,-45.5f,45.5f,12)-1.25f)<.023f);
  assert(fabsf(decode(kd,0,5,12)-.2f)<.002f);
  assert(fabsf(decode(tq,-5,5,12)-.3f)<.003f);
- unsigned before=sends;assert(!AKMotor_TransmitVelocityGravity(&ak,NAN,.2f,0));assert(sends==before);
+ unsigned before=sends;assert(!AKMotor_TransmitVelocityGravity(&ak,0,6.0f,0));assert(sends==before);
  assert(AKMotor_TransmitTorque(&ak,0));assert((((unsigned)saved[5]<<4)|(saved[6]>>4))==0);
  HTDWMotor small;HTDWMotor_Init(&small,4,HTDW_MOTOR_M4530_02);small.send=capture;
  assert(HTDWMotor_TransmitVelocityGravity(&small,.1f,.25f,1.0f,.5f));assert(saved_id==0x10004);

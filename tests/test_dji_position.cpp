@@ -29,7 +29,6 @@ int main() {
     data[0]=0x1f; data[1]=0xfe;
     assert(axis.receive(0x205,data,8,.004));
     assert(std::abs(axis.position_deg())<1e-12);
-    assert(!axis.move(std::numeric_limits<double>::quiet_NaN(),.004));
     assert(!axis.move(361,.004));
     assert(axis.move(1,.004));
     assert(axis.update(.006,.002)==120);

@@ -72,9 +72,6 @@ bool HTDWMotor_Stop(HTDWMotor *motor) {
  *     - <em>true</em> 发送成功。
  */
 bool HTDWMotor_TransmitTorque(HTDWMotor *motor, float torque_nm) {
-  if (!isfinite(torque_nm))
-    return false;
-
   // SDK 先按型号修正，再以 0.01 N·m 为单位编码成小端有符号整数。
   const float raw_torque = torque_nm / htdw_torque_scale[motor->model] * 100.0f;
   const int16_t torque = (int16_t)fminf(fmaxf(raw_torque, -32760.0f), 32760.0f);
@@ -160,8 +157,7 @@ static uint16_t HTDW_EncodeMIT(float value, float min, float max, unsigned int b
 bool HTDWMotor_TransmitVelocityGravity(HTDWMotor *motor, float position_turn,
     float velocity_turn_s, float damping, float torque_nm) {
   const float torque_scale = htdw_torque_scale[motor->model];
-  if (!isfinite(position_turn) || !isfinite(velocity_turn_s) || !isfinite(damping) ||
-      !isfinite(torque_nm) || torque_scale<=0.0f || damping<0.0f || damping>100.0f) return false;
+  if (torque_scale<=0.0f || damping<0.0f || damping>100.0f) return false;
   const uint16_t p=HTDW_EncodeMIT(position_turn,-3.2768f,3.2767f,16U);
   const uint16_t v=HTDW_EncodeMIT(velocity_turn_s,-2.0f,2.0f,12U);
   // can_h730: MIT torque and PID gains are adjusted by the configured motor model.

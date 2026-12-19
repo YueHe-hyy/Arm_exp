@@ -78,9 +78,7 @@ void DJIMotor_Control_Update(DJIMotor* DJIMotor) {
     }
 
     current_limit = DJIMotor_GetCurrentLimit(DJIMotor);
-    if (!isfinite(DJIMotor->Motor.CurTar)) {
-        DJIMotor->Motor.CurTar = 0.0f;
-    } else if (DJIMotor->Motor.CurTar > current_limit) {
+    if (DJIMotor->Motor.CurTar > current_limit) {
         DJIMotor->Motor.CurTar = current_limit;
     } else if (DJIMotor->Motor.CurTar < -current_limit) {
         DJIMotor->Motor.CurTar = -current_limit;

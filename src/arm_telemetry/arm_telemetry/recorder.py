@@ -3,7 +3,6 @@ from collections import deque
 from contextlib import ExitStack
 from dataclasses import dataclass
 from datetime import datetime
-from math import isfinite
 from pathlib import Path
 from queue import Empty, SimpleQueue
 import signal
@@ -256,8 +255,8 @@ def run(node, stopped, started_at, started_ns):
         "wrist_breakdown_topic", "/arm_controller_node/wrist_torque_breakdown").value
     motion_event_topic = node.declare_parameter(
         "motion_event_topic", "/arm_controller_node/motion_event").value
-    if not isfinite(window) or window <= 0:
-        raise ValueError("window_sec must be positive and finite")
+    if window <= 0:
+        raise ValueError("window_sec must be positive")
 
     # 导入 Matplotlib 前选择后端，无窗口录制时不依赖显示服务。
     import matplotlib

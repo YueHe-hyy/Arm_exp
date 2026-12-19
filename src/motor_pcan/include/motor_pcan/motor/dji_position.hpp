@@ -27,17 +27,17 @@ public:
         double feedback_timeout_sec = .1;
     };
     explicit DjiPositionAxis(const Settings& settings) : settings_(settings) {
-        if (!std::isfinite(settings.position_kp) || settings.position_kp<=0 ||
-            !std::isfinite(settings.speed_kp) || settings.speed_kp<=0 ||
-            !std::isfinite(settings.max_speed_rpm) || settings.max_speed_rpm<=0 ||
-            !std::isfinite(settings.max_current_raw) || settings.max_current_raw<=0 || settings.max_current_raw>DJI_MOTOR_2006_SPEED_PID_LIMIT ||
-            !std::isfinite(settings.min_deg) || !std::isfinite(settings.max_deg) || settings.min_deg>=settings.max_deg ||
+        if (settings.position_kp<=0 ||
+            settings.speed_kp<=0 ||
+            settings.max_speed_rpm<=0 ||
+            settings.max_current_raw<=0 || settings.max_current_raw>DJI_MOTOR_2006_SPEED_PID_LIMIT ||
+            settings.min_deg>=settings.max_deg ||
             settings.min_deg>0 || settings.max_deg<0 ||
-            !std::isfinite(settings.feedback_timeout_sec) || settings.feedback_timeout_sec<=0)
+            settings.feedback_timeout_sec<=0)
             throw std::invalid_argument("invalid M2006 position controller settings");
         for (double value : {settings.position_ki,settings.position_kd,settings.position_integral_limit,
                              settings.speed_ki,settings.speed_kd,settings.speed_integral_limit})
-            if (!std::isfinite(value) || value<0) throw std::invalid_argument("invalid DJI PID parameter");
+            if (value<0) throw std::invalid_argument("invalid DJI PID parameter");
         DJI_Motor_Init(&motor_,DJI_MOTOR_TYPE_2006,5);
         motor_.PID.PosPID={};
         motor_.PID.SpeedPID={};
@@ -58,7 +58,7 @@ public:
         active_=true;
     }
     bool receive(uint32_t id, const uint8_t* data, uint8_t length, double now) {
-        if (id!=feedback_id || !data || length!=8 || !std::isfinite(now)) return false;
+        if (id!=feedback_id || !data || length!=8) return false;
         const uint16_t encoder=(static_cast<uint16_t>(data[0])<<8)|data[1];
         if (encoder>=8192) return false;
         if (feedback_initialized_) {
@@ -76,7 +76,7 @@ public:
         return true;
     }
     bool move(double target_deg, double now) {
-        if (!ready(now) || !std::isfinite(target_deg) || target_deg<settings_.min_deg || target_deg>settings_.max_deg)
+        if (!ready(now) || target_deg<settings_.min_deg || target_deg>settings_.max_deg)
             return false;
         motor_.Motor.PosTar=static_cast<float>(target_deg);
         Pid_ResetState(&motor_.PID.PosPID,motor_.Motor.PosMea);
@@ -95,7 +95,7 @@ public:
     int16_t update(double now, double dt) {
         // No position/speed feedback yet: keep the zero target, send no torque.
         if (active_ && !feedback_initialized_) return 0;
-        if (!active_ || !ready(now) || !std::isfinite(dt) || dt<=0 || dt>.02) {
+        if (!active_ || !ready(now) || dt<=0 || dt>.02) {
             stop();
             return 0;
         }
@@ -103,7 +103,6 @@ public:
         motor_.PID.PosPID.flag.ActualPeriodMs=motor_.PID.SpeedPID.flag.ActualPeriodMs=ms;
         DJIMotor_Control_Update(&motor_);
         const double current=motor_.Motor.CurTar;
-        if (!std::isfinite(current)) { stop(); return 0; }
         return static_cast<int16_t>(std::clamp(current,-settings_.max_current_raw,settings_.max_current_raw));
     }
     static std::array<uint8_t,8> pack(int16_t current) {
@@ -113,8 +112,7 @@ public:
         return data;
     }
     bool ready(double now) const {
-        return feedback_initialized_ && position_valid_ && std::isfinite(now) &&
-            now>=last_feedback_ && now-last_feedback_<=settings_.feedback_timeout_sec;
+        return feedback_initialized_ && position_valid_ && now>=last_feedback_ && now-last_feedback_<=settings_.feedback_timeout_sec;
     }
     bool active() const { return active_; }
     double position_deg() const { return motor_.Motor.PosMea; }

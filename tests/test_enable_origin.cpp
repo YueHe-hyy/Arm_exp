@@ -8,7 +8,7 @@ int main() {
     assert(!origin.capture(0,99)); // Feedback before enable is not a calibration.
     assert(!origin.snapshot());
     origin.begin();
-    assert(!origin.capture(0,std::numeric_limits<double>::quiet_NaN()));
+    assert(!origin.capture(3,0));
     assert(origin.capture(2,-1.2)); // Axis arrival order is independent.
     assert(origin.capture(1,.0041));
     assert(!origin.capture(1,.0140)); // First sample wins; never follow later feedback.

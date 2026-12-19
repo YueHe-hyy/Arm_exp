@@ -274,9 +274,7 @@ void MotorNode::command_callback(const ArmCommand &command)
     return;
   }
   for (std::size_t i=0;i<3;++i) {
-    if (!std::isfinite(command.joint_velocity[i]) || !std::isfinite(command.reference_joint_velocity[i]) || !std::isfinite(command.joint_torque[i]) ||
-        !std::isfinite(command.joint_angle[i]) || !std::isfinite(command.motor_kd[i]) ||
-        !std::isfinite(command.friction_scale) || command.friction_scale<0 || command.friction_scale>1 ||
+    if (command.friction_scale<0 || command.friction_scale>1 ||
         command.motor_kd[i]<=0 || command.motor_kd[i]>(i==1?100.0:5.0)) {
       RCLCPP_ERROR(get_logger(),"Invalid velocity/gravity command; disabling motors");
       disable_motors();
@@ -311,7 +309,7 @@ void MotorNode::command_callback(const ArmCommand &command)
     std::array<double,3> friction_torque{};
     std::array<double,3> gravity{};
     for (std::size_t i=0;i<3;++i) {
-      if (!std::isfinite(measured[i]) || std::abs(measured[i])>speed_limits[i]) {
+      if (std::abs(measured[i])>speed_limits[i]) {
         tx_failed_=true;
         return;
       }
@@ -694,13 +692,12 @@ void MotorNode::dm4310_move(const motor_pcan::srv::Dm4310Move::Request& request,
   const float kp = request.override_gains ? request.kp : dm4310_kp_;
   const float kd = request.override_gains ? request.kd : dm4310_kd_;
   const auto& limit = dm4310_joint.limit;
-  if (!std::isfinite(encoder_target) || encoder_target < limit.p_min || encoder_target > limit.p_max) {
+  if (encoder_target < limit.p_min || encoder_target > limit.p_max) {
     response.success = false;
     response.message = "DM4310 encoder target is outside the MIT position range";
     return;
   }
-  if (!std::isfinite(kp) || !std::isfinite(kd) ||
-      kp < limit.kp_min || kp > limit.kp_max || kd < limit.kd_min || kd > limit.kd_max) {
+  if (kp < limit.kp_min || kp > limit.kp_max || kd < limit.kd_min || kd > limit.kd_max) {
     response.success = false;
     response.message = "DM4310 gains must be within the MIT Kp/Kd ranges";
     return;

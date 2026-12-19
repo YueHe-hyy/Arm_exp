@@ -24,7 +24,7 @@ constexpr std::array<const char*, 3> kJointNames{"Big", "Small", "Wrist"};
 int sampleCount(double duration, double dt)
 {
     const double steps = std::ceil(duration / dt);
-    if (!std::isfinite(steps) || steps < 1 || steps > kMaxTrajectorySteps)
+    if (steps < 1 || steps > kMaxTrajectorySteps)
         throw std::invalid_argument("invalid trajectory sample count");
     return static_cast<int>(steps) + 1;
 }
@@ -66,7 +66,7 @@ Trajectory planTarget(const Reference& start_deg, const Target& target, double c
     const std::vector<double> segment_duration{target.approach_duration, target.target_duration};
     for (double duration : segment_duration)
     {
-        if (!std::isfinite(duration) || duration <= 0.0)
+        if (duration <= 0.0)
             throw std::invalid_argument("trajectory segment durations must be positive");
     }
 
@@ -92,7 +92,7 @@ Trajectory planTarget(const Reference& start_deg, const Target& target, double c
         const double wz = z - L3 * std::sin(yaw);
         const double raw_c2 =
             (wx * wx + wz * wz - L1 * L1 - L2 * L2) / (2.0 * L1 * L2);
-        if (!std::isfinite(raw_c2) || raw_c2 < -1.0 - 1e-8 || raw_c2 > 1.0 + 1e-8)
+        if (raw_c2 < -1.0 - 1e-8 || raw_c2 > 1.0 + 1e-8)
             throw std::invalid_argument("grasp trajectory waypoint is outside arm workspace");
         const double c2 = std::clamp(raw_c2, -1.0, 1.0);
         const Joints previous = waypoints.back();
@@ -197,9 +197,8 @@ Trajectory planTarget(const Reference& start_deg, const Target& target, double c
 Trajectory planFrictionSweep(const Joints& start, int axis, double end_deg,
     double speed, double ramp, double dt)
 {
-    if (!start.allFinite() || axis<0 || axis>2 || !std::isfinite(end_deg) ||
-        !std::isfinite(speed) || speed<=0 || !std::isfinite(ramp) || ramp<=0 ||
-        !std::isfinite(dt) || dt<=0)
+    if (axis<0 || axis>2 || speed<=0 || ramp<=0 ||
+        dt<=0)
         throw std::invalid_argument("invalid friction calibration profile");
     const double distance=std::abs(end_deg-start(axis));
     const double cruise=distance/speed-ramp;
@@ -239,9 +238,7 @@ Trajectory planFrictionSweep(const Joints& start, int axis, double end_deg,
 // 在度制关节空间规划从给定参考点到静止目标的五次轨迹。
 Trajectory planJointMove(const Reference& start, const Joints& end, double duration, double control_dt)
 {
-    if (!end.allFinite())
-        throw std::invalid_argument("joint target angles must be finite");
-    if (!std::isfinite(duration) || duration <= 0.0)
+    if (duration <= 0.0)
         throw std::invalid_argument("joint move duration must be positive");
     const int sample_count = sampleCount(duration, control_dt);
     Trajectory trajectory;
