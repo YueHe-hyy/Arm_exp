@@ -8,4 +8,8 @@ g++ -std=c++17 -Wall -Wextra -I/usr/include/eigen3 -I"$root/src/arm_controller/i
 "$check_dir/control"
 cc -std=c11 -Wall -Wextra -I"$root/src/motor_pcan/include" "$root/tests/test_velocity_protocol.c"     "$root/src/motor_pcan/src/motor/AK_Motor.c" "$root/src/motor_pcan/src/motor/HTDW_Motor.c" -lm -o "$check_dir/protocol"
 "$check_dir/protocol"
+cc -std=c11 -Wall -Wextra -I"$root/src/motor_pcan/include" -c "$root/src/motor_pcan/src/motor/PID.c" -o "$check_dir/pid.o"
+cc -std=c11 -Wall -Wextra -I"$root/src/motor_pcan/include" -c "$root/src/motor_pcan/src/motor/DJI_Motor.c" -o "$check_dir/dji_motor.o"
+g++ -std=c++17 -Wall -Wextra -I"$root/src/motor_pcan/include" "$root/tests/test_dji_position.cpp" "$check_dir/pid.o" "$check_dir/dji_motor.o" -lm -o "$check_dir/dji"
+"$check_dir/dji"
 python3 "$root/tests/test_recording.py"

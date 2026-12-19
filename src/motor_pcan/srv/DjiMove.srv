@@ -1,0 +1,6 @@
+# Output-shaft degrees relative to the first received encoder sample.
+# This interface does not initialize, enable, or home a motor.
+float64 target_deg
+---
+bool success
+string message

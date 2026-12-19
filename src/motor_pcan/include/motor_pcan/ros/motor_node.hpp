@@ -6,6 +6,8 @@
 #include "motor_pcan/msg/motor_control_state.hpp"
 #include "motor_pcan/motor/velocity_gravity.hpp"
 #include "motor_pcan/srv/dm4310_move.hpp"
+#include "motor_pcan/srv/dji_move.hpp"
+#include "motor_pcan/motor/dji_position.hpp"
 #include <rclcpp/rclcpp.hpp>
 #include <std_srvs/srv/set_bool.hpp>
 #include <std_srvs/srv/trigger.hpp>
@@ -50,6 +52,10 @@ private:
   void publish_arm_state();
   void check_can_status();
   void dm4310_transmit();
+  void dji_transmit();
+  bool dji_stop_locked(); // caller holds dji_mutex_
+  void dji_move(const motor_pcan::srv::DjiMove::Request& request,
+                motor_pcan::srv::DjiMove::Response& response);
   void set_calibration_mode(bool enabled, std_srvs::srv::SetBool::Response &response);
   void damiao_big_transmit();
   void htdw_small_transmit();
@@ -74,6 +80,13 @@ private:
   std::mutex htdw_mutex_{};
   std::mutex cubemars_mutex_{};
   std::mutex dm4310_mutex_{};
+  std::mutex dji_mutex_{};
+  // Intentionally never constructed at startup (M2006, ID5). No automatic enable/home.
+  std::unique_ptr<motor_control::DjiPositionAxis> dji_axis_{};
+  bool dji_sending_=false;
+  std::optional<std::chrono::steady_clock::time_point> dji_last_tick_;
+  rclcpp::Service<motor_pcan::srv::DjiMove>::SharedPtr dji_move_service_{};
+  rclcpp::TimerBase::SharedPtr dji_timer_{};
   std::atomic_bool receiving_{true};
   std::thread receive_thread_{};
   rclcpp::Publisher<ArmState>::SharedPtr arm_state_publisher_{};
@@ -217,6 +230,13 @@ inline MotorNode::MotorNode() : Node("motor_node") {
       std::chrono::milliseconds(
           declare_parameter<int>("dm4310_joint.transmit_period_ms", 10)),
       [this] { dm4310_transmit(); }, callback_group_);
+  dji_move_service_=create_service<motor_pcan::srv::DjiMove>("~/dji/move",
+      [this](const std::shared_ptr<motor_pcan::srv::DjiMove::Request> request,
+             std::shared_ptr<motor_pcan::srv::DjiMove::Response> response) {
+        dji_move(*request,*response);
+      });
+  // A dormant callback: a null motor never emits CAN frames, even zero-current frames.
+  dji_timer_=create_wall_timer(std::chrono::milliseconds(2),[this]{dji_transmit();},callback_group_);
   damiao_big_transmit_timer_ = create_wall_timer(
       std::chrono::milliseconds(
           declare_parameter<int>("damiao_big_joint.transmit_period_ms", 10)),

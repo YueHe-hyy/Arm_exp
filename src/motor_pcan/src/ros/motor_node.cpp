@@ -243,6 +243,11 @@ void MotorNode::receive_frames() {
         std::lock_guard<std::mutex> lock(cubemars_mutex_);
         if (AKMotor_ProcessFrame(&cubemars_wrist_joint, id, false, frame.data, frame.length))
           last_feedback_[2]=SteadyClock::now();
+      } else if (id == motor_control::DjiPositionAxis::feedback_id) {
+        std::lock_guard<std::mutex> lock(dji_mutex_);
+        if (dji_axis_)
+          dji_axis_->receive(id,frame.data,frame.length,
+            std::chrono::duration<double>(SteadyClock::now().time_since_epoch()).count());
       }
     }
   }
@@ -533,7 +538,7 @@ bool MotorNode::disable_motors()
 {
   RCLCPP_INFO(get_logger(), "Disabling the joint motors");
 
-  std::scoped_lock lock(damiao_mutex_, htdw_mutex_, cubemars_mutex_, dm4310_mutex_);
+  std::scoped_lock lock(damiao_mutex_, htdw_mutex_, cubemars_mutex_, dm4310_mutex_, dji_mutex_);
   calibration_mode_ = false;
   startup_frames_sent_ = false;
   last_command_.reset();
@@ -551,7 +556,8 @@ bool MotorNode::disable_motors()
   const bool dm4310_ok = DamiaoMotor_Disable(&dm4310_joint);
   if (!dm4310_ok)
     RCLCPP_WARN(get_logger(), "DM4310: failed to send disable command");
-  const bool success=damiao_ok && htdw_ok && cubemars_ok && dm4310_ok;
+  const bool dji_ok=dji_stop_locked();
+  const bool success=damiao_ok && htdw_ok && cubemars_ok && dm4310_ok && dji_ok;
   stop_retry_pending_=!success;
   next_stop_retry_=SteadyClock::now()+std::chrono::seconds(1);
   return success;

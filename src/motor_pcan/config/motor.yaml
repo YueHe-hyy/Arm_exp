@@ -45,6 +45,6 @@ motor_node:
       motor_id: 2
       kp: 40.0
       kd: 4.0
-      transmit_period_ms: 5
+      transmit_period_ms: 10
       # 固定零偏：绝对式编码器在用户"0°"方向的读数（rad）。move 的目标角会叠加此偏移。
       zero_offset_rad: -1.765
