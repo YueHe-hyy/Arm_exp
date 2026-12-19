@@ -13,7 +13,7 @@ ros2 service call /motor_node/dji/move motor_pcan/srv/DjiMove '{target_deg: 30.0
 ros2 service call /motor_node/dji/move motor_pcan/srv/DjiMove '{target_deg: 0.0}'
 ```
 
-仅暴露move服务，没有额外的初始化、使能、回零或stop服务。整臂disable会清零并退出大疆位置控制；正常反馈不会悄悄重新启动已失能的电机。可用配置dji_auxiliary.enabled=false禁用该电机。反馈超时或多圈跟踪丢失时退出控制，旧目标不自动恢复。
+仅暴露move服务，没有额外的初始化、使能、回零或stop服务。整臂disable会清零并退出大疆位置控制；正常反馈不会悄悄重新启动已失能的电机。可用配置dji_auxiliary.enabled=false禁用该电机。按用户要求，大疆不再使用额外的接收时间或多圈位置失效锁存；反馈丢失按参考C驱动的反馈计数逻辑处理。
 
 ## timer.cpp直接发送
 
@@ -52,4 +52,4 @@ bash tests/run_control_checks.sh
 
 原生检查覆盖：启动零目标、等待反馈时零电流、未调用move时扰动回位、move改变目标、反馈过零、限幅、5ms周期积分换算、失能后不因反馈自动恢复。完整ROS2构建及真机验证仍需在Linux执行。
 
-实现简化：节点直接持有参考C驱动的DJIMotor结构体。接收处直接调用Process_DJI_Frame，不再经DjiPositionAxis::receive，也不转换time_since_epoch秒数。timer.cpp直接调用DJIMotor_Control_Update及DJI_PackCurrents；dji_position.hpp仅保存PID配置和初始化赋值。反馈超时仍用节点已有的steady_clock时间点比较，保留正常超时保护。
+实现简化：节点直接持有参考C驱动的DJIMotor结构体。接收处直接调用Process_DJI_Frame，不再经DjiPositionAxis::receive，也不转换time_since_epoch秒数。timer.cpp直接调用DJIMotor_Control_Update及DJI_PackCurrents；dji_position.hpp仅保存PID配置和初始化赋值。大疆接收分支只解析帧，不记录时间、不额外比较计数。PID按定时器配置周期计算；原参考驱动在连续1000次控制计算无新反馈后将电流置零（5ms周期下约5秒），反馈恢复后可继续原模式/目标。其他三轴的100ms运动反馈看门狗不变。

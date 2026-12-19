@@ -16,15 +16,13 @@ struct DjiPositionSettings {
     double max_current_raw = 8000; // raw units, not amperes
     double min_deg = -360;
     double max_deg = 360;
-    double feedback_timeout_sec = .1;
     void configure(DJIMotor& motor,uint16_t period_ms) const {
         if (position_kp<=0 ||
             speed_kp<=0 ||
             max_speed_rpm<=0 ||
             max_current_raw<=0 || max_current_raw>DJI_MOTOR_2006_SPEED_PID_LIMIT ||
             min_deg>=max_deg ||
-            min_deg>0 || max_deg<0 ||
-            feedback_timeout_sec<=0)
+            min_deg>0 || max_deg<0)
             throw std::invalid_argument("invalid M2006 position controller settings");
         for (double value : {position_ki,position_kd,position_integral_limit,
                              speed_ki,speed_kd,speed_integral_limit})

@@ -22,12 +22,10 @@ void MotorNode::initialize_auxiliary_timer()
   settings.max_current_raw=read("max_current_raw",settings.max_current_raw);
   settings.min_deg=read("min_deg",settings.min_deg);
   settings.max_deg=read("max_deg",settings.max_deg);
-  settings.feedback_timeout_sec=read("feedback_timeout_sec",settings.feedback_timeout_sec);
   if (enabled) {
     dji_axis_=std::make_unique<DJIMotor>();
     settings.configure(*dji_axis_,static_cast<uint16_t>(period_ms));
     dji_sending_=true;
-    dji_last_tick_=SteadyClock::now();
     RCLCPP_INFO(get_logger(),"M2006 ID5 startup position target=0 deg; auxiliary period=%d ms",period_ms);
   }
   auxiliary_timer_=create_wall_timer(std::chrono::milliseconds(period_ms),[this] {
@@ -40,18 +38,8 @@ void MotorNode::initialize_auxiliary_timer()
 
     // M2006 ID5: the host runs position -> speed -> current each callback.
     if (!dji_axis_ || !dji_sending_) return;
-    const auto now=SteadyClock::now();
-    const double dt=dji_last_tick_ ? std::chrono::duration<double>(now-*dji_last_tick_).count() : 0.0;
-    dji_last_tick_=now;
-    if (dji_axis_->Motor.data.rx_count!=0 && (!dji_position_valid_ || !dji_last_feedback_ ||
-        now-*dji_last_feedback_>std::chrono::duration<double>(dji_settings_.feedback_timeout_sec) || dt<=0 || dt>.02)) {
-      dji_axis_->Motor.mode=MOTOR_IDLE;
-      dji_axis_->Motor.CurTar=0;
-    } else {
-      dji_axis_->PID.PosPID.flag.ActualPeriodMs=dji_axis_->PID.SpeedPID.flag.ActualPeriodMs=
-          static_cast<uint16_t>(std::clamp(std::lround(dt*1000),1L,20L));
-      DJIMotor_Control_Update(dji_axis_.get());
-    }
+    // PID uses the configured 5ms period; no receive timestamp or elapsed-time wrapper.
+    DJIMotor_Control_Update(dji_axis_.get());
     std::array<uint8_t,8> data{};
     DJI_PackCurrents(data.data(),static_cast<int16_t>(dji_axis_->Motor.CurTar),0,0,0);
     if (!write_frame(motor_control::DjiPositionSettings::command_id,data.data(),data.size())) {
@@ -61,7 +49,6 @@ void MotorNode::initialize_auxiliary_timer()
     }
     if (dji_axis_->Motor.mode==MOTOR_IDLE) {
       dji_sending_=false;
-      dji_last_tick_.reset();
     }
   },callback_group_);
 }

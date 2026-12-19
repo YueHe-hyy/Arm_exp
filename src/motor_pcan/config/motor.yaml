@@ -23,7 +23,6 @@ motor_node:
       max_current_raw: 8000.0
       min_deg: -360.0
       max_deg: 360.0
-      feedback_timeout_sec: 0.10
     # Motor OUTPUT-shaft N*m; speed smoothing is turn/s for small, rad/s for wrist.
     # Restart motor_node to change these values. Identification automatically bypasses them.
     friction_compensation:
