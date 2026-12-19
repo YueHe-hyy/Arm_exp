@@ -1,0 +1,27 @@
+[INFO] [1797647474.720623355] [arm_telemetry_node]: Recording /motor_node/arm/state, /motor_node/arm/command, and /arm_controller_node/joint_reference to /home/yuehe/RC/arm_main/telemetry_logs/2026-12-19_10-31-14_thtddknu
+[INFO] [1797647589.368173998] [arm_telemetry_node]: Saved motion plot to /home/yuehe/RC/arm_main/telemetry_logs/2026-12-19_10-31-14_thtddknu/motion_001_10-33-05-978_moving_joint.png
+[INFO] [1797647669.076989553] [arm_telemetry_node]: Saved motion plot to /home/yuehe/RC/arm_main/telemetry_logs/2026-12-19_10-31-14_thtddknu/motion_002_10-34-16-484_friction_calibration.png
+[INFO] [1797647736.886527468] [arm_telemetry_node]: Saved motion plot to /home/yuehe/RC/arm_main/telemetry_logs/2026-12-19_10-31-14_thtddknu/motion_003_10-35-24-536_friction_calibration.png
+[INFO] [1797647795.871014222] [arm_telemetry_node]: Saved motion plot to /home/yuehe/RC/arm_main/telemetry_logs/2026-12-19_10-31-14_thtddknu/motion_004_10-36-23-102_friction_calibration.png
+[INFO] [1797647866.585111120] [arm_telemetry_node]: Saved motion plot to /home/yuehe/RC/arm_main/telemetry_logs/2026-12-19_10-31-14_thtddknu/motion_005_10-37-33-386_friction_calibration.png
+[INFO] [1797647931.049586883] [arm_telemetry_node]: Saved motion plot to /home/yuehe/RC/arm_main/telemetry_logs/2026-12-19_10-31-14_thtddknu/motion_006_10-38-39-183_friction_calibration.png
+[INFO] [1797647962.912068303] [arm_telemetry_node]: Saved motion plot to /home/yuehe/RC/arm_main/telemetry_logs/2026-12-19_10-31-14_thtddknu/motion_007_10-39-06-049_friction_calibration.png
+[INFO] [1797648082.823703761] [arm_telemetry_node]: Saved motion plot to /home/yuehe/RC/arm_main/telemetry_logs/2026-12-19_10-31-14_thtddknu/motion_008_10-41-15-818_friction_calibration.png
+[INFO] [1797648100.462794049] [arm_telemetry_node]: Saved motion plot to /home/yuehe/RC/arm_main/telemetry_logs/2026-12-19_10-31-14_thtddknu/motion_009_10-41-33-298_friction_calibration.png
+[INFO] [1797648121.979054186] [arm_telemetry_node]: Saved motion plot to /home/yuehe/RC/arm_main/telemetry_logs/2026-12-19_10-31-14_thtddknu/motion_010_10-41-51-488_friction_calibration.png
+[INFO] [1797648143.204314675] [arm_telemetry_node]: Saved motion plot to /home/yuehe/RC/arm_main/telemetry_logs/2026-12-19_10-31-14_thtddknu/motion_011_10-42-14-990_friction_calibration.png
+[INFO] [1797648170.440043918] [arm_telemetry_node]: Saved motion plot to /home/yuehe/RC/arm_main/telemetry_logs/2026-12-19_10-31-14_thtddknu/motion_012_10-42-45-259_friction_calibration.png
+[INFO] [1797648189.686502777] [arm_telemetry_node]: Saved motion plot to /home/yuehe/RC/arm_main/telemetry_logs/2026-12-19_10-31-14_thtddknu/motion_013_10-43-04-391_friction_calibration.png
+[INFO] [1797648200.090812727] [arm_telemetry_node]: Saved motion plot to /home/yuehe/RC/arm_main/telemetry_logs/2026-12-19_10-31-14_thtddknu/motion_014_10-43-14-915_friction_calibration.png
+[INFO] [1797648214.625570833] [arm_telemetry_node]: Saved motion plot to /home/yuehe/RC/arm_main/telemetry_logs/2026-12-19_10-31-14_thtddknu/motion_015_10-43-28-299_friction_calibration.png
+[INFO] [1797648400.055874228] [arm_telemetry_node]: Saved motion plot to /home/yuehe/RC/arm_main/telemetry_logs/2026-12-19_10-31-14_thtddknu/motion_016_10-45-56-648_friction_calibration.png
+[INFO] [1797648478.555077923] [arm_telemetry_node]: Saved motion plot to /home/yuehe/RC/arm_main/telemetry_logs/2026-12-19_10-31-14_thtddknu/motion_017_10-47-24-915_friction_calibration.png
+[INFO] [1797648531.021260079] [arm_telemetry_node]: Saved motion plot to /home/yuehe/RC/arm_main/telemetry_logs/2026-12-19_10-31-14_thtddknu/motion_018_10-48-16-526_friction_calibration.png
+[INFO] [1797648585.396868129] [arm_telemetry_node]: Saved motion plot to /home/yuehe/RC/arm_main/telemetry_logs/2026-12-19_10-31-14_thtddknu/motion_019_10-49-12-162_friction_calibration.png
+[INFO] [1797648640.240057044] [arm_telemetry_node]: Saved motion plot to /home/yuehe/RC/arm_main/telemetry_logs/2026-12-19_10-31-14_thtddknu/motion_020_10-50-21-742_friction_calibration.png
+[INFO] [1797648677.676933058] [arm_telemetry_node]: Saved motion plot to /home/yuehe/RC/arm_main/telemetry_logs/2026-12-19_10-31-14_thtddknu/motion_021_10-50-59-823_friction_calibration.png
+[INFO] [1797648716.548462902] [arm_telemetry_node]: Saved motion plot to /home/yuehe/RC/arm_main/telemetry_logs/2026-12-19_10-31-14_thtddknu/motion_022_10-51-44-435_friction_calibration.png
+[INFO] [1797648742.417543085] [arm_telemetry_node]: Saved motion plot to /home/yuehe/RC/arm_main/telemetry_logs/2026-12-19_10-31-14_thtddknu/motion_023_10-52-10-790_friction_calibration.png
+[INFO] [1797648772.420151242] [arm_telemetry_node]: Saved motion plot to /home/yuehe/RC/arm_main/telemetry_logs/2026-12-19_10-31-14_thtddknu/motion_024_10-52-29-905_friction_calibration.png
+[INFO] [1797648786.909771067] [arm_telemetry_node]: Saved motion plot to /home/yuehe/RC/arm_main/telemetry_logs/2026-12-19_10-31-14_thtddknu/motion_025_10-52-55-228_friction_calibration.png
+[INFO] [1797648795.840840986] [arm_telemetry_node]: Saved CSV files and overview.png in /home/yuehe/RC/arm_main/telemetry_logs/2026-12-19_10-31-14_thtddknu
