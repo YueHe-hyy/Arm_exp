@@ -22,8 +22,8 @@
 
 ```bash
 source /opt/ros/humble/setup.bash
-colcon --log-base log_velocity build --build-base build_velocity --install-base install_velocity --packages-select motor_pcan arm_controller arm_telemetry
-source install_velocity/setup.bash
+colcon build --packages-select motor_pcan arm_controller arm_telemetry
+source install/setup.bash
 bash tests/run_control_checks.sh
 ```
 

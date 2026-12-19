@@ -61,23 +61,23 @@ DM4310独立位置接口保留；整臂失能仍停止它。
 ## 构建（必须在Linux ROS2 Humble环境）
 
 ArmCommand/ArmState消息已改变，三个包和任何外部发布者必须一起重编译。
-仓库中的旧build/install目录不删除，也不使用，避免已有CMake绝对路径与旧消息ABI。
+统一使用仓库根目录的 build/install/log；修改消息定义后须重新构建相关包。
 在新终端中：
 
 ```bash
 cd /你的路径/Arm_exp
 source /opt/ros/humble/setup.bash
-colcon --log-base log_velocity build --build-base build_velocity --install-base install_velocity \
+colcon build \
   --packages-select motor_pcan arm_controller arm_telemetry
-source install_velocity/setup.bash
+source install/setup.bash
 bash tests/run_control_checks.sh
 bash start.sh --check
 # 确认CAN、支撑和电驱协议后再启动；start.sh本身不调用enable
 SHOW_PLOT=false bash start.sh
 ```
 
-启动脚本默认加载install_velocity；ARM_INSTALL_PREFIX可显式覆盖前缀。
-不要覆盖为旧install目录。run_motor_log.sh现使用launch加载源码motor.yaml，不再漏参数。
+启动脚本统一加载 install；构建也统一使用默认 install 目录。
+run_motor_log.sh使用launch加载源码motor.yaml，不再漏参数。
 若使用原来快速、大幅目标，速度/变化率限制可能造成较大跟踪误差，目前不会因该误差进入FAULT；首次应设较长duration、
 小幅目标，不要直接调用原有大幅运动。规划器本身没有改成限速重规划。
 示例：按实测当前位置设置小幅目标，duration至少几秒，确认单轴正反向后再做联动。

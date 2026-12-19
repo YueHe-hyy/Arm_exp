@@ -1,3 +1,0 @@
-[INFO] [1797301464.034286304] [arm_controller_node]: FSM started in WAIT_FEEDBACK
-[INFO] [1797301467.596322157] [arm_controller_node]: WAIT_FEEDBACK -> HOLD
-[INFO] [1797301562.515464202] [rclcpp]: signal_handler(SIGINT/SIGTERM)

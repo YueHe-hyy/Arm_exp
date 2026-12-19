@@ -10,15 +10,15 @@ if [ ! -f "/opt/ros/humble/setup.bash" ]; then
     echo "错误：未找到 /opt/ros/humble/setup.bash" >&2
     exit 1
 fi
-if [ ! -f "${ARM_INSTALL_PREFIX:-${WORKSPACE}/install_velocity}/setup.bash" ]; then
-    echo "错误：未找到新版本环境，请先按 docs/velocity-gravity-controller.md 构建 install_velocity" >&2
+if [ ! -f "${WORKSPACE}/install/setup.bash" ]; then
+    echo "错误：未找到新版本环境，请先按 docs/velocity-gravity-controller.md 构建 install" >&2
     exit 1
 fi
 
 # shellcheck disable=SC1090,SC1091
 source /opt/ros/humble/setup.bash
 # shellcheck disable=SC1090,SC1091
-source "${ARM_INSTALL_PREFIX:-${WORKSPACE}/install_velocity}/setup.bash"
+source "${WORKSPACE}/install/setup.bash"
 
 # 与 start.sh 使用相同的 DDS 实现和默认域。
 export RMW_IMPLEMENTATION=rmw_cyclonedds_cpp

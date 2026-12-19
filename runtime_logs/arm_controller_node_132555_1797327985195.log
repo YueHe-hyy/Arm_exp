@@ -1,3 +1,0 @@
-[INFO] [1797327985.200987304] [arm_controller_node]: FSM started in WAIT_FEEDBACK
-[ERROR] [1797327993.999915152] [arm_controller_node]: WAIT_FEEDBACK -> FAULT: joint feedback: Wrist position 126.921730 deg outside [-125.000000, 125.000000] deg
-[INFO] [1797328022.596100823] [rclcpp]: signal_handler(SIGINT/SIGTERM)

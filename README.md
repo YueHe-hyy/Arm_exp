@@ -2,8 +2,8 @@
 
 本工程已改为**时间轨迹 + 位置纠偏生成速度 + MIT速度阻尼 + 重力前馈**。
 规划算法保留；旧惯性/科氏/摩擦控制已删除。
-构建和调参请先阅读 [迁移说明](docs/velocity-gravity-controller.md)，使用`install_velocity`，
-不要直接运行仓库附带的旧`install`二进制。
+构建和调参请先阅读 [迁移说明](docs/velocity-gravity-controller.md)，使用`install`，
+启动前重新构建，确保`install`中的程序与源码一致。
 下面为历史README，涉及旧控制律、参数和启动目录的内容以迁移说明为准。
 
 ---

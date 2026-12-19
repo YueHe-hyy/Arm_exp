@@ -16,7 +16,7 @@ case "${1:-}" in
     *) printf '未知参数：%s\n' "$1" >&2; exit 2 ;;
 esac
 
-for setup in /opt/ros/humble/setup.bash "${ARM_INSTALL_PREFIX:-$workspace/install_velocity}/setup.bash"; do
+for setup in /opt/ros/humble/setup.bash "$workspace/install/setup.bash"; do
     if [[ ! -f "$setup" ]]; then
         printf '找不到环境脚本：%s。请先安装 ROS 2 Humble 并构建工作区。\n' "$setup" >&2
         exit 1
