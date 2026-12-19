@@ -6,7 +6,7 @@ void MotorNode::initialize_auxiliary_timer()
   if (period_ms<2 || period_ms>20)
     throw std::invalid_argument("auxiliary_control_period_ms must be between 2 and 20 ms");
   const bool enabled=declare_parameter<bool>("dji_auxiliary.enabled",true);
-  motor_control::DjiPositionAxis::Settings settings;
+  auto& settings=dji_settings_;
   const auto read=[this](const char* suffix,double value) {
     return declare_parameter<double>(std::string("dji_auxiliary.")+suffix,value);
   };
@@ -24,7 +24,8 @@ void MotorNode::initialize_auxiliary_timer()
   settings.max_deg=read("max_deg",settings.max_deg);
   settings.feedback_timeout_sec=read("feedback_timeout_sec",settings.feedback_timeout_sec);
   if (enabled) {
-    dji_axis_=std::make_unique<motor_control::DjiPositionAxis>(settings);
+    dji_axis_=std::make_unique<DJIMotor>();
+    settings.configure(*dji_axis_,static_cast<uint16_t>(period_ms));
     dji_sending_=true;
     dji_last_tick_=SteadyClock::now();
     RCLCPP_INFO(get_logger(),"M2006 ID5 startup position target=0 deg; auxiliary period=%d ms",period_ms);
@@ -40,16 +41,25 @@ void MotorNode::initialize_auxiliary_timer()
     // M2006 ID5: the host runs position -> speed -> current each callback.
     if (!dji_axis_ || !dji_sending_) return;
     const auto now=SteadyClock::now();
-    const double now_sec=std::chrono::duration<double>(now.time_since_epoch()).count();
     const double dt=dji_last_tick_ ? std::chrono::duration<double>(now-*dji_last_tick_).count() : 0.0;
     dji_last_tick_=now;
-    const auto current=dji_axis_->update(now_sec,dt);
-    const auto data=motor_control::DjiPositionAxis::pack(current);
-    if (!write_frame(motor_control::DjiPositionAxis::command_id,data.data(),data.size())) {
-      dji_axis_->stop(); // Subsequent callbacks retry zero, not the old target.
+    if (dji_axis_->Motor.data.rx_count!=0 && (!dji_position_valid_ || !dji_last_feedback_ ||
+        now-*dji_last_feedback_>std::chrono::duration<double>(dji_settings_.feedback_timeout_sec) || dt<=0 || dt>.02)) {
+      dji_axis_->Motor.mode=MOTOR_IDLE;
+      dji_axis_->Motor.CurTar=0;
+    } else {
+      dji_axis_->PID.PosPID.flag.ActualPeriodMs=dji_axis_->PID.SpeedPID.flag.ActualPeriodMs=
+          static_cast<uint16_t>(std::clamp(std::lround(dt*1000),1L,20L));
+      DJIMotor_Control_Update(dji_axis_.get());
+    }
+    std::array<uint8_t,8> data{};
+    DJI_PackCurrents(data.data(),static_cast<int16_t>(dji_axis_->Motor.CurTar),0,0,0);
+    if (!write_frame(motor_control::DjiPositionSettings::command_id,data.data(),data.size())) {
+      dji_axis_->Motor.mode=MOTOR_IDLE;
+      dji_axis_->Motor.CurTar=0; // Subsequent callbacks retry zero, not the old target.
       return;
     }
-    if (!dji_axis_->active()) {
+    if (dji_axis_->Motor.mode==MOTOR_IDLE) {
       dji_sending_=false;
       dji_last_tick_.reset();
     }

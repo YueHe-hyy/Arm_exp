@@ -250,11 +250,19 @@ void MotorNode::receive_frames() {
           last_feedback_[2]=SteadyClock::now();
           capture_enable_origin(2,cubemars_wrist_joint.state.position);
         }
-      } else if (id == motor_control::DjiPositionAxis::feedback_id) {
+      } else if (id == motor_control::DjiPositionSettings::feedback_id) {
         std::lock_guard<std::mutex> lock(dji_mutex_);
-        if (dji_axis_)
-          dji_axis_->receive(id,frame.data,frame.length,
-            std::chrono::duration<double>(SteadyClock::now().time_since_epoch()).count());
+        if (dji_axis_) {
+          const auto before=dji_axis_->Motor.data.rx_count;
+          Process_DJI_Frame(id,false,frame.data,frame.length,dji_axis_.get());
+          if (dji_axis_->Motor.data.rx_count!=before) {
+            const auto now=SteadyClock::now();
+            if (dji_last_feedback_ && now-*dji_last_feedback_>
+                std::chrono::duration<double>(dji_settings_.feedback_timeout_sec))
+              dji_position_valid_=false;
+            dji_last_feedback_=now;
+          }
+        }
       }
     }
   }

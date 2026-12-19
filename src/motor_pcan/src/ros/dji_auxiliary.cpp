@@ -9,12 +9,18 @@ void MotorNode::dji_move(const motor_pcan::srv::DjiMove::Request& request,
     response.message="M2006 ID5 disabled in startup configuration; no CAN frame sent";
     return;
   }
-  const double now_sec=std::chrono::duration<double>(SteadyClock::now().time_since_epoch()).count();
-  if (!dji_axis_->move(request.target_deg,now_sec)) {
+  const auto now=SteadyClock::now();
+  if (!dji_position_valid_ || !dji_last_feedback_ ||
+      now-*dji_last_feedback_>std::chrono::duration<double>(dji_settings_.feedback_timeout_sec) ||
+      request.target_deg<dji_settings_.min_deg || request.target_deg>dji_settings_.max_deg) {
     response.success=false;
     response.message="DJI target rejected: invalid target, stale feedback, or lost encoder tracking";
     return;
   }
+  dji_axis_->Motor.PosTar=static_cast<float>(request.target_deg);
+  dji_axis_->Motor.mode=MOTOR_POSITION;
+  Pid_ResetState(&dji_axis_->PID.PosPID,dji_axis_->Motor.PosMea);
+  Pid_ResetState(&dji_axis_->PID.SpeedPID,dji_axis_->Motor.SpeedMea);
   dji_last_tick_=SteadyClock::now();
   dji_sending_=true;
   response.success=true;
@@ -24,10 +30,13 @@ void MotorNode::dji_move(const motor_pcan::srv::DjiMove::Request& request,
 bool MotorNode::dji_stop_locked()
 {
   if (!dji_axis_) return true;
-  dji_axis_->stop();
+  dji_axis_->Motor.mode=MOTOR_IDLE;
+  dji_axis_->Motor.CurTar=0;
+  Pid_ResetState(&dji_axis_->PID.PosPID,dji_axis_->Motor.PosMea);
+  Pid_ResetState(&dji_axis_->PID.SpeedPID,dji_axis_->Motor.SpeedMea);
   if (!dji_sending_) return true;
-  const auto data=motor_control::DjiPositionAxis::pack(0);
-  const bool success=write_frame(motor_control::DjiPositionAxis::command_id,data.data(),data.size());
+  const std::array<uint8_t,8> data{};
+  const bool success=write_frame(motor_control::DjiPositionSettings::command_id,data.data(),data.size());
   if (success) {
     dji_sending_=false;
     dji_last_tick_.reset();

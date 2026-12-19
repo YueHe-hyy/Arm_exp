@@ -51,3 +51,5 @@ bash tests/run_control_checks.sh
 ```
 
 原生检查覆盖：启动零目标、等待反馈时零电流、未调用move时扰动回位、move改变目标、反馈过零、限幅、5ms周期积分换算、失能后不因反馈自动恢复。完整ROS2构建及真机验证仍需在Linux执行。
+
+实现简化：节点直接持有参考C驱动的DJIMotor结构体。接收处直接调用Process_DJI_Frame，不再经DjiPositionAxis::receive，也不转换time_since_epoch秒数。timer.cpp直接调用DJIMotor_Control_Update及DJI_PackCurrents；dji_position.hpp仅保存PID配置和初始化赋值。反馈超时仍用节点已有的steady_clock时间点比较，保留正常超时保护。
