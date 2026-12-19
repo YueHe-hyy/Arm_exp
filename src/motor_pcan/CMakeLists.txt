@@ -13,7 +13,7 @@ rosidl_generate_interfaces(${PROJECT_NAME}
   DEPENDENCIES builtin_interfaces)
 rosidl_get_typesupport_target(cpp_typesupport ${PROJECT_NAME} rosidl_typesupport_cpp)
 
-add_executable(motor_node src/main.cpp src/ros/motor_node.cpp src/ros/dji_auxiliary.cpp src/can/pcan_transport.cpp
+add_executable(motor_node src/main.cpp src/ros/motor_node.cpp src/ros/dji_auxiliary.cpp src/ros/timer.cpp src/can/pcan_transport.cpp
   src/motor/DM_Motor.c src/motor/HTDW_Motor.c src/motor/AK_Motor.c
   src/motor/PID.c src/motor/DJI_Motor.c)
 target_compile_features(motor_node PRIVATE c_std_11 cxx_std_17)

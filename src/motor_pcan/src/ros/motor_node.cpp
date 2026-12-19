@@ -580,20 +580,6 @@ bool MotorNode::disable_motors()
   return success;
 }
 
-/**
- * @brief 周期发送 DM4310 的 MIT 帧，用于保活和维持当前位置环。
- *
- * 使能前（ctrl_mode != MIT）不发送；使能后按当前字段发送：
- * 自由时 K_P=0 为零力矩帧，move 后 K_P>0 为位置环锁住帧。
- */
-void MotorNode::dm4310_transmit()
-{
-  std::lock_guard<std::mutex> lock(dm4310_mutex_);
-  if (dm4310_joint.ctrl_mode != DAMIAO_CTRL_MIT)
-    return;
-  DamiaoMotor_Transmit(&dm4310_joint);
-}
-
 // 标定模式与正常力矩指令互斥，启用时周期发送三轴的零力矩帧。
 void MotorNode::set_calibration_mode(
     bool enabled, std_srvs::srv::SetBool::Response &response)

@@ -1,41 +1,47 @@
-# M2006 辅助位置轴（预接入，不初始化）
+# M2006辅助位置轴与底座共用5ms定时器
 
-本次接入同一 can0 上的 M2006、ID5。对外仅一个服务 `/motor_node/dji/move`，逻辑参考底座 DM4310：服务更新位置目标，后续周期执行位置保持；不加入三轴规划与重力/摩擦补偿。
+最新要求：M2006、ID5、can0，启动目标固定0°，上电就处于位置模式；move才更改位置目标，到达后继续保持。底座DM4310与大疆都使用5ms（200Hz）周期。该行为替代以前“不创建、不发送”的预接入版本。
 
-按用户要求，当前没有创建大疆电机对象，也没有启动初始化或寻零过程。`dji_axis_` 是空指针，没有工厂调用、初始化服务或启用参数。节点启动、整臂enable/disable、反馈到达和调用move，都不会创建对象；未创建时不发送0x1FF，连零电流帧也不发。
+## 启动与move
 
-## 代码格式与来源
+motor_node启动时按配置初始化M2006对象，设置MOTOR_POSITION、PosTar=0。没有寻零运动，也不读取当前位置来设置目标。M2006累计位置仍按参考驱动从第一帧编码器建立软件0；正常位置、速度反馈持续参与PID，不等于绝对式机械零位。
 
-底层 `DJI_Motor.h/.c` 从本地参考工程 `2027R1_upper/BSP/Motor/DJI_Motor.h/.c` 移植，保留 DJIMotor、Motor、PID、Type 的组织及以下接口：
-
-- `DJI_Motor_Init()`：初始化数据与PID；本次运行节点不会调用。
-- `Process_DJI_Frame()`：解析标准CAN反馈、8192计数过零累计、转子rpm转输出轴rpm。
-- `DJIMotor_Control_Update()`：位置环输出转速，速度环输出电流指令。
-- `DJI_Can_Set()`：四路电流打包，使用注入的SocketCAN发送回调。
-
-去掉STM32 FDCAN/HAL依赖，帧解析改为id/extended/data/length输入。保留参考工程M2006减速比36和原始电流上限8000；电流数值不是A。保留参考驱动的默认PID结构，但这些默认参数不是本机验证后的参数。
-
-`dji_position.hpp` 是ROS适配层使用的薄封装，调用上述C驱动，增加输入校验、反馈超时和首帧相对零点管理；位置、速度、当前指令算法使用参考驱动。
-
-## move 接口
+第一帧有效反馈前仅发送零电流，不用无效反馈计算PID；收到反馈后持续保持目标0。move更新目标，单位为M2006减速箱输出轴deg：
 
 ```bash
 ros2 service call /motor_node/dji/move motor_pcan/srv/DjiMove '{target_deg: 30.0}'
+ros2 service call /motor_node/dji/move motor_pcan/srv/DjiMove '{target_deg: 0.0}'
 ```
 
-当前预期返回 `success: false`，提示未初始化，不发控制帧。这是用户要求的未启用状态。以后明确接入初始化时，再显式创建对象并提供调试好的位置/速度增益、行程和限流；本次没有提供自动激活路径。
+仅暴露move服务，没有额外的初始化、使能、回零或stop服务。整臂disable会清零并退出大疆位置控制；正常反馈不会悄悄重新启动已失能的电机。可用配置dji_auxiliary.enabled=false禁用该电机。反馈超时或多圈跟踪丢失时退出控制，旧目标不自动恢复。
 
-目标单位是M2006减速箱输出轴deg。原点是首个有效编码器样本，不是掉电保持的机械绝对零点；不会为了建立零点而驱动电机。未来启用后，首次有效反馈前拒绝运动，move成功后持续保持目标，整臂disable内部清零。反馈中断超过100ms或控制拍间隔超过20ms会退出位置控制；丢失反馈的累计多圈基准不可靠时锁定拒绝新目标，需要人工核对位置再重新建立对象。
+## timer.cpp直接发送
 
-输出帧标准ID为0x1FF，ID5电流在第1个16位槽；反馈ID为0x205。其余ID6～8槽填零。未来启用前须确保这一分组没有其他发送者；否则必须统一打包，不能两处独立发送同组帧。
+src/motor_pcan/src/ros/timer.cpp建立一个create_wall_timer回调，直接执行：
 
-仅预留2ms的DJI控制回调，电机对象为空时立即返回，不发送任何帧。它不同于DM4310内部MIT位置控制，软件串级环需要周期计算。
+1. 底座DM4310处于MIT模式时，发送其当前位置目标与增益。
+2. M2006调用参考C驱动的软件位置、速度串级计算，再发送0x1FF电流帧。
 
-## 底座DM4310频率
+已移除auxiliary_timer_tick、dm4310_transmit、dji_transmit的中间转调。两个辅助轴同处一个回调，以互斥锁防止重叠控制。主控不再为底座和大疆分别建立10ms、2ms定时器。
 
-`motor.yaml` 的 `dm4310_joint.transmit_period_ms` 已由5改为10，构造器默认值也为10。周期发送因此为100Hz。使能/失能命令仍即时发送，不受普通周期延迟。
+公共周期配置：motor.yaml中的auxiliary_control_period_ms=5。旧dm4310_joint.transmit_period_ms配置已移除，避免出现两个周期入口。使能/失能即时命令仍不受普通周期延迟。
 
-## 构建与检查
+## PID来源及单位
+
+底层DJI_Motor.h/.c从本地参考2027R1_upper/BSP/Motor移植；PID数值使用System/Config.c中M2006腕部/吸盘位置轴：
+
+| 环 | Kp | Ki | Kd | 输出限制 | 积分限制 |
+|---|---:|---:|---:|---:|---:|
+| 位置 | 90 | 0 | 100 | ±100输出轴rpm | 0 |
+| 速度 | 90 | 0.5 | 0.002 | ±8000原始电流单位 | ±2000原始电流单位 |
+
+PID基准周期10ms，按实际5ms周期通过Pid_Regulate_Auto换算I/D。这里是大疆电机专用串级PID，不使用三轴arm_controller的PID参数或10°积分分离。参数来自参考工程，尚未在当前机械负载上验证。
+
+motor.yaml的dji_auxiliary.*可分别配置位置/速度Kp、Ki、Kd及积分、速度、电流、行程限制；启动时读取，修改后需重启。默认行程为相对启动0位±360°，M2006减速比36。
+
+控制帧0x1FF，第一个16位槽为ID5，其他ID6～8槽填0；反馈0x205。若以后同组还有其他大疆电机，必须统一收集后打包，不能两个发送者分别清零其他槽。
+
+## 构建与验证
 
 ```bash
 source /opt/ros/humble/setup.bash
@@ -44,4 +50,4 @@ source install_velocity/setup.bash
 bash tests/run_control_checks.sh
 ```
 
-已加入原生检查：反馈ID与长度、正反过零、输出轴单位、位置速度串级、速度/电流限制、目标范围、空闲/超时和发送槽位。尚未在此Windows环境执行完整ROS2构建或实机测试。
+原生检查覆盖：启动零目标、等待反馈时零电流、未调用move时扰动回位、move改变目标、反馈过零、限幅、5ms周期积分换算、失能后不因反馈自动恢复。完整ROS2构建及真机验证仍需在Linux执行。

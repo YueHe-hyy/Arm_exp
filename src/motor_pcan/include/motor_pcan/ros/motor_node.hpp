@@ -53,8 +53,7 @@ private:
   void receive_frames();
   void publish_arm_state();
   void check_can_status();
-  void dm4310_transmit();
-  void dji_transmit();
+  void initialize_auxiliary_timer();
   bool dji_stop_locked(); // caller holds dji_mutex_
   void dji_move(const motor_pcan::srv::DjiMove::Request& request,
                 motor_pcan::srv::DjiMove::Response& response);
@@ -83,12 +82,12 @@ private:
   std::mutex cubemars_mutex_{};
   std::mutex dm4310_mutex_{};
   std::mutex dji_mutex_{};
-  // Intentionally never constructed at startup (M2006, ID5). No automatic enable/home.
+  // M2006 ID5 starts in position mode with target 0; no homing operation.
   std::unique_ptr<motor_control::DjiPositionAxis> dji_axis_{};
   bool dji_sending_=false;
   std::optional<std::chrono::steady_clock::time_point> dji_last_tick_;
   rclcpp::Service<motor_pcan::srv::DjiMove>::SharedPtr dji_move_service_{};
-  rclcpp::TimerBase::SharedPtr dji_timer_{};
+  rclcpp::TimerBase::SharedPtr auxiliary_timer_{};
   std::atomic_bool receiving_{true};
   std::thread receive_thread_{};
   rclcpp::Publisher<ArmState>::SharedPtr arm_state_publisher_{};
@@ -101,7 +100,6 @@ private:
   rclcpp::Service<std_srvs::srv::Trigger>::SharedPtr disable_service_{};
   rclcpp::Service<motor_pcan::srv::Dm4310Move>::SharedPtr dm4310_move_service_{};
   rclcpp::Service<std_srvs::srv::SetBool>::SharedPtr calibration_mode_service_{};
-  rclcpp::TimerBase::SharedPtr dm4310_transmit_timer_{};
   rclcpp::TimerBase::SharedPtr damiao_big_transmit_timer_{};
   rclcpp::TimerBase::SharedPtr htdw_small_transmit_timer_{};
   rclcpp::TimerBase::SharedPtr cubemars_transmit_timer_{};
@@ -229,17 +227,11 @@ inline MotorNode::MotorNode() : Node("motor_node") {
              std::shared_ptr<std_srvs::srv::SetBool::Response> response) {
         set_calibration_mode(request->data, *response);
       });
-  dm4310_transmit_timer_ = create_wall_timer(
-      std::chrono::milliseconds(
-          declare_parameter<int>("dm4310_joint.transmit_period_ms", 10)),
-      [this] { dm4310_transmit(); }, callback_group_);
   dji_move_service_=create_service<motor_pcan::srv::DjiMove>("~/dji/move",
       [this](const std::shared_ptr<motor_pcan::srv::DjiMove::Request> request,
              std::shared_ptr<motor_pcan::srv::DjiMove::Response> response) {
         dji_move(*request,*response);
       });
-  // A dormant callback: a null motor never emits CAN frames, even zero-current frames.
-  dji_timer_=create_wall_timer(std::chrono::milliseconds(2),[this]{dji_transmit();},callback_group_);
   damiao_big_transmit_timer_ = create_wall_timer(
       std::chrono::milliseconds(
           declare_parameter<int>("damiao_big_joint.transmit_period_ms", 10)),
@@ -296,6 +288,7 @@ inline MotorNode::MotorNode() : Node("motor_node") {
       !std::isfinite(cubemars_wrist_joint_torque_limit_) || cubemars_wrist_joint_torque_limit_<=0 || cubemars_wrist_joint_torque_limit_>5)
     throw std::invalid_argument("invalid transmission ratio or motor torque limit");
   control_watchdog_timer_=create_wall_timer(std::chrono::milliseconds(5),[this]{control_watchdog();});
+  initialize_auxiliary_timer();
   parameter_guard_=add_on_set_parameters_callback([](const std::vector<rclcpp::Parameter>& params) {
     rcl_interfaces::msg::SetParametersResult result;
     result.successful=params.empty();
