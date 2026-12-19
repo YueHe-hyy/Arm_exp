@@ -6,7 +6,7 @@
 #include <limits>
 using namespace arm_controller;
 int main() {
-    motor_control::Mapping map{135.0/2.397,-145.0/.511,-125.0/2.289,.8};
+    motor_control::Mapping map{135.0/2.397,-145.0/.511,-125.0/2.289,.7948};
     const std::array<double,3> qdot{12,-7,9},tau{2,1,.2};
     const auto speed=map.velocity(qdot),force=map.torque(tau);
     const double joint_power=(tau[0]*qdot[0]+tau[1]*qdot[1]+tau[2]*qdot[2])*motor_control::deg_to_rad;

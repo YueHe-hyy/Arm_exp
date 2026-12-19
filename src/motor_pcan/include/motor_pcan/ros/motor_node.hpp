@@ -119,7 +119,7 @@ inline MotorNode::MotorNode() : Node("motor_node") {
   declare_parameter<std::vector<double>>("joint_mapping.big.joint_endpoints_deg", {135.0, 0.0});
   declare_parameter<std::vector<double>>("joint_mapping.small.motor_endpoints_turn", {0.04, -0.471});
   declare_parameter<std::vector<double>>("joint_mapping.small.joint_endpoints_deg", {-145.0, 0.0});
-  declare_parameter<double>("joint_mapping.small.big_to_small_compensation_ratio", 0.800);
+  declare_parameter<double>("joint_mapping.small.big_to_small_compensation_ratio", 0.7948);
   declare_parameter<std::vector<double>>("joint_mapping.wrist.motor_endpoints_rad", {0.035, 2.324});
   declare_parameter<std::vector<double>>("joint_mapping.wrist.joint_endpoints_deg", {125.0, 0.0});
 
