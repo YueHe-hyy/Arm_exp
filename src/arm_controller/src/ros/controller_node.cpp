@@ -50,7 +50,8 @@ ArmController::ArmController()
     // 定时器检查反馈超时并处理驱动失能，速度和重力指令计算由反馈回调触发。
     const auto dt = std::chrono::duration<double>(get_parameter("control_dt").as_double());
     control_period_ = std::chrono::round<std::chrono::nanoseconds>(dt);
-    feedback_watchdog_timer_ = create_wall_timer(control_period_, [this] { onFeedbackWatchdog(); });
+    // Watchdog cadence is independent of the 5ms trajectory/PID control period.
+    feedback_watchdog_timer_ = create_wall_timer(std::chrono::milliseconds(100), [this] { onFeedbackWatchdog(); });
     // 运行时更新位置外环和MIT阻尼增益：ros2 param set 触发，校验后写入状态机。
     param_callback_ = add_on_set_parameters_callback(
         [this](const std::vector<rclcpp::Parameter>& params) { return onParameterChange(params); });

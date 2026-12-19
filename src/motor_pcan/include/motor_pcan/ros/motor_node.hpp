@@ -285,7 +285,7 @@ inline MotorNode::MotorNode() : Node("motor_node") {
       htdw_small_joint_torque_limit_<=0 || htdw_small_joint_torque_limit_>10 ||
       cubemars_wrist_joint_torque_limit_<=0 || cubemars_wrist_joint_torque_limit_>5)
     throw std::invalid_argument("invalid transmission ratio or motor torque limit");
-  control_watchdog_timer_=create_wall_timer(std::chrono::milliseconds(5),[this]{control_watchdog();});
+  control_watchdog_timer_=create_wall_timer(std::chrono::milliseconds(100),[this]{control_watchdog();});
   initialize_auxiliary_timer();
   parameter_guard_=add_on_set_parameters_callback([](const std::vector<rclcpp::Parameter>& params) {
     rcl_interfaces::msg::SetParametersResult result;
