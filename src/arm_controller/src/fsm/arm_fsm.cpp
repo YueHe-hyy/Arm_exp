@@ -35,7 +35,14 @@ void ArmFsm::transition(const Transition& target, const StateInput& data)
     auto& next = *states_[static_cast<std::size_t>(target.next)];
     // Prepare before committing so a failed plan leaves the current state intact.
     next.prepare(data);
-    for (auto& pid : position_pid_) pid.reset();
+    // Keep load compensation and measurement-derivative history across ordinary
+    // HOLD/motion transitions, including replans. Calibration and session/fault
+    // boundaries must start with clean controller history.
+    const auto ordinary = [](Mode mode) {
+        return mode==Mode::Hold || mode==Mode::MovingJoint || mode==Mode::MovingCartesian;
+    };
+    if (!ordinary(mode_) || !ordinary(target.next))
+        for (auto& pid : position_pid_) pid.reset();
     // 同一运动状态重规划时，prepare 已替换轨迹，不能再退出并清空它。
     if (target.next != mode_)
         current().exit();

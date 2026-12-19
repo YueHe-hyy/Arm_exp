@@ -163,4 +163,66 @@ int main() {
     assert(tick(14,Joints(0,0,30)) && calibration.mode()==Mode::Hold);
     assert(calibration.request(Event::MoveJoint).success);
     std::cout<<"friction calibration profile, bounds, interruption and endpoint checks passed\n";
+    // Infer I from output minus reference velocity with P/D disabled. This
+    // exercises real FSM transitions rather than only testing a reset predicate.
+    {
+    Settings continuity=settings;
+    continuity.kp.setZero();
+    continuity.ki.setConstant(.1);
+    continuity.position_kd.setZero();
+    continuity.takeover_sec=.005;
+    continuity.max_velocity_deg_s.setConstant(1e6);
+    continuity.max_acceleration_deg_s2.setConstant(1e9);
+    const Joints home(120,-120,0), measured=home-Joints::Ones();
+    continuity.targets.joint_position=home;
+    continuity.targets.joint_duration=.05;
+    ArmFsm integral_fsm(continuity);
+    auto advance=[&](double t,const Joints& q) {
+        auto stamp=std::chrono::duration_cast<std::chrono::nanoseconds>(std::chrono::duration<double>(t));
+        integral_fsm.receive(q,Joints::Zero(),stamp,begin+stamp);
+        return integral_fsm.step();
+    };
+    auto integral_of=[](const ControlOutput& o)->Joints {return o.velocity-o.reference.velocity;};
+    assert(advance(0,home));
+    assert(advance(.005,home));
+    auto held=advance(.01,measured);
+    assert(held && integral_of(*held).minCoeff()>.04);
+    Joints old_integral=integral_of(*held);
+    assert(integral_fsm.request(Event::MoveJoint).success);
+    auto moving=advance(.015,measured);
+    assert(moving && (integral_of(*moving)-old_integral).norm()<1e-8); // zero initial error
+    old_integral=integral_of(*moving);
+    assert(integral_fsm.request(Event::MoveJoint).success); // same-state replan
+    auto replanned=advance(.02,measured);
+    assert(replanned && (integral_of(*replanned)-old_integral).norm()<1e-8);
+    auto before_hold=advance(.065,measured);
+    assert(before_hold && integral_fsm.mode()==Mode::MovingJoint);
+    old_integral=integral_of(*before_hold);
+    auto after_hold=advance(.075,measured);
+    assert(after_hold && integral_fsm.mode()==Mode::Hold);
+    assert((integral_of(*after_hold)-(old_integral+Joints::Constant(.1))).norm()<1e-8);
+    old_integral=integral_of(*after_hold);
+    assert(integral_fsm.request(Event::MoveCartesian).success);
+    auto cartesian=advance(.08,measured);
+    assert(cartesian && (integral_of(*cartesian)-old_integral).norm()<1e-6);
+    assert(integral_fsm.request(Event::Idle).success);
+    old_integral=integral_of(*cartesian);
+    auto idle=advance(.085,measured);
+    assert(idle && (integral_of(*idle)-old_integral).norm()<1e-6);
+    assert(integral_fsm.request(Event::CalibrateFriction).success);
+    auto calibrating=advance(.09,measured);
+    assert(calibrating && integral_of(*calibrating).norm()<1e-8);
+    assert(integral_fsm.request(Event::Idle).success);
+    auto after_calibration=advance(.095,measured);
+    assert(after_calibration && integral_of(*after_calibration).norm()<1e-8);
+    // Build integral again, then verify fault recovery starts clean.
+    assert(advance(.1,measured-Joints::Ones()));
+    assert(!advance(.105,Joints(182,0,0)));
+    assert(integral_fsm.mode()==Mode::Fault);
+    assert(!advance(.11,measured-Joints::Ones()));
+    assert(integral_fsm.request(Event::ResetFault).success);
+    auto recovered=advance(.115,measured-Joints::Ones());
+    assert(recovered && integral_of(*recovered).norm()<1e-8);
+    std::cout<<"PID continuity across HOLD, motion and replans; calibration/fault resets passed\n";
+    }
 }
