@@ -8,7 +8,7 @@
 #include "motor_pcan/motor/enable_origin.hpp"
 #include "motor_pcan/srv/dm4310_move.hpp"
 #include "motor_pcan/srv/dji_move.hpp"
-#include "motor_pcan/motor/dji_position.hpp"
+#include "motor_pcan/motor/DJI_Motor.h"
 #include <rclcpp/rclcpp.hpp>
 #include <std_srvs/srv/set_bool.hpp>
 #include <std_srvs/srv/trigger.hpp>
@@ -85,7 +85,7 @@ private:
   // M2006 ID5 starts in position mode with target 0; no homing operation.
   std::unique_ptr<DJIMotor> dji_axis_{};
   bool dji_sending_=false;
-  motor_control::DjiPositionSettings dji_settings_;
+  double dji_min_deg_=-360.0, dji_max_deg_=360.0;
   rclcpp::Service<motor_pcan::srv::DjiMove>::SharedPtr dji_move_service_{};
   rclcpp::TimerBase::SharedPtr auxiliary_timer_{};
   std::atomic_bool receiving_{true};

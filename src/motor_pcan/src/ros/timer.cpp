@@ -6,25 +6,35 @@ void MotorNode::initialize_auxiliary_timer()
   if (period_ms<2 || period_ms>20)
     throw std::invalid_argument("auxiliary_control_period_ms must be between 2 and 20 ms");
   const bool enabled=declare_parameter<bool>("dji_auxiliary.enabled",true);
-  auto& settings=dji_settings_;
-  const auto read=[this](const char* suffix,double value) {
-    return declare_parameter<double>(std::string("dji_auxiliary.")+suffix,value);
-  };
-  settings.position_kp=read("position_kp",settings.position_kp);
-  settings.position_ki=read("position_ki",settings.position_ki);
-  settings.position_kd=read("position_kd",settings.position_kd);
-  settings.position_integral_limit=read("position_integral_limit",settings.position_integral_limit);
-  settings.speed_kp=read("speed_kp",settings.speed_kp);
-  settings.speed_ki=read("speed_ki",settings.speed_ki);
-  settings.speed_kd=read("speed_kd",settings.speed_kd);
-  settings.speed_integral_limit=read("speed_integral_limit",settings.speed_integral_limit);
-  settings.max_speed_rpm=read("max_speed_rpm",settings.max_speed_rpm);
-  settings.max_current_raw=read("max_current_raw",settings.max_current_raw);
-  settings.min_deg=read("min_deg",settings.min_deg);
-  settings.max_deg=read("max_deg",settings.max_deg);
+  dji_min_deg_=declare_parameter<double>("dji_auxiliary.min_deg",-360.0);
+  dji_max_deg_=declare_parameter<double>("dji_auxiliary.max_deg",360.0);
+  if (dji_min_deg_>=dji_max_deg_ || dji_min_deg_>0 || dji_max_deg_<0)
+    throw std::invalid_argument("invalid DJI position range");
   if (enabled) {
     dji_axis_=std::make_unique<DJIMotor>();
-    settings.configure(*dji_axis_,static_cast<uint16_t>(period_ms));
+    DJI_Motor_Init(dji_axis_.get(),DJI_MOTOR_TYPE_2006,5);
+    auto& position=dji_axis_->PID.PosPID;
+    auto& speed=dji_axis_->PID.SpeedPID;
+    position={}; speed={};
+    // Same M2006 position-axis tuning as 2027R1_upper/System/Config.c.
+    position.Kp=declare_parameter<double>("dji_auxiliary.position_kp",90.0);
+    position.Ki=declare_parameter<double>("dji_auxiliary.position_ki",0.0);
+    position.Kd=declare_parameter<double>("dji_auxiliary.position_kd",100.0);
+    position.LimitIntegral=declare_parameter<double>("dji_auxiliary.position_integral_limit",0.0);
+    position.LimitOutput=declare_parameter<double>("dji_auxiliary.max_speed_rpm",100.0);
+    speed.Kp=declare_parameter<double>("dji_auxiliary.speed_kp",90.0);
+    speed.Ki=declare_parameter<double>("dji_auxiliary.speed_ki",0.5);
+    speed.Kd=declare_parameter<double>("dji_auxiliary.speed_kd",0.002);
+    speed.LimitIntegral=declare_parameter<double>("dji_auxiliary.speed_integral_limit",2000.0);
+    speed.LimitOutput=declare_parameter<double>("dji_auxiliary.max_current_raw",8000.0);
+    if (position.Kp<=0 || speed.Kp<=0 || position.Ki<0 || position.Kd<0 || speed.Ki<0 || speed.Kd<0 ||
+        position.LimitIntegral<0 || speed.LimitIntegral<0 || position.LimitOutput<=0 ||
+        speed.LimitOutput<=0 || speed.LimitOutput>DJI_MOTOR_2006_SPEED_PID_LIMIT)
+      throw std::invalid_argument("invalid DJI PID or output limit");
+    position.flag.BasePeriodMs=speed.flag.BasePeriodMs=10;
+    position.flag.ActualPeriodMs=speed.flag.ActualPeriodMs=static_cast<uint16_t>(period_ms);
+    dji_axis_->Motor.mode=MOTOR_POSITION;
+    dji_axis_->Motor.PosTar=0;
     dji_sending_=true;
     RCLCPP_INFO(get_logger(),"M2006 ID5 startup position target=0 deg; auxiliary period=%d ms",period_ms);
   }
@@ -40,9 +50,10 @@ void MotorNode::initialize_auxiliary_timer()
     if (!dji_axis_ || !dji_sending_) return;
     // PID uses the configured 5ms period; no receive timestamp or elapsed-time wrapper.
     DJIMotor_Control_Update(dji_axis_.get());
-    std::array<uint8_t,8> data{};
-    DJI_PackCurrents(data.data(),static_cast<int16_t>(dji_axis_->Motor.CurTar),0,0,0);
-    if (!write_frame(motor_control::DjiPositionSettings::command_id,data.data(),data.size())) {
+    if (!DJI_Can_Set(DJI_CAN_MOTOR_GROUP_5_8,
+        [](void* context,uint16_t id,const uint8_t* data,uint8_t length) {
+          return static_cast<MotorNode*>(context)->write_frame(id,data,length);
+        },this,static_cast<int16_t>(dji_axis_->Motor.CurTar),0,0,0)) {
       dji_axis_->Motor.mode=MOTOR_IDLE;
       dji_axis_->Motor.CurTar=0; // Subsequent callbacks retry zero, not the old target.
       return;

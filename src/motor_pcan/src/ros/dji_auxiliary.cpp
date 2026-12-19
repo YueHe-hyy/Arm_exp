@@ -9,7 +9,7 @@ void MotorNode::dji_move(const motor_pcan::srv::DjiMove::Request& request,
     response.message="M2006 ID5 disabled in startup configuration; no CAN frame sent";
     return;
   }
-  if (request.target_deg<dji_settings_.min_deg || request.target_deg>dji_settings_.max_deg) {
+  if (request.target_deg<dji_min_deg_ || request.target_deg>dji_max_deg_) {
     response.success=false;
     response.message="DJI target is outside the configured position range";
     return;
@@ -32,7 +32,7 @@ bool MotorNode::dji_stop_locked()
   Pid_ResetState(&dji_axis_->PID.SpeedPID,dji_axis_->Motor.SpeedMea);
   if (!dji_sending_) return true;
   const std::array<uint8_t,8> data{};
-  const bool success=write_frame(motor_control::DjiPositionSettings::command_id,data.data(),data.size());
+  const bool success=write_frame(DJI_CAN_STDID_CMD_5_8,data.data(),data.size());
   if (success) {
     dji_sending_=false;
   }

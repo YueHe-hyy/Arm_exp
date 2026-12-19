@@ -1,4 +1,4 @@
-#include "motor_pcan/motor/dji_position.hpp"
+#include "motor_pcan/motor/DJI_Motor.h"
 #include <cassert>
 #include <cmath>
 #include <cstring>
@@ -8,13 +8,20 @@ static bool capture(void* context,uint16_t id,const uint8_t* data,uint8_t length
     auto& saved=*static_cast<Saved*>(context);
     assert(length==8); ++saved.sends; saved.id=id; std::memcpy(saved.data,data,8); return true;
 }
-int main() {
-    motor_control::DjiPositionSettings settings;
-    settings.position_kp=4; settings.position_kd=0;
-    settings.speed_kp=30; settings.speed_ki=0; settings.speed_kd=0;
-    settings.max_speed_rpm=10; settings.max_current_raw=1000;
+// Test fixture only; production initializes the same C fields directly in timer.cpp.
+static DJIMotor make_test_motor(uint16_t period) {
     DJIMotor motor{};
-    settings.configure(motor,5);
+    DJI_Motor_Init(&motor,DJI_MOTOR_TYPE_2006,5);
+    motor.PID.PosPID={}; motor.PID.SpeedPID={};
+    motor.PID.PosPID.Kp=4; motor.PID.PosPID.LimitOutput=10;
+    motor.PID.SpeedPID.Kp=30; motor.PID.SpeedPID.LimitOutput=1000;
+    motor.PID.PosPID.flag.BasePeriodMs=motor.PID.SpeedPID.flag.BasePeriodMs=10;
+    motor.PID.PosPID.flag.ActualPeriodMs=motor.PID.SpeedPID.flag.ActualPeriodMs=period;
+    motor.Motor.mode=MOTOR_POSITION;
+    return motor;
+}
+int main() {
+    DJIMotor motor=make_test_motor(5);
     assert(motor.Motor.ID==5 && motor.Type==DJI_MOTOR_TYPE_2006);
     assert(motor.Motor.mode==MOTOR_POSITION && motor.Motor.PosTar==0);
     DJIMotor_Control_Update(&motor);
@@ -51,15 +58,14 @@ int main() {
     Process_DJI_Frame(0x205,false,data,8,&motor);
     DJIMotor_Control_Update(&motor);
     assert(motor.Motor.CurTar<0); // Hold startup zero after disturbance, without move.
-    settings.max_current_raw=10001;
-    bool rejected=false;
-    try { settings.configure(motor,5); } catch(const std::invalid_argument&) { rejected=true; }
-    assert(rejected);
-    motor_control::DjiPositionSettings timed;
-    timed.position_kp=100; timed.position_kd=0;
-    timed.speed_kp=1; timed.speed_ki=.5; timed.speed_kd=0;
-    DJIMotor at5{},at2{};
-    timed.configure(at5,5); timed.configure(at2,2);
+    motor.PID.SpeedPID.LimitOutput=50;
+    DJIMotor_Control_Update(&motor);
+    assert(std::abs(motor.Motor.CurTar)<=50);
+    DJIMotor at5=make_test_motor(5),at2=make_test_motor(2);
+    for (auto* m : {&at5,&at2}) {
+        m->PID.PosPID.Kp=100; m->PID.PosPID.LimitOutput=100;
+        m->PID.SpeedPID.Kp=1; m->PID.SpeedPID.Ki=.5; m->PID.SpeedPID.LimitIntegral=2000;
+    }
     Process_DJI_Frame(0x205,false,data,8,&at5);
     Process_DJI_Frame(0x205,false,data,8,&at2);
     at5.Motor.PosTar=at2.Motor.PosTar=1;
