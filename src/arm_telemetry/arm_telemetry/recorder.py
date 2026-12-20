@@ -15,7 +15,7 @@ from typing import Optional
 
 import rclpy
 from arm_controller.msg import JointReference, MotionEvent
-from motor_pcan.msg import ArmCommand, ArmState
+from motor_pcan.msg import ArmCommand, ArmState, MotorControlState
 from rclpy.executors import SingleThreadedExecutor
 from rclpy.node import Node
 from rclpy.qos import QoSProfile, ReliabilityPolicy
@@ -25,6 +25,7 @@ from .plotting import ArmPlot, save_motion_plot, initialize_plot_worker
 
 
 JOINTS = ("big", "small", "wrist")
+MOTOR_FIELDS = ('velocity_command_native', 'velocity_feedback_native', 'motor_kd', 'gravity_feedforward_nm', 'friction_feedforward_nm', 'total_feedforward_nm', 'modeled_total_torque_nm', 'feedback_torque_nm', 'feedback_age_sec')
 STREAMS = ("state", "command", "reference")
 MOTION_PRE_SEC = 0.25
 MOTION_POST_SEC = 1.0
@@ -82,6 +83,11 @@ class Recording:
         self.reference_writer = csv.writer(self.reference_file)
         self.state_writer.writerow(STATE_COLUMNS)
         self.reference_writer.writerow(REFERENCE_COLUMNS)
+        self.motor_file = files.enter_context(
+            (directory / "motor_control.csv").open("x", newline="", encoding="utf-8"))
+        self.motor_writer = csv.writer(self.motor_file)
+        self.motor_writer.writerow((*TIME_COLUMNS, "stamp_sec", "stamp_nanosec", "enable_sequence",
+            *(f"{j}_{field}" for field in MOTOR_FIELDS for j in JOINTS)))
         self.flush()
         self.started_at = started_at.isoformat(timespec="milliseconds")
         self.started_ns = started_ns
@@ -135,6 +141,14 @@ class Recording:
         source_time=elapsed+(msg.stamp.sec*1_000_000_000+msg.stamp.nanosec-wall)/1e9
         self.remember("command", (source_time, *torques))
 
+    def on_motor_control(self, msg):
+        # CSV only: no plotting/history duplication. Native velocity units:
+        # big rad/s, small turn/s, wrist rad/s; torque is motor output-shaft N*m.
+        elapsed, wall = self.stamp()
+        self.motor_writer.writerow((elapsed, self.started_at, self.received_text(wall), wall,
+            msg.stamp.sec, msg.stamp.nanosec, msg.enable_sequence,
+            *(value for field in MOTOR_FIELDS for value in getattr(msg, field))))
+
     def on_reference(self, msg):
         elapsed, wall = self.stamp()
         values = (*msg.joint_angle, *msg.joint_velocity, *msg.joint_acceleration)
@@ -177,6 +191,7 @@ class Recording:
         self.finishing_motions = remaining
 
     def flush(self):
+        self.motor_file.flush()
         self.velocity_file.flush()
         self.state_file.flush()
         self.reference_file.flush()
@@ -233,6 +248,8 @@ def run(node, stopped, started_at, started_ns):
         jobs={}
         recording = Recording(directory, started_at, started_ns, files)
         sensor_qos = QoSProfile(depth=5, reliability=ReliabilityPolicy.BEST_EFFORT)
+        node.create_subscription(MotorControlState, "motor_node/arm/motor_control",
+                                 recording.on_motor_control, sensor_qos)
         node.create_subscription(ArmState, state_topic, recording.on_state, sensor_qos)
         node.create_subscription(JointReference, reference_topic, recording.on_reference, sensor_qos)
         node.create_subscription(ArmCommand, command_topic, recording.on_command, sensor_qos)

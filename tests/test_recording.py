@@ -36,6 +36,8 @@ with tempfile.TemporaryDirectory() as folder:
         rec.on_command(command)
         rec.on_reference(SimpleNamespace(stamp=stamp(1_090_000_000),
             joint_angle=[19.,-145.,125.],joint_velocity=[0.,1.,2.],joint_acceleration=[0.,0.,0.]))
+        rec.on_motor_control(SimpleNamespace(stamp=stamp(1_100_000_000), enable_sequence=3,
+            **{field: [1.0, 2.0, 3.0] for field in module.MOTOR_FIELDS}))
         rec.flush()
         with (directory/"joint_state.csv").open(encoding="utf-8") as f:
             assert len(list(csv.reader(f)))==21
@@ -50,13 +52,15 @@ with tempfile.TemporaryDirectory() as folder:
         rec.finish_ready(force=True)
         motion=rec.ready_motions.get_nowait()
         assert motion.number==1 and motion.outcome=="completed"
+        rec.on_motor_control(SimpleNamespace(stamp=stamp(1_100_000_000), enable_sequence=3,
+            **{field: [1.0, 2.0, 3.0] for field in module.MOTOR_FIELDS}))
         rec.flush()
     assert {p.name for p in directory.iterdir()}=={
-        "joint_state.csv","joint_reference.csv","velocity_command.csv"}
-    for name in ("velocity_command.csv","joint_state.csv","joint_reference.csv"):
+        "joint_state.csv","joint_reference.csv","velocity_command.csv","motor_control.csv"}
+    for name in ("motor_control.csv","velocity_command.csv","joint_state.csv","joint_reference.csv"):
         with (directory/name).open(newline="",encoding="utf-8") as f:
             rows=list(csv.reader(f))
-        assert len(rows)==(21 if name=="joint_state.csv" else 2),name
+        assert len(rows)==(21 if name=="joint_state.csv" else 3 if name=="motor_control.csv" else 2),name
         assert all(len(row)==len(rows[0]) for row in rows[1:]),name
     with (directory/"joint_state.csv").open(encoding="utf-8") as f:
         row=list(csv.DictReader(f))[-1]
@@ -67,4 +71,4 @@ with tempfile.TemporaryDirectory() as folder:
         assert row["enable_sequence"]=="3"
         assert float(row["wrist_commanded_velocity_deg_s"])==3.
         assert float(row["small_commanded_torque_nm"])==.2
-print("Full-rate recording, source timestamps, immediate motion events and three CSV schemas passed")
+print("Full-rate recording, source timestamps, immediate motion events and motor diagnostic CSV schemas passed")
