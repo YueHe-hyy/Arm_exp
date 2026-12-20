@@ -1,3 +1,32 @@
+from bisect import bisect_left
+import signal
+import os
+
+
+def initialize_plot_worker():
+    signal.signal(signal.SIGINT, signal.SIG_IGN)
+    if hasattr(os,"nice"):
+        os.nice(10)
+    import matplotlib
+    matplotlib.use("Agg")
+
+
+def angle_errors(state, reference):
+    # Pair independently received streams using source time, not recorder callback time.
+    reference=sorted(reference,key=lambda row:row[0])
+    times=[row[0] for row in reference]
+    errors=[]
+    for measured in state:
+        index=bisect_left(times,measured[0])
+        candidates=reference[max(0,index-1):index+1]
+        if not candidates:
+            continue
+        planned=min(candidates,key=lambda row:abs(row[0]-measured[0]))
+        if abs(planned[0]-measured[0])<=0.01:
+            errors.append((measured[0],*(measured[i]-planned[i] for i in range(1,4))))
+    return errors
+
+
 class ArmPlot:
     joints = ("Big", "Small", "Wrist")
     colors = ("#1268a8", "#ba5b1b", "#25784e")
@@ -47,12 +76,7 @@ class ArmPlot:
         self.update_lines(self.torque, command, 1)
         axis_data = [state or reference, state or reference, reference, command]
         if self.error is not None:
-            feedback_by_stamp = {row[-1]: row for row in state}
-            error = []
-            for planned in reference:
-                measured = feedback_by_stamp.get(planned[-1])
-                if measured is not None:
-                    error.append((planned[0], *(measured[i] - planned[i] for i in range(1, 4))))
+            error = angle_errors(state, reference)
             self.update_lines(self.error, error, 1)
             axis_data.append(error)
         for axis, has_data in zip(self.axes, axis_data):

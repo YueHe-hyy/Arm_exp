@@ -13,6 +13,7 @@ cc -std=c11 -Wall -Wextra -I"$root/src/motor_pcan/include" -c "$root/src/motor_p
 g++ -std=c++17 -Wall -Wextra -I"$root/src/motor_pcan/include" "$root/tests/test_dji_position.cpp" "$check_dir/pid.o" "$check_dir/dji_motor.o" -lm -o "$check_dir/dji"
 "$check_dir/dji"
 python3 "$root/tests/test_recording.py"
+python3 "$root/tests/test_plot_process.py"
 python3 "$root/tests/test_feedback_timing.py"
 g++ -std=c++17 -Wall -Wextra -pthread -I"$root/src/motor_pcan/include" "$root/tests/test_enable_origin.cpp" -o "$check_dir/origin"
 "$check_dir/origin"

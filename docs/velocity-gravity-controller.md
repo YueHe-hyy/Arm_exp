@@ -23,6 +23,8 @@
 四舍五入标签feedback_tick以本次使能第一条反馈时间为基准，round((接收时间-基准)/control_dt)，仅作诊断；不修改原始时间，不用标签筛选或等待。/motor_node/arm/state由控制器每拍发布，stamp为实际控制拍时间，feedback_stamp保留各轴原始接收时间，feedback_tick保留标签。原记录器继续读这个三轴合成话题；它不代表每拍每轴都收到新CAN帧。实际控制不是硬实时；反馈缓存允许稍早数据，三轴不保证同步采样。
 joint_state.csv新增每轴feedback_stamp_ns、feedback_tick、feedback_age_sec，分别记录原始接收时间、最近拍标签和控制拍相对该轴接收时间的年龄；原角度/速度列及绘图输入保持兼容。
 记录器仅保存CSV及每次运动图片，不再创建实时窗口或退出时生成overview.png；show_plot和window_sec启动参数已删除。每次运动仍包含起点前0.25秒、结束后1秒，使用Agg后端，不依赖桌面显示服务。既有历史日志图片保留。
+记录器保留原200Hz数据流，每条实际收到的状态/参考/指令均记录，不使用100ms降采样；数据订阅depth=5、Best Effort，短缓存降低持续旧消息积压，过载时允许丢记录。运动事件保持即时处理。新日志仅保留joint_state.csv（实测角度/速度与反馈时间）、joint_reference.csv（参考角度/速度/加速度）、velocity_command.csv（下发目标角、修正速度、重力前馈、阻尼、参考速度及摩擦开关/比例）；不再订阅或生成motor_control.csv、torque_command.csv、wrist_torque_breakdown.csv。控制指令日志不代表电机实测扭矩或电机层叠加后的最终电流。
+运动图片交由一个独立spawn进程生成，Linux绘图进程nice增加10降低调度优先级；采集进程不导入Matplotlib。图横坐标采用消息原始时间映射到录制时间，误差按最近原始时间匹配（最大间隔10ms）。停机时等待已提交图片完成。独立进程减少GIL竞争，但不承诺共享CPU、内存和磁盘资源下对控制完全无影响。原始时间戳保留供分析使用；历史日志文件不删除。
 轨迹按控制拍时间取规划采样点，保留原规划采样间隔；PID及速度变化率使用实际回调时间差（上限2倍control_dt）。低层仍收到命令立即发送，但命令现在来自独立周期控制，不再依赖每拍都凑齐三轴新反馈。单轴短时漏帧不会切断整个命令/反馈循环，持续失联仍由超时保护处理。更改了消息接口，motor_pcan、arm_controller与arm_telemetry必须重新构建并一起重启，不能混用旧消息定义。
 驱动和控制器看门狗均每100ms检查一次（10Hz），与控制/辅助电机周期独立。反馈/指令超时阈值仍为100ms，故障通常在失联约100～200ms后检出，另受系统调度延迟影响。
 驱动的看门狗检查已直接合入check_can_status()，由can_check_timer_统一调度，周期使用can_check_period_ms=100。已删除独立control_watchdog函数及定时器；控制器节点的反馈看门狗仍独立运行。

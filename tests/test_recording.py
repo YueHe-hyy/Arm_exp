@@ -1,4 +1,4 @@
-"""Exercise CSV recording callbacks without ROS or a live motor."""
+"""Exercise full-rate CSV recording without ROS; retain every delivered sample."""
 import ast
 import csv
 from contextlib import ExitStack
@@ -6,7 +6,6 @@ from datetime import datetime
 from pathlib import Path
 import sys
 import tempfile
-import time
 from types import ModuleType, SimpleNamespace
 
 source = Path(__file__).resolve().parents[1] / "src/arm_telemetry/arm_telemetry/recorder.py"
@@ -18,39 +17,54 @@ tree.body = [node for node in tree.body if not (
 module = ModuleType("recording_under_test")
 sys.modules[module.__name__] = module
 exec(compile(tree, str(source), "exec"), module.__dict__)
+BASE=1_800_000_000_000_000_000
+stamp=lambda ns: SimpleNamespace(sec=(BASE+ns)//1_000_000_000,nanosec=(BASE+ns)%1_000_000_000)
 with tempfile.TemporaryDirectory() as folder:
-    directory = Path(folder)
+    directory=Path(folder)
     with ExitStack() as files:
-        rec = module.Recording(directory, datetime.now(), time.monotonic_ns(), files)
-        msg = SimpleNamespace(stamp=SimpleNamespace(sec=1, nanosec=2), enable_sequence=3,
-            joint_velocity=[1., 2., 3.], joint_torque=[.1, .2, .3], motor_kd=[1., 1., .2])
-        rec.on_command(msg)
-        msg.joint_angle = [135., -145., 125.]
-        msg.feedback_stamp = [SimpleNamespace(sec=1, nanosec=0)]*3
-        msg.feedback_tick = [0, 0, 0]
-        rec.on_state(msg)
-        for field in rec.motor_fields:
-            setattr(msg, field, [1., 2., 3.])
-        msg.friction_feedforward_nm = [0., .52, .05]
-        msg.total_feedforward_nm = [.1, .72, .35]
-        rec.on_motor_control(msg)
+        rec=module.Recording(directory,datetime.now(),0,files)
+        rec.stamp=lambda:(.1,BASE+1_100_000_000)
+        def state(angle):
+            return SimpleNamespace(stamp=stamp(1_090_000_000),joint_angle=[angle,-145.,125.],
+                joint_velocity=[1.,2.,3.],feedback_stamp=[stamp(1_088_000_000)]*3,
+                feedback_tick=[18,18,18])
+        for angle in range(20): rec.on_state(state(angle))
+        command=SimpleNamespace(stamp=stamp(1_090_000_000),enable_sequence=3,
+            joint_angle=[19.,-145.,125.],joint_velocity=[1.,2.,3.],joint_torque=[.1,.2,.3],
+            motor_kd=[1.,1.,.2],reference_joint_velocity=[0.,1.,2.],
+            control_mode=1,friction_scale=.5,friction_allowed=True)
+        rec.on_command(command)
+        rec.on_reference(SimpleNamespace(stamp=stamp(1_090_000_000),
+            joint_angle=[19.,-145.,125.],joint_velocity=[0.,1.,2.],joint_acceleration=[0.,0.,0.]))
         rec.flush()
-    for name in ("velocity_command.csv", "motor_control.csv", "torque_command.csv", "joint_state.csv"):
-        with (directory/name).open(newline="", encoding="utf-8") as file:
-            rows = list(csv.reader(file))
-        assert len(rows) == 2, (name, rows)
-        assert len(rows[0]) == len(rows[1]), name
-    with (directory/"joint_state.csv").open(newline="", encoding="utf-8") as file:
-        row=list(csv.DictReader(file))[0]
-        assert int(row["big_feedback_stamp_ns"]) == 1_000_000_000
-        assert float(row["big_feedback_age_sec"]) == 2e-9
-    with (directory/"velocity_command.csv").open(newline="", encoding="utf-8") as file:
-        row=list(csv.DictReader(file))[0]
-        assert row["enable_sequence"] == "3"
-        assert float(row["wrist_commanded_velocity_deg_s"]) == 3.0
-    with (directory/"motor_control.csv").open(newline="", encoding="utf-8") as file:
-        row=list(csv.DictReader(file))[0]
-        assert float(row["small_friction_feedforward_nm"]) == .52
-        assert float(row["wrist_friction_feedforward_nm"]) == .05
-        assert float(row["small_total_feedforward_nm"]) == .72
-print("telemetry CSV schema and callbacks passed")
+        with (directory/"joint_state.csv").open(encoding="utf-8") as f:
+            assert len(list(csv.reader(f)))==21
+        assert len(rec.buffers["state"])==20
+        assert rec.buffers["state"][-1][1]==19.
+        assert abs(rec.buffers["state"][0][0]-.09)<1e-9
+        rec.on_motion_event(SimpleNamespace(stamp=stamp(1_100_000_000),event="started",
+            mode="MOVING_JOINT",kp=[1.,2.,3.],kd=[1.,1.,.2]))
+        assert rec.active_motion is not None
+        rec.on_motion_event(SimpleNamespace(stamp=stamp(1_200_000_000),event="completed",
+            mode="MOVING_JOINT"))
+        rec.finish_ready(force=True)
+        motion=rec.ready_motions.get_nowait()
+        assert motion.number==1 and motion.outcome=="completed"
+        rec.flush()
+    assert {p.name for p in directory.iterdir()}=={
+        "joint_state.csv","joint_reference.csv","velocity_command.csv"}
+    for name in ("velocity_command.csv","joint_state.csv","joint_reference.csv"):
+        with (directory/name).open(newline="",encoding="utf-8") as f:
+            rows=list(csv.reader(f))
+        assert len(rows)==(21 if name=="joint_state.csv" else 2),name
+        assert all(len(row)==len(rows[0]) for row in rows[1:]),name
+    with (directory/"joint_state.csv").open(encoding="utf-8") as f:
+        row=list(csv.DictReader(f))[-1]
+        assert float(row["big_angle_deg"])==19.
+        assert float(row["big_feedback_age_sec"])==.002
+    with (directory/"velocity_command.csv").open(encoding="utf-8") as f:
+        row=list(csv.DictReader(f))[0]
+        assert row["enable_sequence"]=="3"
+        assert float(row["wrist_commanded_velocity_deg_s"])==3.
+        assert float(row["small_commanded_torque_nm"])==.2
+print("Full-rate recording, source timestamps, immediate motion events and three CSV schemas passed")
