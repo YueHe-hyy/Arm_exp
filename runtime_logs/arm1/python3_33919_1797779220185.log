@@ -1,0 +1,12 @@
+[INFO] [1797779220.217291984] [arm1.arm_telemetry_node]: Recording motor_node/arm/state, motor_node/arm/command, and arm_controller_node/joint_reference to /home/yuehe/RC/arm_main/telemetry_logs/arm1/2026-12-20_23-07-00_dx4hqeot
+[INFO] [1797779285.679492036] [arm1.arm_telemetry_node]: Saved motion plot to /home/yuehe/RC/arm_main/telemetry_logs/arm1/2026-12-20_23-07-00_dx4hqeot/motion_001_23-07-37-950_friction_calibration.png
+[INFO] [1797779346.124961313] [arm1.arm_telemetry_node]: Saved motion plot to /home/yuehe/RC/arm_main/telemetry_logs/arm1/2026-12-20_23-07-00_dx4hqeot/motion_002_23-08-43-724_friction_calibration.png
+[INFO] [1797779388.816721915] [arm1.arm_telemetry_node]: Saved motion plot to /home/yuehe/RC/arm_main/telemetry_logs/arm1/2026-12-20_23-07-00_dx4hqeot/motion_003_23-09-26-352_friction_calibration.png
+[INFO] [1797779440.146376361] [arm1.arm_telemetry_node]: Saved motion plot to /home/yuehe/RC/arm_main/telemetry_logs/arm1/2026-12-20_23-07-00_dx4hqeot/motion_004_23-10-17-733_friction_calibration.png
+[INFO] [1797779515.630966759] [arm1.arm_telemetry_node]: Saved motion plot to /home/yuehe/RC/arm_main/telemetry_logs/arm1/2026-12-20_23-07-00_dx4hqeot/motion_005_23-11-43-167_friction_calibration.png
+[INFO] [1797779551.316157962] [arm1.arm_telemetry_node]: Saved motion plot to /home/yuehe/RC/arm_main/telemetry_logs/arm1/2026-12-20_23-07-00_dx4hqeot/motion_006_23-12-18-852_friction_calibration.png
+[INFO] [1797779581.682903520] [arm1.arm_telemetry_node]: Saved motion plot to /home/yuehe/RC/arm_main/telemetry_logs/arm1/2026-12-20_23-07-00_dx4hqeot/motion_007_23-12-53-274_friction_calibration.png
+[INFO] [1797779596.317882344] [arm1.arm_telemetry_node]: Saved motion plot to /home/yuehe/RC/arm_main/telemetry_logs/arm1/2026-12-20_23-07-00_dx4hqeot/motion_008_23-13-08-003_friction_calibration.png
+[INFO] [1797779613.563163406] [arm1.arm_telemetry_node]: Saved motion plot to /home/yuehe/RC/arm_main/telemetry_logs/arm1/2026-12-20_23-07-00_dx4hqeot/motion_009_23-13-25-151_friction_calibration.png
+[INFO] [1797779625.087675397] [arm1.arm_telemetry_node]: Saved motion plot to /home/yuehe/RC/arm_main/telemetry_logs/arm1/2026-12-20_23-07-00_dx4hqeot/motion_010_23-13-36-757_friction_calibration.png
+[INFO] [1797779637.720609539] [arm1.arm_telemetry_node]: Saved CSV files and per-motion plots in /home/yuehe/RC/arm_main/telemetry_logs/arm1/2026-12-20_23-07-00_dx4hqeot

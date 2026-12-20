@@ -1,0 +1,9 @@
+1797777956.0516629 [INFO] [launch]: All log files can be found below /home/yuehe/RC/arm_main/runtime_logs/2026-12-20-22-45-56-050962-ubuntu-10587
+1797777956.0517857 [INFO] [launch]: Default logging verbosity is set to INFO
+1797777956.0777812 [INFO] [motor_node-1]: process started with pid [10632]
+1797777956.0778797 [INFO] [arm_controller_node-2]: process started with pid [10634]
+1797777956.0779157 [INFO] [arm_telemetry_node-3]: process started with pid [10636]
+1797778034.8065798 [WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+1797778035.0144148 [INFO] [arm_controller_node-2]: process has finished cleanly [pid 10634]
+1797778035.0151370 [INFO] [motor_node-1]: process has finished cleanly [pid 10632]
+1797778035.0957158 [INFO] [arm_telemetry_node-3]: process has finished cleanly [pid 10636]

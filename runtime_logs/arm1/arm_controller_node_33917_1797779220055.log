@@ -1,0 +1,29 @@
+[INFO] [1797779220.059540247] [arm1.arm_controller_node]: FSM started in WAIT_FEEDBACK
+[INFO] [1797779225.255028695] [arm1.arm_controller_node]: WAIT_FEEDBACK -> HOLD
+[INFO] [1797779257.950349694] [arm1.arm_controller_node]: HOLD -> FRICTION_CALIBRATION
+[INFO] [1797779283.809783695] [arm1.arm_controller_node]: FRICTION_CALIBRATION -> HOLD
+[INFO] [1797779323.724449632] [arm1.arm_controller_node]: HOLD -> FRICTION_CALIBRATION
+[INFO] [1797779344.655209797] [arm1.arm_controller_node]: FRICTION_CALIBRATION -> HOLD
+[INFO] [1797779366.352942215] [arm1.arm_controller_node]: HOLD -> FRICTION_CALIBRATION
+[INFO] [1797779387.234479896] [arm1.arm_controller_node]: FRICTION_CALIBRATION -> HOLD
+[INFO] [1797779417.733144526] [arm1.arm_controller_node]: HOLD -> FRICTION_CALIBRATION
+[INFO] [1797779438.664453300] [arm1.arm_controller_node]: FRICTION_CALIBRATION -> HOLD
+[INFO] [1797779503.167936978] [arm1.arm_controller_node]: HOLD -> FRICTION_CALIBRATION
+[INFO] [1797779514.108732513] [arm1.arm_controller_node]: FRICTION_CALIBRATION -> HOLD
+[INFO] [1797779538.852331827] [arm1.arm_controller_node]: HOLD -> FRICTION_CALIBRATION
+[INFO] [1797779549.833270889] [arm1.arm_controller_node]: FRICTION_CALIBRATION -> HOLD
+[INFO] [1797779573.274974487] [arm1.arm_controller_node]: HOLD -> FRICTION_CALIBRATION
+[INFO] [1797779580.246609364] [arm1.arm_controller_node]: FRICTION_CALIBRATION -> HOLD
+[INFO] [1797779588.003047438] [arm1.arm_controller_node]: HOLD -> FRICTION_CALIBRATION
+[INFO] [1797779594.944007637] [arm1.arm_controller_node]: FRICTION_CALIBRATION -> HOLD
+[INFO] [1797779605.151514664] [arm1.arm_controller_node]: HOLD -> FRICTION_CALIBRATION
+[INFO] [1797779612.121486384] [arm1.arm_controller_node]: FRICTION_CALIBRATION -> HOLD
+[INFO] [1797779616.758293878] [arm1.arm_controller_node]: HOLD -> FRICTION_CALIBRATION
+[INFO] [1797779623.699814987] [arm1.arm_controller_node]: FRICTION_CALIBRATION -> HOLD
+[ERROR] [1797779633.123684390] [arm1.arm_controller_node]: HOLD -> FAULT: joint feedback timed out
+[WARN] [1797779633.224184247] [arm1.arm_controller_node]: Motor disable service rejected the request
+[WARN] [1797779634.224621269] [arm1.arm_controller_node]: Motor disable service rejected the request
+[WARN] [1797779635.324414637] [arm1.arm_controller_node]: Motor disable service rejected the request
+[WARN] [1797779636.424169025] [arm1.arm_controller_node]: Motor disable service rejected the request
+[WARN] [1797779637.424276152] [arm1.arm_controller_node]: Motor disable service rejected the request
+[INFO] [1797779637.669546671] [rclcpp]: signal_handler(SIGINT/SIGTERM)

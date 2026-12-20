@@ -1,0 +1,19 @@
+[INFO] [1797778903.502900548] [arm1.arm_controller_node]: FSM started in WAIT_FEEDBACK
+[INFO] [1797778908.018774693] [arm1.arm_controller_node]: WAIT_FEEDBACK -> HOLD
+[INFO] [1797778921.126669097] [arm1.arm_controller_node]: HOLD -> MOVING_JOINT
+[INFO] [1797778922.631348404] [arm1.arm_controller_node]: MOVING_JOINT -> HOLD
+[INFO] [1797778955.636910861] [arm1.arm_controller_node]: HOLD -> MOVING_CARTESIAN
+[INFO] [1797778956.644145193] [arm1.arm_controller_node]: MOVING_CARTESIAN -> HOLD
+[INFO] [1797779006.965112281] [arm1.arm_controller_node]: HOLD -> MOVING_JOINT
+[INFO] [1797779008.469385560] [arm1.arm_controller_node]: MOVING_JOINT -> HOLD
+[INFO] [1797779030.724542266] [arm1.arm_controller_node]: HOLD -> MOVING_CARTESIAN
+[INFO] [1797779031.728269983] [arm1.arm_controller_node]: MOVING_CARTESIAN -> HOLD
+[INFO] [1797779041.105942395] [arm1.arm_controller_node]: HOLD -> MOVING_JOINT
+[INFO] [1797779042.608016574] [arm1.arm_controller_node]: MOVING_JOINT -> HOLD
+[ERROR] [1797779055.797783491] [arm1.arm_controller_node]: HOLD -> FAULT: joint feedback timed out
+[WARN] [1797779055.898611123] [arm1.arm_controller_node]: Motor disable service rejected the request
+[WARN] [1797779056.898712573] [arm1.arm_controller_node]: Motor disable service rejected the request
+[WARN] [1797779057.999152397] [arm1.arm_controller_node]: Motor disable service rejected the request
+[WARN] [1797779059.098413806] [arm1.arm_controller_node]: Motor disable service rejected the request
+[WARN] [1797779060.198621930] [arm1.arm_controller_node]: Motor disable service rejected the request
+[INFO] [1797779060.651075627] [rclcpp]: signal_handler(SIGINT/SIGTERM)
