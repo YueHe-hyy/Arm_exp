@@ -21,7 +21,7 @@ exec(compile(tree, str(source), "exec"), module.__dict__)
 with tempfile.TemporaryDirectory() as folder:
     directory = Path(folder)
     with ExitStack() as files:
-        rec = module.Recording(directory, 15, datetime.now(), time.monotonic_ns(), files)
+        rec = module.Recording(directory, datetime.now(), time.monotonic_ns(), files)
         msg = SimpleNamespace(stamp=SimpleNamespace(sec=1, nanosec=2), enable_sequence=3,
             joint_velocity=[1., 2., 3.], joint_torque=[.1, .2, .3], motor_kd=[1., 1., .2])
         rec.on_command(msg)

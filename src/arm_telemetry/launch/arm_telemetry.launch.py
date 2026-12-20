@@ -17,8 +17,6 @@ def default_output_dir():
 def generate_launch_description():
     parameters = {
         "output_dir": ParameterValue(LaunchConfiguration("output_dir"), value_type=str),
-        "show_plot": ParameterValue(LaunchConfiguration("show_plot"), value_type=bool),
-        "window_sec": ParameterValue(LaunchConfiguration("window_sec"), value_type=float),
         "state_topic": ParameterValue(LaunchConfiguration("state_topic"), value_type=str),
         "command_topic": ParameterValue(LaunchConfiguration("command_topic"), value_type=str),
         "reference_topic": ParameterValue(LaunchConfiguration("reference_topic"), value_type=str),
@@ -26,8 +24,6 @@ def generate_launch_description():
     }
     return LaunchDescription([
         DeclareLaunchArgument("output_dir", default_value=default_output_dir()),
-        DeclareLaunchArgument("show_plot", default_value="true"),
-        DeclareLaunchArgument("window_sec", default_value="15.0"),
         DeclareLaunchArgument("state_topic", default_value="/motor_node/arm/state"),
         DeclareLaunchArgument("command_topic", default_value="/motor_node/arm/command"),
         DeclareLaunchArgument("reference_topic", default_value="/arm_controller_node/joint_reference"),

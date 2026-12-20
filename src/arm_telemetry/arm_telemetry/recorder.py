@@ -7,7 +7,7 @@ from pathlib import Path
 from queue import Empty, SimpleQueue
 import signal
 from tempfile import mkdtemp
-from threading import Event, Lock, Thread
+from threading import Event, Thread
 import time
 from typing import Optional
 
@@ -19,13 +19,14 @@ from rclpy.node import Node
 from rclpy.qos import QoSProfile, ReliabilityPolicy
 from rclpy.signals import SignalHandlerOptions
 
-from .plotting import ArmPlot, read_plot_rows, save_motion_plot
+from .plotting import ArmPlot, save_motion_plot
 
 
 JOINTS = ("big", "small", "wrist")
 STREAMS = ("state", "command", "reference")
 MOTION_PRE_SEC = 0.25
 MOTION_POST_SEC = 1.0
+MOTION_HISTORY_SEC = 15.0  # Retain history for delayed motion-start event delivery.
 TIME_COLUMNS = (
     "elapsed_sec", "recording_started_at_iso8601", "received_at_iso8601", "received_unix_ns",
 )
@@ -68,7 +69,7 @@ class MotionCapture:
 
 
 class Recording:
-    def __init__(self, directory, window, started_at, started_ns, files):
+    def __init__(self, directory, started_at, started_ns, files):
         self.state_file = files.enter_context(
             (directory / "joint_state.csv").open("x", newline="", encoding="utf-8"))
         self.motor_file = files.enter_context(
@@ -102,8 +103,6 @@ class Recording:
         self.flush()
         self.started_at = started_at.isoformat(timespec="milliseconds")
         self.started_ns = started_ns
-        self.window = window
-        self.lock = Lock()
         self.buffers = {stream: deque(maxlen=50_000) for stream in STREAMS}
         self.motion_count = 0
         self.active_motion = None
@@ -118,12 +117,11 @@ class Recording:
         return datetime.fromtimestamp(wall / 1e9).astimezone().isoformat(timespec="milliseconds")
 
     def remember(self, stream, row):
-        with self.lock:
-            buffer = self.buffers[stream]
-            buffer.append(row)
-            cutoff = row[0] - max(self.window, MOTION_PRE_SEC)
-            while buffer and buffer[0][0] < cutoff:
-                buffer.popleft()
+        buffer = self.buffers[stream]
+        buffer.append(row)
+        cutoff = row[0] - MOTION_HISTORY_SEC
+        while buffer and buffer[0][0] < cutoff:
+            buffer.popleft()
         # ROS 回调同属单线程 executor，运动采样和事件顺序交接。
         if self.active_motion is not None:
             self.active_motion.samples[stream].append(row)
@@ -205,14 +203,6 @@ class Recording:
                 remaining.append(motion)
         self.finishing_motions = remaining
 
-    def snapshot(self):
-        elapsed, _ = self.stamp()
-        with self.lock:
-            cutoff = elapsed - self.window
-            samples = tuple([row for row in self.buffers[stream] if row[0] >= cutoff]
-                            for stream in STREAMS)
-            return (*samples, elapsed)
-
     def flush(self):
         self.motor_file.flush()
         self.velocity_file.flush()
@@ -252,8 +242,6 @@ def export_ready_motions(recording, directory, logger):
 def run(node, stopped, started_at, started_ns):
     output = Path(node.declare_parameter(
         "output_dir", str(Path.cwd() / "telemetry_logs")).value).expanduser()
-    show_plot = node.declare_parameter("show_plot", True).value
-    window = node.declare_parameter("window_sec", 15.0).value
     state_topic = node.declare_parameter("state_topic", "/motor_node/arm/state").value
     command_topic = node.declare_parameter("command_topic", "/motor_node/arm/command").value
     reference_topic = node.declare_parameter(
@@ -262,23 +250,15 @@ def run(node, stopped, started_at, started_ns):
         "wrist_breakdown_topic", "/arm_controller_node/wrist_torque_breakdown").value
     motion_event_topic = node.declare_parameter(
         "motion_event_topic", "/arm_controller_node/motion_event").value
-    if window <= 0:
-        raise ValueError("window_sec must be positive")
-
-    # 导入 Matplotlib 前选择后端，无窗口录制时不依赖显示服务。
+    # Only export per-motion images; no GUI event loop or final overview.
     import matplotlib
-    if not show_plot:
-        matplotlib.use("Agg")
-    else:
-        matplotlib.use("TkAgg")
-    import matplotlib.pyplot as plt
+    matplotlib.use("Agg")
 
-    live_plot = ArmPlot(plt) if show_plot else None
     output.mkdir(parents=True, exist_ok=True)
     directory = Path(mkdtemp(prefix=started_at.strftime("%Y-%m-%d_%H-%M-%S_"), dir=output))
     failures = []
     with ExitStack() as files:
-        recording = Recording(directory, window, started_at, started_ns, files)
+        recording = Recording(directory, started_at, started_ns, files)
         sensor_qos = QoSProfile(depth=100, reliability=ReliabilityPolicy.BEST_EFFORT)
         node.create_subscription(ArmState, state_topic, recording.on_state, sensor_qos)
         node.create_subscription(JointReference, reference_topic, recording.on_reference, sensor_qos)
@@ -304,48 +284,15 @@ def run(node, stopped, started_at, started_ns):
         logger.info(f"Recording {state_topic}, {command_topic}, and {reference_topic} to {directory}")
         thread.start()
         try:
-            if live_plot:
-                timer = live_plot.figure.canvas.new_timer(interval=100)
-
-                def refresh():
-                    if stopped.is_set():
-                        plt.close(live_plot.figure)
-                        return
-                    export_ready_motions(recording, directory, logger)
-                    state, command, reference, elapsed = recording.snapshot()
-                    live_plot.update(state, command, reference,
-                                     (max(0.0, elapsed - window), max(window, elapsed)))
-                    live_plot.figure.canvas.draw_idle()
-
-                timer.add_callback(refresh)
-                timer.start()
-                try:
-                    plt.show()
-                finally:
-                    timer.stop()
-            else:
-                while not stopped.wait(0.10):
-                    export_ready_motions(recording, directory, logger)
+            while not stopped.wait(0.10):
+                export_ready_motions(recording, directory, logger)
         finally:
             executor.shutdown()
             thread.join()
             recording.finish_ready(force=True)
             export_ready_motions(recording, directory, logger)
 
-    # 磁盘中的 CSV 保存完整采样；仅对最终总览图进行均匀抽点。
-    matplotlib.use("Agg")
-    overview = ArmPlot(plt)
-    overview.figure.suptitle(f"Arm telemetry | Started {recording.started_at}")
-    state, state_end = read_plot_rows(
-        directory / "joint_state.csv", ("elapsed_sec", *STATE_COLUMNS[-6:]))
-    command, command_end = read_plot_rows(
-        directory / "torque_command.csv", ("elapsed_sec", *COMMAND_COLUMNS[-3:]))
-    reference, reference_end = read_plot_rows(
-        directory / "joint_reference.csv", ("elapsed_sec", *REFERENCE_COLUMNS[-9:]))
-    overview.update(state, command, reference, (0.0, max(1.0, state_end, command_end, reference_end)))
-    overview.figure.savefig(directory / "overview.png", dpi=150)
-    plt.close(overview.figure)
-    node.get_logger().info(f"Saved CSV files and overview.png in {directory}")
+    node.get_logger().info(f"Saved CSV files and per-motion plots in {directory}")
     if failures:
         raise failures[0]
 
