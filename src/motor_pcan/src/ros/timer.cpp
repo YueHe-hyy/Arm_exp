@@ -23,15 +23,10 @@ void MotorNode::initialize_auxiliary_timer()
     speed.Kd=declare_parameter<double>("dji_auxiliary.speed_kd",0.002);
     speed.LimitIntegral=declare_parameter<double>("dji_auxiliary.speed_integral_limit",2000.0);
     speed.LimitOutput=declare_parameter<double>("dji_auxiliary.max_current_raw",8000.0);
-    if (position.Kp<=0 || speed.Kp<=0 || position.Ki<0 || position.Kd<0 || speed.Ki<0 || speed.Kd<0 ||
-        position.LimitIntegral<0 || speed.LimitIntegral<0 || position.LimitOutput<=0 ||
-        speed.LimitOutput<=0 || speed.LimitOutput>DJI_MOTOR_2006_SPEED_PID_LIMIT)
-      throw std::invalid_argument("invalid DJI PID or output limit");
     position.flag.BasePeriodMs=speed.flag.BasePeriodMs=10;
     position.flag.ActualPeriodMs=speed.flag.ActualPeriodMs=static_cast<uint16_t>(period_ms);
     dji_axis_->Motor.mode=MOTOR_POSITION;
     dji_axis_->Motor.PosTar=0;
-    dji_sending_=true;
     RCLCPP_INFO(get_logger(),"M2006 ID5 startup position target=0 deg; auxiliary period=%d ms",period_ms);
   }
   auxiliary_timer_=create_wall_timer(std::chrono::milliseconds(period_ms),[this] {
@@ -43,19 +38,12 @@ void MotorNode::initialize_auxiliary_timer()
       DamiaoMotor_Transmit(&dm4310_joint);
 
     // M2006 ID5: the host runs position -> speed -> current each callback.
-    if (!dji_axis_ || !dji_sending_) return;
+    if (!dji_axis_) return;
     // PID uses the configured 5ms period; no receive timestamp or elapsed-time wrapper.
     DJIMotor_Control_Update(dji_axis_.get());
-    if (!DJI_Can_Set(DJI_CAN_MOTOR_GROUP_5_8,
+    DJI_Can_Set(DJI_CAN_MOTOR_GROUP_5_8,
         [](void* context,uint16_t id,const uint8_t* data,uint8_t length) {
           return static_cast<MotorNode*>(context)->write_frame(id,data,length);
-        },this,static_cast<int16_t>(dji_axis_->Motor.CurTar),0,0,0)) {
-      dji_axis_->Motor.mode=MOTOR_IDLE;
-      dji_axis_->Motor.CurTar=0; // Subsequent callbacks retry zero, not the old target.
-      return;
-    }
-    if (dji_axis_->Motor.mode==MOTOR_IDLE) {
-      dji_sending_=false;
-    }
+        },this,static_cast<int16_t>(dji_axis_->Motor.CurTar),0,0,0);
   },callback_group_);
 }

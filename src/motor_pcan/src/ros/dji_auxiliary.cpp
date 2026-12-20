@@ -11,25 +11,6 @@ void MotorNode::dji_move(const motor_pcan::srv::DjiMove::Request& request,
   }
   dji_axis_->Motor.PosTar=static_cast<float>(request.target_deg);
   dji_axis_->Motor.mode=MOTOR_POSITION;
-  Pid_ResetState(&dji_axis_->PID.PosPID,dji_axis_->Motor.PosMea);
-  Pid_ResetState(&dji_axis_->PID.SpeedPID,dji_axis_->Motor.SpeedMea);
-  dji_sending_=true;
   response.success=true;
   response.message="DJI position target accepted; hold until stop";
-}
-
-bool MotorNode::dji_stop_locked()
-{
-  if (!dji_axis_) return true;
-  dji_axis_->Motor.mode=MOTOR_IDLE;
-  dji_axis_->Motor.CurTar=0;
-  Pid_ResetState(&dji_axis_->PID.PosPID,dji_axis_->Motor.PosMea);
-  Pid_ResetState(&dji_axis_->PID.SpeedPID,dji_axis_->Motor.SpeedMea);
-  if (!dji_sending_) return true;
-  const std::array<uint8_t,8> data{};
-  const bool success=write_frame(DJI_CAN_STDID_CMD_5_8,data.data(),data.size());
-  if (success) {
-    dji_sending_=false;
-  }
-  return success;
 }

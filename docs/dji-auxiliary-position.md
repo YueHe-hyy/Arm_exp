@@ -53,3 +53,5 @@ bash tests/run_control_checks.sh
 原生检查覆盖：启动零目标、等待反馈时零电流、未调用move时扰动回位、move改变目标、反馈过零、限幅、5ms周期积分换算、失能后不因反馈自动恢复。完整ROS2构建及真机验证仍需在Linux执行。
 
 实现简化：节点直接持有参考C驱动的DJIMotor结构体。接收处直接调用Process_DJI_Frame，不再经DjiPositionAxis::receive，也不转换time_since_epoch秒数。timer.cpp直接初始化DJIMotor/PID字段并调用DJIMotor_Control_Update、DJI_Can_Set，dji_position.hpp及其配置类已删除。大疆接收分支只解析帧，不记录时间、不额外比较计数。PID按定时器配置周期计算；原参考驱动在连续1000次控制计算无新反馈后将电流置零（5ms周期下约5秒），反馈恢复后可继续原模式/目标。其他三轴的100ms运动反馈看门狗不变。
+
+大疆发送按参考方式持续周期运行：MOTOR_IDLE由原驱动计算为零电流，并继续周期打包发送。已删除dji_sending_、dji_stop_locked、单次零电流后停发、发送失败时额外切换模式、move/失能时额外重置PID历史，以及节点层的PID参数合法性检查。move仅写目标和MOTOR_POSITION；整体失能仅将大疆置为MOTOR_IDLE，下一辅助周期发送零电流。原驱动的PID限幅、反馈计数检查、协议打包仍保留；通用CAN写失败上报和整机保护仍由公共代码负责。

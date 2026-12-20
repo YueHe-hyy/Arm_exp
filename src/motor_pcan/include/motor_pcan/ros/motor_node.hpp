@@ -56,7 +56,6 @@ private:
   void publish_feedback();
   void check_can_status();
   void initialize_auxiliary_timer();
-  bool dji_stop_locked(); // caller holds dji_mutex_
   void dji_move(const motor_pcan::srv::DjiMove::Request& request,
                 motor_pcan::srv::DjiMove::Response& response);
   void set_calibration_mode(bool enabled, std_srvs::srv::SetBool::Response &response);
@@ -86,7 +85,6 @@ private:
   std::mutex dji_mutex_{};
   // M2006 ID5 starts in position mode with target 0; no homing operation.
   std::unique_ptr<DJIMotor> dji_axis_{};
-  bool dji_sending_=false;
   rclcpp::Service<motor_pcan::srv::DjiMove>::SharedPtr dji_move_service_{};
   rclcpp::TimerBase::SharedPtr auxiliary_timer_{};
   std::atomic_bool receiving_{true};

@@ -614,8 +614,9 @@ bool MotorNode::disable_motors()
   const bool dm4310_ok = DamiaoMotor_Disable(&dm4310_joint);
   if (!dm4310_ok)
     RCLCPP_WARN(get_logger(), "DM4310: failed to send disable command");
-  const bool dji_ok=dji_stop_locked();
-  const bool success=damiao_ok && htdw_ok && cubemars_ok && dm4310_ok && dji_ok;
+  // Native DJI idle mode produces zero current in the regular periodic sender.
+  if (dji_axis_) dji_axis_->Motor.mode=MOTOR_IDLE;
+  const bool success=damiao_ok && htdw_ok && cubemars_ok && dm4310_ok;
   stop_retry_pending_=!success;
   next_stop_retry_=SteadyClock::now()+std::chrono::seconds(1);
   return success;
