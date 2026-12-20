@@ -40,7 +40,7 @@ ros2 service call /arm1/motor_node/disable std_srvs/srv/Trigger '{}'
 
 ## 参数分层
 
-公共配置仍在motor_pcan/config/motor.yaml、arm_controller/config/arm_controller.yaml、arm_targets.yaml。节点匹配改成/**/motor_node和/**/arm_controller_node，以便同一份配置适配根节点或命名空间节点。参数值未改。
+公共配置仍在motor_pcan/config/motor.yaml、arm_controller/config/arm_controller.yaml、arm_targets.yaml。前两者使用/**/motor_node和/**/arm_controller_node；arm_targets.yaml使用/**，兼容Humble的ros2 param load。目标文件只传给控制器，手动加载也只影响命令指定的节点，不会同时修改两臂或触发运动。
 
 各臂覆盖文件在arm_bringup/config/arm1.yaml和arm2.yaml。分别保存标定、联动、摩擦、P/Kd和重力参数；公共文件未覆盖的Ki、限幅等也可在单臂覆盖文件中新增。控制器加载顺序为公共控制配置→公共目标→单臂覆盖，后者优先；电机配置为公共电机配置→单臂覆盖→启动CAN参数。当前2号臂有效参数与接入前相同；1号臂仅以2号臂参数作为初始值，尚未独立实机标定。
 

@@ -56,6 +56,7 @@ private:
   void publish_feedback();
   void check_can_status();
   void initialize_auxiliary_timer();
+  void run_dji_control();
   void dji_move(const motor_pcan::srv::DjiMove::Request& request,
                 motor_pcan::srv::DjiMove::Response& response);
   void set_calibration_mode(bool enabled, std_srvs::srv::SetBool::Response &response);
@@ -89,6 +90,7 @@ private:
   rclcpp::TimerBase::SharedPtr auxiliary_timer_{};
   std::atomic_bool receiving_{true};
   std::thread receive_thread_{};
+  std::thread dji_control_thread_{};
   std::thread feedback_publish_thread_{};
   std::mutex feedback_publish_mutex_;
   std::condition_variable feedback_publish_cv_;
@@ -293,4 +295,5 @@ inline MotorNode::MotorNode() : Node("motor_node") {
   });
   receive_thread_ = std::thread(&MotorNode::receive_frames, this);
   feedback_publish_thread_ = std::thread(&MotorNode::publish_feedback, this);
+  if (dji_axis_) dji_control_thread_ = std::thread(&MotorNode::run_dji_control, this);
 }

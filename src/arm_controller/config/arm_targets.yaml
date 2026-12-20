@@ -1,4 +1,6 @@
-/**/arm_controller_node:
+# ros2 param load (Humble) supports /** or an exact node name, not /**/node.
+# This file is passed only to the selected controller; loading it does not move an arm.
+/**:
   ros__parameters:
     # 关节角使用度，时长使用秒。修改后可运行 ros2 param load 加载。
     joint_target:

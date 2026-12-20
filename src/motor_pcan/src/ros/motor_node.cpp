@@ -198,6 +198,7 @@ void MotorNode::check_can_status()
  */
 MotorNode::~MotorNode() {
   receiving_ = false;
+  if (dji_control_thread_.joinable()) dji_control_thread_.join();
   if (receive_thread_.joinable())
     receive_thread_.join();
   feedback_publish_cv_.notify_all();

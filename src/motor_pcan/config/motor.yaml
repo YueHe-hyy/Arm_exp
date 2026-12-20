@@ -6,8 +6,8 @@
     can_check_period_ms: 100  # Shared CAN status + feedback/command watchdog check.
     feedback_timeout_sec: 0.10
     command_timeout_sec: 0.10
-    # Both auxiliary motors use this same 5ms/200Hz callback in src/ros/timer.cpp.
-    auxiliary_control_period_ms: 1
+    # DM4310 uses this ROS timer; M2006 has its own fixed-1ms thread.
+    auxiliary_control_period_ms: 10
     dji_auxiliary:
       enabled: true
       # M2006 ID5 on can0; 2027R1_upper wrist/suction PID (10ms base).
@@ -62,6 +62,6 @@
       motor_id: 2
       kp: 40.0
       kd: 4.0
-      # Period is now shared via auxiliary_control_period_ms above.
+      # DM4310 period is configured by auxiliary_control_period_ms above.
       # 固定零偏：绝对式编码器在用户"0°"方向的读数（rad）。move 的目标角会叠加此偏移。
       zero_offset_rad: -1.765

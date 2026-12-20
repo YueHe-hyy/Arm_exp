@@ -2,7 +2,7 @@
 
 void MotorNode::initialize_auxiliary_timer()
 {
-  const int period_ms=declare_parameter<int>("auxiliary_control_period_ms",5);
+  const int period_ms=declare_parameter<int>("auxiliary_control_period_ms",10);
   const bool enabled=declare_parameter<bool>("dji_auxiliary.enabled",true);
   if (enabled) {
     dji_axis_=std::make_unique<DJIMotor>();
@@ -22,26 +22,40 @@ void MotorNode::initialize_auxiliary_timer()
     speed.LimitIntegral=declare_parameter<double>("dji_auxiliary.speed_integral_limit",2000.0);
     speed.LimitOutput=declare_parameter<double>("dji_auxiliary.max_current_raw",8000.0);
     position.flag.BasePeriodMs=speed.flag.BasePeriodMs=10;
-    position.flag.ActualPeriodMs=speed.flag.ActualPeriodMs=static_cast<uint16_t>(period_ms);
+    position.flag.ActualPeriodMs=speed.flag.ActualPeriodMs=1;
     dji_axis_->Motor.mode=MOTOR_POSITION;
     dji_axis_->Motor.PosTar=0;
-    RCLCPP_INFO(get_logger(),"M2006 ID5 startup position target=0 deg; auxiliary period=%d ms",period_ms);
+    RCLCPP_INFO(get_logger(),"M2006 ID5 startup position target=0 deg; control thread period=1 ms");
   }
   auxiliary_timer_=create_wall_timer(std::chrono::milliseconds(period_ms),[this] {
-    // One callback, both auxiliary motors at 5ms. Locks also serialize PID updates.
-    std::scoped_lock lock(dm4310_mutex_,dji_mutex_);
-
-    // Bottom DM4310: its drive runs MIT position control; send current target fields.
+    std::lock_guard<std::mutex> lock(dm4310_mutex_);
     if (dm4310_joint.ctrl_mode==DAMIAO_CTRL_MIT)
       DamiaoMotor_Transmit(&dm4310_joint);
+  },callback_group_);
+}
 
-    // M2006 ID5: the host runs position -> speed -> current each callback.
-    if (!dji_axis_) return;
-    // PID uses the configured 5ms period; no receive timestamp or elapsed-time wrapper.
-    DJIMotor_Control_Update(dji_axis_.get());
+void MotorNode::run_dji_control()
+{
+  auto next=std::chrono::steady_clock::now();
+  while (receiving_) {
+    int16_t current;
+    {
+      std::lock_guard<std::mutex> lock(dji_mutex_);
+      DJIMotor_Control_Update(dji_axis_.get());
+      current=static_cast<int16_t>(dji_axis_->Motor.CurTar);
+    }
+    // Send outside the feedback lock; ROS only updates the target/mode.
     DJI_Can_Set(DJI_CAN_MOTOR_GROUP_5_8,
         [](void* context,uint16_t id,const uint8_t* data,uint8_t length) {
           return static_cast<MotorNode*>(context)->write_frame(id,data,length);
-        },this,static_cast<int16_t>(dji_axis_->Motor.CurTar),0,0,0);
-  },callback_group_);
+        },this,current,0,0,0);
+    next+=std::chrono::milliseconds(1);
+    const auto now=std::chrono::steady_clock::now();
+    if (next<=now) next=now+std::chrono::milliseconds(1); // No catch-up burst.
+    std::this_thread::sleep_until(next);
+  }
+  DJI_Can_Set(DJI_CAN_MOTOR_GROUP_5_8,
+      [](void* context,uint16_t id,const uint8_t* data,uint8_t length) {
+        return static_cast<MotorNode*>(context)->write_frame(id,data,length);
+      },this,0,0,0,0);
 }
