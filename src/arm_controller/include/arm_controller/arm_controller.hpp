@@ -35,9 +35,7 @@ private:
     void requestDisable(TimePoint now);
 
     arm_controller::ArmFsm fsm_;
-    std::chrono::nanoseconds control_period_{};
     // 以第一帧反馈定相，记录上一拍的对齐时间。
-    std::optional<std::chrono::nanoseconds> last_control_tick_;
     rclcpp::Subscription<motor_pcan::msg::ArmState>::SharedPtr state_subscriber_;
     rclcpp::Publisher<motor_pcan::msg::ArmCommand>::SharedPtr command_publisher_;
     rclcpp::Publisher<arm_controller::msg::JointReference>::SharedPtr reference_publisher_;

@@ -48,8 +48,6 @@ ArmController::ArmController()
     disable_client_ = create_client<Trigger>(kDisableService);
 
     // 定时器检查反馈超时并处理驱动失能，速度和重力指令计算由反馈回调触发。
-    const auto dt = std::chrono::duration<double>(get_parameter("control_dt").as_double());
-    control_period_ = std::chrono::round<std::chrono::nanoseconds>(dt);
     // Watchdog cadence is independent of the 5ms trajectory/PID control period.
     feedback_watchdog_timer_ = create_wall_timer(std::chrono::milliseconds(100), [this] { onFeedbackWatchdog(); });
     // 运行时更新位置外环和MIT阻尼增益：ros2 param set 触发，校验后写入状态机。
@@ -181,7 +179,6 @@ void ArmController::onRobotState(const motor_pcan::msg::ArmState& message)
                 publishMotionEvent(fsm_.mode(), "interrupted", rclcpp::Clock(RCL_SYSTEM_TIME).now());
             fsm_.restartFeedbackSession();
         }
-        last_control_tick_.reset();
         enable_sequence_=message.enable_sequence;
     }
     const auto previous = fsm_.mode();
@@ -190,23 +187,8 @@ void ArmController::onRobotState(const motor_pcan::msg::ArmState& message)
     const Joints velocity(message.joint_velocity[0], message.joint_velocity[1], message.joint_velocity[2]);
     const auto received_at = Clock::now();
     const auto stamp = std::chrono::nanoseconds(rclcpp::Time(message.stamp).nanoseconds());
-    auto control_tick = stamp;
-    if (last_control_tick_ && stamp >= *last_control_tick_)
-    {
-        const auto elapsed = stamp - *last_control_tick_;
-        if (elapsed < control_period_)
-        {
-            // 拍间的消息仍更新反馈并检查限位，但不重复计算力矩。
-            fsm_.receive(position, velocity, *last_control_tick_, received_at);
-            reportTransition(previous);
-            return;
-        }
-        // 向下对齐到控制节拍，多跨了几拍时直接使用最新节拍。
-        control_tick -= elapsed % control_period_;
-    }
-    // 首帧或时间回拨时，直接用当前时间戳重新定相。
-    last_control_tick_ = control_tick;
-    fsm_.receive(position, velocity, control_tick, received_at);
+    // 每组新反馈立即计算一次，直接使用反馈时间，不再按5ms筛选或向下对齐。
+    fsm_.receive(position, velocity, stamp, received_at);
     const auto output = fsm_.step();
     // FAULT suppresses output.
     reportTransition(previous);
