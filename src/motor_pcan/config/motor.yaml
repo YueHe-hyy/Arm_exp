@@ -2,7 +2,7 @@ motor_node:
   ros__parameters:
     # 单路 SocketCAN 接口，三台电机共用一个总线。
     can_interface: can0
-    state_publish_period_ms: 5
+    # Arm state publishes immediately after all three axes have new motion feedback.
     can_check_period_ms: 100  # Shared CAN status + feedback/command watchdog check.
     feedback_timeout_sec: 0.10
     command_timeout_sec: 0.10

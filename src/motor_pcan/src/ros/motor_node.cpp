@@ -248,6 +248,8 @@ void MotorNode::receive_frames() {
       continue;
     }
     if (result == PcanTransport::ReadResult::frame) {
+      const auto received_at = this->now();
+      bool motion_feedback = false;
       // 按 CAN ID 分发到对应电机；反馈都是标准帧，扩展帧不处理。
       if (frame.extended)
         continue;
@@ -258,6 +260,7 @@ void MotorNode::receive_frames() {
         const auto before=damiao_big_joint.rx_count;
         Process_Damiao_Motor_Frame(id, frame.data, frame.length, &damiao_big_joint);
         if (damiao_big_joint.rx_count!=before) {
+          motion_feedback = true;
           last_feedback_[0]=SteadyClock::now();
           capture_enable_origin(0,damiao_big_joint.rx_Pos);
         }
@@ -267,12 +270,14 @@ void MotorNode::receive_frames() {
         const auto before=htdw_small_joint.state_rx_count;
         if (HTDWMotor_ProcessFrame(&htdw_small_joint, id, false, frame.data, frame.length) &&
             htdw_small_joint.state_rx_count!=before) {
+          motion_feedback = true;
           last_feedback_[1]=SteadyClock::now();
           capture_enable_origin(1,htdw_small_joint.state.position);
         }
       } else if (id == cubemars_wrist_joint.id) {
         std::lock_guard<std::mutex> lock(cubemars_mutex_);
         if (AKMotor_ProcessFrame(&cubemars_wrist_joint, id, false, frame.data, frame.length)) {
+          motion_feedback = true;
           last_feedback_[2]=SteadyClock::now();
           capture_enable_origin(2,cubemars_wrist_joint.state.position);
         }
@@ -281,6 +286,9 @@ void MotorNode::receive_frames() {
         if (dji_axis_)
           Process_DJI_Frame(id,false,frame.data,frame.length,dji_axis_.get());
       }
+      // Axis locks above have been released. Only arm motion frames can publish a set.
+      if (motion_feedback)
+        publish_arm_state(received_at);
     }
   }
 }
@@ -392,23 +400,25 @@ bool MotorNode::feedback_fresh() const
 /**
  * @brief 发布机械臂三个自由度的角度和角速度。
  *
- * ROS定时器读取各电机原生反馈，按标定参数换算为关节角度和角速度，单位为度和度/秒。
+ * CAN接收线程在三轴各有新运动反馈后立即发布，时间戳为最后一条反馈的主机接收时间。
+ * 不等待独立发布定时器；这表示接收时间，不能当作三轴共同的电机采样时间。
  * 达妙大臂写入下标0，高擎小臂写入下标1，AK40-10腕部写入下标2。
  */
-void MotorNode::publish_arm_state() {
+void MotorNode::publish_arm_state(const rclcpp::Time &received_at) {
   ArmState state;
-  state.stamp = this->now();
-
-  const auto calibration = readBigSmallCalibration(*this);
-
-  const auto wrist_motor = get_parameter("joint_mapping.wrist.motor_endpoints_rad").as_double_array();
-  const auto wrist_joint = get_parameter("joint_mapping.wrist.joint_endpoints_deg").as_double_array();
-  const auto wrist_slope = (wrist_joint[1] - wrist_joint[0]) / (wrist_motor[1] - wrist_motor[0]);
+  state.stamp = received_at;
 
   {
     std::scoped_lock lock(damiao_mutex_, htdw_mutex_, cubemars_mutex_);
     if (calibration_mode_ || !startup_feedback_ready() || !feedback_fresh())
       return;
+    const auto counts = feedback_counts();
+    for (std::size_t i=0; i<counts.size(); ++i)
+      if (counts[i] == published_feedback_counts_[i]) return;
+    const auto calibration = readBigSmallCalibration(*this);
+    const auto wrist_motor = get_parameter("joint_mapping.wrist.motor_endpoints_rad").as_double_array();
+    const auto wrist_joint = get_parameter("joint_mapping.wrist.joint_endpoints_deg").as_double_array();
+    const auto wrist_slope = (wrist_joint[1] - wrist_joint[0]) / (wrist_motor[1] - wrist_motor[0]);
     state.enable_sequence=enable_sequence_;
     const auto origin=enable_origin_.snapshot();
     if (!origin) return;
@@ -427,6 +437,7 @@ void MotorNode::publish_arm_state() {
     state.joint_velocity[1] = small_motor_velocity - calibration.big_to_small_ratio * big_velocity;
     state.joint_angle[2] = angles[2];
     state.joint_velocity[2] = cubemars_wrist_joint.state.velocity * wrist_slope;
+    published_feedback_counts_ = counts;
   }
   arm_state_publisher_->publish(state);
 }
@@ -482,6 +493,7 @@ bool MotorNode::enable_motors()
     // Every explicit enable starts a new calibration session at the known pose.
     startup_frames_sent_=false;
     feedback_before_enable_ = feedback_counts();
+    published_feedback_counts_ = feedback_before_enable_;
     enable_origin_.begin();
     enabled_at_=SteadyClock::now();
     last_command_.reset();

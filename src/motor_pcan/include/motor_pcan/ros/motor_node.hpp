@@ -50,7 +50,7 @@ private:
   bool disable_motors();
   void command_callback(const ArmCommand &command);
   void receive_frames();
-  void publish_arm_state();
+  void publish_arm_state(const rclcpp::Time &received_at);
   void check_can_status();
   void initialize_auxiliary_timer();
   bool dji_stop_locked(); // caller holds dji_mutex_
@@ -92,7 +92,6 @@ private:
   rclcpp::Publisher<ArmState>::SharedPtr arm_state_publisher_{};
   rclcpp::Publisher<motor_pcan::msg::MotorControlState>::SharedPtr motor_control_publisher_{};
   rclcpp::Subscription<ArmCommand>::SharedPtr arm_command_subscription_{};
-  rclcpp::TimerBase::SharedPtr state_publish_timer_{};
   rclcpp::TimerBase::SharedPtr can_check_timer_{};
   rclcpp::CallbackGroup::SharedPtr callback_group_{};
   rclcpp::Service<std_srvs::srv::Trigger>::SharedPtr enable_service_{};
@@ -119,6 +118,8 @@ private:
   std::array<motor_control::FrictionSettings,3> friction_settings_{};
   std::array<motor_control::FrictionFeedforward,3> friction_{};
   std::array<uint32_t, 3> feedback_before_enable_{};
+  // Protected by all three motor mutexes; each published set needs three new frames.
+  std::array<uint32_t, 3> published_feedback_counts_{};
   motor_control::EnableOrigin enable_origin_;
   bool damiao_was_connected_{false};
   bool htdw_was_connected_{false};
@@ -246,10 +247,6 @@ inline MotorNode::MotorNode() : Node("motor_node") {
       std::chrono::milliseconds(
           declare_parameter<int>("raw_feedback_period_ms", 500)),
       [this] { log_raw_feedback(); }, callback_group_);
-  state_publish_timer_ = create_wall_timer(
-      std::chrono::milliseconds(
-          declare_parameter<int>("state_publish_period_ms", 10)),
-      [this] { publish_arm_state(); }, callback_group_);
   can_check_timer_ = create_wall_timer(
       std::chrono::milliseconds(
           declare_parameter<int>("can_check_period_ms", 100)),
