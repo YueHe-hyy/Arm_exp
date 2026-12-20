@@ -1,0 +1,325 @@
+[INFO] [1797772879.083736692] [arm1.motor_node]: M2006 ID5 startup position target=0 deg; control thread period=1 ms
+[INFO] [1797772879.583103353] [arm1.motor_node]: M2006 ID5 waiting for encoder feedback
+[INFO] [1797772879.583151638] [arm1.motor_node]: Awaiting enable origin: big raw_pos=+0.000000 rad (frames=0), small raw_pos=+0.000000 turn (frames=0), wrist raw_pos=+0.000000 rad (frames=0); joint angles not calibrated
+[INFO] [1797772880.083113789] [arm1.motor_node]: M2006 ID5 waiting for encoder feedback
+[INFO] [1797772880.083189272] [arm1.motor_node]: Awaiting enable origin: big raw_pos=+0.000000 rad (frames=0), small raw_pos=+0.000000 turn (frames=0), wrist raw_pos=+0.000000 rad (frames=0); joint angles not calibrated
+[INFO] [1797772880.583065687] [arm1.motor_node]: M2006 ID5 waiting for encoder feedback
+[INFO] [1797772880.583123501] [arm1.motor_node]: Awaiting enable origin: big raw_pos=+0.000000 rad (frames=0), small raw_pos=+0.000000 turn (frames=0), wrist raw_pos=+0.000000 rad (frames=0); joint angles not calibrated
+[INFO] [1797772881.083072161] [arm1.motor_node]: M2006 ID5 waiting for encoder feedback
+[INFO] [1797772881.083131432] [arm1.motor_node]: Awaiting enable origin: big raw_pos=+0.000000 rad (frames=0), small raw_pos=+0.000000 turn (frames=0), wrist raw_pos=+0.000000 rad (frames=0); joint angles not calibrated
+[INFO] [1797772881.583072806] [arm1.motor_node]: M2006 ID5 waiting for encoder feedback
+[INFO] [1797772881.583116451] [arm1.motor_node]: Awaiting enable origin: big raw_pos=+0.000000 rad (frames=0), small raw_pos=+0.000000 turn (frames=0), wrist raw_pos=+0.000000 rad (frames=0); joint angles not calibrated
+[INFO] [1797772882.083044547] [arm1.motor_node]: M2006 ID5 waiting for encoder feedback
+[INFO] [1797772882.083099176] [arm1.motor_node]: Awaiting enable origin: big raw_pos=+0.000000 rad (frames=0), small raw_pos=+0.000000 turn (frames=0), wrist raw_pos=+0.000000 rad (frames=0); joint angles not calibrated
+[INFO] [1797772882.583031459] [arm1.motor_node]: M2006 ID5 waiting for encoder feedback
+[INFO] [1797772882.583079783] [arm1.motor_node]: Awaiting enable origin: big raw_pos=+0.000000 rad (frames=0), small raw_pos=+0.000000 turn (frames=0), wrist raw_pos=+0.000000 rad (frames=0); joint angles not calibrated
+[INFO] [1797772883.082987582] [arm1.motor_node]: M2006 ID5 waiting for encoder feedback
+[INFO] [1797772883.083046587] [arm1.motor_node]: Awaiting enable origin: big raw_pos=+0.000000 rad (frames=0), small raw_pos=+0.000000 turn (frames=0), wrist raw_pos=+0.000000 rad (frames=0); joint angles not calibrated
+[INFO] [1797772883.582979648] [arm1.motor_node]: M2006 ID5 waiting for encoder feedback
+[INFO] [1797772883.583020529] [arm1.motor_node]: Awaiting enable origin: big raw_pos=+0.000000 rad (frames=0), small raw_pos=+0.000000 turn (frames=0), wrist raw_pos=+0.000000 rad (frames=0); joint angles not calibrated
+[INFO] [1797772884.082971183] [arm1.motor_node]: M2006 ID5 waiting for encoder feedback
+[INFO] [1797772884.083032856] [arm1.motor_node]: Awaiting enable origin: big raw_pos=+0.000000 rad (frames=0), small raw_pos=+0.000000 turn (frames=0), wrist raw_pos=+0.000000 rad (frames=0); joint angles not calibrated
+[INFO] [1797772884.582903053] [arm1.motor_node]: M2006 ID5 waiting for encoder feedback
+[INFO] [1797772884.582976520] [arm1.motor_node]: Awaiting enable origin: big raw_pos=+0.000000 rad (frames=0), small raw_pos=+0.000000 turn (frames=0), wrist raw_pos=+0.000000 rad (frames=0); joint angles not calibrated
+[INFO] [1797772885.082881578] [arm1.motor_node]: M2006 ID5 waiting for encoder feedback
+[INFO] [1797772885.082936186] [arm1.motor_node]: Awaiting enable origin: big raw_pos=+0.000000 rad (frames=0), small raw_pos=+0.000000 turn (frames=0), wrist raw_pos=+0.000000 rad (frames=0); joint angles not calibrated
+[INFO] [1797772885.582884033] [arm1.motor_node]: M2006 ID5 waiting for encoder feedback
+[INFO] [1797772885.582937178] [arm1.motor_node]: Awaiting enable origin: big raw_pos=+0.000000 rad (frames=0), small raw_pos=+0.000000 turn (frames=0), wrist raw_pos=+0.000000 rad (frames=0); joint angles not calibrated
+[INFO] [1797772886.082888861] [arm1.motor_node]: M2006 ID5 waiting for encoder feedback
+[INFO] [1797772886.082942039] [arm1.motor_node]: Awaiting enable origin: big raw_pos=+0.000000 rad (frames=0), small raw_pos=+0.000000 turn (frames=0), wrist raw_pos=+0.000000 rad (frames=0); joint angles not calibrated
+[INFO] [1797772886.582842984] [arm1.motor_node]: M2006 ID5 waiting for encoder feedback
+[INFO] [1797772886.582880187] [arm1.motor_node]: Awaiting enable origin: big raw_pos=+0.000000 rad (frames=0), small raw_pos=+0.000000 turn (frames=0), wrist raw_pos=+0.000000 rad (frames=0); joint angles not calibrated
+[INFO] [1797772887.082823182] [arm1.motor_node]: M2006 ID5 waiting for encoder feedback
+[INFO] [1797772887.082881883] [arm1.motor_node]: Awaiting enable origin: big raw_pos=+0.000000 rad (frames=0), small raw_pos=+0.000000 turn (frames=0), wrist raw_pos=+0.000000 rad (frames=0); joint angles not calibrated
+[INFO] [1797772887.582826049] [arm1.motor_node]: M2006 ID5 waiting for encoder feedback
+[INFO] [1797772887.582878734] [arm1.motor_node]: Awaiting enable origin: big raw_pos=+0.000000 rad (frames=0), small raw_pos=+0.000000 turn (frames=0), wrist raw_pos=+0.000000 rad (frames=0); joint angles not calibrated
+[INFO] [1797772888.082781865] [arm1.motor_node]: M2006 ID5 waiting for encoder feedback
+[INFO] [1797772888.082855038] [arm1.motor_node]: Awaiting enable origin: big raw_pos=+0.000000 rad (frames=0), small raw_pos=+0.000000 turn (frames=0), wrist raw_pos=+0.000000 rad (frames=0); joint angles not calibrated
+[INFO] [1797772888.582773564] [arm1.motor_node]: M2006 ID5 waiting for encoder feedback
+[INFO] [1797772888.582818768] [arm1.motor_node]: Awaiting enable origin: big raw_pos=+0.000000 rad (frames=0), small raw_pos=+0.000000 turn (frames=0), wrist raw_pos=+0.000000 rad (frames=0); joint angles not calibrated
+[INFO] [1797772889.082768176] [arm1.motor_node]: M2006 ID5 waiting for encoder feedback
+[INFO] [1797772889.082823437] [arm1.motor_node]: Awaiting enable origin: big raw_pos=+0.000000 rad (frames=0), small raw_pos=+0.000000 turn (frames=0), wrist raw_pos=+0.000000 rad (frames=0); joint angles not calibrated
+[INFO] [1797772889.582749702] [arm1.motor_node]: M2006 ID5 waiting for encoder feedback
+[INFO] [1797772889.582853860] [arm1.motor_node]: Awaiting enable origin: big raw_pos=+0.000000 rad (frames=0), small raw_pos=+0.000000 turn (frames=0), wrist raw_pos=+0.000000 rad (frames=0); joint angles not calibrated
+[INFO] [1797772890.082722403] [arm1.motor_node]: M2006 ID5 waiting for encoder feedback
+[INFO] [1797772890.082766071] [arm1.motor_node]: Awaiting enable origin: big raw_pos=+0.000000 rad (frames=0), small raw_pos=+0.000000 turn (frames=0), wrist raw_pos=+0.000000 rad (frames=0); joint angles not calibrated
+[INFO] [1797772890.582657994] [arm1.motor_node]: M2006 ID5 waiting for encoder feedback
+[INFO] [1797772890.582718060] [arm1.motor_node]: Awaiting enable origin: big raw_pos=+0.000000 rad (frames=0), small raw_pos=+0.000000 turn (frames=0), wrist raw_pos=+0.000000 rad (frames=0); joint angles not calibrated
+[INFO] [1797772891.082676119] [arm1.motor_node]: M2006 ID5 waiting for encoder feedback
+[INFO] [1797772891.082734254] [arm1.motor_node]: Awaiting enable origin: big raw_pos=+0.000000 rad (frames=0), small raw_pos=+0.000000 turn (frames=0), wrist raw_pos=+0.000000 rad (frames=0); joint angles not calibrated
+[INFO] [1797772891.582634001] [arm1.motor_node]: M2006 ID5 waiting for encoder feedback
+[INFO] [1797772891.582682943] [arm1.motor_node]: Awaiting enable origin: big raw_pos=+0.000000 rad (frames=0), small raw_pos=+0.000000 turn (frames=0), wrist raw_pos=+0.000000 rad (frames=0); joint angles not calibrated
+[INFO] [1797772892.082613961] [arm1.motor_node]: M2006 ID5 waiting for encoder feedback
+[INFO] [1797772892.082675038] [arm1.motor_node]: Awaiting enable origin: big raw_pos=+0.000000 rad (frames=0), small raw_pos=+0.000000 turn (frames=0), wrist raw_pos=+0.000000 rad (frames=0); joint angles not calibrated
+[INFO] [1797772892.582618842] [arm1.motor_node]: M2006 ID5 waiting for encoder feedback
+[INFO] [1797772892.582659598] [arm1.motor_node]: Awaiting enable origin: big raw_pos=+0.000000 rad (frames=0), small raw_pos=+0.000000 turn (frames=0), wrist raw_pos=+0.000000 rad (frames=0); joint angles not calibrated
+[INFO] [1797772893.082571430] [arm1.motor_node]: M2006 ID5 waiting for encoder feedback
+[INFO] [1797772893.082612895] [arm1.motor_node]: Awaiting enable origin: big raw_pos=+0.000000 rad (frames=0), small raw_pos=+0.000000 turn (frames=0), wrist raw_pos=+0.000000 rad (frames=0); joint angles not calibrated
+[INFO] [1797772893.582580859] [arm1.motor_node]: M2006 ID5 waiting for encoder feedback
+[INFO] [1797772893.582630618] [arm1.motor_node]: Awaiting enable origin: big raw_pos=+0.000000 rad (frames=0), small raw_pos=+0.000000 turn (frames=0), wrist raw_pos=+0.000000 rad (frames=0); joint angles not calibrated
+[INFO] [1797772894.082526103] [arm1.motor_node]: M2006 ID5 waiting for encoder feedback
+[INFO] [1797772894.082578039] [arm1.motor_node]: Awaiting enable origin: big raw_pos=+0.000000 rad (frames=0), small raw_pos=+0.000000 turn (frames=0), wrist raw_pos=+0.000000 rad (frames=0); joint angles not calibrated
+[INFO] [1797772894.582541182] [arm1.motor_node]: M2006 ID5 waiting for encoder feedback
+[INFO] [1797772894.582605617] [arm1.motor_node]: Awaiting enable origin: big raw_pos=+0.000000 rad (frames=0), small raw_pos=+0.000000 turn (frames=0), wrist raw_pos=+0.000000 rad (frames=0); joint angles not calibrated
+[INFO] [1797772895.082514998] [arm1.motor_node]: M2006 ID5 waiting for encoder feedback
+[INFO] [1797772895.082561675] [arm1.motor_node]: Awaiting enable origin: big raw_pos=+0.000000 rad (frames=0), small raw_pos=+0.000000 turn (frames=0), wrist raw_pos=+0.000000 rad (frames=0); joint angles not calibrated
+[INFO] [1797772895.582472148] [arm1.motor_node]: M2006 ID5 waiting for encoder feedback
+[INFO] [1797772895.582538628] [arm1.motor_node]: Awaiting enable origin: big raw_pos=+0.000000 rad (frames=0), small raw_pos=+0.000000 turn (frames=0), wrist raw_pos=+0.000000 rad (frames=0); joint angles not calibrated
+[INFO] [1797772896.082479832] [arm1.motor_node]: M2006 ID5 waiting for encoder feedback
+[INFO] [1797772896.082545028] [arm1.motor_node]: Awaiting enable origin: big raw_pos=+0.000000 rad (frames=0), small raw_pos=+0.000000 turn (frames=0), wrist raw_pos=+0.000000 rad (frames=0); joint angles not calibrated
+[INFO] [1797772896.582453349] [arm1.motor_node]: M2006 ID5 waiting for encoder feedback
+[INFO] [1797772896.582509471] [arm1.motor_node]: Awaiting enable origin: big raw_pos=+0.000000 rad (frames=0), small raw_pos=+0.000000 turn (frames=0), wrist raw_pos=+0.000000 rad (frames=0); joint angles not calibrated
+[INFO] [1797772897.082414221] [arm1.motor_node]: M2006 ID5 waiting for encoder feedback
+[INFO] [1797772897.082534673] [arm1.motor_node]: Awaiting enable origin: big raw_pos=+0.000000 rad (frames=0), small raw_pos=+0.000000 turn (frames=0), wrist raw_pos=+0.000000 rad (frames=0); joint angles not calibrated
+[INFO] [1797772897.582390355] [arm1.motor_node]: M2006 ID5 waiting for encoder feedback
+[INFO] [1797772897.582436685] [arm1.motor_node]: Awaiting enable origin: big raw_pos=+0.000000 rad (frames=0), small raw_pos=+0.000000 turn (frames=0), wrist raw_pos=+0.000000 rad (frames=0); joint angles not calibrated
+[INFO] [1797772898.082389539] [arm1.motor_node]: M2006 ID5 waiting for encoder feedback
+[INFO] [1797772898.082431636] [arm1.motor_node]: Awaiting enable origin: big raw_pos=+0.000000 rad (frames=0), small raw_pos=+0.000000 turn (frames=0), wrist raw_pos=+0.000000 rad (frames=0); joint angles not calibrated
+[INFO] [1797772898.582370511] [arm1.motor_node]: M2006 ID5 waiting for encoder feedback
+[INFO] [1797772898.582413282] [arm1.motor_node]: Awaiting enable origin: big raw_pos=+0.000000 rad (frames=0), small raw_pos=+0.000000 turn (frames=0), wrist raw_pos=+0.000000 rad (frames=0); joint angles not calibrated
+[INFO] [1797772899.082347538] [arm1.motor_node]: M2006 ID5 waiting for encoder feedback
+[INFO] [1797772899.082386177] [arm1.motor_node]: Awaiting enable origin: big raw_pos=+0.000000 rad (frames=0), small raw_pos=+0.000000 turn (frames=0), wrist raw_pos=+0.000000 rad (frames=0); joint angles not calibrated
+[INFO] [1797772899.582328675] [arm1.motor_node]: M2006 ID5 waiting for encoder feedback
+[INFO] [1797772899.582370185] [arm1.motor_node]: Awaiting enable origin: big raw_pos=+0.000000 rad (frames=0), small raw_pos=+0.000000 turn (frames=0), wrist raw_pos=+0.000000 rad (frames=0); joint angles not calibrated
+[INFO] [1797772900.082257911] [arm1.motor_node]: M2006 ID5 waiting for encoder feedback
+[INFO] [1797772900.082316719] [arm1.motor_node]: Awaiting enable origin: big raw_pos=+0.000000 rad (frames=0), small raw_pos=+0.000000 turn (frames=0), wrist raw_pos=+0.000000 rad (frames=0); joint angles not calibrated
+[INFO] [1797772900.582288934] [arm1.motor_node]: M2006 ID5 waiting for encoder feedback
+[INFO] [1797772900.582343876] [arm1.motor_node]: Awaiting enable origin: big raw_pos=+0.000000 rad (frames=0), small raw_pos=+0.000000 turn (frames=0), wrist raw_pos=+0.000000 rad (frames=0); joint angles not calibrated
+[INFO] [1797772901.082264664] [arm1.motor_node]: M2006 ID5 waiting for encoder feedback
+[INFO] [1797772901.082311692] [arm1.motor_node]: Awaiting enable origin: big raw_pos=+0.000000 rad (frames=0), small raw_pos=+0.000000 turn (frames=0), wrist raw_pos=+0.000000 rad (frames=0); joint angles not calibrated
+[INFO] [1797772901.582243743] [arm1.motor_node]: M2006 ID5 waiting for encoder feedback
+[INFO] [1797772901.582284307] [arm1.motor_node]: Awaiting enable origin: big raw_pos=+0.000000 rad (frames=0), small raw_pos=+0.000000 turn (frames=0), wrist raw_pos=+0.000000 rad (frames=0); joint angles not calibrated
+[INFO] [1797772902.082224152] [arm1.motor_node]: M2006 ID5 waiting for encoder feedback
+[INFO] [1797772902.082272898] [arm1.motor_node]: Awaiting enable origin: big raw_pos=+0.000000 rad (frames=0), small raw_pos=+0.000000 turn (frames=0), wrist raw_pos=+0.000000 rad (frames=0); joint angles not calibrated
+[INFO] [1797772902.582162250] [arm1.motor_node]: M2006 ID5 waiting for encoder feedback
+[INFO] [1797772902.582198292] [arm1.motor_node]: Awaiting enable origin: big raw_pos=+0.000000 rad (frames=0), small raw_pos=+0.000000 turn (frames=0), wrist raw_pos=+0.000000 rad (frames=0); joint angles not calibrated
+[INFO] [1797772903.082186075] [arm1.motor_node]: M2006 ID5 waiting for encoder feedback
+[INFO] [1797772903.082261303] [arm1.motor_node]: Awaiting enable origin: big raw_pos=+0.000000 rad (frames=0), small raw_pos=+0.000000 turn (frames=0), wrist raw_pos=+0.000000 rad (frames=0); joint angles not calibrated
+[INFO] [1797772903.582159623] [arm1.motor_node]: M2006 ID5 waiting for encoder feedback
+[INFO] [1797772903.582200627] [arm1.motor_node]: Awaiting enable origin: big raw_pos=+0.000000 rad (frames=0), small raw_pos=+0.000000 turn (frames=0), wrist raw_pos=+0.000000 rad (frames=0); joint angles not calibrated
+[INFO] [1797772904.082187078] [arm1.motor_node]: M2006 ID5 waiting for encoder feedback
+[INFO] [1797772904.082253356] [arm1.motor_node]: Awaiting enable origin: big raw_pos=+0.000000 rad (frames=0), small raw_pos=+0.000000 turn (frames=0), wrist raw_pos=+0.000000 rad (frames=0); joint angles not calibrated
+[INFO] [1797772904.582068991] [arm1.motor_node]: M2006 ID5 waiting for encoder feedback
+[INFO] [1797772904.582130169] [arm1.motor_node]: Awaiting enable origin: big raw_pos=+0.000000 rad (frames=0), small raw_pos=+0.000000 turn (frames=0), wrist raw_pos=+0.000000 rad (frames=0); joint angles not calibrated
+[INFO] [1797772905.082095854] [arm1.motor_node]: M2006 ID5 waiting for encoder feedback
+[INFO] [1797772905.082156677] [arm1.motor_node]: Awaiting enable origin: big raw_pos=+0.000000 rad (frames=0), small raw_pos=+0.000000 turn (frames=0), wrist raw_pos=+0.000000 rad (frames=0); joint angles not calibrated
+[INFO] [1797772905.582028488] [arm1.motor_node]: M2006 ID5 waiting for encoder feedback
+[INFO] [1797772905.582081044] [arm1.motor_node]: Awaiting enable origin: big raw_pos=+0.000000 rad (frames=0), small raw_pos=+0.000000 turn (frames=0), wrist raw_pos=+0.000000 rad (frames=0); joint angles not calibrated
+[INFO] [1797772906.082057191] [arm1.motor_node]: M2006 ID5 waiting for encoder feedback
+[INFO] [1797772906.082110213] [arm1.motor_node]: Awaiting enable origin: big raw_pos=+0.000000 rad (frames=0), small raw_pos=+0.000000 turn (frames=0), wrist raw_pos=+0.000000 rad (frames=0); joint angles not calibrated
+[INFO] [1797772906.582014502] [arm1.motor_node]: M2006 ID5 waiting for encoder feedback
+[INFO] [1797772906.582078352] [arm1.motor_node]: Awaiting enable origin: big raw_pos=+0.000000 rad (frames=0), small raw_pos=+0.000000 turn (frames=0), wrist raw_pos=+0.000000 rad (frames=0); joint angles not calibrated
+[INFO] [1797772907.082013198] [arm1.motor_node]: M2006 ID5 waiting for encoder feedback
+[INFO] [1797772907.082058287] [arm1.motor_node]: Awaiting enable origin: big raw_pos=+0.000000 rad (frames=0), small raw_pos=+0.000000 turn (frames=0), wrist raw_pos=+0.000000 rad (frames=0); joint angles not calibrated
+[INFO] [1797772907.581967784] [arm1.motor_node]: M2006 ID5 waiting for encoder feedback
+[INFO] [1797772907.582012308] [arm1.motor_node]: Awaiting enable origin: big raw_pos=+0.000000 rad (frames=0), small raw_pos=+0.000000 turn (frames=0), wrist raw_pos=+0.000000 rad (frames=0); joint angles not calibrated
+[INFO] [1797772908.081972925] [arm1.motor_node]: M2006 ID5 waiting for encoder feedback
+[INFO] [1797772908.082021796] [arm1.motor_node]: Awaiting enable origin: big raw_pos=+0.000000 rad (frames=0), small raw_pos=+0.000000 turn (frames=0), wrist raw_pos=+0.000000 rad (frames=0); joint angles not calibrated
+[INFO] [1797772908.581949339] [arm1.motor_node]: M2006 ID5 waiting for encoder feedback
+[INFO] [1797772908.581989989] [arm1.motor_node]: Awaiting enable origin: big raw_pos=+0.000000 rad (frames=0), small raw_pos=+0.000000 turn (frames=0), wrist raw_pos=+0.000000 rad (frames=0); joint angles not calibrated
+[INFO] [1797772909.081928568] [arm1.motor_node]: M2006 ID5 waiting for encoder feedback
+[INFO] [1797772909.081973225] [arm1.motor_node]: Awaiting enable origin: big raw_pos=+0.000000 rad (frames=0), small raw_pos=+0.000000 turn (frames=0), wrist raw_pos=+0.000000 rad (frames=0); joint angles not calibrated
+[INFO] [1797772909.581908834] [arm1.motor_node]: M2006 ID5 waiting for encoder feedback
+[INFO] [1797772909.581966927] [arm1.motor_node]: Awaiting enable origin: big raw_pos=+0.000000 rad (frames=0), small raw_pos=+0.000000 turn (frames=0), wrist raw_pos=+0.000000 rad (frames=0); joint angles not calibrated
+[INFO] [1797772910.081887359] [arm1.motor_node]: M2006 ID5 waiting for encoder feedback
+[INFO] [1797772910.081934244] [arm1.motor_node]: Awaiting enable origin: big raw_pos=+0.000000 rad (frames=0), small raw_pos=+0.000000 turn (frames=0), wrist raw_pos=+0.000000 rad (frames=0); joint angles not calibrated
+[INFO] [1797772910.581845323] [arm1.motor_node]: M2006 ID5 waiting for encoder feedback
+[INFO] [1797772910.581883395] [arm1.motor_node]: Awaiting enable origin: big raw_pos=+0.000000 rad (frames=0), small raw_pos=+0.000000 turn (frames=0), wrist raw_pos=+0.000000 rad (frames=0); joint angles not calibrated
+[INFO] [1797772911.081844922] [arm1.motor_node]: M2006 ID5 waiting for encoder feedback
+[INFO] [1797772911.081884660] [arm1.motor_node]: Awaiting enable origin: big raw_pos=+0.000000 rad (frames=0), small raw_pos=+0.000000 turn (frames=0), wrist raw_pos=+0.000000 rad (frames=0); joint angles not calibrated
+[INFO] [1797772911.581827258] [arm1.motor_node]: M2006 ID5 waiting for encoder feedback
+[INFO] [1797772911.581873078] [arm1.motor_node]: Awaiting enable origin: big raw_pos=+0.000000 rad (frames=0), small raw_pos=+0.000000 turn (frames=0), wrist raw_pos=+0.000000 rad (frames=0); joint angles not calibrated
+[INFO] [1797772912.081777088] [arm1.motor_node]: M2006 ID5 waiting for encoder feedback
+[INFO] [1797772912.081836189] [arm1.motor_node]: Awaiting enable origin: big raw_pos=+0.000000 rad (frames=0), small raw_pos=+0.000000 turn (frames=0), wrist raw_pos=+0.000000 rad (frames=0); joint angles not calibrated
+[INFO] [1797772912.581754233] [arm1.motor_node]: M2006 ID5 waiting for encoder feedback
+[INFO] [1797772912.581790441] [arm1.motor_node]: Awaiting enable origin: big raw_pos=+0.000000 rad (frames=0), small raw_pos=+0.000000 turn (frames=0), wrist raw_pos=+0.000000 rad (frames=0); joint angles not calibrated
+[INFO] [1797772913.081734896] [arm1.motor_node]: M2006 ID5 waiting for encoder feedback
+[INFO] [1797772913.081779478] [arm1.motor_node]: Awaiting enable origin: big raw_pos=+0.000000 rad (frames=0), small raw_pos=+0.000000 turn (frames=0), wrist raw_pos=+0.000000 rad (frames=0); joint angles not calibrated
+[INFO] [1797772913.581712328] [arm1.motor_node]: M2006 ID5 waiting for encoder feedback
+[INFO] [1797772913.581749453] [arm1.motor_node]: Awaiting enable origin: big raw_pos=+0.000000 rad (frames=0), small raw_pos=+0.000000 turn (frames=0), wrist raw_pos=+0.000000 rad (frames=0); joint angles not calibrated
+[INFO] [1797772914.081721956] [arm1.motor_node]: M2006 ID5 waiting for encoder feedback
+[INFO] [1797772914.081778350] [arm1.motor_node]: Awaiting enable origin: big raw_pos=+0.000000 rad (frames=0), small raw_pos=+0.000000 turn (frames=0), wrist raw_pos=+0.000000 rad (frames=0); joint angles not calibrated
+[INFO] [1797772914.581652019] [arm1.motor_node]: M2006 ID5 waiting for encoder feedback
+[INFO] [1797772914.581690221] [arm1.motor_node]: Awaiting enable origin: big raw_pos=+0.000000 rad (frames=0), small raw_pos=+0.000000 turn (frames=0), wrist raw_pos=+0.000000 rad (frames=0); joint angles not calibrated
+[INFO] [1797772915.081652226] [arm1.motor_node]: M2006 ID5 waiting for encoder feedback
+[INFO] [1797772915.081700228] [arm1.motor_node]: Awaiting enable origin: big raw_pos=+0.000000 rad (frames=0), small raw_pos=+0.000000 turn (frames=0), wrist raw_pos=+0.000000 rad (frames=0); joint angles not calibrated
+[INFO] [1797772915.581652670] [arm1.motor_node]: M2006 ID5 waiting for encoder feedback
+[INFO] [1797772915.581695662] [arm1.motor_node]: Awaiting enable origin: big raw_pos=+0.000000 rad (frames=0), small raw_pos=+0.000000 turn (frames=0), wrist raw_pos=+0.000000 rad (frames=0); joint angles not calibrated
+[INFO] [1797772916.081601553] [arm1.motor_node]: M2006 ID5 waiting for encoder feedback
+[INFO] [1797772916.081650153] [arm1.motor_node]: Awaiting enable origin: big raw_pos=+0.000000 rad (frames=0), small raw_pos=+0.000000 turn (frames=0), wrist raw_pos=+0.000000 rad (frames=0); joint angles not calibrated
+[INFO] [1797772916.581616897] [arm1.motor_node]: M2006 ID5 waiting for encoder feedback
+[INFO] [1797772916.581664745] [arm1.motor_node]: Awaiting enable origin: big raw_pos=+0.000000 rad (frames=0), small raw_pos=+0.000000 turn (frames=0), wrist raw_pos=+0.000000 rad (frames=0); joint angles not calibrated
+[INFO] [1797772917.081625837] [arm1.motor_node]: M2006 ID5 waiting for encoder feedback
+[INFO] [1797772917.081805628] [arm1.motor_node]: Awaiting enable origin: big raw_pos=+0.000000 rad (frames=0), small raw_pos=+0.000000 turn (frames=0), wrist raw_pos=+0.000000 rad (frames=0); joint angles not calibrated
+[INFO] [1797772917.581542908] [arm1.motor_node]: M2006 ID5 waiting for encoder feedback
+[INFO] [1797772917.581718493] [arm1.motor_node]: Awaiting enable origin: big raw_pos=+0.000000 rad (frames=0), small raw_pos=+0.000000 turn (frames=0), wrist raw_pos=+0.000000 rad (frames=0); joint angles not calibrated
+[INFO] [1797772918.081598308] [arm1.motor_node]: M2006 ID5 waiting for encoder feedback
+[INFO] [1797772918.081781703] [arm1.motor_node]: Awaiting enable origin: big raw_pos=+0.000000 rad (frames=0), small raw_pos=+0.000000 turn (frames=0), wrist raw_pos=+0.000000 rad (frames=0); joint angles not calibrated
+[INFO] [1797772918.581551527] [arm1.motor_node]: M2006 ID5 waiting for encoder feedback
+[INFO] [1797772918.581759613] [arm1.motor_node]: Awaiting enable origin: big raw_pos=+0.000000 rad (frames=0), small raw_pos=+0.000000 turn (frames=0), wrist raw_pos=+0.000000 rad (frames=0); joint angles not calibrated
+[INFO] [1797772919.081540359] [arm1.motor_node]: M2006 ID5 waiting for encoder feedback
+[INFO] [1797772919.081750430] [arm1.motor_node]: Awaiting enable origin: big raw_pos=+0.000000 rad (frames=0), small raw_pos=+0.000000 turn (frames=0), wrist raw_pos=+0.000000 rad (frames=0); joint angles not calibrated
+[INFO] [1797772919.581484284] [arm1.motor_node]: M2006 ID5 waiting for encoder feedback
+[INFO] [1797772919.581620085] [arm1.motor_node]: Awaiting enable origin: big raw_pos=+0.000000 rad (frames=0), small raw_pos=+0.000000 turn (frames=0), wrist raw_pos=+0.000000 rad (frames=0); joint angles not calibrated
+[INFO] [1797772920.081476580] [arm1.motor_node]: M2006 ID5 waiting for encoder feedback
+[INFO] [1797772920.081668466] [arm1.motor_node]: Awaiting enable origin: big raw_pos=+0.000000 rad (frames=0), small raw_pos=+0.000000 turn (frames=0), wrist raw_pos=+0.000000 rad (frames=0); joint angles not calibrated
+[INFO] [1797772920.581525538] [arm1.motor_node]: M2006 ID5 waiting for encoder feedback
+[INFO] [1797772920.581738618] [arm1.motor_node]: Awaiting enable origin: big raw_pos=+0.000000 rad (frames=0), small raw_pos=+0.000000 turn (frames=0), wrist raw_pos=+0.000000 rad (frames=0); joint angles not calibrated
+[INFO] [1797772921.081431643] [arm1.motor_node]: M2006 ID5 waiting for encoder feedback
+[INFO] [1797772921.081672288] [arm1.motor_node]: Awaiting enable origin: big raw_pos=+0.000000 rad (frames=0), small raw_pos=+0.000000 turn (frames=0), wrist raw_pos=+0.000000 rad (frames=0); joint angles not calibrated
+[INFO] [1797772921.581404419] [arm1.motor_node]: M2006 ID5 waiting for encoder feedback
+[INFO] [1797772921.581590478] [arm1.motor_node]: Awaiting enable origin: big raw_pos=+0.000000 rad (frames=0), small raw_pos=+0.000000 turn (frames=0), wrist raw_pos=+0.000000 rad (frames=0); joint angles not calibrated
+[INFO] [1797772922.081408509] [arm1.motor_node]: M2006 ID5 waiting for encoder feedback
+[INFO] [1797772922.081598573] [arm1.motor_node]: Awaiting enable origin: big raw_pos=+0.000000 rad (frames=0), small raw_pos=+0.000000 turn (frames=0), wrist raw_pos=+0.000000 rad (frames=0); joint angles not calibrated
+[INFO] [1797772922.581346997] [arm1.motor_node]: M2006 ID5 waiting for encoder feedback
+[INFO] [1797772922.581514313] [arm1.motor_node]: Awaiting enable origin: big raw_pos=+0.000000 rad (frames=0), small raw_pos=+0.000000 turn (frames=0), wrist raw_pos=+0.000000 rad (frames=0); joint angles not calibrated
+[INFO] [1797772923.081451882] [arm1.motor_node]: M2006 ID5 waiting for encoder feedback
+[INFO] [1797772923.081641523] [arm1.motor_node]: Awaiting enable origin: big raw_pos=+0.000000 rad (frames=0), small raw_pos=+0.000000 turn (frames=0), wrist raw_pos=+0.000000 rad (frames=0); joint angles not calibrated
+[INFO] [1797772923.581323457] [arm1.motor_node]: M2006 ID5 waiting for encoder feedback
+[INFO] [1797772923.581462256] [arm1.motor_node]: Awaiting enable origin: big raw_pos=+0.000000 rad (frames=0), small raw_pos=+0.000000 turn (frames=0), wrist raw_pos=+0.000000 rad (frames=0); joint angles not calibrated
+[INFO] [1797772924.081293207] [arm1.motor_node]: M2006 ID5 waiting for encoder feedback
+[INFO] [1797772924.081437030] [arm1.motor_node]: Awaiting enable origin: big raw_pos=+0.000000 rad (frames=0), small raw_pos=+0.000000 turn (frames=0), wrist raw_pos=+0.000000 rad (frames=0); joint angles not calibrated
+[INFO] [1797772924.581321562] [arm1.motor_node]: M2006 ID5 waiting for encoder feedback
+[INFO] [1797772924.581446972] [arm1.motor_node]: Awaiting enable origin: big raw_pos=+0.000000 rad (frames=0), small raw_pos=+0.000000 turn (frames=0), wrist raw_pos=+0.000000 rad (frames=0); joint angles not calibrated
+[INFO] [1797772925.081263280] [arm1.motor_node]: M2006 ID5 waiting for encoder feedback
+[INFO] [1797772925.081482875] [arm1.motor_node]: Awaiting enable origin: big raw_pos=+0.000000 rad (frames=0), small raw_pos=+0.000000 turn (frames=0), wrist raw_pos=+0.000000 rad (frames=0); joint angles not calibrated
+[INFO] [1797772925.581196460] [arm1.motor_node]: M2006 ID5 waiting for encoder feedback
+[INFO] [1797772925.581301724] [arm1.motor_node]: Awaiting enable origin: big raw_pos=+0.000000 rad (frames=0), small raw_pos=+0.000000 turn (frames=0), wrist raw_pos=+0.000000 rad (frames=0); joint angles not calibrated
+[INFO] [1797772926.081177751] [arm1.motor_node]: M2006 ID5 waiting for encoder feedback
+[INFO] [1797772926.081297939] [arm1.motor_node]: Awaiting enable origin: big raw_pos=+0.000000 rad (frames=0), small raw_pos=+0.000000 turn (frames=0), wrist raw_pos=+0.000000 rad (frames=0); joint angles not calibrated
+[INFO] [1797772926.581171432] [arm1.motor_node]: M2006 ID5 waiting for encoder feedback
+[INFO] [1797772926.581249259] [arm1.motor_node]: Awaiting enable origin: big raw_pos=+0.000000 rad (frames=0), small raw_pos=+0.000000 turn (frames=0), wrist raw_pos=+0.000000 rad (frames=0); joint angles not calibrated
+[INFO] [1797772927.081130290] [arm1.motor_node]: M2006 ID5 waiting for encoder feedback
+[INFO] [1797772927.081222709] [arm1.motor_node]: Awaiting enable origin: big raw_pos=+0.000000 rad (frames=0), small raw_pos=+0.000000 turn (frames=0), wrist raw_pos=+0.000000 rad (frames=0); joint angles not calibrated
+[INFO] [1797772927.581162784] [arm1.motor_node]: M2006 ID5 waiting for encoder feedback
+[INFO] [1797772927.581238445] [arm1.motor_node]: Awaiting enable origin: big raw_pos=+0.000000 rad (frames=0), small raw_pos=+0.000000 turn (frames=0), wrist raw_pos=+0.000000 rad (frames=0); joint angles not calibrated
+[INFO] [1797772928.081135814] [arm1.motor_node]: M2006 ID5 waiting for encoder feedback
+[INFO] [1797772928.081222108] [arm1.motor_node]: Awaiting enable origin: big raw_pos=+0.000000 rad (frames=0), small raw_pos=+0.000000 turn (frames=0), wrist raw_pos=+0.000000 rad (frames=0); joint angles not calibrated
+[INFO] [1797772928.581150530] [arm1.motor_node]: M2006 ID5 waiting for encoder feedback
+[INFO] [1797772928.581233669] [arm1.motor_node]: Awaiting enable origin: big raw_pos=+0.000000 rad (frames=0), small raw_pos=+0.000000 turn (frames=0), wrist raw_pos=+0.000000 rad (frames=0); joint angles not calibrated
+[INFO] [1797772929.081054001] [arm1.motor_node]: M2006 ID5 waiting for encoder feedback
+[INFO] [1797772929.081147428] [arm1.motor_node]: Awaiting enable origin: big raw_pos=+0.000000 rad (frames=0), small raw_pos=+0.000000 turn (frames=0), wrist raw_pos=+0.000000 rad (frames=0); joint angles not calibrated
+[INFO] [1797772929.581069061] [arm1.motor_node]: M2006 ID5 waiting for encoder feedback
+[INFO] [1797772929.581142424] [arm1.motor_node]: Awaiting enable origin: big raw_pos=+0.000000 rad (frames=0), small raw_pos=+0.000000 turn (frames=0), wrist raw_pos=+0.000000 rad (frames=0); joint angles not calibrated
+[INFO] [1797772930.081015506] [arm1.motor_node]: M2006 ID5 waiting for encoder feedback
+[INFO] [1797772930.081092083] [arm1.motor_node]: Awaiting enable origin: big raw_pos=+0.000000 rad (frames=0), small raw_pos=+0.000000 turn (frames=0), wrist raw_pos=+0.000000 rad (frames=0); joint angles not calibrated
+[INFO] [1797772930.580978867] [arm1.motor_node]: M2006 ID5 waiting for encoder feedback
+[INFO] [1797772930.581061781] [arm1.motor_node]: Awaiting enable origin: big raw_pos=+0.000000 rad (frames=0), small raw_pos=+0.000000 turn (frames=0), wrist raw_pos=+0.000000 rad (frames=0); joint angles not calibrated
+[INFO] [1797772931.081007741] [arm1.motor_node]: M2006 ID5 waiting for encoder feedback
+[INFO] [1797772931.081092839] [arm1.motor_node]: Awaiting enable origin: big raw_pos=+0.000000 rad (frames=0), small raw_pos=+0.000000 turn (frames=0), wrist raw_pos=+0.000000 rad (frames=0); joint angles not calibrated
+[INFO] [1797772931.580941245] [arm1.motor_node]: M2006 ID5 waiting for encoder feedback
+[INFO] [1797772931.581028786] [arm1.motor_node]: Awaiting enable origin: big raw_pos=+0.000000 rad (frames=0), small raw_pos=+0.000000 turn (frames=0), wrist raw_pos=+0.000000 rad (frames=0); joint angles not calibrated
+[INFO] [1797772932.080938945] [arm1.motor_node]: M2006 ID5 waiting for encoder feedback
+[INFO] [1797772932.081018893] [arm1.motor_node]: Awaiting enable origin: big raw_pos=+0.000000 rad (frames=0), small raw_pos=+0.000000 turn (frames=0), wrist raw_pos=+0.000000 rad (frames=0); joint angles not calibrated
+[INFO] [1797772932.580942054] [arm1.motor_node]: M2006 ID5 waiting for encoder feedback
+[INFO] [1797772932.581018372] [arm1.motor_node]: Awaiting enable origin: big raw_pos=+0.000000 rad (frames=0), small raw_pos=+0.000000 turn (frames=0), wrist raw_pos=+0.000000 rad (frames=0); joint angles not calibrated
+[INFO] [1797772933.080886328] [arm1.motor_node]: M2006 ID5 waiting for encoder feedback
+[INFO] [1797772933.080928166] [arm1.motor_node]: Awaiting enable origin: big raw_pos=+0.000000 rad (frames=0), small raw_pos=+0.000000 turn (frames=0), wrist raw_pos=+0.000000 rad (frames=0); joint angles not calibrated
+[INFO] [1797772933.580882344] [arm1.motor_node]: M2006 ID5 waiting for encoder feedback
+[INFO] [1797772933.580973139] [arm1.motor_node]: Awaiting enable origin: big raw_pos=+0.000000 rad (frames=0), small raw_pos=+0.000000 turn (frames=0), wrist raw_pos=+0.000000 rad (frames=0); joint angles not calibrated
+[INFO] [1797772934.080883124] [arm1.motor_node]: M2006 ID5 waiting for encoder feedback
+[INFO] [1797772934.080968964] [arm1.motor_node]: Awaiting enable origin: big raw_pos=+0.000000 rad (frames=0), small raw_pos=+0.000000 turn (frames=0), wrist raw_pos=+0.000000 rad (frames=0); joint angles not calibrated
+[INFO] [1797772934.580857126] [arm1.motor_node]: M2006 ID5 waiting for encoder feedback
+[INFO] [1797772934.580937696] [arm1.motor_node]: Awaiting enable origin: big raw_pos=+0.000000 rad (frames=0), small raw_pos=+0.000000 turn (frames=0), wrist raw_pos=+0.000000 rad (frames=0); joint angles not calibrated
+[INFO] [1797772935.080838557] [arm1.motor_node]: M2006 ID5 waiting for encoder feedback
+[INFO] [1797772935.080925431] [arm1.motor_node]: Awaiting enable origin: big raw_pos=+0.000000 rad (frames=0), small raw_pos=+0.000000 turn (frames=0), wrist raw_pos=+0.000000 rad (frames=0); joint angles not calibrated
+[INFO] [1797772935.580759649] [arm1.motor_node]: M2006 ID5 waiting for encoder feedback
+[INFO] [1797772935.580855705] [arm1.motor_node]: Awaiting enable origin: big raw_pos=+0.000000 rad (frames=0), small raw_pos=+0.000000 turn (frames=0), wrist raw_pos=+0.000000 rad (frames=0); joint angles not calibrated
+[INFO] [1797772936.080757544] [arm1.motor_node]: M2006 ID5 waiting for encoder feedback
+[INFO] [1797772936.080847806] [arm1.motor_node]: Awaiting enable origin: big raw_pos=+0.000000 rad (frames=0), small raw_pos=+0.000000 turn (frames=0), wrist raw_pos=+0.000000 rad (frames=0); joint angles not calibrated
+[INFO] [1797772936.580746098] [arm1.motor_node]: M2006 ID5 waiting for encoder feedback
+[INFO] [1797772936.580821738] [arm1.motor_node]: Awaiting enable origin: big raw_pos=+0.000000 rad (frames=0), small raw_pos=+0.000000 turn (frames=0), wrist raw_pos=+0.000000 rad (frames=0); joint angles not calibrated
+[INFO] [1797772937.080738565] [arm1.motor_node]: M2006 ID5 waiting for encoder feedback
+[INFO] [1797772937.080833971] [arm1.motor_node]: Awaiting enable origin: big raw_pos=+0.000000 rad (frames=0), small raw_pos=+0.000000 turn (frames=0), wrist raw_pos=+0.000000 rad (frames=0); joint angles not calibrated
+[INFO] [1797772937.580675784] [arm1.motor_node]: M2006 ID5 waiting for encoder feedback
+[INFO] [1797772937.580769160] [arm1.motor_node]: Awaiting enable origin: big raw_pos=+0.000000 rad (frames=0), small raw_pos=+0.000000 turn (frames=0), wrist raw_pos=+0.000000 rad (frames=0); joint angles not calibrated
+[INFO] [1797772938.080669098] [arm1.motor_node]: M2006 ID5 waiting for encoder feedback
+[INFO] [1797772938.080759449] [arm1.motor_node]: Awaiting enable origin: big raw_pos=+0.000000 rad (frames=0), small raw_pos=+0.000000 turn (frames=0), wrist raw_pos=+0.000000 rad (frames=0); joint angles not calibrated
+[INFO] [1797772938.412283701] [arm1.motor_node]: Enabling the joint motors
+[WARN] [1797772938.513921213] [arm1.motor_node]: Enable failed: three joints did not report feedback within 100 ms
+[INFO] [1797772938.514030966] [arm1.motor_node]: Disabling the joint motors
+[INFO] [1797772938.580662732] [arm1.motor_node]: M2006 ID5 waiting for encoder feedback
+[INFO] [1797772938.580752505] [arm1.motor_node]: Awaiting enable origin: big raw_pos=+0.000000 rad (frames=0), small raw_pos=+0.000000 turn (frames=0), wrist raw_pos=+0.000000 rad (frames=0); joint angles not calibrated
+[INFO] [1797772939.080657089] [arm1.motor_node]: M2006 ID5 waiting for encoder feedback
+[INFO] [1797772939.080710805] [arm1.motor_node]: Awaiting enable origin: big raw_pos=+0.000000 rad (frames=0), small raw_pos=+0.000000 turn (frames=0), wrist raw_pos=+0.000000 rad (frames=0); joint angles not calibrated
+[INFO] [1797772939.580619524] [arm1.motor_node]: M2006 ID5 waiting for encoder feedback
+[INFO] [1797772939.580700848] [arm1.motor_node]: Awaiting enable origin: big raw_pos=+0.000000 rad (frames=0), small raw_pos=+0.000000 turn (frames=0), wrist raw_pos=+0.000000 rad (frames=0); joint angles not calibrated
+[INFO] [1797772940.080597648] [arm1.motor_node]: M2006 ID5 waiting for encoder feedback
+[INFO] [1797772940.080722517] [arm1.motor_node]: Awaiting enable origin: big raw_pos=+0.000000 rad (frames=0), small raw_pos=+0.000000 turn (frames=0), wrist raw_pos=+0.000000 rad (frames=0); joint angles not calibrated
+[INFO] [1797772940.580553855] [arm1.motor_node]: M2006 ID5 waiting for encoder feedback
+[INFO] [1797772940.580639180] [arm1.motor_node]: Awaiting enable origin: big raw_pos=+0.000000 rad (frames=0), small raw_pos=+0.000000 turn (frames=0), wrist raw_pos=+0.000000 rad (frames=0); joint angles not calibrated
+[INFO] [1797772941.080532551] [arm1.motor_node]: M2006 ID5 waiting for encoder feedback
+[INFO] [1797772941.080635455] [arm1.motor_node]: Awaiting enable origin: big raw_pos=+0.000000 rad (frames=0), small raw_pos=+0.000000 turn (frames=0), wrist raw_pos=+0.000000 rad (frames=0); joint angles not calibrated
+[INFO] [1797772941.580512321] [arm1.motor_node]: M2006 ID5 waiting for encoder feedback
+[INFO] [1797772941.580620140] [arm1.motor_node]: Awaiting enable origin: big raw_pos=+0.000000 rad (frames=0), small raw_pos=+0.000000 turn (frames=0), wrist raw_pos=+0.000000 rad (frames=0); joint angles not calibrated
+[INFO] [1797772942.080488272] [arm1.motor_node]: M2006 ID5 waiting for encoder feedback
+[INFO] [1797772942.080584643] [arm1.motor_node]: Awaiting enable origin: big raw_pos=+0.000000 rad (frames=0), small raw_pos=+0.000000 turn (frames=0), wrist raw_pos=+0.000000 rad (frames=0); joint angles not calibrated
+[INFO] [1797772942.580503817] [arm1.motor_node]: M2006 ID5 waiting for encoder feedback
+[INFO] [1797772942.580598185] [arm1.motor_node]: Awaiting enable origin: big raw_pos=+0.000000 rad (frames=0), small raw_pos=+0.000000 turn (frames=0), wrist raw_pos=+0.000000 rad (frames=0); joint angles not calibrated
+[INFO] [1797772943.080465222] [arm1.motor_node]: M2006 ID5 waiting for encoder feedback
+[INFO] [1797772943.080556706] [arm1.motor_node]: Awaiting enable origin: big raw_pos=+0.000000 rad (frames=0), small raw_pos=+0.000000 turn (frames=0), wrist raw_pos=+0.000000 rad (frames=0); joint angles not calibrated
+[INFO] [1797772943.580428164] [arm1.motor_node]: M2006 ID5 waiting for encoder feedback
+[INFO] [1797772943.580512601] [arm1.motor_node]: Awaiting enable origin: big raw_pos=+0.000000 rad (frames=0), small raw_pos=+0.000000 turn (frames=0), wrist raw_pos=+0.000000 rad (frames=0); joint angles not calibrated
+[INFO] [1797772943.972144194] [arm1.motor_node]: Enabling the joint motors
+[WARN] [1797772944.072968761] [arm1.motor_node]: Enable failed: three joints did not report feedback within 100 ms
+[INFO] [1797772944.073043612] [arm1.motor_node]: Disabling the joint motors
+[INFO] [1797772944.080427828] [arm1.motor_node]: M2006 ID5 waiting for encoder feedback
+[INFO] [1797772944.080503273] [arm1.motor_node]: Awaiting enable origin: big raw_pos=+0.000000 rad (frames=0), small raw_pos=+0.000000 turn (frames=0), wrist raw_pos=+0.000000 rad (frames=0); joint angles not calibrated
+[INFO] [1797772944.580376323] [arm1.motor_node]: M2006 ID5 waiting for encoder feedback
+[INFO] [1797772944.580462236] [arm1.motor_node]: Awaiting enable origin: big raw_pos=+0.000000 rad (frames=0), small raw_pos=+0.000000 turn (frames=0), wrist raw_pos=+0.000000 rad (frames=0); joint angles not calibrated
+[INFO] [1797772945.080351242] [arm1.motor_node]: M2006 ID5 waiting for encoder feedback
+[INFO] [1797772945.080437615] [arm1.motor_node]: Awaiting enable origin: big raw_pos=+0.000000 rad (frames=0), small raw_pos=+0.000000 turn (frames=0), wrist raw_pos=+0.000000 rad (frames=0); joint angles not calibrated
+[INFO] [1797772945.580385708] [arm1.motor_node]: M2006 ID5 waiting for encoder feedback
+[INFO] [1797772945.580471406] [arm1.motor_node]: Awaiting enable origin: big raw_pos=+0.000000 rad (frames=0), small raw_pos=+0.000000 turn (frames=0), wrist raw_pos=+0.000000 rad (frames=0); joint angles not calibrated
+[INFO] [1797772946.080401204] [arm1.motor_node]: M2006 ID5 waiting for encoder feedback
+[INFO] [1797772946.080495109] [arm1.motor_node]: Awaiting enable origin: big raw_pos=+0.000000 rad (frames=0), small raw_pos=+0.000000 turn (frames=0), wrist raw_pos=+0.000000 rad (frames=0); joint angles not calibrated
+[INFO] [1797772946.580319731] [arm1.motor_node]: M2006 ID5 waiting for encoder feedback
+[INFO] [1797772946.580401392] [arm1.motor_node]: Awaiting enable origin: big raw_pos=+0.000000 rad (frames=0), small raw_pos=+0.000000 turn (frames=0), wrist raw_pos=+0.000000 rad (frames=0); joint angles not calibrated
+[INFO] [1797772947.080287402] [arm1.motor_node]: M2006 ID5 waiting for encoder feedback
+[INFO] [1797772947.080366100] [arm1.motor_node]: Awaiting enable origin: big raw_pos=+0.000000 rad (frames=0), small raw_pos=+0.000000 turn (frames=0), wrist raw_pos=+0.000000 rad (frames=0); joint angles not calibrated
+[INFO] [1797772947.580275360] [arm1.motor_node]: M2006 ID5 waiting for encoder feedback
+[INFO] [1797772947.580350126] [arm1.motor_node]: Awaiting enable origin: big raw_pos=+0.000000 rad (frames=0), small raw_pos=+0.000000 turn (frames=0), wrist raw_pos=+0.000000 rad (frames=0); joint angles not calibrated
+[INFO] [1797772948.080242357] [arm1.motor_node]: M2006 ID5 waiting for encoder feedback
+[INFO] [1797772948.080326904] [arm1.motor_node]: Awaiting enable origin: big raw_pos=+0.000000 rad (frames=0), small raw_pos=+0.000000 turn (frames=0), wrist raw_pos=+0.000000 rad (frames=0); joint angles not calibrated
+[INFO] [1797772948.580241253] [arm1.motor_node]: M2006 ID5 waiting for encoder feedback
+[INFO] [1797772948.580319295] [arm1.motor_node]: Awaiting enable origin: big raw_pos=+0.000000 rad (frames=0), small raw_pos=+0.000000 turn (frames=0), wrist raw_pos=+0.000000 rad (frames=0); joint angles not calibrated
+[INFO] [1797772949.080209039] [arm1.motor_node]: M2006 ID5 waiting for encoder feedback
+[INFO] [1797772949.080292699] [arm1.motor_node]: Awaiting enable origin: big raw_pos=+0.000000 rad (frames=0), small raw_pos=+0.000000 turn (frames=0), wrist raw_pos=+0.000000 rad (frames=0); joint angles not calibrated
+[INFO] [1797772949.580218971] [arm1.motor_node]: M2006 ID5 waiting for encoder feedback
+[INFO] [1797772949.580304157] [arm1.motor_node]: Awaiting enable origin: big raw_pos=+0.000000 rad (frames=0), small raw_pos=+0.000000 turn (frames=0), wrist raw_pos=+0.000000 rad (frames=0); joint angles not calibrated
+[INFO] [1797772950.080141912] [arm1.motor_node]: M2006 ID5 waiting for encoder feedback
+[INFO] [1797772950.080218548] [arm1.motor_node]: Awaiting enable origin: big raw_pos=+0.000000 rad (frames=0), small raw_pos=+0.000000 turn (frames=0), wrist raw_pos=+0.000000 rad (frames=0); joint angles not calibrated
+[INFO] [1797772950.580125043] [arm1.motor_node]: M2006 ID5 waiting for encoder feedback
+[INFO] [1797772950.580203504] [arm1.motor_node]: Awaiting enable origin: big raw_pos=+0.000000 rad (frames=0), small raw_pos=+0.000000 turn (frames=0), wrist raw_pos=+0.000000 rad (frames=0); joint angles not calibrated
+[INFO] [1797772951.080123835] [arm1.motor_node]: M2006 ID5 waiting for encoder feedback
+[INFO] [1797772951.080216264] [arm1.motor_node]: Awaiting enable origin: big raw_pos=+0.000000 rad (frames=0), small raw_pos=+0.000000 turn (frames=0), wrist raw_pos=+0.000000 rad (frames=0); joint angles not calibrated
+[INFO] [1797772951.580105145] [arm1.motor_node]: M2006 ID5 waiting for encoder feedback
+[INFO] [1797772951.580190850] [arm1.motor_node]: Awaiting enable origin: big raw_pos=+0.000000 rad (frames=0), small raw_pos=+0.000000 turn (frames=0), wrist raw_pos=+0.000000 rad (frames=0); joint angles not calibrated
+[INFO] [1797772952.080085460] [arm1.motor_node]: M2006 ID5 waiting for encoder feedback
+[INFO] [1797772952.080176656] [arm1.motor_node]: Awaiting enable origin: big raw_pos=+0.000000 rad (frames=0), small raw_pos=+0.000000 turn (frames=0), wrist raw_pos=+0.000000 rad (frames=0); joint angles not calibrated
+[INFO] [1797772952.580079613] [arm1.motor_node]: M2006 ID5 waiting for encoder feedback
+[INFO] [1797772952.580154736] [arm1.motor_node]: Awaiting enable origin: big raw_pos=+0.000000 rad (frames=0), small raw_pos=+0.000000 turn (frames=0), wrist raw_pos=+0.000000 rad (frames=0); joint angles not calibrated
+[INFO] [1797772953.079994466] [arm1.motor_node]: M2006 ID5 waiting for encoder feedback
+[INFO] [1797772953.080077394] [arm1.motor_node]: Awaiting enable origin: big raw_pos=+0.000000 rad (frames=0), small raw_pos=+0.000000 turn (frames=0), wrist raw_pos=+0.000000 rad (frames=0); joint angles not calibrated
+[INFO] [1797772953.579819634] [arm1.motor_node]: M2006 ID5 waiting for encoder feedback
+[INFO] [1797772953.579914959] [arm1.motor_node]: Awaiting enable origin: big raw_pos=+0.000000 rad (frames=0), small raw_pos=+0.000000 turn (frames=0), wrist raw_pos=+0.000000 rad (frames=0); joint angles not calibrated
+[INFO] [1797772954.079668435] [arm1.motor_node]: M2006 ID5 waiting for encoder feedback
+[INFO] [1797772954.079747214] [arm1.motor_node]: Awaiting enable origin: big raw_pos=+0.000000 rad (frames=0), small raw_pos=+0.000000 turn (frames=0), wrist raw_pos=+0.000000 rad (frames=0); joint angles not calibrated
+[INFO] [1797772954.579504152] [arm1.motor_node]: M2006 ID5 waiting for encoder feedback
+[INFO] [1797772954.579542785] [arm1.motor_node]: Awaiting enable origin: big raw_pos=+0.000000 rad (frames=0), small raw_pos=+0.000000 turn (frames=0), wrist raw_pos=+0.000000 rad (frames=0); joint angles not calibrated
+[INFO] [1797772954.596208519] [arm1.motor_node]: Enabling the joint motors
+[WARN] [1797772954.697963074] [arm1.motor_node]: Enable failed: three joints did not report feedback within 100 ms
+[INFO] [1797772954.698047969] [arm1.motor_node]: Disabling the joint motors
+[INFO] [1797772955.079369060] [arm1.motor_node]: M2006 ID5 waiting for encoder feedback
+[INFO] [1797772955.079414390] [arm1.motor_node]: Awaiting enable origin: big raw_pos=+0.000000 rad (frames=0), small raw_pos=+0.000000 turn (frames=0), wrist raw_pos=+0.000000 rad (frames=0); joint angles not calibrated
+[INFO] [1797772955.579196446] [arm1.motor_node]: M2006 ID5 waiting for encoder feedback
+[INFO] [1797772955.579283520] [arm1.motor_node]: Awaiting enable origin: big raw_pos=+0.000000 rad (frames=0), small raw_pos=+0.000000 turn (frames=0), wrist raw_pos=+0.000000 rad (frames=0); joint angles not calibrated
+[INFO] [1797772956.079032001] [arm1.motor_node]: M2006 ID5 waiting for encoder feedback
+[INFO] [1797772956.079107071] [arm1.motor_node]: Awaiting enable origin: big raw_pos=+0.000000 rad (frames=0), small raw_pos=+0.000000 turn (frames=0), wrist raw_pos=+0.000000 rad (frames=0); joint angles not calibrated
+[INFO] [1797772956.578896064] [arm1.motor_node]: M2006 ID5 waiting for encoder feedback
+[INFO] [1797772956.578928475] [arm1.motor_node]: Awaiting enable origin: big raw_pos=+0.000000 rad (frames=0), small raw_pos=+0.000000 turn (frames=0), wrist raw_pos=+0.000000 rad (frames=0); joint angles not calibrated
+[INFO] [1797772957.078694164] [arm1.motor_node]: M2006 ID5 waiting for encoder feedback
+[INFO] [1797772957.078781431] [arm1.motor_node]: Awaiting enable origin: big raw_pos=+0.000000 rad (frames=0), small raw_pos=+0.000000 turn (frames=0), wrist raw_pos=+0.000000 rad (frames=0); joint angles not calibrated
+[INFO] [1797772957.578590278] [arm1.motor_node]: M2006 ID5 waiting for encoder feedback
+[INFO] [1797772957.578676664] [arm1.motor_node]: Awaiting enable origin: big raw_pos=+0.000000 rad (frames=0), small raw_pos=+0.000000 turn (frames=0), wrist raw_pos=+0.000000 rad (frames=0); joint angles not calibrated
+[INFO] [1797772957.613188746] [rclcpp]: signal_handler(SIGINT/SIGTERM)
