@@ -23,20 +23,9 @@ struct BigSmallCalibration {
 
 BigSmallCalibration readBigSmallCalibration(const rclcpp::Node &node)
 {
-  const auto parameters = node.get_parameters({
-      "joint_mapping.big.motor_endpoints_rad",
-      "joint_mapping.big.joint_endpoints_deg",
-      "joint_mapping.small.motor_endpoints_turn",
-      "joint_mapping.small.joint_endpoints_deg",
-      "joint_mapping.small.big_to_small_compensation_ratio"});
-  const auto &big_motor = parameters[0].as_double_array();
-  const auto &big_joint = parameters[1].as_double_array();
-  const auto &small_motor = parameters[2].as_double_array();
-  const auto &small_joint = parameters[3].as_double_array();
-  return {
-      {(big_joint[1] - big_joint[0]) / (big_motor[1] - big_motor[0])},
-      {(small_joint[1] - small_joint[0]) / (small_motor[1] - small_motor[0])},
-      parameters[4].as_double()};
+  return {{node.get_parameter("joint_mapping.big.slope_deg_per_rad").as_double()},
+          {node.get_parameter("joint_mapping.small.slope_deg_per_turn").as_double()},
+          node.get_parameter("joint_mapping.small.big_to_small_compensation_ratio").as_double()};
 }
 
 // 达妙电机状态码 → 可读名称，用于故障日志。
@@ -327,10 +316,8 @@ void MotorNode::command_callback(const ArmCommand &command)
     return;
   }
   const auto calibration=readBigSmallCalibration(*this);
-  const auto wm=get_parameter("joint_mapping.wrist.motor_endpoints_rad").as_double_array();
-  const auto wj=get_parameter("joint_mapping.wrist.joint_endpoints_deg").as_double_array();
   const motor_control::Mapping mapping{calibration.big.joint_deg_per_motor_unit,
-    calibration.small.joint_deg_per_motor_unit,(wj[1]-wj[0])/(wm[1]-wm[0]),calibration.big_to_small_ratio};
+    calibration.small.joint_deg_per_motor_unit,get_parameter("joint_mapping.wrist.slope_deg_per_rad").as_double(),calibration.big_to_small_ratio};
   auto velocity=mapping.velocity({command.joint_velocity[0],command.joint_velocity[1],command.joint_velocity[2]});
   auto torque=mapping.torque({command.joint_torque[0],command.joint_torque[1],command.joint_torque[2]});
   const auto reference_velocity=mapping.velocity({command.reference_joint_velocity[0],command.reference_joint_velocity[1],command.reference_joint_velocity[2]});
@@ -419,9 +406,7 @@ void MotorNode::queue_axis_feedback(std::size_t axis, const rclcpp::Time &receiv
     if (calibration_mode_ || !startup_feedback_ready() || !feedback_fresh())
       return;
     const auto calibration = readBigSmallCalibration(*this);
-    const auto wrist_motor = get_parameter("joint_mapping.wrist.motor_endpoints_rad").as_double_array();
-    const auto wrist_joint = get_parameter("joint_mapping.wrist.joint_endpoints_deg").as_double_array();
-    const auto wrist_slope = (wrist_joint[1] - wrist_joint[0]) / (wrist_motor[1] - wrist_motor[0]);
+    const auto wrist_slope = get_parameter("joint_mapping.wrist.slope_deg_per_rad").as_double();
     state.enable_sequence=enable_sequence_;
     const auto origin=enable_origin_.snapshot();
     if (!origin) return;
@@ -795,9 +780,7 @@ void MotorNode::log_raw_feedback()
   }
 
   const auto calibration = readBigSmallCalibration(*this);
-  const auto wrist_motor = get_parameter("joint_mapping.wrist.motor_endpoints_rad").as_double_array();
-  const auto wrist_joint = get_parameter("joint_mapping.wrist.joint_endpoints_deg").as_double_array();
-  const auto wrist_slope = (wrist_joint[1] - wrist_joint[0]) / (wrist_motor[1] - wrist_motor[0]);
+  const auto wrist_slope = get_parameter("joint_mapping.wrist.slope_deg_per_rad").as_double();
 
   const auto &big = calibration.big;
   const auto &small = calibration.small;

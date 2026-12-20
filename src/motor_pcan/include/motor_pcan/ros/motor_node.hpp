@@ -286,6 +286,9 @@ inline MotorNode::MotorNode() : Node("motor_node") {
       htdw_small_joint_torque_limit_<=0 || htdw_small_joint_torque_limit_>10 ||
       cubemars_wrist_joint_torque_limit_<=0 || cubemars_wrist_joint_torque_limit_>5)
     throw std::invalid_argument("invalid transmission ratio or motor torque limit");
+  declare_parameter<double>("joint_mapping.big.slope_deg_per_rad", 56.3204005006258);
+  declare_parameter<double>("joint_mapping.small.slope_deg_per_turn", -283.757338551859);
+  declare_parameter<double>("joint_mapping.wrist.slope_deg_per_rad", -54.608999563128);
   initialize_auxiliary_timer();
   parameter_guard_=add_on_set_parameters_callback([](const std::vector<rclcpp::Parameter>& params) {
     rcl_interfaces::msg::SetParametersResult result;
