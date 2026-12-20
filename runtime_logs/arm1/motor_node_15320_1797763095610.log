@@ -1,0 +1,50 @@
+[INFO] [1797763095.617284550] [arm1.motor_node]: M2006 ID5 startup position target=0 deg; control thread period=1 ms
+[ERROR] [1797763095.639517192] [arm1.motor_node]: CAN write failed (0x69)
+[INFO] [1797763096.117231046] [arm1.motor_node]: M2006 ID5 waiting for encoder feedback
+[INFO] [1797763096.117314657] [arm1.motor_node]: Awaiting enable origin: big raw_pos=+0.000000 rad (frames=0), small raw_pos=+0.000000 turn (frames=0), wrist raw_pos=+0.000000 rad (frames=0); joint angles not calibrated
+[INFO] [1797763096.617305429] [arm1.motor_node]: M2006 ID5 waiting for encoder feedback
+[INFO] [1797763096.617364611] [arm1.motor_node]: Awaiting enable origin: big raw_pos=+0.000000 rad (frames=0), small raw_pos=+0.000000 turn (frames=0), wrist raw_pos=+0.000000 rad (frames=0); joint angles not calibrated
+[ERROR] [1797763096.640479711] [arm1.motor_node]: CAN write failed (0x69)
+[INFO] [1797763097.117410875] [arm1.motor_node]: M2006 ID5 waiting for encoder feedback
+[INFO] [1797763097.117471559] [arm1.motor_node]: Awaiting enable origin: big raw_pos=+0.000000 rad (frames=0), small raw_pos=+0.000000 turn (frames=0), wrist raw_pos=+0.000000 rad (frames=0); joint angles not calibrated
+[INFO] [1797763097.617511934] [arm1.motor_node]: M2006 ID5 waiting for encoder feedback
+[INFO] [1797763097.617597822] [arm1.motor_node]: Awaiting enable origin: big raw_pos=+0.000000 rad (frames=0), small raw_pos=+0.000000 turn (frames=0), wrist raw_pos=+0.000000 rad (frames=0); joint angles not calibrated
+[ERROR] [1797763097.640567615] [arm1.motor_node]: CAN write failed (0x69)
+[INFO] [1797763098.117535499] [arm1.motor_node]: M2006 ID5 waiting for encoder feedback
+[INFO] [1797763098.117603709] [arm1.motor_node]: Awaiting enable origin: big raw_pos=+0.000000 rad (frames=0), small raw_pos=+0.000000 turn (frames=0), wrist raw_pos=+0.000000 rad (frames=0); joint angles not calibrated
+[INFO] [1797763098.617531118] [arm1.motor_node]: M2006 ID5 waiting for encoder feedback
+[INFO] [1797763098.617616184] [arm1.motor_node]: Awaiting enable origin: big raw_pos=+0.000000 rad (frames=0), small raw_pos=+0.000000 turn (frames=0), wrist raw_pos=+0.000000 rad (frames=0); joint angles not calibrated
+[ERROR] [1797763098.641482745] [arm1.motor_node]: CAN write failed (0x69)
+[INFO] [1797763099.117573052] [arm1.motor_node]: M2006 ID5 waiting for encoder feedback
+[INFO] [1797763099.117662920] [arm1.motor_node]: Awaiting enable origin: big raw_pos=+0.000000 rad (frames=0), small raw_pos=+0.000000 turn (frames=0), wrist raw_pos=+0.000000 rad (frames=0); joint angles not calibrated
+[INFO] [1797763099.617717579] [arm1.motor_node]: M2006 ID5 waiting for encoder feedback
+[INFO] [1797763099.617792843] [arm1.motor_node]: Awaiting enable origin: big raw_pos=+0.000000 rad (frames=0), small raw_pos=+0.000000 turn (frames=0), wrist raw_pos=+0.000000 rad (frames=0); joint angles not calibrated
+[ERROR] [1797763099.642567936] [arm1.motor_node]: CAN write failed (0x69)
+[INFO] [1797763100.117781537] [arm1.motor_node]: M2006 ID5 waiting for encoder feedback
+[INFO] [1797763100.117855946] [arm1.motor_node]: Awaiting enable origin: big raw_pos=+0.000000 rad (frames=0), small raw_pos=+0.000000 turn (frames=0), wrist raw_pos=+0.000000 rad (frames=0); joint angles not calibrated
+[INFO] [1797763100.617776902] [arm1.motor_node]: M2006 ID5 waiting for encoder feedback
+[INFO] [1797763100.617863454] [arm1.motor_node]: Awaiting enable origin: big raw_pos=+0.000000 rad (frames=0), small raw_pos=+0.000000 turn (frames=0), wrist raw_pos=+0.000000 rad (frames=0); joint angles not calibrated
+[ERROR] [1797763100.643472990] [arm1.motor_node]: CAN write failed (0x69)
+[INFO] [1797763101.117919274] [arm1.motor_node]: M2006 ID5 waiting for encoder feedback
+[INFO] [1797763101.118010117] [arm1.motor_node]: Awaiting enable origin: big raw_pos=+0.000000 rad (frames=0), small raw_pos=+0.000000 turn (frames=0), wrist raw_pos=+0.000000 rad (frames=0); joint angles not calibrated
+[INFO] [1797763101.617979954] [arm1.motor_node]: M2006 ID5 waiting for encoder feedback
+[INFO] [1797763101.618039503] [arm1.motor_node]: Awaiting enable origin: big raw_pos=+0.000000 rad (frames=0), small raw_pos=+0.000000 turn (frames=0), wrist raw_pos=+0.000000 rad (frames=0); joint angles not calibrated
+[ERROR] [1797763101.644471206] [arm1.motor_node]: CAN write failed (0x69)
+[INFO] [1797763102.117992072] [arm1.motor_node]: M2006 ID5 waiting for encoder feedback
+[INFO] [1797763102.118057351] [arm1.motor_node]: Awaiting enable origin: big raw_pos=+0.000000 rad (frames=0), small raw_pos=+0.000000 turn (frames=0), wrist raw_pos=+0.000000 rad (frames=0); joint angles not calibrated
+[INFO] [1797763102.617979708] [arm1.motor_node]: M2006 ID5 waiting for encoder feedback
+[INFO] [1797763102.618034179] [arm1.motor_node]: Awaiting enable origin: big raw_pos=+0.000000 rad (frames=0), small raw_pos=+0.000000 turn (frames=0), wrist raw_pos=+0.000000 rad (frames=0); joint angles not calibrated
+[ERROR] [1797763102.644472123] [arm1.motor_node]: CAN write failed (0x69)
+[INFO] [1797763103.118139418] [arm1.motor_node]: M2006 ID5 waiting for encoder feedback
+[INFO] [1797763103.118210274] [arm1.motor_node]: Awaiting enable origin: big raw_pos=+0.000000 rad (frames=0), small raw_pos=+0.000000 turn (frames=0), wrist raw_pos=+0.000000 rad (frames=0); joint angles not calibrated
+[INFO] [1797763103.618176350] [arm1.motor_node]: M2006 ID5 waiting for encoder feedback
+[INFO] [1797763103.618243343] [arm1.motor_node]: Awaiting enable origin: big raw_pos=+0.000000 rad (frames=0), small raw_pos=+0.000000 turn (frames=0), wrist raw_pos=+0.000000 rad (frames=0); joint angles not calibrated
+[ERROR] [1797763103.644479704] [arm1.motor_node]: CAN write failed (0x69)
+[INFO] [1797763104.118177701] [arm1.motor_node]: M2006 ID5 waiting for encoder feedback
+[INFO] [1797763104.118264627] [arm1.motor_node]: Awaiting enable origin: big raw_pos=+0.000000 rad (frames=0), small raw_pos=+0.000000 turn (frames=0), wrist raw_pos=+0.000000 rad (frames=0); joint angles not calibrated
+[INFO] [1797763104.618317600] [arm1.motor_node]: M2006 ID5 waiting for encoder feedback
+[INFO] [1797763104.618391408] [arm1.motor_node]: Awaiting enable origin: big raw_pos=+0.000000 rad (frames=0), small raw_pos=+0.000000 turn (frames=0), wrist raw_pos=+0.000000 rad (frames=0); joint angles not calibrated
+[ERROR] [1797763104.645478598] [arm1.motor_node]: CAN write failed (0x69)
+[INFO] [1797763105.118285296] [arm1.motor_node]: M2006 ID5 waiting for encoder feedback
+[INFO] [1797763105.118378785] [arm1.motor_node]: Awaiting enable origin: big raw_pos=+0.000000 rad (frames=0), small raw_pos=+0.000000 turn (frames=0), wrist raw_pos=+0.000000 rad (frames=0); joint angles not calibrated
+[INFO] [1797763105.275394938] [rclcpp]: signal_handler(SIGINT/SIGTERM)

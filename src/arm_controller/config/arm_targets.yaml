@@ -7,7 +7,7 @@
       big_deg: 120.0
       small_deg: -120.0
       wrist_deg: 0.0
-      duration: 1.0
+      duration: 0.8
 
     # 平面末端目标，坐标和接近高度使用米，朝向使用度，时长使用秒。
     cartesian_target:
@@ -15,5 +15,5 @@
       z: -0.18
       yaw_deg: -90.0
       approach_height: 0.20
-      approach_duration: 0.8
-      target_duration: 0.5
+      approach_duration: 0.6
+      target_duration: 0.4

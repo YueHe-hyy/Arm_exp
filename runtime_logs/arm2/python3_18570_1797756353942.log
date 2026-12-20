@@ -1,0 +1,6 @@
+[INFO] [1797756353.967486967] [arm2.arm_telemetry_node]: Recording motor_node/arm/state, motor_node/arm/command, and arm_controller_node/joint_reference to /home/yuehe/RC/arm_main/telemetry_logs/arm2/2026-12-20_16-45-53_s8d71tae
+[INFO] [1797756406.480110135] [arm2.arm_telemetry_node]: Saved motion plot to /home/yuehe/RC/arm_main/telemetry_logs/arm2/2026-12-20_16-45-53_s8d71tae/motion_001_16-46-44-015_moving_joint.png
+[INFO] [1797756432.221950947] [arm2.arm_telemetry_node]: Saved motion plot to /home/yuehe/RC/arm_main/telemetry_logs/arm2/2026-12-20_16-45-53_s8d71tae/motion_002_16-47-09-767_moving_cartesian.png
+[INFO] [1797756436.630300749] [arm2.arm_telemetry_node]: Saved motion plot to /home/yuehe/RC/arm_main/telemetry_logs/arm2/2026-12-20_16-45-53_s8d71tae/motion_003_16-47-14-422_moving_joint.png
+[INFO] [1797756457.771281752] [arm2.arm_telemetry_node]: Saved motion plot to /home/yuehe/RC/arm_main/telemetry_logs/arm2/2026-12-20_16-45-53_s8d71tae/motion_004_16-47-35-383_moving_cartesian.png
+[INFO] [1797756480.705205849] [arm2.arm_telemetry_node]: Saved motion plot to /home/yuehe/RC/arm_main/telemetry_logs/arm2/2026-12-20_16-45-53_s8d71tae/motion_005_16-47-58-475_moving_joint.png

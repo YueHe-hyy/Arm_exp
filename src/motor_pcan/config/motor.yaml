@@ -31,17 +31,17 @@
       # motor's first fresh feedback is latched as 135/-145/125 deg respectively.
       # Start each new enable session in that physical pose; no homing motion.
       big:
-        slope_deg_per_rad: 56.3204005006258  # signed joint deg per motor unit
+        slope_deg_per_rad: 57.32  # signed joint deg per motor unit
         motor_endpoints_rad: [2.417 , 0.02]
         joint_endpoints_deg: [135.0, 0.0]
       small:
-        slope_deg_per_turn: -283.757338551859  # signed joint deg per motor unit
+        slope_deg_per_turn: -287.28 # signed joint deg per motor unit
         motor_endpoints_turn: [0.0069,-0.5041]
         joint_endpoints_deg: [-145.0, 0.0]
         # 以大臂第一个标定角为基准，扣除大臂带来的小臂编码器变化。
         big_to_small_compensation_ratio: 0.7948
       wrist:
-        slope_deg_per_rad: -54.608999563128  # signed joint deg per motor unit
+        slope_deg_per_rad: -57.32  # signed joint deg per motor unit
         motor_endpoints_rad: [0.035, 2.324]
         joint_endpoints_deg: [125.0, 0.0]
     # torque_limit 仅限制电机输出轴侧的重力+摩擦前馈（N·m），不限制速度阻尼力矩。
@@ -66,5 +66,3 @@
       kp: 40.0
       kd: 4.0
       # DM4310 period is configured by auxiliary_control_period_ms above.
-      # 固定零偏：绝对式编码器在用户"0°"方向的读数（rad）。move 的目标角会叠加此偏移。
-      zero_offset_rad: -1.765
