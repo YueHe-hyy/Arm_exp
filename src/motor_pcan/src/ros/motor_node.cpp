@@ -766,6 +766,23 @@ void MotorNode::dm4310_move(const motor_pcan::srv::Dm4310Move::Request& request,
  */
 void MotorNode::log_raw_feedback()
 {
+  // Auxiliary feedback is available even before the three arm axes are enabled.
+  {
+    std::lock_guard<std::mutex> lock(dji_mutex_);
+    if (dji_axis_) {
+      const auto &motor = dji_axis_->Motor;
+      if (motor.data.feedback_initialized) {
+        RCLCPP_INFO(get_logger(),
+            "joint M2006 ID5 target=%+.3f deg angle=%+.3f deg error=%+.3f deg "
+            "speed=%+.3f rpm current_raw=%+.0f command_raw=%+.0f mode=%d frames=%u",
+            motor.PosTar, motor.PosMea, motor.PosTar - motor.PosMea,
+            motor.SpeedMea, motor.CurMea, motor.CurTar,
+            static_cast<int>(motor.mode), motor.data.rx_count);
+      } else {
+        RCLCPP_INFO(get_logger(), "M2006 ID5 waiting for encoder feedback");
+      }
+    }
+  }
   std::scoped_lock lock(damiao_mutex_, htdw_mutex_, cubemars_mutex_, dm4310_mutex_);
 
   const auto origin=enable_origin_.snapshot();

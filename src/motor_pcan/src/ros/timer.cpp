@@ -3,8 +3,6 @@
 void MotorNode::initialize_auxiliary_timer()
 {
   const int period_ms=declare_parameter<int>("auxiliary_control_period_ms",5);
-  if (period_ms<2 || period_ms>20)
-    throw std::invalid_argument("auxiliary_control_period_ms must be between 2 and 20 ms");
   const bool enabled=declare_parameter<bool>("dji_auxiliary.enabled",true);
   if (enabled) {
     dji_axis_=std::make_unique<DJIMotor>();

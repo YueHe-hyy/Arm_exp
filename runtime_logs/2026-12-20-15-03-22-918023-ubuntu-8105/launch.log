@@ -1,0 +1,31 @@
+1797750202.9190090 [INFO] [launch]: All log files can be found below /home/yuehe/RC/arm_main/runtime_logs/2026-12-20-15-03-22-918023-ubuntu-8105
+1797750202.9191577 [INFO] [launch]: Default logging verbosity is set to INFO
+1797750202.9611011 [ERROR] [motor_node-1]: exception occurred while executing process:
+Traceback (most recent call last):
+  File "/opt/ros/humble/lib/python3.10/site-packages/launch/actions/execute_local.py", line 551, in __execute_process
+    transport, self._subprocess_protocol = await async_execute_process(
+  File "/opt/ros/humble/lib/python3.10/site-packages/osrf_pycommon/process_utils/async_execute_process_asyncio/impl.py", line 139, in async_execute_process
+    transport, protocol = await _async_execute_process_nopty(
+  File "/opt/ros/humble/lib/python3.10/site-packages/osrf_pycommon/process_utils/async_execute_process_asyncio/impl.py", line 45, in _async_execute_process_nopty
+    transport, protocol = await loop.subprocess_exec(
+  File "/usr/lib/python3.10/asyncio/base_events.py", line 1681, in subprocess_exec
+    transport = await self._make_subprocess_transport(
+  File "/usr/lib/python3.10/asyncio/unix_events.py", line 207, in _make_subprocess_transport
+    transp = _UnixSubprocessTransport(self, protocol, args, shell,
+  File "/usr/lib/python3.10/asyncio/base_subprocess.py", line 36, in __init__
+    self._start(args=args, shell=shell, stdin=stdin, stdout=stdout,
+  File "/usr/lib/python3.10/asyncio/unix_events.py", line 799, in _start
+    self._proc = subprocess.Popen(
+  File "/usr/lib/python3.10/subprocess.py", line 971, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+  File "/usr/lib/python3.10/subprocess.py", line 1751, in _execute_child
+    self._posix_spawn(args, executable, env, restore_signals,
+  File "/usr/lib/python3.10/subprocess.py", line 1696, in _posix_spawn
+    self.pid = os.posix_spawn(executable, args, env, **kwargs)
+OSError: [Errno 8] Exec format error: '/home/yuehe/RC/arm_main/install/motor_pcan/lib/motor_pcan/motor_node'
+
+1797750202.9633207 [INFO] [arm_controller_node-2]: process started with pid [8156]
+1797750202.9634690 [INFO] [arm_telemetry_node-3]: process started with pid [8158]
+1797750299.7260349 [WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+1797750299.9306905 [INFO] [arm_controller_node-2]: process has finished cleanly [pid 8156]
+1797750299.9617839 [INFO] [arm_telemetry_node-3]: process has finished cleanly [pid 8158]

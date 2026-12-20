@@ -1,0 +1,9 @@
+1797751694.4051261 [INFO] [launch]: All log files can be found below /home/yuehe/RC/arm_main/runtime_logs/2026-12-20-15-28-14-404458-ubuntu-29962
+1797751694.4052401 [INFO] [launch]: Default logging verbosity is set to INFO
+1797751694.4310651 [INFO] [motor_node-1]: process started with pid [30008]
+1797751694.4311790 [INFO] [arm_controller_node-2]: process started with pid [30010]
+1797751694.4312186 [INFO] [arm_telemetry_node-3]: process started with pid [30012]
+1797751694.6447155 [ERROR] [motor_node-1]: process has died [pid 30008, exit code 1, cmd '/home/yuehe/RC/arm_main/install/motor_pcan/lib/motor_pcan/motor_node --ros-args -r __node:=motor_node -r __ns:=/arm2 --params-file /home/yuehe/RC/arm_main/install/motor_pcan/share/motor_pcan/config/motor.yaml --params-file /home/yuehe/RC/arm_main/install/arm_bringup/share/arm_bringup/config/arm2.yaml --params-file /tmp/launch_params_mjb3ezrp'].
+1797751770.3675389 [WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+1797751770.5750144 [INFO] [arm_controller_node-2]: process has finished cleanly [pid 30010]
+1797751770.6076822 [INFO] [arm_telemetry_node-3]: process has finished cleanly [pid 30012]

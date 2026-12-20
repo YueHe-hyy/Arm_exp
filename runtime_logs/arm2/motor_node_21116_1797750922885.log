@@ -1,0 +1,56 @@
+[INFO] [1797750922.889853732] [arm2.motor_node]: M2006 ID5 startup position target=0 deg; auxiliary period=5 ms
+[ERROR] [1797750923.004928140] [arm2.motor_node]: CAN write failed (0x69)
+[INFO] [1797750923.389726755] [arm2.motor_node]: M2006 ID5 waiting for encoder feedback
+[INFO] [1797750923.389802025] [arm2.motor_node]: Awaiting enable origin: big raw_pos=+0.000000 rad (frames=0), small raw_pos=+0.000000 turn (frames=0), wrist raw_pos=+0.000000 rad (frames=0); joint angles not calibrated
+[INFO] [1797750923.889517017] [arm2.motor_node]: M2006 ID5 waiting for encoder feedback
+[INFO] [1797750923.889587130] [arm2.motor_node]: Awaiting enable origin: big raw_pos=+0.000000 rad (frames=0), small raw_pos=+0.000000 turn (frames=0), wrist raw_pos=+0.000000 rad (frames=0); joint angles not calibrated
+[INFO] [1797750924.389506386] [arm2.motor_node]: M2006 ID5 waiting for encoder feedback
+[INFO] [1797750924.389590500] [arm2.motor_node]: Awaiting enable origin: big raw_pos=+0.000000 rad (frames=0), small raw_pos=+0.000000 turn (frames=0), wrist raw_pos=+0.000000 rad (frames=0); joint angles not calibrated
+[INFO] [1797750924.889353991] [arm2.motor_node]: M2006 ID5 waiting for encoder feedback
+[INFO] [1797750924.889430503] [arm2.motor_node]: Awaiting enable origin: big raw_pos=+0.000000 rad (frames=0), small raw_pos=+0.000000 turn (frames=0), wrist raw_pos=+0.000000 rad (frames=0); joint angles not calibrated
+[INFO] [1797750925.389227433] [arm2.motor_node]: M2006 ID5 waiting for encoder feedback
+[INFO] [1797750925.389315149] [arm2.motor_node]: Awaiting enable origin: big raw_pos=+0.000000 rad (frames=0), small raw_pos=+0.000000 turn (frames=0), wrist raw_pos=+0.000000 rad (frames=0); joint angles not calibrated
+[INFO] [1797750925.889215245] [arm2.motor_node]: M2006 ID5 waiting for encoder feedback
+[INFO] [1797750925.889302562] [arm2.motor_node]: Awaiting enable origin: big raw_pos=+0.000000 rad (frames=0), small raw_pos=+0.000000 turn (frames=0), wrist raw_pos=+0.000000 rad (frames=0); joint angles not calibrated
+[INFO] [1797750926.389067781] [arm2.motor_node]: M2006 ID5 waiting for encoder feedback
+[INFO] [1797750926.389166562] [arm2.motor_node]: Awaiting enable origin: big raw_pos=+0.000000 rad (frames=0), small raw_pos=+0.000000 turn (frames=0), wrist raw_pos=+0.000000 rad (frames=0); joint angles not calibrated
+[INFO] [1797750926.888972902] [arm2.motor_node]: joint M2006 ID5 target=+0.000 deg angle=+0.000 deg error=+0.000 deg speed=+0.000 rpm current_raw=+56 command_raw=+0 mode=1 frames=56
+[INFO] [1797750926.889083852] [arm2.motor_node]: Awaiting enable origin: big raw_pos=+0.000000 rad (frames=0), small raw_pos=+0.000000 turn (frames=0), wrist raw_pos=+0.000000 rad (frames=0); joint angles not calibrated
+[INFO] [1797750927.388895069] [arm2.motor_node]: joint M2006 ID5 target=+0.000 deg angle=+0.000 deg error=+0.000 deg speed=+0.000 rpm current_raw=-12 command_raw=+0 mode=1 frames=308
+[INFO] [1797750927.388991825] [arm2.motor_node]: Awaiting enable origin: big raw_pos=+0.000000 rad (frames=0), small raw_pos=+0.000000 turn (frames=0), wrist raw_pos=+0.000000 rad (frames=0); joint angles not calibrated
+[INFO] [1797750927.888866766] [arm2.motor_node]: joint M2006 ID5 target=+0.000 deg angle=+0.001 deg error=-0.001 deg speed=+0.000 rpm current_raw=-12 command_raw=-0 mode=1 frames=559
+[INFO] [1797750927.888964409] [arm2.motor_node]: Awaiting enable origin: big raw_pos=+0.000000 rad (frames=0), small raw_pos=+0.000000 turn (frames=0), wrist raw_pos=+0.000000 rad (frames=0); joint angles not calibrated
+[INFO] [1797750928.388733451] [arm2.motor_node]: joint M2006 ID5 target=+0.000 deg angle=+0.004 deg error=-0.004 deg speed=+0.000 rpm current_raw=-12 command_raw=-0 mode=1 frames=811
+[INFO] [1797750928.388832381] [arm2.motor_node]: Awaiting enable origin: big raw_pos=+0.000000 rad (frames=0), small raw_pos=+0.000000 turn (frames=0), wrist raw_pos=+0.000000 rad (frames=0); joint angles not calibrated
+[INFO] [1797750928.888647471] [arm2.motor_node]: joint M2006 ID5 target=+0.000 deg angle=+0.004 deg error=-0.004 deg speed=+0.000 rpm current_raw=+57 command_raw=-0 mode=1 frames=1063
+[INFO] [1797750928.888712238] [arm2.motor_node]: Awaiting enable origin: big raw_pos=+0.000000 rad (frames=0), small raw_pos=+0.000000 turn (frames=0), wrist raw_pos=+0.000000 rad (frames=0); joint angles not calibrated
+[INFO] [1797750929.388657530] [arm2.motor_node]: joint M2006 ID5 target=+180.000 deg angle=+67.566 deg error=+112.434 deg speed=+67.833 rpm current_raw=+69 command_raw=+355 mode=1 frames=1314
+[INFO] [1797750929.388726806] [arm2.motor_node]: Awaiting enable origin: big raw_pos=+0.000000 rad (frames=0), small raw_pos=+0.000000 turn (frames=0), wrist raw_pos=+0.000000 rad (frames=0); joint angles not calibrated
+[INFO] [1797750929.888476006] [arm2.motor_node]: joint M2006 ID5 target=+180.000 deg angle=+175.887 deg error=+4.113 deg speed=-29.000 rpm current_raw=+117 command_raw=+628 mode=1 frames=1566
+[INFO] [1797750929.888605696] [arm2.motor_node]: Awaiting enable origin: big raw_pos=+0.000000 rad (frames=0), small raw_pos=+0.000000 turn (frames=0), wrist raw_pos=+0.000000 rad (frames=0); joint angles not calibrated
+[INFO] [1797750930.388451733] [arm2.motor_node]: joint M2006 ID5 target=+180.000 deg angle=+176.304 deg error=+3.696 deg speed=+3.639 rpm current_raw=+127 command_raw=+302 mode=1 frames=1817
+[INFO] [1797750930.388570293] [arm2.motor_node]: Awaiting enable origin: big raw_pos=+0.000000 rad (frames=0), small raw_pos=+0.000000 turn (frames=0), wrist raw_pos=+0.000000 rad (frames=0); joint angles not calibrated
+[INFO] [1797750930.888359082] [arm2.motor_node]: joint M2006 ID5 target=+180.000 deg angle=+180.739 deg error=-0.739 deg speed=+0.000 rpm current_raw=-40 command_raw=-35 mode=1 frames=2069
+[INFO] [1797750930.888439120] [arm2.motor_node]: Awaiting enable origin: big raw_pos=+0.000000 rad (frames=0), small raw_pos=+0.000000 turn (frames=0), wrist raw_pos=+0.000000 rad (frames=0); joint angles not calibrated
+[INFO] [1797750931.388206728] [arm2.motor_node]: joint M2006 ID5 target=+180.000 deg angle=+180.735 deg error=-0.735 deg speed=+0.000 rpm current_raw=-59 command_raw=-47 mode=1 frames=2320
+[INFO] [1797750931.388305555] [arm2.motor_node]: Awaiting enable origin: big raw_pos=+0.000000 rad (frames=0), small raw_pos=+0.000000 turn (frames=0), wrist raw_pos=+0.000000 rad (frames=0); joint angles not calibrated
+[INFO] [1797750931.888160546] [arm2.motor_node]: joint M2006 ID5 target=+180.000 deg angle=+180.732 deg error=-0.732 deg speed=+0.000 rpm current_raw=-41 command_raw=-58 mode=1 frames=2572
+[INFO] [1797750931.888275909] [arm2.motor_node]: Awaiting enable origin: big raw_pos=+0.000000 rad (frames=0), small raw_pos=+0.000000 turn (frames=0), wrist raw_pos=+0.000000 rad (frames=0); joint angles not calibrated
+[INFO] [1797750932.388033105] [arm2.motor_node]: joint M2006 ID5 target=+180.000 deg angle=+180.729 deg error=-0.729 deg speed=+0.000 rpm current_raw=-58 command_raw=-70 mode=1 frames=2823
+[INFO] [1797750932.388142676] [arm2.motor_node]: Awaiting enable origin: big raw_pos=+0.000000 rad (frames=0), small raw_pos=+0.000000 turn (frames=0), wrist raw_pos=+0.000000 rad (frames=0); joint angles not calibrated
+[INFO] [1797750932.887931098] [arm2.motor_node]: joint M2006 ID5 target=+180.000 deg angle=+180.729 deg error=-0.729 deg speed=+0.000 rpm current_raw=-113 command_raw=-81 mode=1 frames=3075
+[INFO] [1797750932.888035645] [arm2.motor_node]: Awaiting enable origin: big raw_pos=+0.000000 rad (frames=0), small raw_pos=+0.000000 turn (frames=0), wrist raw_pos=+0.000000 rad (frames=0); joint angles not calibrated
+[INFO] [1797750933.387939724] [arm2.motor_node]: joint M2006 ID5 target=+180.000 deg angle=+180.726 deg error=-0.726 deg speed=+0.000 rpm current_raw=-127 command_raw=-93 mode=1 frames=3327
+[INFO] [1797750933.388046567] [arm2.motor_node]: Awaiting enable origin: big raw_pos=+0.000000 rad (frames=0), small raw_pos=+0.000000 turn (frames=0), wrist raw_pos=+0.000000 rad (frames=0); joint angles not calibrated
+[INFO] [1797750933.887841680] [arm2.motor_node]: joint M2006 ID5 target=+180.000 deg angle=+180.720 deg error=-0.720 deg speed=+0.000 rpm current_raw=-114 command_raw=-104 mode=1 frames=3578
+[INFO] [1797750933.887952593] [arm2.motor_node]: Awaiting enable origin: big raw_pos=+0.000000 rad (frames=0), small raw_pos=+0.000000 turn (frames=0), wrist raw_pos=+0.000000 rad (frames=0); joint angles not calibrated
+[INFO] [1797750934.387747307] [arm2.motor_node]: joint M2006 ID5 target=+180.000 deg angle=+180.713 deg error=-0.713 deg speed=+0.000 rpm current_raw=-124 command_raw=-114 mode=1 frames=3830
+[INFO] [1797750934.387864390] [arm2.motor_node]: Awaiting enable origin: big raw_pos=+0.000000 rad (frames=0), small raw_pos=+0.000000 turn (frames=0), wrist raw_pos=+0.000000 rad (frames=0); joint angles not calibrated
+[INFO] [1797750934.887596281] [arm2.motor_node]: joint M2006 ID5 target=+180.000 deg angle=+180.712 deg error=-0.712 deg speed=+0.194 rpm current_raw=-56 command_raw=-128 mode=1 frames=4031
+[INFO] [1797750934.887692537] [arm2.motor_node]: Awaiting enable origin: big raw_pos=+0.000000 rad (frames=0), small raw_pos=+0.000000 turn (frames=0), wrist raw_pos=+0.000000 rad (frames=0); joint angles not calibrated
+[INFO] [1797750935.387504162] [arm2.motor_node]: joint M2006 ID5 target=+180.000 deg angle=+180.712 deg error=-0.712 deg speed=+0.194 rpm current_raw=-56 command_raw=-140 mode=1 frames=4031
+[INFO] [1797750935.387615094] [arm2.motor_node]: Awaiting enable origin: big raw_pos=+0.000000 rad (frames=0), small raw_pos=+0.000000 turn (frames=0), wrist raw_pos=+0.000000 rad (frames=0); joint angles not calibrated
+[ERROR] [1797750935.402801382] [arm2.motor_node]: CAN write failed (0x69)
+[INFO] [1797750935.887454735] [arm2.motor_node]: joint M2006 ID5 target=+180.000 deg angle=+180.712 deg error=-0.712 deg speed=+0.194 rpm current_raw=-56 command_raw=-152 mode=1 frames=4031
+[INFO] [1797750935.887551270] [arm2.motor_node]: Awaiting enable origin: big raw_pos=+0.000000 rad (frames=0), small raw_pos=+0.000000 turn (frames=0), wrist raw_pos=+0.000000 rad (frames=0); joint angles not calibrated
+[INFO] [1797750936.020090236] [rclcpp]: signal_handler(SIGINT/SIGTERM)

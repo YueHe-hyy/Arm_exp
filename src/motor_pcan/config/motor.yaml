@@ -7,7 +7,7 @@
     feedback_timeout_sec: 0.10
     command_timeout_sec: 0.10
     # Both auxiliary motors use this same 5ms/200Hz callback in src/ros/timer.cpp.
-    auxiliary_control_period_ms: 5
+    auxiliary_control_period_ms: 1
     dji_auxiliary:
       enabled: true
       # M2006 ID5 on can0; 2027R1_upper wrist/suction PID (10ms base).
@@ -18,7 +18,7 @@
       speed_kp: 90.0
       speed_ki: 0.5
       speed_kd: 0.002
-      speed_integral_limit: 2000.0
+      speed_integral_limit: 500.0
       max_speed_rpm: 100.0
       max_current_raw: 8000.0
     # Motor OUTPUT-shaft N*m; speed smoothing is turn/s for small, rad/s for wrist.

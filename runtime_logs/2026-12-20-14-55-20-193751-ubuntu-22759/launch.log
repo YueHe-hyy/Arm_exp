@@ -1,0 +1,5 @@
+1797749720.1942506 [INFO] [launch]: All log files can be found below /home/yuehe/RC/arm_main/runtime_logs/2026-12-20-14-55-20-193751-ubuntu-22759
+1797749720.1943212 [INFO] [launch]: Default logging verbosity is set to INFO
+1797749720.2194741 [INFO] [motor_node-1]: process started with pid [22805]
+1797749720.2195699 [INFO] [arm_controller_node-2]: process started with pid [22807]
+1797749720.2196071 [INFO] [arm_telemetry_node-3]: process started with pid [22809]
