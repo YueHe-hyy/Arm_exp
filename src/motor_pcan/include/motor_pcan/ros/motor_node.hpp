@@ -3,6 +3,8 @@
 #include "motor_pcan/can/pcan_transport.h"
 #include "motor_pcan/msg/arm_command.hpp"
 #include "motor_pcan/msg/arm_state.hpp"
+#include "motor_pcan/msg/axis_feedback.hpp"
+#include <condition_variable>
 #include "motor_pcan/msg/motor_control_state.hpp"
 #include "motor_pcan/motor/velocity_gravity.hpp"
 #include "motor_pcan/motor/enable_origin.hpp"
@@ -50,7 +52,8 @@ private:
   bool disable_motors();
   void command_callback(const ArmCommand &command);
   void receive_frames();
-  void publish_arm_state(const rclcpp::Time &received_at);
+  void queue_axis_feedback(std::size_t axis, const rclcpp::Time &received_at);
+  void publish_feedback();
   void check_can_status();
   void initialize_auxiliary_timer();
   bool dji_stop_locked(); // caller holds dji_mutex_
@@ -89,7 +92,11 @@ private:
   rclcpp::TimerBase::SharedPtr auxiliary_timer_{};
   std::atomic_bool receiving_{true};
   std::thread receive_thread_{};
-  rclcpp::Publisher<ArmState>::SharedPtr arm_state_publisher_{};
+  std::thread feedback_publish_thread_{};
+  std::mutex feedback_publish_mutex_;
+  std::condition_variable feedback_publish_cv_;
+  std::array<std::optional<motor_pcan::msg::AxisFeedback>,3> pending_feedback_{};
+  rclcpp::Publisher<motor_pcan::msg::AxisFeedback>::SharedPtr arm_state_publisher_{};
   rclcpp::Publisher<motor_pcan::msg::MotorControlState>::SharedPtr motor_control_publisher_{};
   rclcpp::Subscription<ArmCommand>::SharedPtr arm_command_subscription_{};
   rclcpp::TimerBase::SharedPtr can_check_timer_{};
@@ -104,6 +111,8 @@ private:
   rclcpp::TimerBase::SharedPtr raw_feedback_timer_{};
   using SteadyClock = std::chrono::steady_clock;
   std::array<SteadyClock::time_point,3> last_feedback_{};
+  std::array<rclcpp::Time,3> axis_receive_stamp_{};
+  bool initial_feedback_published_=false; // guarded by all axis mutexes
   std::optional<SteadyClock::time_point> last_command_;
   std::optional<SteadyClock::time_point> enabled_at_;
   std::atomic_bool tx_failed_{false};
@@ -118,8 +127,6 @@ private:
   std::array<motor_control::FrictionSettings,3> friction_settings_{};
   std::array<motor_control::FrictionFeedforward,3> friction_{};
   std::array<uint32_t, 3> feedback_before_enable_{};
-  // Protected by all three motor mutexes; each published set needs three new frames.
-  std::array<uint32_t, 3> published_feedback_counts_{};
   motor_control::EnableOrigin enable_origin_;
   bool damiao_was_connected_{false};
   bool htdw_was_connected_{false};
@@ -188,7 +195,7 @@ inline MotorNode::MotorNode() : Node("motor_node") {
       declare_parameter<int>("htdw_small_joint.feedback_period_ms", 10));
   callback_group_ = create_callback_group(rclcpp::CallbackGroupType::Reentrant);
   motor_control_publisher_=create_publisher<motor_pcan::msg::MotorControlState>("~/arm/motor_control",rclcpp::SensorDataQoS());
-  arm_state_publisher_ = create_publisher<ArmState>("~/arm/state", rclcpp::SensorDataQoS());
+  arm_state_publisher_ = create_publisher<motor_pcan::msg::AxisFeedback>("~/arm/axis_feedback", rclcpp::SensorDataQoS().keep_last(3));
   rclcpp::SubscriptionOptions subscription_options;
   subscription_options.callback_group = callback_group_;
   arm_command_subscription_ = create_subscription<ArmCommand>(
@@ -288,4 +295,5 @@ inline MotorNode::MotorNode() : Node("motor_node") {
     return result;
   });
   receive_thread_ = std::thread(&MotorNode::receive_frames, this);
+  feedback_publish_thread_ = std::thread(&MotorNode::publish_feedback, this);
 }

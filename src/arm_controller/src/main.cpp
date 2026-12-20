@@ -6,7 +6,7 @@ int main(int argc, char *argv[])
 {
     rclcpp::init(argc, argv);
     auto node = std::make_shared<ArmController>();
-    // 单线程执行器串行处理反馈、服务和控制定时器回调。
+    // Control/FSM/services run here; feedback subscription has its own executor thread.
     rclcpp::spin(node);
     rclcpp::shutdown();
     return 0;

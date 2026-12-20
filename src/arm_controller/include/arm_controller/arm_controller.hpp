@@ -7,6 +7,11 @@
 
 #include "motor_pcan/msg/arm_command.hpp"
 #include "motor_pcan/msg/arm_state.hpp"
+#include "motor_pcan/msg/axis_feedback.hpp"
+#include <mutex>
+#include <array>
+#include <optional>
+#include <thread>
 #include "rclcpp/rclcpp.hpp"
 #include "std_srvs/srv/trigger.hpp"
 
@@ -17,6 +22,7 @@ class ArmController : public rclcpp::Node
 {
 public:
     ArmController();
+    ~ArmController() override;
 
 private:
     using Trigger = std_srvs::srv::Trigger;
@@ -26,6 +32,8 @@ private:
     arm_controller::Settings readSettings();
     arm_controller::MotionTargets readMotionTargets() const;
     void onRobotState(const motor_pcan::msg::ArmState& message);
+    void onAxisFeedback(const motor_pcan::msg::AxisFeedback& message);
+    void onControlTick();
     void onRequest(arm_controller::Event event, Trigger::Response& response);
     void onFeedbackWatchdog();
     rcl_interfaces::msg::SetParametersResult onParameterChange(
@@ -35,8 +43,18 @@ private:
     void requestDisable(TimePoint now);
 
     arm_controller::ArmFsm fsm_;
-    // 以第一帧反馈定相，记录上一拍的对齐时间。
-    rclcpp::Subscription<motor_pcan::msg::ArmState>::SharedPtr state_subscriber_;
+    rclcpp::Subscription<motor_pcan::msg::AxisFeedback>::SharedPtr state_subscriber_;
+    rclcpp::CallbackGroup::SharedPtr feedback_group_;
+    std::unique_ptr<rclcpp::executors::SingleThreadedExecutor> feedback_executor_;
+    std::thread feedback_thread_;
+    rclcpp::TimerBase::SharedPtr control_timer_;
+    rclcpp::Publisher<motor_pcan::msg::ArmState>::SharedPtr state_publisher_;
+    std::mutex feedback_mutex_;
+    std::array<std::optional<motor_pcan::msg::AxisFeedback>,3> axis_feedback_{};
+    std::optional<uint64_t> cached_sequence_;
+    std::optional<int64_t> feedback_epoch_ns_;
+    int64_t control_period_ns_{};
+    double axis_feedback_timeout_{};
     rclcpp::Publisher<motor_pcan::msg::ArmCommand>::SharedPtr command_publisher_;
     rclcpp::Publisher<arm_controller::msg::JointReference>::SharedPtr reference_publisher_;
     rclcpp::Publisher<arm_controller::msg::MotionEvent>::SharedPtr motion_event_publisher_;

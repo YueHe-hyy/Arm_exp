@@ -31,6 +31,9 @@ TIME_COLUMNS = (
 )
 STATE_COLUMNS = (
     *TIME_COLUMNS, "stamp_sec", "stamp_nanosec",
+    *(f"{joint}_feedback_stamp_ns" for joint in JOINTS),
+    *(f"{joint}_feedback_tick" for joint in JOINTS),
+    *(f"{joint}_feedback_age_sec" for joint in JOINTS),
     *(f"{joint}_angle_deg" for joint in JOINTS),
     *(f"{joint}_velocity_deg_s" for joint in JOINTS),
 )
@@ -134,6 +137,10 @@ class Recording:
         velocities = tuple(msg.joint_velocity)
         self.state_writer.writerow((elapsed, self.started_at, self.received_text(wall), wall,
                                     msg.stamp.sec, msg.stamp.nanosec,
+                                    *(s.sec*1_000_000_000+s.nanosec for s in msg.feedback_stamp),
+                                    *msg.feedback_tick,
+                                    *((msg.stamp.sec-s.sec)+(msg.stamp.nanosec-s.nanosec)/1e9
+                                      for s in msg.feedback_stamp),
                                     *angles, *velocities))
         self.remember("state", (elapsed, *angles, *velocities, (msg.stamp.sec, msg.stamp.nanosec)))
 

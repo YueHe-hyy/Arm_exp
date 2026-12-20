@@ -8,6 +8,7 @@ find_package(std_srvs REQUIRED)
 find_package(rosidl_default_generators REQUIRED)
 
 rosidl_generate_interfaces(${PROJECT_NAME}
+  "msg/AxisFeedback.msg"
   "msg/MotorControlState.msg" "msg/MitCommand.msg" "msg/MotorState.msg" "msg/ArmCommand.msg" "msg/ArmState.msg"
   "srv/Dm4310Move.srv" "srv/DjiMove.srv"
   DEPENDENCIES builtin_interfaces)

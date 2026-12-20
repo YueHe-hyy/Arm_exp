@@ -10,7 +10,7 @@ using namespace std::chrono_literals;
 
 namespace
 {
-constexpr char kFeedbackTopic[] = "/motor_node/arm/state";
+constexpr char kFeedbackTopic[] = "/motor_node/arm/axis_feedback";
 constexpr char kCommandTopic[] = "/motor_node/arm/command";
 constexpr char kDisableService[] = "/motor_node/disable";
 
@@ -23,9 +23,13 @@ bool isMotion(Mode mode)
 ArmController::ArmController()
     : Node("arm_controller_node"), fsm_(readSettings())
 {
-    state_subscriber_ = create_subscription<motor_pcan::msg::ArmState>(
-        kFeedbackTopic, rclcpp::SensorDataQoS(),
-        [this](const motor_pcan::msg::ArmState& message) { onRobotState(message); });
+    feedback_group_=create_callback_group(rclcpp::CallbackGroupType::MutuallyExclusive,false);
+    rclcpp::SubscriptionOptions feedback_options;
+    feedback_options.callback_group=feedback_group_;
+    state_subscriber_ = create_subscription<motor_pcan::msg::AxisFeedback>(
+        kFeedbackTopic, rclcpp::SensorDataQoS().keep_last(3),
+        [this](const motor_pcan::msg::AxisFeedback& message) { onAxisFeedback(message); }, feedback_options);
+    state_publisher_=create_publisher<motor_pcan::msg::ArmState>("/motor_node/arm/state",rclcpp::SensorDataQoS());
     command_publisher_ = create_publisher<motor_pcan::msg::ArmCommand>(kCommandTopic, 1);
     reference_publisher_ = create_publisher<arm_controller::msg::JointReference>(
         "~/joint_reference", rclcpp::SensorDataQoS());
@@ -47,13 +51,25 @@ ArmController::ArmController()
     reset_fault_service_ = bind_service("~/reset_fault", Event::ResetFault);
     disable_client_ = create_client<Trigger>(kDisableService);
 
-    // 定时器检查反馈超时并处理驱动失能，速度和重力指令计算由反馈回调触发。
+    control_period_ns_=std::chrono::duration_cast<std::chrono::nanoseconds>(
+        std::chrono::duration<double>(get_parameter("control_dt").as_double())).count();
+    axis_feedback_timeout_=get_parameter("feedback_timeout").as_double();
+    control_timer_=create_wall_timer(std::chrono::nanoseconds(control_period_ns_),[this]{onControlTick();});
     // Watchdog cadence is independent of the 5ms trajectory/PID control period.
     feedback_watchdog_timer_ = create_wall_timer(std::chrono::milliseconds(100), [this] { onFeedbackWatchdog(); });
     // 运行时更新位置外环和MIT阻尼增益：ros2 param set 触发，校验后写入状态机。
     param_callback_ = add_on_set_parameters_callback(
         [this](const std::vector<rclcpp::Parameter>& params) { return onParameterChange(params); });
     RCLCPP_INFO(get_logger(), "FSM started in %s", modeName(fsm_.mode()));
+    feedback_executor_=std::make_unique<rclcpp::executors::SingleThreadedExecutor>();
+    feedback_executor_->add_callback_group(feedback_group_,get_node_base_interface());
+    feedback_thread_=std::thread([this]{feedback_executor_->spin();});
+}
+
+ArmController::~ArmController()
+{
+    feedback_executor_->cancel();
+    if (feedback_thread_.joinable()) feedback_thread_.join();
 }
 
 Settings ArmController::readSettings()
@@ -170,6 +186,50 @@ MotionTargets ArmController::readMotionTargets() const
             value("friction_calibration.ramp_sec")};
 }
 
+void ArmController::onAxisFeedback(const motor_pcan::msg::AxisFeedback& message)
+{
+    if (message.axis>=3) return;
+    std::lock_guard<std::mutex> lock(feedback_mutex_);
+    if (cached_sequence_ && message.enable_sequence<*cached_sequence_) return;
+    if (!cached_sequence_ || message.enable_sequence!=*cached_sequence_) {
+        axis_feedback_={};
+        cached_sequence_=message.enable_sequence;
+        feedback_epoch_ns_=rclcpp::Time(message.stamp).nanoseconds();
+    }
+    const auto &old=axis_feedback_[message.axis];
+    if (old && rclcpp::Time(message.stamp)<rclcpp::Time(old->stamp)) return;
+    axis_feedback_[message.axis]=message;
+}
+
+void ArmController::onControlTick()
+{
+    motor_pcan::msg::ArmState state;
+    state.stamp=this->now();
+    {
+        std::lock_guard<std::mutex> lock(feedback_mutex_);
+        // Only initial acquisition needs all axes. Later ticks reuse each axis's latest sample.
+        for (const auto &feedback:axis_feedback_) {
+            if (!feedback) return;
+            const double age=(rclcpp::Time(state.stamp)-rclcpp::Time(feedback->stamp)).seconds();
+            if (age<0 || age>axis_feedback_timeout_) return;
+        }
+        state.enable_sequence=*cached_sequence_;
+        for (std::size_t i=0;i<3;++i) {
+            const auto &feedback=*axis_feedback_[i];
+            state.joint_angle[i]=feedback.angle_deg;
+            state.joint_velocity[i]=feedback.velocity_deg_s;
+            state.feedback_stamp[i]=feedback.stamp;
+            const auto elapsed=rclcpp::Time(feedback.stamp).nanoseconds()-*feedback_epoch_ns_;
+            state.feedback_tick[i]=static_cast<int64_t>(std::llround(static_cast<double>(elapsed)/control_period_ns_));
+        }
+        const double ratio=axis_feedback_[1]->big_to_small_ratio;
+        state.joint_angle[1]-=ratio*(state.joint_angle[0]-135.0);
+        state.joint_velocity[1]-=ratio*state.joint_velocity[0];
+    }
+    state_publisher_->publish(state);
+    onRobotState(state);
+}
+
 void ArmController::onRobotState(const motor_pcan::msg::ArmState& message)
 {
     if (!enable_sequence_ || *enable_sequence_!=message.enable_sequence) {
@@ -187,7 +247,7 @@ void ArmController::onRobotState(const motor_pcan::msg::ArmState& message)
     const Joints velocity(message.joint_velocity[0], message.joint_velocity[1], message.joint_velocity[2]);
     const auto received_at = Clock::now();
     const auto stamp = std::chrono::nanoseconds(rclcpp::Time(message.stamp).nanoseconds());
-    // 每组新反馈立即计算一次，直接使用反馈时间，不再按5ms筛选或向下对齐。
+    // Fixed-period control uses current tick time; original axis times remain in feedback_stamp.
     fsm_.receive(position, velocity, stamp, received_at);
     const auto output = fsm_.step();
     // FAULT suppresses output.
