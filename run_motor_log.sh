@@ -25,7 +25,9 @@ export RMW_IMPLEMENTATION=rmw_cyclonedds_cpp
 export ROS_DOMAIN_ID="${ROS_DOMAIN_ID:-0}"
 
 # 新建带时间戳的日志文件夹
-LOG_DIR="${WORKSPACE}/motor_logs/$(date +%Y%m%d_%H%M%S)"
+arm_id="${1:-${ARM_ID:-2}}"
+case "$arm_id" in 1|2) ;; *) echo '请选择单臂编号1或2' >&2; exit 2 ;; esac
+LOG_DIR="${WORKSPACE}/motor_logs/arm${arm_id}/$(date +%Y%m%d_%H%M%S)"
 mkdir -p "${LOG_DIR}"
 
 echo "日志目录: ${LOG_DIR}"
@@ -36,4 +38,6 @@ echo "（终端同步显示，Ctrl+C 退出；日志会一直写）"
 export RCUTILS_COLORIZED_OUTPUT=0
 
 # 全部输出同时写到日志文件 + 终端
-ros2 launch "${WORKSPACE}/src/motor_pcan/launch/motor.launch.py" params_file:="${WORKSPACE}/src/motor_pcan/config/motor.yaml" ros_domain_id:="${ROS_DOMAIN_ID}" 2>&1 | tee "${LOG_DIR}/motor_node.log"
+ros2 launch arm_bringup arms.launch.py arm_id:="$arm_id" control:=false record:=false \
+    arm1_can:="${ARM1_CAN:-can1}" arm2_can:="${ARM2_CAN:-can0}" \
+    ros_domain_id:="${ROS_DOMAIN_ID}" 2>&1 | tee "${LOG_DIR}/motor_node.log"

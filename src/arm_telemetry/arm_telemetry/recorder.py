@@ -217,12 +217,12 @@ def export_ready_motions(recording, directory, logger, pool, jobs):
 def run(node, stopped, started_at, started_ns):
     output = Path(node.declare_parameter(
         "output_dir", str(Path.cwd() / "telemetry_logs")).value).expanduser()
-    state_topic = node.declare_parameter("state_topic", "/motor_node/arm/state").value
-    command_topic = node.declare_parameter("command_topic", "/motor_node/arm/command").value
+    state_topic = node.declare_parameter("state_topic", "motor_node/arm/state").value
+    command_topic = node.declare_parameter("command_topic", "motor_node/arm/command").value
     reference_topic = node.declare_parameter(
-        "reference_topic", "/arm_controller_node/joint_reference").value
+        "reference_topic", "arm_controller_node/joint_reference").value
     motion_event_topic = node.declare_parameter(
-        "motion_event_topic", "/arm_controller_node/motion_event").value
+        "motion_event_topic", "arm_controller_node/motion_event").value
 
     output.mkdir(parents=True, exist_ok=True)
     directory = Path(mkdtemp(prefix=started_at.strftime("%Y-%m-%d_%H-%M-%S_"), dir=output))

@@ -6,12 +6,12 @@ workspace="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 
 case "${1:-}" in
     -h|--help)
-        printf '%s\n' '用法：./enable_and_lock_base.sh' \
+        printf '%s\n' '用法：./enable_and_lock_base.sh [1|2]（默认2）' \
             '需要 motor_node 已运行。底部目标为相对 0°，Kp=40，Kd=4。' \
             '可用 ROS_DOMAIN_ID 指定与 motor_node 相同的 DDS 域。'
         exit 0
         ;;
-    "")
+    ""|1|2)
         ;;
     *)
         printf '未知参数：%s\n' "$1" >&2
@@ -50,8 +50,10 @@ call_service() {
     return 1
 }
 
-call_service /motor_node/enable std_srvs/srv/Trigger '{}'
-call_service /motor_node/dm4310/move motor_pcan/srv/Dm4310Move \
+arm_id="${1:-${ARM_ID:-2}}"
+case "$arm_id" in 1|2) ;; *) echo '请选择单臂编号1或2' >&2; exit 2 ;; esac
+call_service "/arm${arm_id}/motor_node/enable" std_srvs/srv/Trigger '{}'
+call_service "/arm${arm_id}/motor_node/dm4310/move" motor_pcan/srv/Dm4310Move \
     '{target_deg: 0.0, override_gains: true, kp: 40.0, kd: 4.0}'
 
 printf '%s\n' '使能成功，底部 DM4310 已接受相对 0° 的位置目标。'

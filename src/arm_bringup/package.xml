@@ -1,0 +1,16 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>arm_bringup</name>
+  <version>0.1.0</version>
+  <description>Namespaced one-arm or two-arm bringup on independent SocketCAN buses.</description>
+  <maintainer email="15779212418@qq.com">Zhexuan Xu</maintainer>
+  <license>Apache-2.0</license>
+  <buildtool_depend>ament_cmake</buildtool_depend>
+  <exec_depend>launch_ros</exec_depend>
+  <exec_depend>ament_index_python</exec_depend>
+  <exec_depend>motor_pcan</exec_depend>
+  <exec_depend>arm_controller</exec_depend>
+  <exec_depend>arm_telemetry</exec_depend>
+  <exec_depend>rmw_cyclonedds_cpp</exec_depend>
+  <export><build_type>ament_cmake</build_type></export>
+</package>

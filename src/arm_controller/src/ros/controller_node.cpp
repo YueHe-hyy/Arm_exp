@@ -10,9 +10,9 @@ using namespace std::chrono_literals;
 
 namespace
 {
-constexpr char kFeedbackTopic[] = "/motor_node/arm/axis_feedback";
-constexpr char kCommandTopic[] = "/motor_node/arm/command";
-constexpr char kDisableService[] = "/motor_node/disable";
+constexpr char kFeedbackTopic[] = "motor_node/arm/axis_feedback";
+constexpr char kCommandTopic[] = "motor_node/arm/command";
+constexpr char kDisableService[] = "motor_node/disable";
 
 bool isMotion(Mode mode)
 {
@@ -29,7 +29,7 @@ ArmController::ArmController()
     state_subscriber_ = create_subscription<motor_pcan::msg::AxisFeedback>(
         kFeedbackTopic, rclcpp::SensorDataQoS().keep_last(3),
         [this](const motor_pcan::msg::AxisFeedback& message) { onAxisFeedback(message); }, feedback_options);
-    state_publisher_=create_publisher<motor_pcan::msg::ArmState>("/motor_node/arm/state",rclcpp::SensorDataQoS());
+    state_publisher_=create_publisher<motor_pcan::msg::ArmState>("motor_node/arm/state",rclcpp::SensorDataQoS());
     command_publisher_ = create_publisher<motor_pcan::msg::ArmCommand>(kCommandTopic, 1);
     reference_publisher_ = create_publisher<arm_controller::msg::JointReference>(
         "~/joint_reference", rclcpp::SensorDataQoS());

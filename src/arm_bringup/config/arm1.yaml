@@ -1,0 +1,25 @@
+# Initial baseline copied from the currently tuned arm2, NOT calibrated on arm1.
+# Common parameters are loaded first. Only this arm's overrides go here.
+/**/motor_node:
+  ros__parameters:
+    can_interface: can1
+    joint_mapping:
+      big: {motor_endpoints_rad: [2.417, 0.02], joint_endpoints_deg: [135.0, 0.0]}
+      small:
+        motor_endpoints_turn: [0.0069, -0.5041]
+        joint_endpoints_deg: [-145.0, 0.0]
+        big_to_small_compensation_ratio: 0.7948
+      wrist: {motor_endpoints_rad: [0.035, 2.324], joint_endpoints_deg: [125.0, 0.0]}
+    friction_compensation:
+      small: {enabled: true, coulomb_nm: 0.52}
+      wrist: {enabled: true, coulomb_nm: 0.05}
+/**/arm_controller_node:
+  ros__parameters:
+    velocity_controller:
+      big: {position_gain: 10.0, motor_kd: 5.0}
+      small: {position_gain: 12.0, motor_kd: 5.0}
+      wrist: {position_gain: 4.0, motor_kd: 0.2}
+    gravity:
+      big: {mass_kg: 0.252, com_along_m: 0.153859, com_offset_m: 0.0}
+      small: {mass_kg: 0.263, com_along_m: 0.219637, com_offset_m: 0.0}
+      wrist: {mass_kg: 0.431, com_along_m: 0.055048, com_offset_m: -0.005990}

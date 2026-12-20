@@ -24,10 +24,10 @@ def generate_launch_description():
     }
     return LaunchDescription([
         DeclareLaunchArgument("output_dir", default_value=default_output_dir()),
-        DeclareLaunchArgument("state_topic", default_value="/motor_node/arm/state"),
-        DeclareLaunchArgument("command_topic", default_value="/motor_node/arm/command"),
-        DeclareLaunchArgument("reference_topic", default_value="/arm_controller_node/joint_reference"),
-        DeclareLaunchArgument("motion_event_topic", default_value="/arm_controller_node/motion_event"),
+        DeclareLaunchArgument("state_topic", default_value="motor_node/arm/state"),
+        DeclareLaunchArgument("command_topic", default_value="motor_node/arm/command"),
+        DeclareLaunchArgument("reference_topic", default_value="arm_controller_node/joint_reference"),
+        DeclareLaunchArgument("motion_event_topic", default_value="arm_controller_node/motion_event"),
         Node(
             package="arm_telemetry",
             executable="arm_telemetry_node",

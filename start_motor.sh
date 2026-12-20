@@ -22,6 +22,9 @@ source "${WORKSPACE}/install/setup.bash"
 export RMW_IMPLEMENTATION=rmw_cyclonedds_cpp
 export ROS_DOMAIN_ID="${ROS_DOMAIN_ID:-0}"
 
-echo "只启动电机驱动 motor_pcan  (ROS_DOMAIN_ID=${ROS_DOMAIN_ID})"
+arm_id="${1:-${ARM_ID:-2}}"
+case "$arm_id" in 1|2|both) ;; *) echo '机械臂编号应为1、2或both' >&2; exit 2 ;; esac
+echo "只启动机械臂${arm_id}电机驱动 (ROS_DOMAIN_ID=${ROS_DOMAIN_ID})"
 
-exec ros2 launch "${WORKSPACE}/src/motor_pcan/launch/motor.launch.py" params_file:="${WORKSPACE}/src/motor_pcan/config/motor.yaml" ros_domain_id:="${ROS_DOMAIN_ID}"
+exec ros2 launch arm_bringup arms.launch.py arm_id:="$arm_id" control:=false record:=false \
+    arm1_can:="${ARM1_CAN:-can1}" arm2_can:="${ARM2_CAN:-can0}" ros_domain_id:="${ROS_DOMAIN_ID}"
