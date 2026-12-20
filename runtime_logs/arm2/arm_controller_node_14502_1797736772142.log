@@ -1,0 +1,40 @@
+[INFO] [1797736772.146120743] [arm2.arm_controller_node]: FSM started in WAIT_FEEDBACK
+[INFO] [1797736777.228618343] [arm2.arm_controller_node]: WAIT_FEEDBACK -> HOLD
+[INFO] [1797737004.557965075] [arm2.arm_controller_node]: HOLD -> MOVING_JOINT
+[INFO] [1797737005.562281049] [arm2.arm_controller_node]: MOVING_JOINT -> HOLD
+[INFO] [1797737233.491675518] [arm2.arm_controller_node]: HOLD -> MOVING_CARTESIAN
+[INFO] [1797737234.792864040] [arm2.arm_controller_node]: MOVING_CARTESIAN -> HOLD
+[INFO] [1797737246.231610345] [arm2.arm_controller_node]: HOLD -> MOVING_JOINT
+[INFO] [1797737247.239577258] [arm2.arm_controller_node]: MOVING_JOINT -> HOLD
+[ERROR] [1797737302.665811672] [arm2.arm_controller_node]: HOLD -> FAULT: joint feedback timed out
+[WARN] [1797737302.767040961] [arm2.arm_controller_node]: Motor disable service rejected the request
+[WARN] [1797737303.767235243] [arm2.arm_controller_node]: Motor disable service rejected the request
+[WARN] [1797737304.768390187] [arm2.arm_controller_node]: Motor disable service rejected the request
+[WARN] [1797737305.768915230] [arm2.arm_controller_node]: Motor disable service rejected the request
+[WARN] [1797737306.769900380] [arm2.arm_controller_node]: Motor disable service rejected the request
+[WARN] [1797737307.770668731] [arm2.arm_controller_node]: Motor disable service rejected the request
+[WARN] [1797737308.771407107] [arm2.arm_controller_node]: Motor disable service rejected the request
+[WARN] [1797737309.772111597] [arm2.arm_controller_node]: Motor disable service rejected the request
+[WARN] [1797737310.772852165] [arm2.arm_controller_node]: Motor disable service rejected the request
+[WARN] [1797737311.773707739] [arm2.arm_controller_node]: Motor disable service rejected the request
+[WARN] [1797737312.774110255] [arm2.arm_controller_node]: Motor disable service rejected the request
+[WARN] [1797737313.775260813] [arm2.arm_controller_node]: Motor disable service rejected the request
+[WARN] [1797737314.775723820] [arm2.arm_controller_node]: Motor disable service rejected the request
+[WARN] [1797737315.776116212] [arm2.arm_controller_node]: Motor disable service rejected the request
+[WARN] [1797737316.776949210] [arm2.arm_controller_node]: Motor disable service rejected the request
+[WARN] [1797737317.777863786] [arm2.arm_controller_node]: Motor disable service rejected the request
+[WARN] [1797737318.778632885] [arm2.arm_controller_node]: Motor disable service rejected the request
+[WARN] [1797737319.778549144] [arm2.arm_controller_node]: Motor disable service rejected the request
+[WARN] [1797737320.779351418] [arm2.arm_controller_node]: Motor disable service rejected the request
+[WARN] [1797737321.780136533] [arm2.arm_controller_node]: Motor disable service rejected the request
+[WARN] [1797737322.780817187] [arm2.arm_controller_node]: Motor disable service rejected the request
+[WARN] [1797737323.781438082] [arm2.arm_controller_node]: Motor disable service rejected the request
+[WARN] [1797737324.782067368] [arm2.arm_controller_node]: Motor disable service rejected the request
+[WARN] [1797737325.782428469] [arm2.arm_controller_node]: Motor disable service rejected the request
+[WARN] [1797737326.782877114] [arm2.arm_controller_node]: Motor disable service rejected the request
+[WARN] [1797737327.783404793] [arm2.arm_controller_node]: Motor disable service rejected the request
+[WARN] [1797737328.784067812] [arm2.arm_controller_node]: Motor disable service rejected the request
+[WARN] [1797737329.784493263] [arm2.arm_controller_node]: Motor disable service rejected the request
+[WARN] [1797737330.785121891] [arm2.arm_controller_node]: Motor disable service rejected the request
+[WARN] [1797737331.785599109] [arm2.arm_controller_node]: Motor disable service rejected the request
+[INFO] [1797737362.936409851] [rclcpp]: signal_handler(SIGINT/SIGTERM)
