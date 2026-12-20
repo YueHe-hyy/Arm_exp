@@ -87,7 +87,6 @@ private:
   // M2006 ID5 starts in position mode with target 0; no homing operation.
   std::unique_ptr<DJIMotor> dji_axis_{};
   bool dji_sending_=false;
-  double dji_min_deg_=-360.0, dji_max_deg_=360.0;
   rclcpp::Service<motor_pcan::srv::DjiMove>::SharedPtr dji_move_service_{};
   rclcpp::TimerBase::SharedPtr auxiliary_timer_{};
   std::atomic_bool receiving_{true};

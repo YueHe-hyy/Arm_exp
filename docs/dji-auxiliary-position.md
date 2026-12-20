@@ -37,7 +37,7 @@ src/motor_pcan/src/ros/timer.cpp建立一个create_wall_timer回调，直接执�
 
 PID基准周期10ms，按实际5ms周期通过Pid_Regulate_Auto换算I/D。这里是大疆电机专用串级PID，不使用三轴arm_controller的PID参数或10°积分分离。参数来自参考工程，尚未在当前机械负载上验证。
 
-motor.yaml的dji_auxiliary.*可分别配置位置/速度Kp、Ki、Kd及积分、速度、电流、行程限制；启动时读取，修改后需重启。默认行程为相对启动0位±360°，M2006减速比36。
+motor.yaml的dji_auxiliary.*可分别配置位置/速度Kp、Ki、Kd及积分、速度、电流限制；启动时读取，修改后需重启。move接口不再检查目标角度行程，目标仍为相对启动0位的角度，M2006减速比36。
 
 控制帧0x1FF，第一个16位槽为ID5，其他ID6～8槽填0；反馈0x205。若以后同组还有其他大疆电机，必须统一收集后打包，不能两个发送者分别清零其他槽。
 

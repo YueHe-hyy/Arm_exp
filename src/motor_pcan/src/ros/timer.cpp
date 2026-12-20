@@ -6,10 +6,6 @@ void MotorNode::initialize_auxiliary_timer()
   if (period_ms<2 || period_ms>20)
     throw std::invalid_argument("auxiliary_control_period_ms must be between 2 and 20 ms");
   const bool enabled=declare_parameter<bool>("dji_auxiliary.enabled",true);
-  dji_min_deg_=declare_parameter<double>("dji_auxiliary.min_deg",-360.0);
-  dji_max_deg_=declare_parameter<double>("dji_auxiliary.max_deg",360.0);
-  if (dji_min_deg_>=dji_max_deg_ || dji_min_deg_>0 || dji_max_deg_<0)
-    throw std::invalid_argument("invalid DJI position range");
   if (enabled) {
     dji_axis_=std::make_unique<DJIMotor>();
     DJI_Motor_Init(dji_axis_.get(),DJI_MOTOR_TYPE_2006,5);

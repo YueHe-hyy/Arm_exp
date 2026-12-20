@@ -9,11 +9,6 @@ void MotorNode::dji_move(const motor_pcan::srv::DjiMove::Request& request,
     response.message="M2006 ID5 disabled in startup configuration; no CAN frame sent";
     return;
   }
-  if (request.target_deg<dji_min_deg_ || request.target_deg>dji_max_deg_) {
-    response.success=false;
-    response.message="DJI target is outside the configured position range";
-    return;
-  }
   dji_axis_->Motor.PosTar=static_cast<float>(request.target_deg);
   dji_axis_->Motor.mode=MOTOR_POSITION;
   Pid_ResetState(&dji_axis_->PID.PosPID,dji_axis_->Motor.PosMea);
