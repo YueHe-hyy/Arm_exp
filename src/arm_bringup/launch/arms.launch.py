@@ -16,9 +16,6 @@ def default_workspace():
 
 def launch_arms(context):
     value=lambda name: LaunchConfiguration(name).perform(context)
-    controller=value("controller")
-    if controller not in ("velocity","dynamics"):
-        raise ValueError("controller must be velocity or dynamics")
     selection=value("arm_id")
     if selection not in ("1", "2", "both"):
         raise ValueError("arm_id must be 1, 2 or both")
@@ -50,7 +47,7 @@ def launch_arms(context):
         if control=="true":
             nodes.append(Node(package="arm_controller",executable="arm_controller_node",name="arm_controller_node",
                 parameters=[str(shares["arm_controller"]/"config/arm_controller.yaml"),
-                            str(shares["arm_controller"]/"config/arm_targets.yaml"),str(override),{"controller_type":controller}],**common))
+                            str(shares["arm_controller"]/"config/arm_targets.yaml"),str(override)],**common))
         if record=="true":
             nodes.append(Node(package="arm_telemetry",executable="arm_telemetry_node",name="arm_telemetry_node",
                 parameters=[{"output_dir":str(output_dir)}],namespace=namespace,output="screen",
@@ -62,7 +59,6 @@ def generate_launch_description():
     share=Path(get_package_share_directory("arm_bringup"))
     workspace=default_workspace()
     return LaunchDescription([
-        DeclareLaunchArgument("controller",default_value="velocity",description="velocity or dynamics"),
         DeclareLaunchArgument("arm_id",default_value="2",description="1, 2 or both; defaults to tuned arm2"),
         DeclareLaunchArgument("arm1_can",default_value="can1"),
         DeclareLaunchArgument("arm2_can",default_value="can0"),

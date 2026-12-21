@@ -295,16 +295,14 @@ void MotorNode::receive_frames() {
  */
 void MotorNode::command_callback(const ArmCommand &command)
 {
-  const bool pure_torque=command.control_mode==ArmCommand::PURE_TORQUE;
-  if (command.control_mode!=ArmCommand::VELOCITY_GRAVITY && !pure_torque) {
+  if (command.control_mode!=ArmCommand::VELOCITY_GRAVITY) {
     RCLCPP_ERROR_THROTTLE(get_logger(),*get_clock(),1000,"Rejected legacy/unknown arm command mode");
     disable_motors();
     return;
   }
   for (std::size_t i=0;i<3;++i) {
     if (command.friction_scale<0 || command.friction_scale>1 ||
-        (pure_torque ? (command.motor_kd[i]!=0 || command.joint_velocity[i]!=0) :
-         (command.motor_kd[i]<=0 || command.motor_kd[i]>(i==1?100.0:5.0)))) {
+        command.motor_kd[i]<=0 || command.motor_kd[i]>(i==1?100.0:5.0)) {
       RCLCPP_ERROR(get_logger(),"Invalid velocity/gravity command; disabling motors");
       disable_motors();
       return;
@@ -340,14 +338,13 @@ void MotorNode::command_callback(const ArmCommand &command)
         tx_failed_=true;
         return;
       }
-      gravity[i]=pure_torque ? torque[i] : std::clamp(torque[i],-limits[i],limits[i]);
+      gravity[i]=std::clamp(torque[i],-limits[i],limits[i]);
       friction_torque[i]=friction_[i].update(reference_velocity[i],command.friction_scale,
         command.friction_allowed,friction_settings_[i],dt);
-      torque[i]=pure_torque ? gravity[i]+friction_torque[i] :
-        std::clamp(gravity[i]+friction_torque[i],-limits[i],limits[i]);
-      // PD: record remaining friction after FF clipping. Dynamics: complete torque plus friction.
+      torque[i]=std::clamp(gravity[i]+friction_torque[i],-limits[i],limits[i]);
+      // Record the contribution actually left after feedforward clipping.
       friction_torque[i]=torque[i]-gravity[i];
-      // PD keeps its existing FF-only limits; dynamics uses protocol torque bounds.
+      // Only clamp feedforward torque above; damping torque is not software-limited.
       velocity[i]=std::clamp(velocity[i],-speed_limits[i],speed_limits[i]);
     }
     damiao_big_joint.Pos=damiao_big_joint.rx_Pos;

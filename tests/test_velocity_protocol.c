@@ -26,10 +26,5 @@ int main(void){
  assert(fabsf((st*20.0f/4096.0f-10.0f)*.62f-.5f)<.004f);
  assert(fabsf((skd*200.0f/4096.0f-100.0f)*.62f-1.0f)<.032f);
  before=sends;assert(!HTDWMotor_TransmitVelocityGravity(&small,0,0,-1,0));assert(sends==before);
- assert(HTDWMotor_TransmitVelocityGravity(&small,.1f,0,0,.5f));
- sv=saved[2]|((saved[3]&15U)<<8);skd=(saved[6]>>4)|((unsigned)saved[7]<<4);
- skp=saved[5]|((saved[6]&15U)<<8);st=(saved[3]>>4)|((unsigned)saved[4]<<4);
- assert(sv==2048 && skp==2048 && skd==2048);
- assert(fabsf((st*20.0f/4096.0f-10.0f)*.62f-.5f)<.004f);
  puts("AK/HTDW MIT packing and invalid-input tests passed");
 }

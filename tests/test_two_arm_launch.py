@@ -59,7 +59,7 @@ def effective(node):
 
 
 with tempfile.TemporaryDirectory(prefix="two-arms-") as folder:
-    context={"controller":"velocity","arm_id":"both","record":"true","control":"true", "arm1_can":"can1","arm2_can":"can0",
+    context={"arm_id":"both","record":"true","control":"true", "arm1_can":"can1","arm2_can":"can0",
         "arm1_params":str(ROOT/"src/arm_bringup/config/arm1.yaml"),
         "arm2_params":str(ROOT/"src/arm_bringup/config/arm2.yaml"),
         "log_dir":str(Path(folder)/"runtime"),"output_dir":str(Path(folder)/"telemetry")}
@@ -83,17 +83,6 @@ with tempfile.TemporaryDirectory(prefix="two-arms-") as folder:
         overlay=yaml.safe_load((ROOT/"src/arm_bringup/config/arm2.yaml").read_text(encoding="utf-8-sig"))
         explicit=flatten(overlay["/**/"+name]["ros__parameters"])
         assert all(actual[k]==explicit.get(k,v) for k,v in expected.items()),name
-    for arm in ("arm1","arm2"):
-        motor=effective(by_name[arm,"motor_node"])
-        controller=effective(by_name[arm,"arm_controller_node"])
-        assert controller["controller_type"]=="velocity"
-    context["controller"]="dynamics"
-    for node in launch.launch_arms(context):
-        if node.kwargs["name"]=="arm_controller_node":assert effective(node)["controller_type"]=="dynamics"
-    context["controller"]="invalid"
-    try:launch.launch_arms(context);raise AssertionError("invalid controller accepted")
-    except ValueError:pass
-    context["controller"]="velocity"
     context["arm_id"]="2"
     assert len(launch.launch_arms(context))==3
     context.update(control="false",record="false")

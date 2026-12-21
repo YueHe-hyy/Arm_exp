@@ -31,7 +31,6 @@ def generate_launch_description():
 
     return LaunchDescription(
         [
-            DeclareLaunchArgument("controller",default_value="velocity"),
             DeclareLaunchArgument("params_file", default_value=default_parameter_file),
             DeclareLaunchArgument("targets_file", default_value=default_targets_file),
             DeclareLaunchArgument(
@@ -48,7 +47,7 @@ def generate_launch_description():
                 name="arm_controller_node",
                 output="screen",
                 additional_env={"ROS_LOG_DIR": log_dir},
-                parameters=[parameter_file, targets_file, {"use_sim_time": use_sim_time,"controller_type": LaunchConfiguration("controller")}],
+                parameters=[parameter_file, targets_file, {"use_sim_time": use_sim_time}],
             ),
         ]
     )

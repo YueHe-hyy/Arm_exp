@@ -41,10 +41,8 @@ void ArmFsm::transition(const Transition& target, const StateInput& data)
     const auto ordinary = [](Mode mode) {
         return mode==Mode::Hold || mode==Mode::MovingJoint || mode==Mode::MovingCartesian;
     };
-    if (!ordinary(mode_) || !ordinary(target.next)) {
-        pd_controller_.resetPid();
-        dynamics_controller_.reset(data.joint_velocity);
-    }
+    if (!ordinary(mode_) || !ordinary(target.next))
+        for (auto& pid : position_pid_) pid.reset();
     // 同一运动状态重规划时，prepare 已替换轨迹，不能再退出并清空它。
     if (target.next != mode_)
         current().exit();
@@ -56,7 +54,7 @@ void ArmFsm::transition(const Transition& target, const StateInput& data)
     {
         last_output_at_.reset();
         takeover_started_at_.reset();
-        pd_controller_.reset();
+        last_velocity_command_.setZero();
     }
     next.enter(target, data);
     if (mode_ != Mode::Fault)
@@ -79,12 +77,11 @@ void ArmFsm::receive(const Joints& position, const Joints& velocity,
     // 反馈时钟回拨时，以新时间戳重新建立轨迹时间基准。
     if (feedback_stamp_ && stamp < *feedback_stamp_)
     {
-        pd_controller_.resetPid();
-        dynamics_controller_.reset();
+        for (auto& pid : position_pid_) pid.reset();
         trajectory_start_stamp_.reset();
         last_output_at_.reset();
         takeover_started_at_.reset();
-        pd_controller_.reset();
+        last_velocity_command_.setZero();
     }
     feedback_stamp_ = stamp;
     last_feedback_received_at_ = received_at;
@@ -161,9 +158,22 @@ std::optional<ControlOutput> ArmFsm::step()
     const double blend = std::clamp(elapsed / settings_.takeover_sec, 0.0, 1.0);
     const double dt = last_output_at_ ? std::clamp(
         std::chrono::duration<double>(now - *last_output_at_).count(), 0.0, settings_.dt * 2.0) : 0.0;
-    const auto output=computeControl(*reference,data,dt,blend);
-    last_output_at_=now;
-    return output;
+    Joints velocity;
+    for (Eigen::Index i = 0; i < 3; ++i)
+    {
+        const double change = settings_.max_acceleration_deg_s2(i) * dt;
+        if (blend<1.0 || mode_ == Mode::FrictionCalibration) position_pid_[i].integral = 0.0;
+        if (blend<1.0) position_pid_[i].reset();
+        const double requested=position_pid_[i].update(reference->position(i),data.joint_position(i),
+            reference->velocity(i),settings_.kp(i),(blend<1.0 || mode_ == Mode::FrictionCalibration) ? 0.0 : settings_.ki(i),
+            settings_.position_kd(i),settings_.integral_limit_deg_s(i),
+            settings_.max_velocity_deg_s(i),settings_.derivative_filter_alpha(i),dt,settings_.integral_separation_deg(i));
+        velocity(i)=std::clamp(blend*requested,last_velocity_command_(i)-change,last_velocity_command_(i)+change);
+    }
+    const Joints gravity = blend * gravityTorque(data.joint_position, settings_.gravity);
+    last_velocity_command_ = velocity;
+    last_output_at_ = now;
+    return ControlOutput{gravity, velocity, settings_.kd, *reference, blend};
 }
 
 const char* modeName(Mode mode)

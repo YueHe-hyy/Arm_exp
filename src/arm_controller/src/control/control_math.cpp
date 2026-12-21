@@ -267,5 +267,18 @@ Trajectory planJointMove(const Reference& start, const Joints& end, double durat
     return trajectory;
 }
 
-
+// No inertia, Coriolis, friction, or fitted matrix scaling in this controller.
+Joints gravityTorque(const Joints& angles_deg, const GravityModel& model)
+{
+    const Joints phi = Joints(angles_deg(0), angles_deg(0) + angles_deg(1),
+        angles_deg.sum()) * kDegreesToRadians;
+    const Joints arm = model.com_along_m.cwiseProduct(phi.array().cos().matrix()) -
+        model.com_offset_m.cwiseProduct(phi.array().sin().matrix());
+    const auto& m = model.mass_kg;
+    return model.acceleration * Joints(
+        m(0)*arm(0) + (m(1)+m(2))*L1*std::cos(phi(0)) +
+        m(1)*arm(1) + m(2)*L2*std::cos(phi(1)) + m(2)*arm(2),
+        m(1)*arm(1) + m(2)*L2*std::cos(phi(1)) + m(2)*arm(2),
+        m(2)*arm(2));
+}
 }
