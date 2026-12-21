@@ -16,8 +16,8 @@
     friction_compensation:
       # Arm1 calibration: motor output-shaft N*m; direction follows mapped motor velocity.
       big: {enabled: true, coulomb_nm: 0.89, velocity_smoothing_native: 0.01, max_torque_nm: 0.89, slew_rate_nm_s: 8.9}
-      small: {enabled: true, coulomb_nm: 0.52}
-      wrist: {enabled: true, coulomb_nm: 0.05}
+      small: {enabled: true, coulomb_nm: 0.57, max_torque_nm: 0.57}
+      wrist: {enabled: true, coulomb_nm: 0.065, max_torque_nm: 0.065}
 /**/arm_controller_node:
   ros__parameters:
     velocity_controller:
@@ -27,4 +27,4 @@
     gravity:
       big: {mass_kg: 0.252, com_along_m: 0.153859, com_offset_m: 0.0}
       small: {mass_kg: 0.263, com_along_m: 0.219637, com_offset_m: 0.0}
-      wrist: {mass_kg: 0.431, com_along_m: 0.055048, com_offset_m: -0.005990}
+      wrist: {mass_kg: 0.708 , com_along_m: 0.03172, com_offset_m: -0.00314}
