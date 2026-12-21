@@ -1,0 +1,14 @@
+[INFO] [1797845374.781929420] [arm1.arm_controller_node]: Controller=dynamics; FSM started in WAIT_FEEDBACK
+[INFO] [1797845389.424866373] [arm1.arm_controller_node]: WAIT_FEEDBACK -> HOLD
+[INFO] [1797845483.521881266] [arm1.arm_controller_node]: HOLD -> MOVING_JOINT
+[INFO] [1797845485.024206872] [arm1.arm_controller_node]: MOVING_JOINT -> HOLD
+[INFO] [1797845546.686844291] [arm1.arm_controller_node]: HOLD -> MOVING_JOINT
+[INFO] [1797845548.190053292] [arm1.arm_controller_node]: MOVING_JOINT -> HOLD
+[INFO] [1797845863.366352093] [arm1.arm_controller_node]: HOLD -> MOVING_JOINT
+[INFO] [1797845864.871480718] [arm1.arm_controller_node]: MOVING_JOINT -> HOLD
+[ERROR] [1797845882.354701209] [arm1.arm_controller_node]: HOLD -> FAULT: joint feedback timed out
+[WARN] [1797845882.455300619] [arm1.arm_controller_node]: Motor disable service rejected the request
+[WARN] [1797845883.455300577] [arm1.arm_controller_node]: Motor disable service rejected the request
+[WARN] [1797845884.455546297] [arm1.arm_controller_node]: Motor disable service rejected the request
+[WARN] [1797845885.455608702] [arm1.arm_controller_node]: Motor disable service rejected the request
+[INFO] [1797845886.156137869] [rclcpp]: signal_handler(SIGINT/SIGTERM)
