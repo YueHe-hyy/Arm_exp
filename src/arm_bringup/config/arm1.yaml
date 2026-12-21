@@ -14,6 +14,8 @@
         big_to_small_compensation_ratio: 0.7948
       wrist: {motor_endpoints_rad: [0.401, -1.888], joint_endpoints_deg: [125.0, 0.0], slope_deg_per_rad: 57.32}
     friction_compensation:
+      # Arm1 calibration: motor output-shaft N*m; direction follows mapped motor velocity.
+      big: {enabled: true, coulomb_nm: 0.89, velocity_smoothing_native: 0.01, max_torque_nm: 0.89, slew_rate_nm_s: 8.9}
       small: {enabled: true, coulomb_nm: 0.52}
       wrist: {enabled: true, coulomb_nm: 0.05}
 /**/arm_controller_node:
