@@ -51,8 +51,6 @@ struct Settings
     Joints dynamics_kp{100.0,144.0,64.0}; // acceleration feedback s^-2
     Joints dynamics_kd{20.0,24.0,16.0}; // acceleration feedback s^-1
     double dynamics_velocity_filter_alpha = 0.2;
-    Joints mapping_slopes{56.3204005006258,-283.757338551859,-54.608999563128};
-    double mapping_coupling = 0.7948;
 };
 
 // 状态提出切换请求。进入 Hold 时，转换请求同时携带保持位置。
@@ -96,11 +94,12 @@ struct RequestResult
 
 struct ControlOutput
 {
-    Joints torque; // joint-side gravity feedforward only
+    Joints torque; // gravity in PD mode; complete joint torque in dynamics mode
     Joints velocity; // corrected, limited velocity command in deg/s
     Joints damping; // motor-native MIT Kd
     Reference reference;
     double friction_scale = 0.0; // share the gravity/velocity takeover blend
+    bool pure_torque = false;
 };
 
 // 统一管理各状态、最新反馈、关节限位和力矩输出。
@@ -133,8 +132,10 @@ public:
     const Joints& kd() const { return settings_.kd; }
     void setTuning(const Joints& position_gain, const Joints& motor_damping)
     {
-        if (settings_.kp != position_gain || settings_.kd != motor_damping)
-            for (auto& pid : position_pid_) pid.reset();
+        if (settings_.kp != position_gain || settings_.kd != motor_damping) {
+            pd_controller_.resetPid();
+            dynamics_controller_.reset();
+        }
         settings_.kp = position_gain; settings_.kd = motor_damping;
     }
 
@@ -159,9 +160,9 @@ private:
     // 最近一帧的对齐节拍。空值表示尚未收到反馈。
     std::optional<std::chrono::nanoseconds> feedback_stamp_;
     std::optional<std::chrono::nanoseconds> trajectory_start_stamp_;
-    Joints last_velocity_command_ = Joints::Zero();
-    Joints dynamics_filtered_velocity_ = Joints::Zero();
-    std::array<PositionPid,3> position_pid_;
+    pd::Controller pd_controller_;
+    dynamics::Controller dynamics_controller_;
+    ControlOutput computeControl(const Reference&,const StateInput&,double dt,double blend);
     std::optional<TimePoint> last_output_at_;
     std::optional<TimePoint> takeover_started_at_;
     // 当前状态。启动后先等待关节反馈。

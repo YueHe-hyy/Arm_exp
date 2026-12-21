@@ -25,14 +25,6 @@ int main() {
   Eigen::Matrix3d dM=(matrix(q+h*v,model)-matrix(q-h*v,model))/(2*h);
   assert(std::abs((v*rad).dot(cv)-.5*(v*rad).dot(dM*(v*rad)))<1e-8);
  }
- for(const auto& slopes:{Joints(-57.32,286.15,57.32),Joints(57.32,-287.28,-57.32)}) {
-  const Joints tau(.3,-.2,.04),kd(5,5,.2);
-  auto delta=torqueVelocityOffset(tau,kd,slopes,.7948);
-  motor_control::Mapping map{slopes(0),slopes(1),slopes(2),.7948};
-  auto vel=map.velocity({delta(0),delta(1),delta(2)});
-  auto mt=map.torque({tau(0),tau(1),tau(2)});
-  for(int i=0;i<3;++i) assert(std::abs(kd(i)*vel[i]-mt[i])<1e-12);
- }
  Settings settings;
  settings.joint_limits={Joints(0,-145,-125),Joints(135,145,125)};
  settings.targets.joint_position=Joints(105,-105,20);settings.targets.joint_duration=3;
@@ -40,7 +32,7 @@ int main() {
  settings.targets.calibration_axis=2;settings.targets.calibration_end_deg=30;
  settings.targets.calibration_speed_deg_s=3;settings.targets.calibration_ramp_sec=1;
  settings.kd=Joints(5,5,.2);settings.takeover_sec=.1;
- Settings ds=settings;ds.use_dynamics=true;ds.mapping_slopes=Joints(-57.32,286.15,57.32);
+ Settings ds=settings;ds.use_dynamics=true;
  ArmFsm vf(settings),df(ds);
  auto tick=[&](ArmFsm& f,double t){auto ns=std::chrono::duration_cast<std::chrono::nanoseconds>(std::chrono::duration<double>(t));f.receive(Joints(105,-105,20),Joints::Zero(),ns,TimePoint{}+ns);return f.step();};
  auto start=tick(df,0);assert(start && start->torque.norm()==0 && start->velocity.norm()==0);
@@ -51,15 +43,21 @@ int main() {
   auto x=tick(df,t),y=tick(vf,t);assert(x && y);
   assert((x->velocity-y->velocity).norm()<1e-12 && (x->torque-y->torque).norm()<1e-12);
  }
- Settings limited=ds;limited.max_velocity_deg_s.setConstant(2);limited.max_acceleration_deg_s2.setConstant(10);
- limited.takeover_sec=.005;ArmFsm lf(limited);
+ // Dynamics uses torque directly, even if the velocity-controller limits are tiny.
+ Settings limited=ds;limited.max_velocity_deg_s.setConstant(.001);
+ limited.max_acceleration_deg_s2.setConstant(.001);limited.takeover_sec=.005;
+ ArmFsm lf(limited);
  auto limit_tick=[&](double t,const Joints& q){auto ns=std::chrono::duration_cast<std::chrono::nanoseconds>(std::chrono::duration<double>(t));lf.receive(q,Joints::Zero(),ns,TimePoint{}+ns);return lf.step();};
- limit_tick(0,Joints(105,-105,20));Joints previous=Joints::Zero();
- for(int k=1;k<100;++k) {
-  auto output=limit_tick(k*.005,Joints(100,-100,10));assert(output);
-  assert((output->velocity.cwiseAbs().array()<=2+1e-10).all());
-  assert(((output->velocity-previous).cwiseAbs().array()<=.05+1e-10).all());previous=output->velocity;
- }
- std::cout<<"Dynamics gravity, SPD, acceleration linearity, energy, MIT mapping, takeover and calibration checks passed\n";
+ limit_tick(0,Joints(105,-105,20));
+ const Joints q(100,-100,10),goal(105,-105,20);
+ auto output=limit_tick(.005,q);assert(output && output->pure_torque);
+ assert(output->damping.norm()==0 && output->velocity.norm()==0);
+ const Joints u=limited.dynamics_kp.cwiseProduct(goal-q);
+ assert((output->torque-inverseDynamics(q,Joints::Zero(),u,limited.dynamics)).norm()<1e-12);
+ assert(std::abs(output->torque(2)-gravityTorque(q,limited.dynamics.gravity)(2))>1e-3);
+ // Ordinary HOLD/MOVE transitions retain histories; calibration explicitly returns PD mode.
+ assert(!vf.step()->pure_torque);
+ assert(!df.step()->pure_torque);
+ std::cout<<"Dynamics gravity, SPD, acceleration linearity, energy, pure torque, zero native gains, takeover and calibration checks passed\n";
 }
 

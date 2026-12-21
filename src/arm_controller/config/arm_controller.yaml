@@ -4,7 +4,7 @@
     controller_type: velocity
     dynamics:
       # Dec21 prior-constrained candidate, NOT hardware-validated physical truth.
-      # Kp/Kd below act on acceleration; native MIT Kd still uses velocity_controller.
+      # Kp/Kd below act on acceleration; pure torque mode sends native MIT Kp=0, Kd=0.
       velocity_filter_alpha: 0.2
       big: {mass_kg: 0.246127, com_along_m: 0.149983, com_offset_m: 0.000420, inertia_com_kg_m2: 0.004571, kp: 100.0, kd: 20.0}
       small: {mass_kg: 0.352242, com_along_m: 0.240000, com_offset_m: -0.005204, inertia_com_kg_m2: 0.001000, kp: 144.0, kd: 24.0}

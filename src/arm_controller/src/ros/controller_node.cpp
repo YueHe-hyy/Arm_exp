@@ -107,7 +107,6 @@ Settings ArmController::readSettings()
     settings.use_dynamics=controller=="dynamics";
     settings.targets = readMotionTargets();
     settings.dynamics_velocity_filter_alpha=read("dynamics.velocity_filter_alpha",0.2);
-    settings.mapping_coupling=read("dynamics.mapping.big_to_small_ratio",0.7948);
     settings.dt = read("control_dt", 0.005);
     settings.feedback_timeout = read("feedback_timeout", 0.10);
     settings.takeover_sec = read("takeover_sec", 0.5);
@@ -139,16 +138,14 @@ Settings ArmController::readSettings()
         settings.dynamics.inertia_com_kg_m2(i)=read((dp+".inertia_com_kg_m2").c_str(),settings.dynamics.inertia_com_kg_m2(i));
         settings.dynamics_kp(i)=read((dp+".kp").c_str(),settings.dynamics_kp(i));
         settings.dynamics_kd(i)=read((dp+".kd").c_str(),settings.dynamics_kd(i));
-        settings.mapping_slopes(i)=read((std::string("dynamics.mapping.")+names[i]+"_slope").c_str(),settings.mapping_slopes(i));
     }
     settings.gravity.acceleration=read("gravity.acceleration",9.81);
     settings.dynamics.gravity.acceleration=settings.gravity.acceleration;
     if ((settings.dynamics.gravity.mass_kg.array()<=0).any() ||
         (settings.dynamics.inertia_com_kg_m2.array()<=0).any() ||
         (settings.dynamics_kp.array()<0).any() || (settings.dynamics_kd.array()<0).any() ||
-        (settings.mapping_slopes.array()==0).any() ||
         settings.dynamics_velocity_filter_alpha<=0 || settings.dynamics_velocity_filter_alpha>1)
-        throw std::invalid_argument("invalid dynamics model, gains or motor mapping");
+        throw std::invalid_argument("invalid dynamics model or gains");
     if (settings.dt < 1e-6 || settings.feedback_timeout <= 0 || settings.takeover_sec <= 0 ||
         (settings.kp.array()<0).any() || (settings.kd.array()<=0).any() ||
         (settings.ki.array()<0).any() || (settings.integral_limit_deg_s.array()<=0).any() ||
@@ -281,7 +278,8 @@ void ArmController::onRobotState(const motor_pcan::msg::ArmState& message)
     motor_pcan::msg::ArmCommand command;
     command.motor_name = {"big", "small", "wrist"};
     command.enable_sequence = enable_sequence_.value_or(0);
-    command.control_mode = motor_pcan::msg::ArmCommand::VELOCITY_GRAVITY;
+    command.control_mode = output->pure_torque ? motor_pcan::msg::ArmCommand::PURE_TORQUE
+        : motor_pcan::msg::ArmCommand::VELOCITY_GRAVITY;
     command.stamp = this->now();
     command.friction_scale = static_cast<float>(output->friction_scale);
     command.friction_allowed = fsm_.mode()!=Mode::FrictionCalibration;
