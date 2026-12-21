@@ -1,54 +1,45 @@
-# 启动选择控制器
+# 启动选择与控制器结构
 
-默认保持原速度PID控制器：
+默认传统控制器：`ARM_CONTROLLER=velocity ./start.sh 1`。
+动力学纯力矩控制器：`ARM_CONTROLLER=dynamics ./start.sh 1`。
+机械臂选择仍支持原来的 1、2、both。也可使用：
 
 ```bash
-source /opt/ros/humble/setup.bash
 colcon build --packages-up-to arm_bringup
 source install/setup.bash
-ARM_CONTROLLER=velocity ./start.sh 1
-```
-
-选择动力学控制器：
-
-```bash
-ARM_CONTROLLER=dynamics ./start.sh 1
-# 2号或双臂：将1改为2或both。停止后重启才能切换。
-# 等价启动参数：
 ros2 launch arm_bringup arms.launch.py arm_id:=1 controller:=dynamics
 ```
 
-仍按原流程手动使能。未增加自动使能或自动运动。
+首次升级请一起构建 motor_pcan、arm_controller、arm_telemetry 和新的两个控制器包；控制器和电机节点必须同时支持新增的 PURE_TORQUE 模式。消息字段布局未改变。停止旧节点后再启动。
 
-## 下发逻辑
+## 两个控制器包
 
-电机节点、CAN协议、反馈接收线程、时间戳处理、三轴反馈映射均未修改。
-规划器和状态机流程保持原样。控制器新增完整平面三连杆Newton–Euler逆动力学：
+- `src/arm_pd_controller`：原软件位置 PID、积分分离、速度限幅及变化率限制，输出 MIT 速度阻尼和重力前馈。保留已有 Ki，不把原来的 PID 强制改成没有积分的 PD。
+- `src/arm_dynamics_controller`：独立计算惯性矩阵、科氏/离心力矩、重力和加速度 PD，输出完整关节力矩。
+- `arm_controller`：原规划、反馈接收、状态切换与 5 ms 控制节拍。FSM 只调用适配文件 `src/control/controller_dispatch.cpp`，没有动力学公式。
 
-`tau = M(q) * [qdd_ref + Kp*(q_ref-q) + Kd*(qd_ref-qd_filtered)] + C(q,qd_filtered)*qd_filtered + g(q)`。
+两个控制器是独立 ament C++ 库，不增加 ROS 进程或话题。动力学包复用传统包公开的三轴数据类型与重力定义。
 
-质心惯量只按各连杆COM计入，模型自然包含平行轴贡献；没有旧版腕部缩放，没有额外转子惯量或恒定力矩偏置。
-动力学PD的单位分别为s^-2、s^-1，与原速度控制器的位置P/native MIT Kd不同。动力学模式没有积分；原速度PID的Ki及其行为未改。
+## 动力学计算与下发
 
-重力仍通过原joint_torque字段发送。其余动力学力矩通过现有MIT速度阻尼实现：
+参考 GitHub 历史提交 `38286b4` 的 `computedTorque`：
 
-- 原电机映射记为 `v_motor=A*qd_joint`、`tau_motor=B*tau_joint`。
-- 计算 `extra=tau-g`。
-- 控制器生成 `qd_cmd=qd_measured + inverse(A)*inverse(D_motor)*B*extra`。
-- 电机仍按原逻辑执行 `D_motor*(v_cmd-v_measured)+gravity+friction`。
+```
+u = qdd_ref + Kp*(q_ref-q) + Kd*(qd_ref-qd_filtered)
+tau = M(q)*u + C(q,qd_filtered) + G(q)
+```
 
-该等效关系在控制器和驱动使用一致反馈、未触及速度/变化率限制时成立；反馈时间差、协议量化和限幅会造成差别。不是新增加一个纯力矩协议模式。
+M 使用质心线速度和角速度雅可比构造；C 使用 M 对关节角的中心差分和 Christoffel 公式。内部角度用 rad，输入轨迹仍为 deg、deg/s、deg/s²，输出 N·m。没有旧腕部矩阵缩放、未确认的转子惯量项和拟合常数偏置。
 
-保留原0.5秒接管混合、速度限幅和变化率限制；动力学PD纠偏加速度使用已有max_acceleration_deg_s2限幅。规划没有自动变慢，电驱内部限制也没有改变。
-现有重力前馈限幅与摩擦限幅继续由电机节点执行；惯性/PD项通过速度阻尼产生，受现有速度、变化率以及电驱物理能力限制。
+`PURE_TORQUE` 模式发送 `joint_torque=tau`、`joint_velocity=0`、`motor_kd=0`。电机层保留原有正负方向和传动耦合的力矩映射；三轴 MIT 的 Kp=0、Kd=0，只使用力矩字段。PD 纠偏已经包含在 tau 中。不再把力矩换算成速度偏置。
 
-摩擦补偿仍由驱动按现有配置和参考电机速度生成。动力学控制器不再计算或叠加摩擦。
-进入摩擦标定时自动走原速度控制器、原gravity参数与原标定流程；离开标定后恢复所选控制器。因此同一日志中标定动作与普通动力学动作使用的模型路径不同。
+平滑接入仍由原 takeover_sec 决定，默认 0.5 s：完整计算力矩乘 0→1 的混合系数；电机层摩擦补偿也使用同一系数，只加一次。普通模式和摩擦标定均保留原来的设置，标定动作始终用传统速度控制器和原 gravity 参数。
 
-## 参数
+传统速度模式保留现有速度/变化率和前馈力矩限幅。纯力矩模式不经过速度限制，也不把完整闭环动力学力矩放入原来的“仅前馈”限幅；最终仍受各电机协议编码范围和电驱内部限制。接收线程、首帧标定、使能会话与超时判断不变。
 
-模型与动力学PD在 `src/arm_controller/config/arm_controller.yaml` 的 `dynamics` 下，可在每臂控制器覆盖配置中分别覆盖。
-当前为Dec21先验约束拟合候选，尚未通过真机闭环验证：
+## 参数与验证
+
+参数仍在 `src/arm_controller/config/arm_controller.yaml` 的 dynamics 下，每臂可在 arm_bringup/config/arm1.yaml 或 arm2.yaml 覆盖。下列为 Dec21 先验约束拟合候选，尚未实机确认：
 
 | 参数 | 大臂 | 小臂 | 腕部 |
 |---|---:|---:|---:|
@@ -56,17 +47,11 @@ ros2 launch arm_bringup arms.launch.py arm_id:=1 controller:=dynamics
 | com_along_m | 0.149983 | 0.240000 | 0.033667 |
 | com_offset_m | 0.000420 | -0.005204 | -0.005644 |
 | inertia_com_kg_m2 | 0.004571 | 0.001000 | 0.000685 |
-| kp | 100 | 144 | 64 |
-| kd | 20 | 24 | 16 |
+| Kp (s^-2) | 100 | 144 | 64 |
+| Kd (s^-1) | 20 | 24 | 16 |
 
-上述候选含先验依赖，拟合时还存在未解释的常量残差；这些残差未作为额外偏置写入控制器。arm1拟合结果用于arm2属于未验证迁移，默认velocity模式不使用这些参数。
+动力学没有积分；它的 Kd 是加速度纠偏系数，与电机 MIT Kd 无关。动力学参数及 controller_type 在启动时读取，修改后重启。
 
-启动器读取motor.yaml与每臂覆盖文件的实际斜率、联动系数，自动传入动力学速度换算，避免方向或单位不一致。单独使用arm_controller.launch.py时默认读取公共motor.yaml，若电机使用自定义映射，应通过控制器参数覆盖dynamics.mapping对应值。
+日志 joint_torque 在传统模式是重力，在动力学模式是完整力矩。电机诊断中历史命名 gravity_feedforward_nm 在纯力矩模式表示映射后的动力学力矩，total_feedforward_nm 为加上摩擦后的力矩；motor_kd 和 velocity_command_native 应为零。旧绘图标题的 velocity PID 参数不代表动力学参数，应同时查看参数快照 controller_type。
 
-原速度PID及摩擦配置不变。运行时不可切换controller_type或修改动力学模型；修改后重启。
-日志中原关节力矩字段仍为重力，完整动力学修正体现在下发速度中；原运动图标题的velocity PID参数不是动力学PD参数。记录参数快照和启动日志中的Controller模式。
-
-## 验证
-
-已运行不依赖ROS的控制核心检查：重力一致性、惯量矩阵对称正定、加速度线性、科里奥利能量关系、正反向传动MIT力矩换算、接管混合、标定与原控制器一致性。
-Windows环境无法完成ROS2完整构建或真机验证。首次按较慢的关节轨迹验证，不使用此前0.6+0.4秒且超过小臂加速度能力的笛卡尔返回轨迹。
+本地核心测试覆盖重力一致性、惯性矩阵对称正定、能量关系、纯力矩输出及零速度/零电机增益、接管渐变、标定回退、原 PID 行为及协议零增益编码。Windows 环境没有完整 ROS2 编译或实机验证。

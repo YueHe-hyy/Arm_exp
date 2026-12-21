@@ -42,8 +42,8 @@ void ArmFsm::transition(const Transition& target, const StateInput& data)
         return mode==Mode::Hold || mode==Mode::MovingJoint || mode==Mode::MovingCartesian;
     };
     if (!ordinary(mode_) || !ordinary(target.next)) {
-        for (auto& pid : position_pid_) pid.reset();
-        dynamics_filtered_velocity_=data.joint_velocity;
+        pd_controller_.resetPid();
+        dynamics_controller_.reset(data.joint_velocity);
     }
     // 同一运动状态重规划时，prepare 已替换轨迹，不能再退出并清空它。
     if (target.next != mode_)
@@ -56,7 +56,7 @@ void ArmFsm::transition(const Transition& target, const StateInput& data)
     {
         last_output_at_.reset();
         takeover_started_at_.reset();
-        last_velocity_command_.setZero();
+        pd_controller_.reset();
     }
     next.enter(target, data);
     if (mode_ != Mode::Fault)
@@ -79,11 +79,12 @@ void ArmFsm::receive(const Joints& position, const Joints& velocity,
     // 反馈时钟回拨时，以新时间戳重新建立轨迹时间基准。
     if (feedback_stamp_ && stamp < *feedback_stamp_)
     {
-        for (auto& pid : position_pid_) pid.reset();
+        pd_controller_.resetPid();
+        dynamics_controller_.reset();
         trajectory_start_stamp_.reset();
         last_output_at_.reset();
         takeover_started_at_.reset();
-        last_velocity_command_.setZero();
+        pd_controller_.reset();
     }
     feedback_stamp_ = stamp;
     last_feedback_received_at_ = received_at;
@@ -160,40 +161,9 @@ std::optional<ControlOutput> ArmFsm::step()
     const double blend = std::clamp(elapsed / settings_.takeover_sec, 0.0, 1.0);
     const double dt = last_output_at_ ? std::clamp(
         std::chrono::duration<double>(now - *last_output_at_).count(), 0.0, settings_.dt * 2.0) : 0.0;
-    // Friction calibration always keeps the established velocity controller.
-    const bool dynamic=settings_.use_dynamics && mode_!=Mode::FrictionCalibration;
-    Joints dynamic_request=Joints::Zero();
-    if (dynamic) {
-        if (!last_output_at_) dynamics_filtered_velocity_=data.joint_velocity;
-        else dynamics_filtered_velocity_+=settings_.dynamics_velocity_filter_alpha*
-            (data.joint_velocity-dynamics_filtered_velocity_);
-        Joints correction=settings_.dynamics_kp.cwiseProduct(reference->position-data.joint_position)+
-            settings_.dynamics_kd.cwiseProduct(reference->velocity-dynamics_filtered_velocity_);
-        correction=correction.cwiseMax(-settings_.max_acceleration_deg_s2).cwiseMin(settings_.max_acceleration_deg_s2);
-        const Joints g=gravityTorque(data.joint_position,settings_.dynamics.gravity);
-        const Joints extra=inverseDynamics(data.joint_position,dynamics_filtered_velocity_,
-            reference->acceleration+correction,settings_.dynamics)-g;
-        // Native MIT Kd*(v_cmd-v_meas) supplies extra torque. Gravity and friction
-        // retain their existing driver path; no driver/protocol changes required.
-        dynamic_request=data.joint_velocity+torqueVelocityOffset(extra,settings_.kd,
-            settings_.mapping_slopes,settings_.mapping_coupling);
-    }
-    Joints velocity;
-    for (Eigen::Index i = 0; i < 3; ++i)
-    {
-        const double change = settings_.max_acceleration_deg_s2(i) * dt;
-        if (blend<1.0 || mode_ == Mode::FrictionCalibration) position_pid_[i].integral = 0.0;
-        if (blend<1.0) position_pid_[i].reset();
-        const double requested=dynamic ? dynamic_request(i) : position_pid_[i].update(reference->position(i),data.joint_position(i),
-            reference->velocity(i),settings_.kp(i),(blend<1.0 || mode_ == Mode::FrictionCalibration) ? 0.0 : settings_.ki(i),
-            settings_.position_kd(i),settings_.integral_limit_deg_s(i),
-            settings_.max_velocity_deg_s(i),settings_.derivative_filter_alpha(i),dt,settings_.integral_separation_deg(i));
-        velocity(i)=std::clamp(blend*std::clamp(requested,-settings_.max_velocity_deg_s(i),settings_.max_velocity_deg_s(i)),last_velocity_command_(i)-change,last_velocity_command_(i)+change);
-    }
-    const Joints gravity = blend * gravityTorque(data.joint_position, dynamic ? settings_.dynamics.gravity : settings_.gravity);
-    last_velocity_command_ = velocity;
-    last_output_at_ = now;
-    return ControlOutput{gravity, velocity, settings_.kd, *reference, blend};
+    const auto output=computeControl(*reference,data,dt,blend);
+    last_output_at_=now;
+    return output;
 }
 
 const char* modeName(Mode mode)

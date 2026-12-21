@@ -87,9 +87,6 @@ with tempfile.TemporaryDirectory(prefix="two-arms-") as folder:
         motor=effective(by_name[arm,"motor_node"])
         controller=effective(by_name[arm,"arm_controller_node"])
         assert controller["controller_type"]=="velocity"
-        assert controller["dynamics.mapping.big_slope"]==motor["joint_mapping.big.slope_deg_per_rad"]
-        assert controller["dynamics.mapping.small_slope"]==motor["joint_mapping.small.slope_deg_per_turn"]
-        assert controller["dynamics.mapping.wrist_slope"]==motor["joint_mapping.wrist.slope_deg_per_rad"]
     context["controller"]="dynamics"
     for node in launch.launch_arms(context):
         if node.kwargs["name"]=="arm_controller_node":assert effective(node)["controller_type"]=="dynamics"
