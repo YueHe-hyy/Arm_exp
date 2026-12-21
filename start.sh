@@ -6,6 +6,8 @@ set -o pipefail
 workspace="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 cd "$workspace"
 
+controller="${ARM_CONTROLLER:-velocity}"
+case "$controller" in velocity|dynamics) ;; *) printf 'ARM_CONTROLLER must be velocity or dynamics\n' >&2; exit 2 ;; esac
 arm_id="${ARM_ID:-2}"
 case "${1:-}" in
     "") ;;
@@ -13,7 +15,7 @@ case "${1:-}" in
     1|2|both) arm_id="$1"; [[ "${2:-}" != --check ]] || check_only=true ;;
     -h|--help)
         printf '用法：%s [1|2|both] [--check]\n' "$0"
-        printf '%s\n' '默认2号臂can0；1号臂can1。ROS_DOMAIN_ID指定DDS域。'
+        printf '%s\n' '默认2号臂can0；1号臂can1。ARM_CONTROLLER=velocity或dynamics选择控制器；ROS_DOMAIN_ID指定DDS域。'
         exit 0 ;;
     *) printf '未知参数：%s\n' "$1" >&2; exit 2 ;;
 esac
@@ -67,10 +69,11 @@ done
 
 printf 'DDS域 %s，机械臂 %s（CAN就绪=%s）\n' "$ROS_DOMAIN_ID" "$arm_id" "$can_ready"
 printf '电机标定配置 %s\n' "$motor_config"
+printf '控制器模式 %s\n' "$controller"
 printf '控制器配置 %s\n关节与末端目标配置 %s\n' "$controller_config" "$controller_targets"
 printf '独立覆盖参数：%s/src/arm_bringup/config/arm1.yaml、arm2.yaml\n' "$workspace"
 
-bringup_args=(arm_bringup arms.launch.py "arm_id:=$arm_id"
+bringup_args=(arm_bringup arms.launch.py "arm_id:=$arm_id" "controller:=$controller"
     "arm1_can:=$arm1_can" "arm2_can:=$arm2_can"
     "ros_domain_id:=$ROS_DOMAIN_ID" "log_dir:=$ROS_LOG_DIR" "output_dir:=$telemetry_dir")
 

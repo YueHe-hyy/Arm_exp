@@ -281,4 +281,47 @@ Joints gravityTorque(const Joints& angles_deg, const GravityModel& model)
         m(1)*arm(1) + m(2)*L2*std::cos(phi(1)) + m(2)*arm(2),
         m(2)*arm(2));
 }
+Joints inverseDynamics(const Joints& q,const Joints& dq,const Joints& ddq,const DynamicsModel& model)
+{
+    using V2=Eigen::Vector2d;
+    std::array<V2,3> origin{V2::Zero(),V2::Zero(),V2::Zero()};
+    std::array<V2,3> acceleration=origin;
+    Joints phi,omega,alpha;
+    for (int i=0;i<3;++i) {
+        phi(i)=q.head(i+1).sum()*kDegreesToRadians;
+        omega(i)=dq.head(i+1).sum()*kDegreesToRadians;
+        alpha(i)=ddq.head(i+1).sum()*kDegreesToRadians;
+        if (i>0) {
+            const double length=i==1 ? L1 : L2;
+            const V2 arm=length*V2(std::cos(phi(i-1)),std::sin(phi(i-1)));
+            origin[i]=origin[i-1]+arm;
+            acceleration[i]=acceleration[i-1]+alpha(i-1)*V2(-arm.y(),arm.x())-
+                omega(i-1)*omega(i-1)*arm;
+        }
+    }
+    Joints torque=Joints::Zero();
+    for (int i=0;i<3;++i) {
+        const double c=std::cos(phi(i)),s=std::sin(phi(i));
+        const V2 arm(c*model.gravity.com_along_m(i)-s*model.gravity.com_offset_m(i),
+            s*model.gravity.com_along_m(i)+c*model.gravity.com_offset_m(i));
+        const V2 force=model.gravity.mass_kg(i)*(acceleration[i]+
+            alpha(i)*V2(-arm.y(),arm.x())-omega(i)*omega(i)*arm+
+            V2(0,model.gravity.acceleration));
+        for (int j=0;j<=i;++j) {
+            const V2 lever=origin[i]+arm-origin[j];
+            torque(j)+=model.inertia_com_kg_m2(i)*alpha(i)+lever.x()*force.y()-lever.y()*force.x();
+        }
+    }
+    return torque;
+}
+
+Joints torqueVelocityOffset(const Joints& torque,const Joints& kd,const Joints& slope,double coupling)
+{
+    const Joints motor_torque((torque(0)-coupling*torque(1))*slope(0)*kDegreesToRadians,
+        torque(1)*slope(1)/360.0,torque(2)*slope(2)*kDegreesToRadians);
+    const Joints motor_velocity=motor_torque.cwiseQuotient(kd);
+    const double big=slope(0)*motor_velocity(0);
+    return Joints(big,slope(1)*motor_velocity(1)-coupling*big,slope(2)*motor_velocity(2));
+}
+
 }

@@ -178,3 +178,5 @@ ros2 launch arm_telemetry arm_telemetry.launch.py
 
 各份 CSV 的每行都记录同一个程序启动时间 `recording_started_at_iso8601`，另外保存各帧的本机接收时间及启动后的相对秒数 `elapsed_sec`。总览图标题也显示程序启动时间。绘图使用各路共用的本机接收时间轴。无桌面时可加 `show_plot:=false` 无窗口采集，退出后仍保存 PNG。可用 `output_dir:=/绝对路径`、`window_sec:=30.0`、`state_topic:=...`、`command_topic:=...` 和 `reference_topic:=...` 调整采集配置。
 # Arm_exp
+
+控制器启动选择：见 [动力学控制器](docs/dynamics-controller.md)。默认保留velocity；使用 `ARM_CONTROLLER=dynamics ./start.sh 1` 选择动力学。

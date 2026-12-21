@@ -59,4 +59,20 @@ struct GravityModel
     double acceleration = 9.81;
 };
 Joints gravityTorque(const Joints& angles_deg, const GravityModel& model);
+// Prior-constrained planar rigid-body candidate. Inertia is about each COM,
+// parallel to its joint axis; no legacy matrix scaling or motor rotor add-ons.
+struct DynamicsModel
+{
+    GravityModel gravity{Joints{0.246127,0.352242,0.590735},
+        Joints{0.149983,0.240000,0.033667},
+        Joints{0.000420,-0.005204,-0.005644},9.81};
+    Joints inertia_com_kg_m2{0.004571,0.001000,0.000685};
+};
+// q in deg, dq in deg/s, ddq in deg/s^2; joint-side torques in N*m.
+Joints inverseDynamics(const Joints& q,const Joints& dq,const Joints& ddq,const DynamicsModel& model);
+// Convert desired extra joint torque to the existing MIT damping velocity offset.
+// Mapping: big/wrist deg/rad, small deg/turn. Kd uses the driver's native units.
+Joints torqueVelocityOffset(const Joints& torque,const Joints& motor_kd,
+    const Joints& mapping_slopes,double coupling);
+
 }

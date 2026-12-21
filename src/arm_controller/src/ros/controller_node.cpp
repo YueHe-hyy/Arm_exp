@@ -60,7 +60,8 @@ ArmController::ArmController()
     // 运行时更新位置外环和MIT阻尼增益：ros2 param set 触发，校验后写入状态机。
     param_callback_ = add_on_set_parameters_callback(
         [this](const std::vector<rclcpp::Parameter>& params) { return onParameterChange(params); });
-    RCLCPP_INFO(get_logger(), "FSM started in %s", modeName(fsm_.mode()));
+    RCLCPP_INFO(get_logger(), "Controller=%s; FSM started in %s",
+        get_parameter("controller_type").as_string().c_str(),modeName(fsm_.mode()));
     feedback_executor_=std::make_unique<rclcpp::executors::SingleThreadedExecutor>();
     feedback_executor_->add_callback_group(feedback_group_,get_node_base_interface());
     feedback_thread_=std::thread([this]{feedback_executor_->spin();});
@@ -100,7 +101,13 @@ Settings ArmController::readSettings()
     declare_parameter<double>("cartesian_target.target_duration", 0.5);
 
     Settings settings;
+    const auto controller=declare_parameter<std::string>("controller_type","velocity",descriptor);
+    if (controller!="velocity" && controller!="dynamics")
+        throw std::invalid_argument("controller_type must be velocity or dynamics");
+    settings.use_dynamics=controller=="dynamics";
     settings.targets = readMotionTargets();
+    settings.dynamics_velocity_filter_alpha=read("dynamics.velocity_filter_alpha",0.2);
+    settings.mapping_coupling=read("dynamics.mapping.big_to_small_ratio",0.7948);
     settings.dt = read("control_dt", 0.005);
     settings.feedback_timeout = read("feedback_timeout", 0.10);
     settings.takeover_sec = read("takeover_sec", 0.5);
@@ -125,8 +132,23 @@ Settings ArmController::readSettings()
         settings.gravity.mass_kg(i)=read((gp+".mass_kg").c_str(), settings.gravity.mass_kg(i));
         settings.gravity.com_along_m(i)=read((gp+".com_along_m").c_str(), settings.gravity.com_along_m(i));
         settings.gravity.com_offset_m(i)=read((gp+".com_offset_m").c_str(), settings.gravity.com_offset_m(i));
+        const auto dp=std::string("dynamics.")+names[i];
+        settings.dynamics.gravity.mass_kg(i)=read((dp+".mass_kg").c_str(),settings.dynamics.gravity.mass_kg(i));
+        settings.dynamics.gravity.com_along_m(i)=read((dp+".com_along_m").c_str(),settings.dynamics.gravity.com_along_m(i));
+        settings.dynamics.gravity.com_offset_m(i)=read((dp+".com_offset_m").c_str(),settings.dynamics.gravity.com_offset_m(i));
+        settings.dynamics.inertia_com_kg_m2(i)=read((dp+".inertia_com_kg_m2").c_str(),settings.dynamics.inertia_com_kg_m2(i));
+        settings.dynamics_kp(i)=read((dp+".kp").c_str(),settings.dynamics_kp(i));
+        settings.dynamics_kd(i)=read((dp+".kd").c_str(),settings.dynamics_kd(i));
+        settings.mapping_slopes(i)=read((std::string("dynamics.mapping.")+names[i]+"_slope").c_str(),settings.mapping_slopes(i));
     }
     settings.gravity.acceleration=read("gravity.acceleration",9.81);
+    settings.dynamics.gravity.acceleration=settings.gravity.acceleration;
+    if ((settings.dynamics.gravity.mass_kg.array()<=0).any() ||
+        (settings.dynamics.inertia_com_kg_m2.array()<=0).any() ||
+        (settings.dynamics_kp.array()<0).any() || (settings.dynamics_kd.array()<0).any() ||
+        (settings.mapping_slopes.array()==0).any() ||
+        settings.dynamics_velocity_filter_alpha<=0 || settings.dynamics_velocity_filter_alpha>1)
+        throw std::invalid_argument("invalid dynamics model, gains or motor mapping");
     if (settings.dt < 1e-6 || settings.feedback_timeout <= 0 || settings.takeover_sec <= 0 ||
         (settings.kp.array()<0).any() || (settings.kd.array()<=0).any() ||
         (settings.ki.array()<0).any() || (settings.integral_limit_deg_s.array()<=0).any() ||

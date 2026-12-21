@@ -46,6 +46,13 @@ struct Settings
     Joints max_tracking_error_deg{30.0, 30.0, 45.0};
     double takeover_sec = 0.5;
     GravityModel gravity;
+    bool use_dynamics = false;
+    DynamicsModel dynamics;
+    Joints dynamics_kp{100.0,144.0,64.0}; // acceleration feedback s^-2
+    Joints dynamics_kd{20.0,24.0,16.0}; // acceleration feedback s^-1
+    double dynamics_velocity_filter_alpha = 0.2;
+    Joints mapping_slopes{56.3204005006258,-283.757338551859,-54.608999563128};
+    double mapping_coupling = 0.7948;
 };
 
 // 状态提出切换请求。进入 Hold 时，转换请求同时携带保持位置。
@@ -153,6 +160,7 @@ private:
     std::optional<std::chrono::nanoseconds> feedback_stamp_;
     std::optional<std::chrono::nanoseconds> trajectory_start_stamp_;
     Joints last_velocity_command_ = Joints::Zero();
+    Joints dynamics_filtered_velocity_ = Joints::Zero();
     std::array<PositionPid,3> position_pid_;
     std::optional<TimePoint> last_output_at_;
     std::optional<TimePoint> takeover_started_at_;

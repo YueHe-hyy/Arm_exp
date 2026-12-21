@@ -1,5 +1,14 @@
 /**/arm_controller_node:
   ros__parameters:
+    # Startup-only selection. Existing velocity PID and calibration remain available.
+    controller_type: velocity
+    dynamics:
+      # Dec21 prior-constrained candidate, NOT hardware-validated physical truth.
+      # Kp/Kd below act on acceleration; native MIT Kd still uses velocity_controller.
+      velocity_filter_alpha: 0.2
+      big: {mass_kg: 0.246127, com_along_m: 0.149983, com_offset_m: 0.000420, inertia_com_kg_m2: 0.004571, kp: 100.0, kd: 20.0}
+      small: {mass_kg: 0.352242, com_along_m: 0.240000, com_offset_m: -0.005204, inertia_com_kg_m2: 0.001000, kp: 144.0, kd: 24.0}
+      wrist: {mass_kg: 0.590735, com_along_m: 0.033667, com_offset_m: -0.005644, inertia_com_kg_m2: 0.000685, kp: 64.0, kd: 16.0}
     control_dt: 0.005
     feedback_timeout: 0.10
     takeover_sec: 0.5
